@@ -838,6 +838,7 @@ export const vi: TranslationSchema = {
     file_too_large: "Dung lượng tệp vượt quá giới hạn {limit_mb} MB của tài khoản.",
     not_a_pdf: "Tệp này không phải là PDF hợp lệ.",
     pdf_password_protected: "Tệp PDF này được khóa bằng mật khẩu nên không đọc được. Hãy bỏ mật khẩu rồi tải lên lại.",
+    pdf_too_many_pages: "Tệp PDF này vượt quá giới hạn tối đa {max_pages} trang.",
     document_same_name_processing: "Tài liệu \"{name}\" đang được xử lý trong sổ tay. Vui lòng không tải lại.",
     document_same_name: "Tài liệu \"{name}\" đã tồn tại trong sổ tay. Vui lòng xóa tài liệu cũ nếu muốn tải lên lại.",
     guest_document_limit: "Chế độ dùng thử (chưa đăng nhập) chỉ hỗ trợ tối đa {guest_max} tài liệu. Vui lòng đăng nhập để phân tích tối đa {user_max} tài liệu!",

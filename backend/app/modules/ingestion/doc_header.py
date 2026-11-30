@@ -15,9 +15,9 @@ from app.modules.query_router.catalog_route import company_words
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MON = "(" + "|".join(MONTHS) + ")"
 DATE = MON + r"\s+(\d{1,2})\s*,?\s*(\d{4})"
-SUFFIX = r"(?:Inc\.?|Incorporated|Corporation|Corp\.|Company|Co\.|plc|PLC|N\.V\.|Ltd\.?|Limited|S\.A\.)"
+SUFFIX = r"(?:Inc\.?|Incorporated|Corporation|Corp\.|Company|Co\.|p\.l\.c\.|plc|PLC|N\.V\.|Ltd\.?|Limited|S\.A\.|LLC|LLP|LP|GmbH|AG|SE|B\.V\.|S\.r\.l\.|Pty\.?\s*Ltd\.?|Oyj|K\.K\.)"
 LEGAL = re.compile(r"\b((?:The\s+)?[A-Z0-9][\w&.'\-]*(?:\s+(?:[A-Z0-9&][\w&.'\-]*|of|and)){0,4}),?\s+" + SUFFIX + r"(?![\w])")
-BAD =re.compile(r"\b(Exchange|Commission|Securities|Trust|Bank of New York|Depository|Investors Service|Ratings|Standard|Moody|Fitch|Ernst|Deloitte|KPMG|Pricewaterhouse|Nasdaq|Stock Market|Federal|Reserve|Act|Item|Form|Notes?|Exhibit|Consolidated|Balance|Statements?|Period|Parent)\b", re.I)
+BAD = re.compile(r"\b(Exchange|Commission|Securities|Trust|Bank of New York|Depository|Investors Service|Ratings|Standard|Moody|Fitch|Ernst|Deloitte|KPMG|Pricewaterhouse|PricewaterhouseCoopers|PwC|Grant Thornton|Mazars|Nasdaq|Stock Market|Federal|Reserve|Act|Item|Form|Notes?|Exhibit|Consolidated|Balance|Statements?|Period|Parent)\b", re.I)
 QW = ["first", "second", "third", "fourth"]
 
 

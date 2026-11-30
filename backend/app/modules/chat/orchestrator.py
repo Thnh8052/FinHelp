@@ -21,7 +21,7 @@ from app.modules.documents.catalog_edit import needs_confirmation
 from app.modules.generation.llm_client import REQUEST_CALLS, REQUEST_USAGE, LLMTruncatedError, LLMUnavailableError
 from app.modules.query_router.input_policy import (COMPARE_CUE, MSG, PER_SOURCE_PREFIX, PRIOR_YEAR_NOTE, TERMINAL, Decision, SourceInfo, decide, detect_language,
                                                    instruction_like, mentioned_sources, rewrite_followup)
-from app.modules.query_router.focus import METRICS, Focus, build_focus, fill_from_focus, focus_view
+from app.modules.query_router.focus import METRICS, Focus, build_focus, focus_view
 from app.modules.query_router import guard
 from app.modules.query_router.bridge import writer_note
 from app.modules.query_router.catalog_route import company_key
@@ -93,7 +93,8 @@ class QuestionPlan:
     ready_count: int = 0
     decision: Optional[Decision] = None
     focus: Optional[Focus] = None
-    followup: Optional[Dict[str, Any]] = None  # {"method": "focus" | "llm", "resolved": the rewrite}
+    followup: Optional[Dict[str, Any]] = None  # {"method": "llm", "resolved": the rewrite}; None when the message was searched as typed
+    typed_evidence: List[str] = field(default_factory=list)  # Decision.evidence of the message as typed (the guard's second key)
     prefix: str = ""  # "I understood the question as ...", shown above the answer
     stop: Optional[Dict[str, Any]] = None  # a reply that ends the question here: nothing is searched
     unselected: List[SourceInfo] = field(default_factory=list)  # the chat's ready reports not selected: a period they cover is named (B2, 18/11)
@@ -532,25 +533,21 @@ class RAGWorkflowOrchestrator:
         tagged = {**focus_state, "document_ids": mentions} if mentions and focus_state else focus_state  # @file names the company: the topic only gives the item and year
         p.focus = focus = focus_view(tagged, [d.document_id for d in scope], p.infos)
         p.decision = decision = decide(query, p.infos, p.ready_count, history, focus, ui_lang, unselected)
+        p.typed_evidence = list(decision.evidence)  # the guard's second key reads the typed message, never the rewrite
         # What the rules let through is still checked for what it is (small talk, an off-topic request, a request for advice...) by the guard,
         # beside the search (_guarded): the intent router that did it here was removed 17/11/2026 (TRIED.md DV-08)
-        if decision.action == "rewrite_followup":  # "And the net income?" -> a standalone question, shown to the user
-            filled = None if {"correction", "outside_name"} & set(decision.flags) else fill_from_focus(query, focus, p.infos, decision.lang)
+        if decision.action == "rewrite_followup":  # any message after an answer without company + year: "And the net income?" -> a standalone question
             # the period of each selected report: a newly named company is asked about its own period, not the topic's (18/11)
             reports = "; ".join(f"{s.company} FY{s.fiscal_year}" for s in p.infos if s.company and s.fiscal_year)
             topic = [{"role": "current topic", "content": f"{', '.join(focus.companies)}; {focus.years}; {METRICS[focus.metric][1] if focus.metric else 'no item yet'}"
                       + (f". Selected reports: {reports}" if reports else "")}] if focus else []
-            rewritten = filled or await rewrite_followup(query, history + topic)
-            if not rewritten:
-                p.stop = terminal("ask_clarify", MSG["ask_clarify"][decision.lang])
-                return p
-            p.followup = {"method": "focus" if filled else "llm", "resolved": rewritten}
-            p.prefix = (f"Tôi hiểu câu hỏi là: “{rewritten}”\n\n" if decision.lang == "vi" else f"I understood the question as: “{rewritten}”\n\n")
-            p.query = rewritten
-            p.decision = decision = decide(rewritten, p.infos, p.ready_count, [], unselected=unselected)
-            if decision.action == "rewrite_followup":
-                p.stop = terminal("ask_clarify", MSG["ask_clarify"][decision.lang])
-                return p
+            rewritten = await rewrite_followup(query, history + topic)
+            # a complete question comes back unchanged, and a failed call searches the message as typed (most messages here stand alone)
+            if rewritten and " ".join(rewritten.split()) != " ".join(query.split()):
+                p.followup = {"method": "llm", "resolved": rewritten}
+                p.prefix = (f"Tôi hiểu câu hỏi là: “{rewritten}”\n\n" if decision.lang == "vi" else f"I understood the question as: “{rewritten}”\n\n")
+                p.query = rewritten
+            p.decision = decision = decide(p.query, p.infos, p.ready_count, [], unselected=unselected)
         if decision.action in TERMINAL:
             message = sources_message(scope, decision.lang) if decision.action == "list_sources" else decision.message
             p.stop = terminal(decision.action, p.prefix + message, {"decision": {"action": decision.action, "available": decision.available}})
@@ -567,12 +564,9 @@ class RAGWorkflowOrchestrator:
         for sub in decision.sub_questions:
             context = earlier + [{"role": "assistant", "content": "(answered above)"}] if earlier else []
             sub_decision = decide(sub, infos, ready_count, context, unselected=unselected)
-            if sub_decision.action == "rewrite_followup":
-                rewritten = await rewrite_followup(sub, context)
-                if rewritten:
-                    sub, sub_decision = rewritten, decide(rewritten, infos, ready_count, [], unselected=unselected)
-                else:
-                    sub_decision = Decision(action="ask_clarify", lang=sub_decision.lang, message=MSG["ask_clarify"][sub_decision.lang])
+            if sub_decision.action == "rewrite_followup":  # as in plan_question: a failed rewrite searches the part as typed
+                sub = await rewrite_followup(sub, context) or sub
+                sub_decision = decide(sub, infos, ready_count, [], unselected=unselected)
             earlier.append({"role": "user", "content": sub})
             parts.append((sub, sub_decision))
         return parts
@@ -648,7 +642,7 @@ class RAGWorkflowOrchestrator:
         p = await self.plan_question(query, notebook_id, document_id, document_ids, history, mentions, focus_state, ui_lang)
         asked = p.followup["resolved"] if p.followup else asked_as  # shown once, in the understood line above the answer (D5)
         if GUARD.get() is not None and p.decision:
-            GUARD.get().evidence = list(p.decision.evidence)  # the second key of the guard's off_topic label
+            GUARD.get().evidence = list(p.typed_evidence)  # the second key of the guard's off_topic label: the typed message's evidence
             GUARD.get().ruled = True
         if p.stop:
             return p.stop

@@ -560,7 +560,7 @@ async def test_plan_repaired_by_r5_fb3_adds_named_documents_and_fills_items_with
     orch = _orchestrator(docs)
     orch.hybrid_search = FakeSearch()
     await orch.retrieve(q, "nb", docs)
-    assert seen["plan"] == [("net revenues", ["d1"]), (q, ["d2"])]  # FB3: PepsiCo 2022 named, not searched
+    assert seen["plan"] == [("net revenues", ["d1"]), (q, ["d2"]), ("net revenues", ["d2"])]  # KH-18 Full R5: question + reused sub-query for missed PepsiCo 2022
 
     async def plan_without_documents(query, catalog):
         return [PlanItem("net revenues", [])]

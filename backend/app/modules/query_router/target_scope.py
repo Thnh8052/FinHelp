@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
-from app.modules.query_router.catalog_route import company_key, company_matches, question_years, quarter_pairs
+from app.modules.query_router.catalog_route import candidate_docs, clause_periods, company_key, company_matches, question_years, quarter_pairs, year_uncertain
 from app.modules.query_router.target_resolver import Filing, Target, alignment_note, resolve
 
 FISCAL = re.compile(r"\bfy\s?\d{2,4}\b|\bfiscal\b|năm tài chính", re.I)
@@ -131,52 +131,72 @@ def _lists_an_unmatched_name(question: str, docs: Sequence[ScopeDoc]) -> bool:
 
 def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = True) -> TargetDecision:
     named = _named(question, docs)
-    if not named or _lists_an_unmatched_name(question, docs):  # "Pepsi and Coke": forcing Pepsi would hide Coke from the planner
+    if not named or _lists_an_unmatched_name(question, docs):  # "Pepsi and Coke": forcing an incomplete subset would hide the other report from the planner
         return TargetDecision()
+    # If any empty-entity doc in scope matches via fallback `name_candidates`, leave the full scope to the planner rather than forcing around it
+    empty_docs = [d for d in docs if not (d.card.get("entity") or "").strip()]
+    if empty_docs and candidate_docs(question, [d.document_id for d in empty_docs], {d.document_id: d.card for d in empty_docs}):
+        return TargetDecision()
+
     by_id = {d.document_id: d for d in docs}
     basis = "fiscal" if FISCAL.search(question) else ("calendar" if CALENDAR.search(question) else "unspecified")
-    pairs = quarter_pairs(question)  # (year, quarter), several per question
-    years = set(question_years(question, ranges=True))
-    if RELATIVE.search(question):
-        years |= {y - 1 for y in years}
-    annual = sorted(years - {y for y, _ in pairs}) or ([None] if not pairs else [])
+    cards_list = [d.card for d in docs]
+    per_idx = clause_periods(question, cards_list)
+    idx_by_id = {d.document_id: i for i, d in enumerate(docs)}
+    rel = bool(RELATIVE.search(question))
+
     companies = list(dict.fromkeys(d.filing.company for d in named))
-    targets = [Target(c, y, basis, q) for c in companies for y, q in pairs] + [Target(c, y, basis) for c in companies for y in annual]
+    targets, matched_resolutions = [], []
     forms = [f for f, rx in FORMS.items() if rx.search(question)]
     has_form = {company_key(d.filing.company) for d in docs if d.filing.form in forms}
     filings = [d.filing for d in docs if not forms or company_key(d.filing.company) not in has_form or d.filing.form in forms]
+
     chosen, alternatives, assumptions = [], [], []
     replaces: Dict[str, str] = {}  # alternative -> the chosen document it would replace (same company, other period or report)
-    for r in resolve(targets, filings):
-        ids = [i for i in r.document_ids if i in by_id]
-        if not ids and r.target.year and r.target.quarter is None:  # no report of that year: the earliest later report of the company that shows it (comparative column)
-            later = sorted((d for d in docs if company_key(d.filing.company) == company_key(r.target.company) and r.target.year in d.years_covered),
-                           key=lambda d: d.filing.fiscal_year or 0)
-            if later:
-                ids = [later[0].document_id]
-                assumptions.append(f"FY{r.target.year} " + (f"lấy từ cột so sánh của {later[0].label}" if vi else f"from the comparative column of {later[0].label}"))
-        if not ids:
-            continue  # period missing: input_policy refuses years no source covers; the answer says what it lacks
-        if len(ids) > 1:
-            ids.sort(key=lambda i: (by_id[i].filing.fiscal_year or 0, by_id[i].filing.period_end or ""), reverse=True)
-            alternatives += [i for i in ids[1:] if i not in alternatives]
-            replaces.update({i: ids[0] for i in ids[1:] if i not in replaces})
-            assumptions.append(f"{by_id[ids[0]].label} " + ("(mới nhất trong các file khớp)" if vi else "(the latest of the matching files)"))
-        elif r.rule == "no year: latest filing" and sum(1 for d in docs if company_key(d.filing.company) == company_key(r.target.company)) > 1:
-            assumptions.append(f"{by_id[ids[0]].label} " + ("(câu hỏi không nêu năm: lấy kỳ mới nhất)" if vi else "(no year asked: the latest period)"))
-            others = [d.document_id for d in docs if company_key(d.filing.company) == company_key(r.target.company) and d.document_id != ids[0]]
-            alternatives += others
-            replaces.update({i: ids[0] for i in others if i not in replaces})
-        if ids[0] not in chosen:
-            chosen.append(ids[0])
+    for c in companies:
+        ck = company_key(c)
+        c_docs = [d for d in docs if company_key(d.filing.company) == ck]
+        cy = set().union(*(per_idx.get(idx_by_id[d.document_id], (set(), []))[0] for d in c_docs))
+        cp = list(dict.fromkeys(p for d in c_docs for p in per_idx.get(idx_by_id[d.document_id], (set(), []))[1]))
+        if rel:
+            cy |= {y - 1 for y in cy}
+        c_annual = sorted(cy - {y for y, _ in cp}) or ([None] if not cp else [])
+        c_targets = [Target(c, y, basis, q) for y, q in cp] + [Target(c, y, basis) for y in c_annual]
+        targets.extend(c_targets)
+        res_list = resolve(c_targets, filings)
+        matched_resolutions.extend(res_list)
+        for r in res_list:
+            ids = [i for i in r.document_ids if i in by_id]
+            if r.target.year is not None:
+                # Safe filter relaxation: never hide unverified/rule-year filings of the matched company
+                uncertain_ids = [d.document_id for d in c_docs if year_uncertain(d.card) and d.document_id not in ids]
+                ids.extend(uncertain_ids)
+            if not ids and r.target.year and r.target.quarter is None:  # no report of that year: the earliest later report of the company that shows it (comparative column)
+                later = sorted((d for d in c_docs if r.target.year in d.years_covered), key=lambda d: d.filing.fiscal_year or 0)
+                if later:
+                    ids = [later[0].document_id]
+                    assumptions.append(f"FY{r.target.year} " + (f"lấy từ cột so sánh của {later[0].label}" if vi else f"from the comparative column of {later[0].label}"))
+            if not ids:
+                continue  # period missing: input_policy refuses years no source covers; the answer says what it lacks
+            if len(ids) > 1:
+                ids.sort(key=lambda i: (year_uncertain(by_id[i].card), by_id[i].filing.fiscal_year or 0, by_id[i].filing.period_end or ""), reverse=True)
+                alternatives += [i for i in ids[1:] if i not in alternatives]
+                replaces.update({i: ids[0] for i in ids[1:] if i not in replaces})
+                assumptions.append(f"{by_id[ids[0]].label} " + ("(mới nhất trong các file khớp)" if vi else "(the latest of the matching files)"))
+            elif r.rule == "no year: latest filing" and len(c_docs) > 1:
+                assumptions.append(f"{by_id[ids[0]].label} " + ("(câu hỏi không nêu năm: lấy kỳ mới nhất)" if vi else "(no year asked: the latest period)"))
+                others = [d.document_id for d in c_docs if d.document_id != ids[0]]
+                alternatives += others
+                replaces.update({i: ids[0] for i in others if i not in replaces})
+            if ids[0] not in chosen:
+                chosen.append(ids[0])
     if not chosen:
         return TargetDecision()
-    # each alternative carries the whole set to ask with: the chosen documents with only the one it replaces swapped, so asking again keeps the other companies
     out = TargetDecision(chosen, rule="resolved", from_later=any("FY" in a and ("comparative column" in a or "cột so sánh" in a) for a in assumptions),
                          alternatives=[{"document_id": i, "label": by_id[i].label,
                                         "document_ids": list(dict.fromkeys(i if c == replaces.get(i) else c for c in chosen))}
                                        for i in alternatives if i not in chosen])
-    note = alignment_note(resolve(targets, filings), filings, vi)
+    note = alignment_note(matched_resolutions, filings, vi)
     extra = " ".join(x for x in (("Giả định: " if vi else "Assumed: ") + "; ".join(assumptions) + "." if assumptions else "", note) if x)
     out.understood = _understood([by_id[i] for i in chosen], vi, extra)
     out.notes.append(f"The question is about these sources: {'; '.join(by_id[i].label for i in chosen)}. Answer for them.")

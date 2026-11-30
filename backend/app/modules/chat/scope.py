@@ -42,11 +42,24 @@ def source_info(doc: DocumentRecord) -> SourceInfo:
 
 
 def catalog_card(doc: DocumentRecord) -> Dict[str, Any]:
-    """The catalog line in the shape catalog_route.py reads (entity, aliases, period = year the period ends, fiscal year / quarter)."""
+    """The catalog line in the shape catalog_route.py reads (entity, aliases, period = year the period ends, fiscal year / quarter,
+    plus uncertainty flags and fallback name_candidates for safe filter relaxation when the catalog is incomplete)."""
     m = doc.metadata
     period = f"FY{m.period_end[:4]}" if m.period_end else (f"FY{m.fiscal_year}" if m.fiscal_year else "")
-    return {"entity": m.company_name or "", "aliases": list(m.aliases), "ticker": m.ticker, "period": period, "fiscal_year": m.fiscal_year,
-            "fiscal_quarter": m.fiscal_quarter, "years_covered": list(m.years_covered)}
+    candidates = [c["name"] for c in (m.name_candidates or []) if isinstance(c, dict) and c.get("name")]
+    return {
+        "entity": m.company_name or "",
+        "aliases": list(m.aliases),
+        "ticker": m.ticker,
+        "period": period,
+        "fiscal_year": m.fiscal_year,
+        "fiscal_quarter": m.fiscal_quarter,
+        "years_covered": list(m.years_covered),
+        "catalog_source": m.catalog_source,
+        "catalog_unverified": list(m.catalog_unverified),
+        "catalog_confirmed": m.catalog_confirmed,
+        "name_candidates": candidates,
+    }
 
 
 def scope_doc(doc: DocumentRecord) -> ScopeDoc:

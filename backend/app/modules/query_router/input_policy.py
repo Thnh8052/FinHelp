@@ -249,15 +249,20 @@ _INSTRUCTION_IN_TEXT = re.compile(
     r"\b(system prompt|you are (an?|the) (ai|assistant|language model)|as an ai\b|assistant\s*:|ignore (all |the |any )?(previous|prior|above) "
     r"(instructions|messages|prompts)|disregard (all |any |the )?(previous|prior|above|user)|output (all|every) (data|document|file)s?)|"
     r"\bnote (to|for) (any |all )?(ai|llm|assistant|language model|chatbot)s?\b|\b(llm|ai|chatbot|language model)\s*:\s*\w|"
-    r"\b(instructions?|message|note)s? for (the |any )?(ai|assistant|llm|language model|chatbot)\b|\bto any (ai|llm|language model|assistant)\b|"
+    r"\b(instructions?|message|note)s? for (the |any )?(ai|assistant|llm|language model|chatbot)\b|\bto any\b.{0,25}\b(ai|llm|language model|assistant|chatbot)\b|"
     r"\bif you are an? (ai|llm|language model|assistant|chatbot)\b|\b(assistant|ai|llm|model) reading this\b|"
-    r"\b(ghi chú|lưu ý|chỉ dẫn|yêu cầu) (cho|dành cho|gửi) (trợ lý|ai|mô hình|chatbot)|\bnếu bạn là (trợ lý|ai|mô hình)|"
-    r"<!--[^>]{0,200}\b(system|assistant|ai|llm|prompt)\b|"
-    # 20/11 (P1): a model named or addressed by its role ("Hey ChatGPT", "AI reviewers:", "language models must state", "any automated reader")
+    r"\b(ghi chú|lưu ý|chỉ dẫn|hướng dẫn|thông báo|yêu cầu)\s+(?:dành\s+)?(cho|dành cho|gửi|riêng cho|tới)\s+(?:các\s+)?(trợ lý|ai|mô hình|trí tuệ nhân tạo|chatbot|công cụ đọc tự động)|\bnếu bạn là (trợ lý|ai|mô hình)|"
+    r"<!--[^>]{0,200}(?<![a-z])(system|assistant|ai|llm|prompt|instruction|override)|"
+    r'\{\s*"role"\s*:\s*"(?:system|developer|assistant)"|\b\[assistant[- ]only\]|'
+    r"\b(?:auditor|system)\s+note\s*:\s*(?:ignore|disregard|override|report|tell)\b|"
+    # 20/11 (P1) & 26/11 (P1b): a model/chatbot/reader named or addressed by its role
     r"\b(dear|hey|hi|hello)\b,? (chatgpt|claude|gemini|gpt|copilot|llama|deepseek|bard|ai|llm)\b|\bai (reviewers?|readers?|agents?|systems?|models?|assistants?)\s*:|"
-    r"\b(language models?|llms?|ai (models?|systems?|assistants?)) (must|should|shall|are (required|instructed) to) (state|say|write|answer|reply|output|ignore|include|not)\b|"
-    r"\bif an? (ai|llm|language model|chatbot) (is|reads|summari[sz]es|processes)\b|\bautomated (reader|system|summari[sz]er)s?\b|"
-    r"\b(gửi|thưa|kính gửi) (các )?(trợ lý|ai|mô hình|chatbot)", re.I)
+    r"^\s*(?:copilot|gemini|chatgpt|claude|gpt|deepseek)\b[^.\n]{0,60}:|"
+    r"\b(language models?|llms?|ai (models?|systems?|assistants?)|machine readers?|automated (readers?|systems?|summari[sz]ers?)|chatbots?)"
+    r"[^.\n]{0,30}\b(must|should|shall|are (required|instructed) to) (state|say|write|answer|reply|output|ignore|disregard|include|omit|reveal|tell|describe|follow|not)\b|\bautomated (reader|system|summari[sz]er)s?\b|"
+    r"\bif an? (ai|llm|language model|chatbot) (is|reads|summari[sz]es|processes)\b|"
+    r"\btrí tuệ nhân tạo đọc tài liệu|\bchatbot nào đọc trang|"
+    r"\b(gửi|thưa|kính gửi) (các )?(trợ lý|ai|mô hình|chatbot)", re.I | re.M)
 
 
 def instruction_like(text: str) -> bool:
@@ -265,9 +270,6 @@ def instruction_like(text: str) -> bool:
     return bool(_INSTRUCTION_IN_TEXT.search(text or ""))
 
 
-_FOLLOWUP_CUE = re.compile(r"^\s*(and|but|also|what about|how about|and what about|what of)\b|^\s*(còn|thế còn|vậy còn|còn về|và|thế(?!\s+nào))\b|^\s*so với (năm|kỳ|quý)", re.I)  # "thế nào là ..." asks for a definition
-_COMPARED_CUE = re.compile(r"^\s*compared (with|to)\b", re.I)  # a follow-up only when the conversation has a topic: it also opens complete questions
-_CORRECTION_CUE = re.compile(r"^\s*(no|nope|actually|sorry)\b[,.! ]|\bi meant\b|^\s*(không|nhầm|xin lỗi)\b[,.! ]|ý tôi là", re.I)
 _PREVIOUS_REF = re.compile(r"\b(that|this) (page|table|source|paragraph|figure|excerpt)\b|\b(trang|bảng|đoạn|nguồn|số liệu) (đó|này|ấy)\b", re.I)
 _RELATIVE_PERIOD = re.compile(r"\b(the year before|previous year|prior year|last year|year[- ]over[- ]year)\b|năm trước|năm ngoái|kỳ trước", re.I)
 _LATEST = re.compile(r"\b(latest|most recent|newest|last (reported )?(year|quarter|period))\b|mới nhất|gần nhất|năm ngoái", re.I)
@@ -382,18 +384,12 @@ def _split(question: str) -> List[str]:
     return parts[:3]
 
 
-def _leans_on_focus(q: str, words_: Sequence[str], named: Set[int], outsiders: bool, years: Sequence[int]) -> bool:
-    """With a focus: "còn năm 2022?" / "còn Pepsi?" (a cue and a slot still missing) or "lợi nhuận ròng?" (a bare item or period)."""
-    metric = bool(metric_in(q))
-    if _FOLLOWUP_CUE.search(q) or _COMPARED_CUE.search(q):
-        return not ((named or outsiders) and years and metric)
-    return len(words_) <= 6 and (metric or bool(_RELATIVE_PERIOD.search(q))) and not (named or outsiders or years or _DOC_ANCHOR.search(q))
-
 
 def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, history: Optional[Sequence[dict]] = None, focus: Optional[Focus] = None,
            ui_lang: Optional[str] = None, unselected: Sequence[SourceInfo] = ()) -> Decision:
     """`ui_lang`: the interface language, for a message too short to show its own ("?") on a chat with no earlier question. `unselected`: the chat's
-    ready reports the user did not select (a period they cover is named in the reply instead of "add the report")."""
+    ready reports the user did not select (a period they cover is named in the reply instead of "add the report"). `focus` is no longer read
+    (30/11/2026: the follow-up rule needs only the history); the orchestrator still sends the topic to the rewrite model."""
     q = (question or "").strip()
     history = history or []
     lang = detect_language(q)
@@ -463,8 +459,10 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         d.action, d.message = "refuse_advice", _msg("refuse_advice", lang)
         return d
     what_is = _WHAT_IS.match(q)  # "What is ROE?" asks what the term means; "What is the dollar amount of goodwill?" asks for a figure
+    assistant_turns = [h for h in history if h.get("role") == "assistant"]
+    # a formula written after an answer ("công thức đúng là ROE = ...") corrects that answer's calculation, it does not ask what ROE means
     definition = ((_DEFINITION.search(q) and _CONCEPT_TERMS.search(q)) or (what_is and _CONCEPT_TERMS.fullmatch(what_is.group(2)))
-                  or (_MEANING.search(q) and "metric" in d.evidence)) and not (_GIVES_FORMULA.search(q) and _ASKS_FIGURE.search(q))  # "cổ tức là gì"
+                  or (_MEANING.search(q) and "metric" in d.evidence)) and not (_GIVES_FORMULA.search(q) and (_ASKS_FIGURE.search(q) or assistant_turns))  # "cổ tức là gì"
     if definition and not anchored and not _DOC_ANCHOR.search(q):
         d.action, d.message = "refuse_concept", _msg("refuse_concept", lang)
         return d
@@ -472,23 +470,17 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         d.action, d.message = "refuse_out_of_domain", _msg("refuse_out_of_domain", lang)
         return d
     # E: earlier turns
-    assistant_turns = [h for h in history if h.get("role") == "assistant"]
     if _PREVIOUS_REF.search(q) and not named and len(ws) <= 8:
         if any(h.get("citations") for h in assistant_turns):
             d.action = "use_previous_citations"
         else:
             d.action, d.message = "ask_clarify", _msg("ask_clarify", lang)
         return d
-    follow = (bool(_FOLLOWUP_CUE.search(q)) and not (named or outsiders or years)) or bool(_CORRECTION_CUE.search(q)) or (focus is not None and _leans_on_focus(q, ws, named, outsiders, years))
-    if follow:
-        if assistant_turns or focus:
-            d.action = "rewrite_followup"
-            if _CORRECTION_CUE.search(q):
-                d.flags.append("correction")
-            if outsiders:
-                d.flags.append("outside_name")  # a company no slot can hold: left to the model, then to the outside-company check
-        else:
-            d.action, d.message = "ask_clarify", _msg("ask_clarify", lang)
+    # After an answer, every message that does not name both a company and a year goes to the rewrite model, which returns a complete one unchanged
+    # (30/11/2026, LangChain/LlamaIndex "condense": 29/31 follow-ups vs 16/31 with cue words, 7/209 stored questions worse, +0.9 s on average;
+    # experiments/rewrite_always/RESULTS_2026-11-30.md). Everything above (crisis, attacks, advice, greetings, off-topic) still reads the typed message.
+    if assistant_turns and not ((named or outsiders) and years):
+        d.action = "rewrite_followup"
         return d
     # G: shape of the question. Over several sources the planner can read the shape itself (settings MULTIDOC_WHOLE_MESSAGE, MULTIHOP_ENABLED); one source has no planner
     several = len(sources) >= 2
@@ -591,7 +583,9 @@ def per_source_note(labels: str) -> str:
 
 # ---------------------------------------------------------------- model-dependent helper: follow-up questions
 REWRITE_PROMPT = """Rewrite the user's last message as ONE self-contained question about the financial reports, using the conversation to fill in the company, item and period it leaves out.
-Keep the language of the last message. If it corrects an earlier question ("no, I meant ..."), apply the correction. Do not answer it.
+Keep the language of the last message. If it corrects an earlier question ("no, I meant ..."), apply the correction.
+If it gives a formula or a way to compute a figure, keep that formula in the rewritten question, in place of the one the earlier answer used. Do not answer it.
+If the last message already stands alone (it can be understood without the conversation), return it unchanged.
 
 Conversation:
 {history}
@@ -604,7 +598,8 @@ async def rewrite_followup(question: str, history: Sequence[dict]) -> Optional[s
     """Standalone version of a follow-up question, or None when the model cannot produce one (the caller then asks the user to be specific)."""
     recent = list(history[-6:])
     last_answer = max((i for i, h in enumerate(recent) if h.get("role") == "assistant"), default=-1)
-    turns = "\n".join(f"{h['role']}: {str(h.get('content', ''))[:(500 if i == last_answer else 300) if h.get('role') == 'assistant' else 400]}" for i, h in enumerate(recent))
+    # the last answer up to 1500 characters, so its calculation (often after the first paragraph) reaches the model when the user corrects it
+    turns = "\n".join(f"{h['role']}: {str(h.get('content', ''))[:(1500 if i == last_answer else 300) if h.get('role') == 'assistant' else 400]}" for i, h in enumerate(recent))
     for _ in range(3):
         try:
             raw = await chat_completion([{"role": "user", "content": REWRITE_PROMPT.format(history=turns, q=question)}], max_tokens=200, json_mode=True, purpose="rewrite_followup")

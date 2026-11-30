@@ -134,32 +134,50 @@ def _compute_sha256(file_path: Path) -> str:
 
 
 async def _check_upload(db: AsyncIOMotorDatabase, file: UploadFile, user_id: Optional[str]) -> None:
-    """Refuse a file before it reaches storage: larger than the caller's limit, or not a PDF whatever its name says."""
+    """Refuse a file before it reaches storage: larger than the caller's limit, not a PDF, password-locked, or above MAX_PDF_PAGES."""
     role = None
     if user_id is not None:
         user = await UserRepository(db).get_by_id(user_id)
         role = user.role if user else "user"
     limit_mb = tier_spec(role)["max_file_size_mb"]
-    if (file.size or 0) > limit_mb * 1024 * 1024:
+    limit_bytes = limit_mb * 1024 * 1024
+    if (file.size or 0) > limit_bytes:
         raise api_error(status_code=413, code=Code.FILE_TOO_LARGE, limit_mb=limit_mb)
-    head = await file.read(1024)
-    await file.seek(0)
-    if b"%PDF-" not in head:
+    # Stream-check in chunks so a missing/spoofed Content-Length or file.size cannot exceed the caller's byte limit.
+    buf = bytearray()
+    first = await file.read(1024)
+    if b"%PDF-" not in first:
+        await file.seek(0)
         raise api_error(status_code=400, code=Code.NOT_A_PDF)
-    data = await file.read()
+    buf.extend(first)
+    while len(buf) <= limit_bytes:
+        chunk = await file.read(min(1024 * 1024, limit_bytes - len(buf) + 1))
+        if not chunk:
+            break
+        buf.extend(chunk)
     await file.seek(0)
-    if await asyncio.to_thread(_needs_password, data):
+    if len(buf) > limit_bytes:
+        raise api_error(status_code=413, code=Code.FILE_TOO_LARGE, limit_mb=limit_mb)
+    issue = await asyncio.to_thread(_inspect_pdf_input, bytes(buf), settings.MAX_PDF_PAGES)
+    del buf
+    if issue == "password":
         raise api_error(status_code=400, code=Code.PDF_PASSWORD_PROTECTED)
+    if issue == "pages":
+        raise api_error(status_code=422, code=Code.PDF_TOO_MANY_PAGES, max_pages=settings.MAX_PDF_PAGES)
 
 
-def _needs_password(data: bytes) -> bool:
-    """True when the PDF opens only with a password (owner 24/11: it failed later with a generic error). A file MuPDF cannot open at all is left to
-    the pipeline as before; a PDF with only an owner password (print / copy limits) opens without one."""
+def _inspect_pdf_input(data: bytes, max_pages: int) -> str:
+    """Inspect uploaded PDF bytes with PyMuPDF for password lock or page-count limits.
+    A file MuPDF cannot open (or an owner-only password with print/copy limits) returns "" and proceeds."""
     try:
         with fitz.open(stream=data, filetype="pdf") as pdf:
-            return bool(pdf.needs_pass)
+            if pdf.needs_pass:
+                return "password"
+            if max_pages and len(pdf) > max_pages:
+                return "pages"
     except Exception:
-        return False
+        return ""
+    return ""
 
 
 # ==============================================================================
@@ -187,12 +205,11 @@ async def upload_pdf(
         raise api_error(status_code=400, code=Code.UNSUPPORTED_FILE_TYPE)
 
     await require_notebook(db, notebook_id, user_id, write=True)
-    await _check_upload(db, file, user_id)
     doc_repo = DocumentRepository(db)
     # Failed documents do not count toward the quota: otherwise one failed upload would block every retry.
     existing_docs = [d for d in await doc_repo.get_by_notebook(notebook_id) if d.status != "failed"]
 
-    # 0. Kiểm tra trùng lặp tên tệp trong sổ tay (Deduplication Check)
+    # 0. Kiểm tra trùng lặp tên tệp và hạn mức số tài liệu trước khi đọc toàn bộ tệp vào RAM
     clean_filename = file.filename.strip()
     for d in existing_docs:
         if d.file_name.strip().lower() == clean_filename.lower():
@@ -200,16 +217,18 @@ async def upload_pdf(
                 raise api_error(status_code=409, code=Code.DOCUMENT_SAME_NAME_PROCESSING, name=clean_filename)
             raise api_error(status_code=409, code=Code.DOCUMENT_SAME_NAME, name=clean_filename)
 
-    # 1. Kiểm tra hạn mức tài liệu (Quota Gate)
     if user_id is None:
-        # Khách chưa đăng nhập: Tối đa MAX_SELECTED_DOCS_GUEST tài liệu
         if len(existing_docs) >= settings.MAX_SELECTED_DOCS_GUEST:
             raise api_error(status_code=403, code=Code.GUEST_DOCUMENT_LIMIT, guest_max=settings.MAX_SELECTED_DOCS_GUEST, user_max=settings.MAX_SELECTED_DOCS_USER)
-        spend_guest_allowance(request, "upload", settings.GUEST_DAILY_UPLOADS)  # only a file that would really be processed counts
     else:
-        # Mọi tài khoản đã đăng nhập (kể cả admin): Tối đa MAX_SELECTED_DOCS_USER tài liệu / notebook
         if len(existing_docs) >= settings.MAX_SELECTED_DOCS_USER:
             raise api_error(status_code=403, code=Code.NOTEBOOK_DOCUMENT_LIMIT, max=settings.MAX_SELECTED_DOCS_USER)
+
+    await _check_upload(db, file, user_id)
+
+    # 1. Chỉ tính hạn mức ngày của khách khi tệp thật sự hợp lệ và chuẩn bị lưu xử lý
+    if user_id is None:
+        spend_guest_allowance(request, "upload", settings.GUEST_DAILY_UPLOADS)
 
     storage = StorageService()
     doc_id = f"doc_{uuid.uuid4().hex[:8]}"

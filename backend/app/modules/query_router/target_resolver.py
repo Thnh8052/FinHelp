@@ -17,7 +17,7 @@ from typing import List, Optional, Sequence
 
 from app.modules.query_router.catalog_route import company_key
 
-ANNUAL_FORMS = ("10-K",)
+ANNUAL_FORMS = ("10-K", "20-F", "annual financial statements", "annual report and accounts", "integrated report")
 
 
 @dataclass

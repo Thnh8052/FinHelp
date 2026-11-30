@@ -838,6 +838,7 @@ export const en: TranslationSchema = {
     file_too_large: "This file is larger than your account's limit of {limit_mb} MB.",
     not_a_pdf: "This file is not a valid PDF.",
     pdf_password_protected: "This PDF is locked with a password, so it cannot be read. Remove the password and upload it again.",
+    pdf_too_many_pages: "This PDF exceeds the maximum limit of {max_pages} pages.",
     document_same_name_processing: "\"{name}\" is already being processed in this notebook. Do not upload it again.",
     document_same_name: "\"{name}\" is already in this notebook. Delete the old one first to upload it again.",
     guest_document_limit: "Guest mode supports up to {guest_max} document(s). Sign in to analyze up to {user_max} documents.",

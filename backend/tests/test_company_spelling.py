@@ -7,7 +7,7 @@ import asyncio
 from app.modules.chat.scope import source_info
 from app.modules.documents.document import DocumentMetadata, DocumentRecord
 from app.modules.documents.document_repo import DocumentRepository, one_spelling_per_company
-from app.modules.query_router.focus import fill_from_focus, focus_view
+from app.modules.query_router.focus import focus_view
 
 
 def _doc(doc_id, company, year):
@@ -61,6 +61,4 @@ def test_the_follow_up_names_amazon_once():
     docs = one_spelling_per_company([_doc("a20", "AMAZON.COM, INC.", 2020), _doc("a18", "Amazon.com, Inc.", 2018), _doc("c20", "Costco Wholesale Corporation", 2020)])
     infos = [source_info(d) for d in docs]
     focus = focus_view({"document_ids": ["a20", "a18"], "fiscal_years": [2018], "metric": "revenue"}, ["a20", "a18", "c20"], infos)
-    assert focus.companies == ["Amazon.com, Inc."]
-    filled = fill_from_focus("Còn Amazon thì sao?", focus, infos, "vi")
-    assert filled is None or ("AMAZON.COM" not in filled and filled.count("Amazon") == 1)
+    assert focus.companies == ["Amazon.com, Inc."]  # the topic line the rewrite model reads names Amazon once

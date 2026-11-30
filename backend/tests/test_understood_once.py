@@ -66,6 +66,51 @@ async def test_a_fixed_reply_after_a_rewrite_still_says_how_the_question_was_und
     assert r["answer"].startswith("I understood the question as: “What was Nike's net income in FY2010?”")
 
 
+async def test_a_question_the_rewrite_returns_unchanged_shows_no_understood_line(monkeypatch):
+    from app.modules.chat import orchestrator as orch_mod
+
+    orch, seen = _orchestrator(NIKE_DOCS[1:], monkeypatch)
+
+    async def same(q, history):
+        return q + " "  # unchanged but for spacing
+
+    monkeypatch.setattr(orch_mod, "rewrite_followup", same)
+    r = await orch.execute_query("What was the net income?", "nb", document_ids=["d2"], history=HIST)
+    assert not r.get("understood") and "followup" not in r["trace"]
+    assert seen["answers"][0][0] == "What was the net income?"
+
+
+async def test_a_failed_rewrite_searches_the_message_as_typed(monkeypatch):
+    # since every message after an answer goes to the rewrite, a failed call must not turn a complete question into "please be specific"
+    from app.modules.chat import orchestrator as orch_mod
+
+    orch, seen = _orchestrator(NIKE_DOCS[1:], monkeypatch)
+
+    async def down(q, history):
+        return None
+
+    monkeypatch.setattr(orch_mod, "rewrite_followup", down)
+    r = await orch.execute_query("What was the net income?", "nb", document_ids=["d2"], history=HIST)
+    assert r["trace"].get("decision", {}).get("action") != "ask_clarify"
+    assert seen["answers"][0][0] == "What was the net income?"
+
+
+async def test_the_guard_s_second_key_reads_the_typed_message_not_the_rewrite(monkeypatch):
+    # the trial rewrote "the weather in Hanoi today" into an Amazon revenue question: with the rewrite's evidence (company, metric) the guard's
+    # off_topic label would no longer turn it away (two keys, DV-04). The evidence given to the guard is the typed message's.
+    from app.modules.chat import orchestrator as orch_mod
+
+    orch, seen = _orchestrator(NIKE_DOCS[1:], monkeypatch)
+
+    async def wrong(q, history):
+        return "What was Nike's revenue in FY2023?"
+
+    monkeypatch.setattr(orch_mod, "rewrite_followup", wrong)
+    p = await orch.plan_question("Thời tiết Hà Nội hôm nay thế nào?", "nb", document_ids=["d2"], history=HIST)
+    assert p.query == "What was Nike's revenue in FY2023?" and "company" in p.decision.evidence
+    assert p.typed_evidence == []
+
+
 async def test_a_click_shows_the_question_it_asks_again(monkeypatch):
     orch, seen = _orchestrator(NIKE_DOCS[1:], monkeypatch)
     r = await orch.execute_query("What was Nike's net income in FY2023?", "nb", document_ids=["d2"], asked_as="What was Nike's net income in FY2023?")

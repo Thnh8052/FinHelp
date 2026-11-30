@@ -43,6 +43,7 @@ class Code:
     FILE_TOO_LARGE = "file_too_large"
     NOT_A_PDF = "not_a_pdf"
     PDF_PASSWORD_PROTECTED = "pdf_password_protected"
+    PDF_TOO_MANY_PAGES = "pdf_too_many_pages"
     DOCUMENT_SAME_NAME_PROCESSING = "document_same_name_processing"
     DOCUMENT_SAME_NAME = "document_same_name"
     GUEST_DOCUMENT_LIMIT = "guest_document_limit"
