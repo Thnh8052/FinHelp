@@ -42,7 +42,7 @@ async def test_the_apology_for_an_outage_is_not_verified_or_repaired(monkeypatch
     calls = fake_model(orch, monkeypatch, LLMUnavailableError("llm_unavailable"))
     chunks = [dict(c, page=41) for c in CHUNKS]  # a page number above 12 that the excerpts do not print
 
-    async def retrieve(query, notebook_id, scope, forced=None):
+    async def retrieve(query, notebook_id, scope, forced=None, **kw):
         return orch_mod.RetrievalResult(scope, {"amd": "AMD", "nv": "NVIDIA"}, [], [], [dict(c) for c in chunks], "targets_planner")
 
     monkeypatch.setattr(orch, "retrieve", retrieve)

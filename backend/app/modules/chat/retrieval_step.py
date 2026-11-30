@@ -118,19 +118,22 @@ async def route_by_code(hybrid_search: HybridSearchService, query: str, notebook
 
 
 async def retrieve_for_scope(hybrid_search: HybridSearchService, query: str, notebook_id: str, scope: List[DocumentRecord], forced: Optional[List[str]] = None,
-                             exclude: Optional[set] = None) -> RetrievalResult:
+                             suggested: Optional[List[str]] = None, exclude: Optional[set] = None) -> RetrievalResult:
     """Retrieval only. One selected document: the measured single-filing path. Several: the planner writes one query per
     (selected document, item), and the results and a search with the question take equal slots (retrieve_planned); the planner
     choosing among the selected documents only maps queries to them, it never widens the scope. Any planner failure falls back to the measured path over the selection.
     `forced` (G3: the documents the question targets, by @file or by code): the search runs over those documents only, so the
     planner only writes queries (one document: the single-filing path). Nothing outside them is searched, whoever chose them (the evidence gate L15 is gone,
     TRIED TK-55): a wrong choice shows in the "understood" line, whose buttons ask again with other documents.
+    `suggested` (G3 from the company names, owner 01/12/2026, TRIED KH-23): the planner keeps the whole scope; each suggested document the plan
+    does not search gets a search with the question (as R5's), an empty plan is vetoed for them, and one with no chunk is named missing.
     `exclude`: chunks a "search deeper" click leaves out (the planned and the single-document searches; the routes without a plan search as usual)."""
     left_out = {"exclude": exclude} if exclude else {}
     labels = {d.document_id: document_label(d) for d in scope}
     targeted = [d for d in scope if d.document_id in set(forced or [])]
     scope = targeted or scope
     ids = [d.document_id for d in scope]
+    hinted = [] if targeted else [d for d in dict.fromkeys(suggested or []) if d in ids]
     plan: List[PlanItem] = []
     routing = ("targets_" if targeted else "") + ("single" if len(scope) == 1 else "planner")
     multi = len(scope) >= 2 and settings.MULTIDOC_ENABLED  # a notebook holds at most MAX_SELECTED_DOCS_USER (5) documents: no count above which the planner is skipped
@@ -156,20 +159,20 @@ async def retrieve_for_scope(hybrid_search: HybridSearchService, query: str, not
         searched = {d for p in plan for d in (p.document_ids or ids)}
         # one search with the question only: the planner's renamed sub-queries as well ("full R5") lost 2 Gold v2 questions to the chunk budget
         # and added 8 % rerank pairs (30/11/2026, experiments/archive/removed_full_r5_repair_2026-11-30)
-        plan += [PlanItem(query, [d]) for d in dict.fromkeys(named + (ids if targeted else [])) if d not in searched]
+        plan += [PlanItem(query, [d]) for d in dict.fromkeys(named + hinted + (ids if targeted else [])) if d not in searched]
         sub_queries = [p.query for p in plan]
         retrieved = await search_with_retry(lambda: hybrid_search.retrieve_planned(query, plan, notebook_id, ids, **left_out))
         if then:
             hop = await second_step(hybrid_search, query, then, retrieved, notebook_id, scope, ids)
-    elif multi and not targeted and not set(PLAN_FAILURES) & set(degraded):
+    elif multi and not (targeted or hinted) and not set(PLAN_FAILURES) & set(degraded):
         # a VALID empty plan: the planner read the catalog of every selected report and chose none (gold v2: 6 of 200, all unanswerable; 0 of 274
         # answerable, TRIED KH-13). Nothing is searched; the answer is a fixed reply with "search all sources" (step 3, tests/test_empty_plan.py).
         routing, sub_queries, retrieved = EMPTY_PLAN, [], []
-    elif multi and targeted and not set(PLAN_FAILURES) & set(degraded):
+    elif multi and not set(PLAN_FAILURES) & set(degraded):
         # code vetoes a valid empty plan when it chose the documents (a named company, @ tags, the chooser, "search all sources"; KH-21: wrong 0 of 13):
         # EACH of them is searched with the question on the planned path, as a tagged document the plan skips is. Not the route without a plan: its R5
         # keeps only the report of the year asked (live check 18/11: Costco FY2015 never searched after "search all sources")
-        plan = [PlanItem(query, [d]) for d in ids]
+        plan = [PlanItem(query, [d]) for d in (ids if targeted else hinted)]
         routing, sub_queries = "targets_question", [query]
         retrieved = await search_with_retry(lambda: hybrid_search.retrieve_planned(query, plan, notebook_id, ids, **left_out))
     elif multi:
@@ -193,7 +196,8 @@ async def retrieve_for_scope(hybrid_search: HybridSearchService, query: str, not
         t_plan = time.perf_counter() - t0
         retrieved = await search_with_retry(lambda: hybrid_search.retrieve_research(search_query, sub_queries, notebook_id, doc_filter, **left_out))
     # a targeted document with no chunk is named so the answer says so (V1's own search of it ran 0 times in 192 questions, TRIED KH-14: gone 17/11)
-    missing = [d for d in ids if not any(c["document_id"] == d for c in retrieved)] if targeted and len(ids) > 1 else []
+    named_ids = ids if targeted and len(ids) > 1 else hinted
+    missing = [d for d in named_ids if not any(c["document_id"] == d for c in retrieved)]
     for chunk in retrieved:
         if chunk["document_id"] in labels:
             chunk["document_label"] = labels[chunk["document_id"]]

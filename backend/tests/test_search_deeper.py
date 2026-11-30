@@ -268,7 +268,7 @@ async def test_a_click_writes_from_the_cited_the_best_uncited_and_the_new_excerp
     async def hydrate(ids, scores, notebook_id=None):
         return [dict(store[i]) for i in ids]
 
-    async def retrieve(query, notebook_id, scope, forced=None, exclude=None):
+    async def retrieve(query, notebook_id, scope, forced=None, exclude=None, **kw):
         seen["exclude"] = set(exclude or ())
         return orch_mod.RetrievalResult(scope, {"d1": "Alpha | 10-K | FY2023"}, [], [], [dict(_c(f"n{i}"), document_id="d1") for i in range(5)], "targets_single")
 

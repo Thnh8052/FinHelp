@@ -321,18 +321,20 @@ async def test_the_understanding_is_shown_before_the_search_and_its_time_and_the
     stream = events.ChatStream()
     events.attach(stream)
     orch, _ = _orchestrator(NIKE_DOCS, monkeypatch)
-    search = orch.hybrid_search.retrieve_research
     seen_at_search = []
 
-    async def research(*a):
-        seen_at_search.append("understood" in stream.first)
-        return await search(*a)
+    def watched(search):  # the search over both Nike files (G3's latest file is only suggested since 01/12/2026) or over one
+        async def run(*a, **kw):
+            seen_at_search.append("understood" in stream.first)
+            return await search(*a, **kw)
+        return run
 
     async def streamed_answer(query, chunks, notes=None, max_tokens=1200):
         events.answer_sink()("Revenue was ")
         return "Revenue was 51,217."
 
-    orch.hybrid_search.retrieve_research = research
+    orch.hybrid_search.retrieve_research = watched(orch.hybrid_search.retrieve_research)
+    orch.hybrid_search.retrieve_multi_doc = watched(orch.hybrid_search.retrieve_multi_doc)
     monkeypatch.setattr(orch_mod, "generate_answer", streamed_answer)
     r = await orch.execute_query("What was Nike's revenue?", "nb", document_ids=["d1", "d2"])  # no year: the latest file, said at once
     assert seen_at_search == [True]

@@ -173,9 +173,10 @@ class RAGWorkflowOrchestrator:
         """Companies the question names that are not among the selected sources (answers come from the selected sources only)."""
         return await unlisted_companies(query, [catalog_entry(d) for d in scope])
 
-    async def retrieve(self, query: str, notebook_id: str, scope: List[DocumentRecord], forced: Optional[List[str]] = None, exclude: Optional[set] = None) -> RetrievalResult:
+    async def retrieve(self, query: str, notebook_id: str, scope: List[DocumentRecord], forced: Optional[List[str]] = None,
+                       suggested: Optional[List[str]] = None, exclude: Optional[set] = None) -> RetrievalResult:
         """Retrieval only, over the selected documents (see retrieval_step.retrieve_for_scope). `exclude`: the excerpts a "search deeper" click leaves out."""
-        return await retrieve_for_scope(self.hybrid_search, query, notebook_id, scope, forced, **({"exclude": exclude} if exclude else {}))
+        return await retrieve_for_scope(self.hybrid_search, query, notebook_id, scope, forced, suggested, **({"exclude": exclude} if exclude else {}))
 
     async def retrieve_for_question(
         self, query: str, notebook_id: str, scope: List[DocumentRecord], decision: Decision, mentions: Optional[List[str]] = None,
@@ -201,7 +202,11 @@ class RAGWorkflowOrchestrator:
                              + ". When you name them, say that the company / period comes from the user's input.")
         # the unlisted-company check (an LLM call when the question writes a name no source carries) runs while the search runs;
         # a refusal cancels the search and answers at once
-        search = asyncio.create_task(self.retrieve(query, notebook_id, scope, targets.document_ids, **({"exclude": exclude} if exclude else {})))
+        # G3's reports from company names only suggest over several selected reports (owner 01/12/2026, TRIED KH-23): the planner keeps the whole
+        # scope and R5 its lane (gold v2: every required report searched in 99.5 % of questions, 95.7 % when G3 forced the scope); @file still forces
+        by_names = targets.rule == "resolved" and len(scope) > 1
+        search = asyncio.create_task(self.retrieve(query, notebook_id, scope, None if by_names else targets.document_ids,
+                                                   **({"suggested": targets.document_ids} if by_names else {}), **({"exclude": exclude} if exclude else {})))
         search.add_done_callback(lambda t: t.cancelled() or t.exception())  # a cancelled or failed search is never left unread
         try:
             shown = merge_understood(asked, targets.understood, decision.lang == "vi")
