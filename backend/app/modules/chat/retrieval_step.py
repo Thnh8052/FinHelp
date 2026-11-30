@@ -1,6 +1,5 @@
 """The retrieval half of a question: which selected documents are searched, with which queries, and the chunks that come back."""
 import asyncio
-import re
 import time
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple, TypeVar
@@ -107,51 +106,6 @@ async def second_step(hybrid_search: HybridSearchService, query: str, then: str,
             "plan": [{"query": p.query, "documents": p.document_ids} for p in bridge.plan], "added": added}
 
 
-_LEGAL_TAIL = re.compile(r",?\s*\b(?:Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Ltd\.?|Limited|plc|PLC|S\.A\.|N\.V\.|GmbH|AG|SE)\b\.?", re.I)
-
-
-def _strip_legal(name: str) -> str:
-    return _LEGAL_TAIL.sub("", name).strip()
-
-
-def _adapt_query_for_doc(p: PlanItem, target_doc: DocumentRecord, by_id: Dict[str, DocumentRecord]) -> str:
-    """Reuse a Planner metric query for a missed document, swapping out any other company's name when present."""
-    q = p.query.strip()
-    target_name = (target_doc.metadata.company_name or "").strip()
-    short_target = _strip_legal(target_name)
-    for src_id in p.document_ids:
-        src = by_id.get(src_id)
-        src_name = (src.metadata.company_name or "").strip() if src else ""
-        if not src_name:
-            continue
-        for pat in (src_name, _strip_legal(src_name)):
-            if pat and re.search(rf"(?<!\w){re.escape(pat)}(?!\w)", q, re.I):
-                repl = short_target or target_name
-                q = re.sub(rf"(?<!\w){re.escape(pat)}(?:'s|’s)?(?!\w)", repl, q, flags=re.I)
-                q = re.sub(r"\s+", " ", q).strip(" :-–—")
-                break
-    return q
-
-
-def _repair_missed_docs(query: str, plan: List[PlanItem], missing_ids: List[str], by_id: Dict[str, DocumentRecord]) -> List[PlanItem]:
-    """KH-18 Full R5 repair: add both the user question and adapted Planner sub-queries for each missed document (0 extra LLM calls)."""
-    added: List[PlanItem] = []
-    for d in missing_ids:
-        added.append(PlanItem(query, [d]))
-        target = by_id.get(d)
-        if not target:
-            continue
-        seen_q = {query}
-        for p in plan:
-            sq = _adapt_query_for_doc(p, target, by_id)
-            if sq and sq not in seen_q:
-                seen_q.add(sq)
-                added.append(PlanItem(sq, [d]))
-            if len(seen_q) >= 1 + settings.SUBQUERY_COUNT:
-                break
-    return added
-
-
 async def route_by_code(hybrid_search: HybridSearchService, query: str, notebook_id: str, scope: List[DocumentRecord], ids: List[str]) -> Tuple[List[Dict[str, Any]], str]:
     """(chunks, routing) without a plan: R5 on the catalog, then R4 (15/11: R5 on the first pages' text removed, it never answered on 179 gold questions).
     R4 makes no model call: it runs because the planner's model failed (an emergency R4 with a decomposer call was removed unmeasured 30/11/2026,
@@ -200,8 +154,9 @@ async def retrieve_for_scope(hybrid_search: HybridSearchService, query: str, not
         named = r5(query, ids, {d.document_id: catalog_card(d) for d in scope}) or []
         plan = [PlanItem(p.query, p.document_ids or named) for p in plan]
         searched = {d for p in plan for d in (p.document_ids or ids)}
-        missing_ids = [d for d in dict.fromkeys(named + (ids if targeted else [])) if d not in searched]
-        plan += _repair_missed_docs(query, plan, missing_ids, {d.document_id: d for d in scope})
+        # one search with the question only: the planner's renamed sub-queries as well ("full R5") lost 2 Gold v2 questions to the chunk budget
+        # and added 8 % rerank pairs (30/11/2026, experiments/archive/removed_full_r5_repair_2026-11-30)
+        plan += [PlanItem(query, [d]) for d in dict.fromkeys(named + (ids if targeted else [])) if d not in searched]
         sub_queries = [p.query for p in plan]
         retrieved = await search_with_retry(lambda: hybrid_search.retrieve_planned(query, plan, notebook_id, ids, **left_out))
         if then:
