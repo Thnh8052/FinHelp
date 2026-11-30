@@ -1,10 +1,17 @@
 """File routing by code, no LLM: the R5 rules and the "the selected documents do not have it" router, on catalog lines
-(make_card.py --fields=slim: entity, aliases, doc_type, period, period_end, years_covered, fiscal_year, fiscal_quarter) or on the parsed
-text. Rules as measured on the SEC multidoc set (fallback_eval.py `r5c_fix`, `r5text`; router_eval.py); reads only the question text.
+(entity, aliases, ticker, doc_type, period, years_covered) or fallback name_candidates. Supports general English financial
+reports globally (both SEC filings and international IFRS / annual reports) while keeping ordinary prose from false matches.
 """
+from functools import lru_cache
 import re
+import unicodedata
 
-STOP = {"inc", "corp", "corporation", "company", "co", "ltd", "limited", "plc", "the", "holdings", "group", "and", "&", "of", "international", "incorporated"}
+# Shared corporate legal designators (US + UK/EU/Asia IFRS/general financial reports).
+LEGAL_WORDS = frozenset(
+    "the and of inc incorporated corp corporation company co ltd limited plc llc lp llp "
+    "sa nv ag se bv gmbh srl pty kk oyj ab spa berhad bhd tbk holdings holding group international".split()
+)
+STOP = LEGAL_WORDS | {"&"}
 YEAR = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")  # not \b: "FY2015" has no word boundary before the year
 # A quarter and its year, in English ("Q2 2023", "second quarter of fiscal year 2023") and Vietnamese ("quý 2 năm 2023", "quý II/2023",
 # "quý hai năm tài chính 2023"; diacritics optional). Group 1 = the quarter word, group 2 = the year.
@@ -14,9 +21,17 @@ QNUM = {"q1": 1, "q2": 2, "q3": 3, "q4": 4, "first": 1, "second": 2, "third": 3,
         "1": 1, "2": 2, "3": 3, "4": 4, "i": 1, "ii": 2, "iii": 3, "iv": 4, "một": 1, "hai": 2, "ba": 3, "tư": 4, "bốn": 4}  # the last row: what follows "quý"
 
 
+def _fold(s):
+    """Strip combining accents so international names ("L'Oréal", "Nestlé", "Moët") match ASCII queries ("L'Oreal", "Nestle")."""
+    s = unicodedata.normalize("NFKD", s or "").replace("’", "'").replace("ß", "ss")
+    return "".join(ch for ch in s if not unicodedata.combining(ch))
+
+
 def quarter_pairs(text):
     """Every (year, quarter) the text names, in order, each once: "Q2 2023" and "quý 2 năm 2023" are both (2023, 2)."""
     return list(dict.fromkeys((int(y), QNUM[re.sub(r"^qu[ýy]\s*", "", q)]) for q, y in QPAIR.findall(text.lower())))
+
+
 # Ordinary words of a financial question: never a company name on their own
 QUESTION_WORDS = frozenset("""
 how which what who whom whose when where why in on at of for by from to between among using based please compare calculate determine true false
@@ -46,18 +61,50 @@ one two third fifth new york ball news processing machines automatic storage boo
 """.split())
 PREFIX_MIN_LEN, PREFIX_MIN_COVER = 4, 0.7  # "Pepsi" covers 71 % of "pepsico", "Intel" only 62 % of "intelsat"
 TYPO_MIN_LEN = 5  # one wrong letter, never the first (Meilisearch's rule for one typo)
+_PROSE_BIGRAMS = frozenset({("capital", "one"), ("new", "york"), ("year", "one"), ("third", "quarter")})
 
-# Company identity: the one rule for "are these two names the same company?", used by every step that asks it (grouping the
-# selected filings, picking the filing of a named company, checking a citation's company, voting for the name of a new upload).
+# Investor nicknames/shorthands that differ from the legal stem, keyed by company_key(entity) so subsidiaries keep distinct identity
+# ("Coca-Cola Consolidated, Inc." has key "cocacolaconsolidated" and will never falsely claim "Coke").
+# Tuple entries: (alias_text, strict_uppercase_if_short_or_ambiguous).
+_GLOBAL_NICKNAMES = {
+    "cocacola": (("coke", False), ("coca", False)),
+    "johnsonjohnson": (("j&j", False), ("jnj", False)),
+    "proctergamble": (("p&g", False),),
+    "bankofamerica": (("bofa", False),),
+    "jpmorganchase": (("jpm", True),),
+    "goldmansachs": (("gs", True),),
+    "morganstanley": (("ms", True),),
+    "generalelectric": (("ge", True),),
+    "citigroup": (("citi", True), ("citibank", False)),
+    "alphabet": (("google", False), ("youtube", False)),
+    "metaplatforms": (("facebook", False), ("fb", True)),
+    "amazoncom": (("aws", True),),
+    "amazon": (("aws", True),),
+    "microsoft": (("azure", False),),
+    "infosys": (("infy", False),),
+    "taiwansemiconductormanufacturing": (("tsmc", False),),
+    "lvmhmoethennessylouisvuitton": (("louis vuitton", False), ("lv", True)),
+    "glaxosmithkline": (("gsk", False),),
+    "bp": (("bp", True),),
+}
+
+_AUDITOR_GUARD = re.compile(
+    r"\b(?:deloitte|ernst\s*(?:&|and)\s*young|kpmg|pricewaterhouse|pwc|grant\s+thornton|bdo|mazars|rsm|baker\s+tilly)\b", re.I
+)
 SUBSIDIARIES = re.compile(r"\b(?:(?:and|&)\s+)?(?:its\s+)?(?:consolidated\s+)?subsidiar(?:y|ies)(?:\s+companies)?\b", re.I)
-LEGAL_WORDS = frozenset("the and of inc incorporated corp corporation company co ltd limited plc llc lp sa nv ag se holdings holding group international".split())
+_DOTTED_LEGAL = re.compile(r"\b(?:p\.l\.c\.?|s\.a\.?|n\.v\.?|b\.v\.?|s\.r\.l\.?|l\.l\.?[cp]\.?)(?!\w)", re.I)
+
+
+def _strip_dotted_legal(s):
+    s = _fold(s)
+    s = re.sub(r"\b([A-Za-z])\.(?=[A-Za-z](?:\.|\b))", r"\1", s)  # p.l.c. -> plc, s.a. -> sa
+    return s
 
 
 def company_words(name):
     """The words of a company name without its legal form: "NIKE, Inc. and Subsidiaries" -> ["nike"], "Intelsat S.A." -> ["intelsat"].
     "&" separates words like "and" does ("Johnson & Johnson" = "Johnson and Johnson")."""
-    s = SUBSIDIARIES.sub(" ", (name or "").lower().replace("’", "'"))
-    s = re.sub(r"\b([a-z])\.(?=[a-z]\b)", r"\1", s)  # dotted abbreviations become one word: s.a. -> sa., n.v. -> nv.
+    s = SUBSIDIARIES.sub(" ", _strip_dotted_legal(name).lower())
     return [w for w in re.findall(r"[^\W_]+", s) if w not in LEGAL_WORDS]
 
 
@@ -68,19 +115,19 @@ def company_key(name):
 
 
 def _bare(name):
-    """A catalog name without its "and Subsidiaries" tail: those words name no company ("UBS" is not Ulta Beauty ... Subsidiaries)."""
-    return SUBSIDIARIES.sub(" ", name or "")
+    """A catalog name without its "and Subsidiaries" tail or dotted foreign legal suffix."""
+    return SUBSIDIARIES.sub(" ", _DOTTED_LEGAL.sub(" ", _fold(name or "")))
 
 
 def plain_words(s):
-    s = re.sub(r"['’]s\b", "", (s or "").lower())  # possessive: "A.R.G.C.'s" -> "A.R.G.C."
+    s = re.sub(r"['’]s\b", "", _fold(s).lower())  # possessive: "A.R.G.C.'s" -> "A.R.G.C."
     return re.findall(r"[a-z0-9&]+", s)
 
 
 def words(s):
     """Lower-case words, plus every run of single letters written together: "A.R.G.C. Limited" -> a, r, g, c, argc, limited."""
-    s = re.sub(r"['’]s\b", "", (s or "").lower())
-    runs = re.findall(r"(?:\b[a-z]\b[^a-z0-9&]*){2,}", s)
+    f = re.sub(r"['’]s\b", "", _fold(s).lower())
+    runs = re.findall(r"(?:\b[a-z]\b[^a-z0-9&]*){2,}", f)
     return plain_words(s) + ["".join(re.findall(r"[a-z]", r)) for r in runs]
 
 
@@ -93,14 +140,38 @@ def name_tokens(entity):
     return {w for w in joined(words(_bare(entity))) if w not in STOP and len(w) >= 3}
 
 
+def _auto_shorthands(entity):
+    """Generate "j&j"/"jnj" from "X & Y" (without stop words) and "bofa" from "Bank of America"."""
+    cleaned = _bare(entity).lower()
+    out = []
+    m = re.match(r"^\s*([a-z]+)\s*(?:&|and)\s*([a-z]+)\s*$", re.sub(r"[,.;]", "", cleaned))
+    if m and m.group(1) not in STOP and m.group(2) not in STOP:
+        a, b = m.group(1)[0], m.group(2)[0]
+        out.extend([(f"{a}&{b}", False), (f"{a}n{b}", False)])
+    raw_ws = [w for w in re.findall(r"[a-z]+", cleaned) if w not in LEGAL_WORDS - {"of"}]
+    if len(raw_ws) == 3 and raw_ws[1] == "of" and raw_ws[0] not in LEGAL_WORDS and raw_ws[2] not in LEGAL_WORDS:
+        out.append((f"{raw_ws[0][0]}of{raw_ws[2][0]}", False))
+    return out
+
+
+def _nickname_specs(card):
+    specs = []
+    for src in [card.get("entity")] + list(card.get("aliases") or []):
+        if not src:
+            continue
+        k = company_key(src)
+        specs.extend(_GLOBAL_NICKNAMES.get(k, ()))
+        specs.extend(_auto_shorthands(src))
+    return list(dict.fromkeys(specs))
+
+
 def names(card):
-    """Name tokens of a catalog line: entity + aliases (+ joined neighbours) + the initials of a multi-word entity (amd) + the ticker
-    the user confirmed. The one place a company name is normalised for matching a question (questions go through words());
-    company_key compares two names."""
+    """Name tokens of a catalog line: entity + aliases (+ joined neighbours) + initials + ticker + safe global nicknames."""
     toks = name_tokens(card.get("entity")).union(*[name_tokens(a) for a in card.get("aliases") or []])
     initials = "".join(w[0] for w in words(_bare(card.get("entity"))) if w not in STOP and len(w) >= 3)
-    ticker = (card.get("ticker") or "").lower()
-    return toks | ({initials} if len(initials) >= 3 else set()) | ({ticker} if len(ticker) >= 2 else set())
+    ticker = _fold(card.get("ticker") or "").lower()
+    nicks = {n for n, _ in _nickname_specs(card) if " " not in n}
+    return toks | ({initials} if len(initials) >= 3 else set()) | ({ticker} if len(ticker) >= 2 else set()) | nicks
 
 
 def _one_edit(a, b):
@@ -109,59 +180,136 @@ def _one_edit(a, b):
     return len(a) != len(b) and (a[i + 1:] == b[i:] or a[i:] == b[i + 1:]) or len(a) == len(b) and (a[i + 1:] == b[i + 1:] or a[i + 1] == b[i] and a[i] == b[i + 1] and a[i + 2:] == b[i + 2:])
 
 
-def _written(code, question, plain):
-    """A ticker or initials: in capitals when the same letters are an ordinary word ("KEY", "ALL"), in any case otherwise ("nvda")."""
+@lru_cache(maxsize=2048)
+def _code_rx(code):
+    return re.compile(rf"(?<![\w&]){re.escape(code.upper())}(?![\w&])")
+
+
+@lru_cache(maxsize=2048)
+def _cap_rx(toks):
+    name = r"\W+(?:(?:of|and|the|&)\W+)?".join(f"{t[0].upper()}(?i:{re.escape(t[1:])})" for t in toks)
+    return re.compile(rf"\b{name}\b" if len(toks) > 1 else rf"(?<=\S\s){name}\b|\b{name}['’]s\b")
+
+
+def _written(code, fq, plain):
+    """A ticker or initials: in capitals when short (< 3 chars) or an ordinary word ("KEY", "ALL", "GS", "BP"), in any case otherwise."""
     if code in ORDINARY or len(code) < 3:
-        return bool(re.search(rf"(?<!\w){re.escape(code.upper())}(?!\w)", question))
+        return bool(_code_rx(code).search(fq))
     return code in plain
 
 
-def _capitalised(toks, question):
+def _capitalised(toks, fq):
     """A company whose whole name is ordinary words (Target, General Motors) needs capitals; a one-word name must also be inside the sentence or possessive."""
-    name = r"\W+(?:(?:of|and|the|&)\W+)?".join(f"{t[0].upper()}(?i:{re.escape(t[1:])})" for t in toks)
-    return bool(re.search(rf"\b{name}\b" if len(toks) > 1 else rf"(?<=\S\s){name}\b|\b{name}['’]s\b", question))
+    return bool(_cap_rx(tuple(toks)).search(fq))
 
 
-def _level(question, plain, grams, card):
-    """How the question names this company: 1 full name, ticker or initials; 2 a distinctive word of the name; 3 a beginning of one; 4 one letter off; 0 no."""
-    names_ = [_bare(n) for n in [card.get("entity")] + list(card.get("aliases") or []) if n]
-    initials = "".join(w[0] for w in words(_bare(card.get("entity"))) if w not in STOP and len(w) >= 3)
-    ticker = (card.get("ticker") or "").lower()
-    if len(ticker) >= 2 and _written(ticker, question, plain) or len(initials) >= 3 and _written(initials, question, plain):
-        return 1
+def _match_nickname(fq, plain, nick_specs):
+    for alias, strict_upper, rx_pair in nick_specs:
+        if " " in alias:
+            if rx_pair[0].search(fq):
+                return 2
+            continue
+        if strict_upper or len(alias) <= 2 or alias in ORDINARY:
+            if rx_pair[0].search(fq):
+                return 2
+            continue
+        if alias == "coke":
+            casual = fq == fq.lower()
+            if (casual and "coke" in plain) or rx_pair[0].search(fq):
+                return 2
+            continue
+        if alias in plain or rx_pair[0].search(fq):
+            return 2
+    return 0
+
+
+def _compile_nick(alias, strict_upper):
+    if " " in alias:
+        return (re.compile(rf"(?<!\w){re.escape(alias)}(?!\w)", re.I),)
+    if strict_upper or len(alias) <= 2 or alias in ORDINARY:
+        return (_code_rx(alias),)
+    if alias == "coke":
+        return (re.compile(r"(?<![\w&])Coke(?![\w&])|\bcoke['’]s\b"),)
+    return (re.compile(rf"(?<![\w&]){re.escape(alias)}(?![\w&])", re.I),)
+
+
+@lru_cache(maxsize=2048)
+def _card_profile(entity, aliases, ticker):
+    card = {"entity": entity, "aliases": list(aliases), "ticker": ticker or None}
+    names_ = [_bare(n) for n in [entity] + list(aliases) if n]
+    initials = "".join(w[0] for w in words(_bare(entity)) if w not in STOP and len(w) >= 3)
+    tick = _fold(ticker or "").lower()
     parts = [[w for w in plain_words(n) if w not in STOP] for n in names_]
+    part_specs = []
     for toks in parts:
-        if toks and all(t in ORDINARY for t in toks):
-            if _capitalised(toks, question):
+        if toks:
+            t_toks = tuple(toks)
+            phrase = r"\W+(?:(?:of|and|the|&)\W+)?".join(re.escape(t) for t in toks)
+            part_specs.append((t_toks, "".join(toks), all(t in ORDINARY for t in toks),
+                               _cap_rx(t_toks), re.compile(rf"\b{phrase}['’]s\b", re.I)))
+    distinctive = frozenset(w for n in names_ for w in words(n) if w not in STOP and w not in ORDINARY and len(w) >= 3)
+    pairs = frozenset(a + b for toks in parts for a, b in zip(toks, toks[1:]) if a not in ORDINARY or b not in ORDINARY)
+    heads = frozenset(toks[0] for toks in parts if toks)
+    two_prefixes = tuple(_cap_rx(tuple(toks[:2])) for toks in parts if len(toks) > 2)
+    nicks = tuple((a, su, _compile_nick(a, su)) for a, su in _nickname_specs(card))
+    return initials, tick, tuple(part_specs), distinctive, pairs, heads, two_prefixes, nicks
+
+
+def _question_prep(question):
+    fq = _fold(question)
+    plain = [w for w in plain_words(fq) if w not in STOP]
+    plain_set = set(plain)
+    grams = {"".join(plain[i:i + n]) for n in range(1, 5) for i in range(len(plain) - n + 1)} | set(words(fq))
+    tokens = re.findall(r"[A-Za-z0-9&]+", re.sub(r"['’]s\b", "", fq))
+    capitals = {t.lower() for t in tokens if t != t.lower()}
+    first = tokens[0].lower() if tokens else ""
+    casual = fq == fq.lower()
+    asked = tuple(w for w in plain if w not in ORDINARY and (casual or w in capitals))
+    return fq, plain_set, grams, capitals, first, casual, asked
+
+
+def _level_prepped(prep, card):
+    fq, plain, grams, capitals, first, casual, asked = prep
+    initials, tick, part_specs, distinctive, pairs, heads, two_prefixes, nicks = _card_profile(
+        str(card.get("entity") or ""),
+        tuple(a for a in (card.get("aliases") or ()) if isinstance(a, str)),
+        str(card.get("ticker") or ""),
+    )
+    if len(tick) >= 2 and _written(tick, fq, plain) or len(initials) >= 3 and _written(initials, fq, plain):
+        return 1
+    for toks, joined_toks, all_ord, cap_rx, poss_rx in part_specs:
+        if len(toks) == 1 and len(toks[0]) < 3:
+            if _written(toks[0], fq, plain):
                 return 1
-        elif toks and "".join(toks) in grams:
+        elif all_ord:
+            if cap_rx.search(fq):
+                return 1
+            if len(toks) >= 2 and joined_toks in grams and toks not in _PROSE_BIGRAMS and (casual or poss_rx.search(fq)):
+                return 1
+        elif joined_toks in grams:
             return 1
-    distinctive = {w for n in names_ for w in words(n) if w not in STOP and w not in ORDINARY and len(w) >= 3}
-    pairs = {a + b for toks in parts for a, b in zip(toks, toks[1:]) if a not in ORDINARY or b not in ORDINARY}  # "Wal-Mart" as "Walmart", not "bank" + "canada"
-    # One word of a longer name is weak evidence: "instruments" is not Texas Instruments unless the writer capitalised it, and a capital at the
-    # start of the sentence proves nothing unless the word begins the name. A question with no capitals at all says nothing either way.
-    tokens = re.findall(r"[A-Za-z0-9&]+", re.sub(r"['’]s\b", "", question))
-    capitals, first = {t.lower() for t in tokens if t != t.lower()}, tokens[0].lower() if tokens else ""
-    casual, heads = question == question.lower(), {toks[0] for toks in parts if toks}
     if pairs & grams or any(t not in plain or casual or (t in capitals and (t in heads or t != first)) for t in distinctive & grams):
         return 2
-    if any(len(toks) > 2 and _capitalised(toks[:2], question) for toks in parts):  # "Capital One" of Capital One Financial
+    if any(rx.search(fq) for rx in two_prefixes):
         return 2
-    asked = [w for w in plain if w not in ORDINARY and (casual or w in capitals)]
     if any(len(w) >= PREFIX_MIN_LEN and t.startswith(w) and len(w) / len(t) >= PREFIX_MIN_COVER for w in asked for t in distinctive):
         return 3
     if any(len(w) >= TYPO_MIN_LEN and w[0] == t[0] and w != t and _one_edit(w, t) for w in asked for t in distinctive):
         return 4
-    return 0
+    return _match_nickname(fq, plain, nicks)
+
+
+def _level(question, plain, grams, card):
+    """How the question names this company: 1 full name, ticker or initials; 2 a distinctive word/nickname; 3 a beginning of one; 4 one letter off; 0 no."""
+    return _level_prepped(_question_prep(question), card)
 
 
 def company_matches(question, cards):
     """{index of a card: level (see _level)} for the catalog lines the question names; the one place a question is matched to company names.
     A false match forces the search onto the wrong filing, a missed one leaves the choice to the planner, so anything doubtful is not a match.
     A word one letter off counts only when it points at a single company."""
-    plain = [w for w in plain_words(question) if w not in STOP]
-    grams = {"".join(plain[i:i + n]) for n in range(1, 5) for i in range(len(plain) - n + 1)} | set(words(question))
-    found = {i: lv for i, c in enumerate(cards) if (lv := _level(question, plain, grams, c))}
+    prep = _question_prep(question)
+    found = {i: lv for i, c in enumerate(cards) if (lv := _level_prepped(prep, c))}
     typos = {re.sub(r"[^a-z0-9]", "", (cards[i].get("entity") or "").lower()) for i, lv in found.items() if lv == 4}
     return {i: lv for i, lv in found.items() if lv < 4 or len(typos) == 1}
 
@@ -189,16 +337,198 @@ def named_docs(question, ws, cards):
     return [ws[i] for i in sorted(company_matches(question, [cards.get(d, {}) for d in ws]))]
 
 
+def year_uncertain(card):
+    """True when the filing's fiscal year came from unconfirmed rule extraction or was flagged unverified at upload."""
+    confirmed = bool(card.get("catalog_confirmed"))
+    if confirmed:
+        return False
+    return card.get("catalog_source") == "rule" or "fiscal_year" in (card.get("catalog_unverified") or ())
+
+
+_CLAUSE_SEP = re.compile(
+    r"(?:\s*;\s*|\s*,\s*(?:and\b|while\b|whereas\b)?|\s+\b(?:vs\.?|versus|compared\s+(?:to|with)|while|whereas)\b\s+|\s+\band\b\s+)",
+    re.I,
+)
+
+
+def _is_trailing_shared_year(seg_text, seg_card):
+    """True for short trailing modifiers ("and AMD in fiscal 2025"), False for full independent clauses ("and in how many lawsuits ... had J&J been named according to its FY2018 10-K?")."""
+    if re.search(r"\b(?:its|their)\s+(?:fy|fiscal|(?:19|20)\d{2})\b", seg_text, re.I):
+        return False
+    m = YEAR.search(seg_text) or QPAIR.search(seg_text.lower())
+    if not m:
+        return False
+    prefix = seg_text[: m.start()]
+    comp_words = set(words(_bare(seg_card.get("entity")))) | name_tokens(seg_card.get("entity"))
+    extra = [w for w in plain_words(prefix) if w not in comp_words and w not in STOP and w not in {"in", "for", "during", "of", "fiscal", "year", "fy", "q1", "q2", "q3", "q4", "first", "second", "third", "fourth", "quarter"}]
+    return len(extra) <= 2
+
+
+def clause_periods(question, cards_list, matched_all=None):
+    """Per-company (years_set, quarter_pairs_list) across multi-clause questions.
+
+    Fast path skips splitting whenever fewer than two distinct companies match or no year/quarter appears. When splitting runs, only tests
+    against unique matched company templates (~2-3 cards instead of all cards) to stay sub-millisecond.
+    """
+    global_y = question_years(question, ranges=True)
+    global_qp = quarter_pairs(question)
+    if matched_all is None:
+        matched_all = company_matches(question, cards_list)
+    if not matched_all or (not global_y and not global_qp):
+        return {i: (set(global_y), list(global_qp)) for i in matched_all}
+
+    rep_idx, rep_cards = [], []
+    seen_ck = set()
+    for i in sorted(matched_all):
+        ck = company_key(cards_list[i].get("entity") or str(i))
+        if ck not in seen_ck:
+            seen_ck.add(ck)
+            rep_idx.append(i)
+            rep_cards.append(cards_list[i])
+    if len(seen_ck) < 2:
+        return {i: (set(global_y), list(global_qp)) for i in matched_all}
+
+    segs = [s.strip() for s in _CLAUSE_SEP.split(question) if s.strip()]
+    if len(segs) < 2:
+        return {i: (set(global_y), list(global_qp)) for i in matched_all}
+    seg_matches = [{rep_idx[k] for k in company_matches(seg, rep_cards)} for seg in segs]
+    distinct = {company_key(cards_list[i].get("entity") or str(i)) for m in seg_matches for i in m}
+    if len(distinct) < 2:
+        return {i: (set(global_y), list(global_qp)) for i in matched_all}
+
+    blocks = []
+    lead_y, lead_qp = set(), []
+    for seg, m in zip(segs, seg_matches):
+        sy = question_years(seg, ranges=True)
+        sqp = quarter_pairs(seg)
+        keys = {company_key(cards_list[i].get("entity") or str(i)) for i in m}
+        if not keys:
+            if blocks:
+                blocks[-1]["segs"].append(seg)
+                blocks[-1]["y"] |= sy
+                blocks[-1]["qp"] = list(dict.fromkeys(blocks[-1]["qp"] + sqp))
+            else:
+                lead_y |= sy
+                lead_qp = list(dict.fromkeys(lead_qp + sqp))
+        elif blocks and keys == blocks[-1]["keys"]:
+            blocks[-1]["segs"].append(seg)
+            blocks[-1]["indices"] |= m
+            blocks[-1]["y"] |= sy
+            blocks[-1]["qp"] = list(dict.fromkeys(blocks[-1]["qp"] + sqp))
+        else:
+            blocks.append({"segs": [seg], "keys": keys, "indices": set(m), "y": sy, "qp": sqp})
+
+    last_y_block = max((bi for bi, b in enumerate(blocks) if b["y"] or b["qp"]), default=-1)
+    share_last = False
+    if last_y_block == len(blocks) - 1 and last_y_block >= 0:
+        lb = blocks[last_y_block]
+        rep_card = cards_list[next(iter(lb["indices"]))]
+        share_last = _is_trailing_shared_year(" ".join(lb["segs"]), rep_card)
+
+    out = {}
+    for idx in matched_all:
+        ck = company_key(cards_list[idx].get("entity") or str(idx))
+        own_bis = [bi for bi, b in enumerate(blocks) if ck in b["keys"]]
+        if not own_bis:
+            out[idx] = (set(global_y), list(global_qp))
+            continue
+        cy = set().union(*(blocks[bi]["y"] for bi in own_bis)) | lead_y
+        cp = list(dict.fromkeys(p for bi in own_bis for p in blocks[bi]["qp"])) or list(lead_qp)
+        if not cy and not cp and share_last and own_bis[0] < last_y_block:
+            cy = set(blocks[last_y_block]["y"])
+            cp = list(blocks[last_y_block]["qp"])
+        out[idx] = (cy, cp)
+    return out
+
+
+def candidate_docs(question, ws, cards):
+    """Fallback matching against non-auditor `name_candidates` when a document's primary catalog entity is missing/unmatched."""
+    out = []
+    for d in ws:
+        c = cards.get(d, {})
+        cands = [n for n in (c.get("name_candidates") or []) if isinstance(n, str) and n.strip() and not _AUDITOR_GUARD.search(n)]
+        if not cands:
+            continue
+        if any(company_matches(question, [{**c, "entity": cand, "aliases": []}]) for cand in cands):
+            out.append(d)
+    return out
+
+
+def _filter_company_docs(co_docs, cards, cy, cp):
+    """Filter one company's filings by its clause year/quarter, keeping comparative/uncertain filings cleanly instead of dropping the company."""
+    if not cy and not cp:
+        return list(co_docs)
+    pair_years = {y for y, _ in cp}
+    annual_y = cy - pair_years
+    chosen = []
+    for d in co_docs:
+        c = cards.get(d, {})
+        dy = years_of(c)
+        dq = c.get("fiscal_quarter")
+        fy = c.get("fiscal_year")
+        if year_uncertain(c) or not dy:
+            chosen.append(d)
+            continue
+        if cp and any((fy == y or y in dy) and (dq == q or dq is None) for y, q in cp):
+            chosen.append(d)
+            continue
+        if annual_y and (dy & annual_y) and not cp:
+            chosen.append(d)
+            continue
+        if annual_y and cp and (dy & annual_y) and dq is None:
+            chosen.append(d)
+    if chosen:
+        return chosen
+    # Comparative columns fallback ("AMD 2022" inside FY2024's table headers)
+    comp = [d for d in co_docs if cy & set((cards.get(d, {}).get("years_covered") or []))]
+    if comp:
+        return comp
+    # Safe relaxation: never drop a matched company completely just because period metadata did not match
+    return list(co_docs)
+
+
 def r5(question, ws, cards):
-    """Filings the question names (name token in the question) and of the year it asks; a question naming no company but a year takes
-    every filing of that year; a filing with no period is never dropped by the year. None: nothing named (caller falls back)."""
+    """Filings the question names and of the year/quarter each clause asks. Relaxes on comparative columns, empty/unverified periods,
+    and empty catalog entities (`name_candidates`); returns None when nothing in the scope matches (caller falls back to R4)."""
     qy = question_years(question, ranges=True)
+    cards_list = [cards.get(d, {}) for d in ws]
     named = named_docs(question, ws, cards)
     if not named:
-        return [d for d in ws if years_of(cards.get(d, {})) & qy] or None
-    if any(years_of(cards.get(d, {})) & qy for d in named):
-        return [d for d in named if years_of(cards.get(d, {})) & qy or not years_of(cards.get(d, {}))]
-    return named
+        rescued = candidate_docs(question, ws, cards)
+        if rescued:
+            named = rescued
+        else:
+            return [d for d in ws if years_of(cards.get(d, {})) & qy] or None
+    else:
+        # Also rescue any empty-entity catalog docs whose `name_candidates` match the question alongside named docs
+        empty_ws = [d for d in ws if d not in named and not (cards.get(d, {}).get("entity") or "").strip()]
+        if empty_ws:
+            named = [d for d in ws if d in set(named) | set(candidate_docs(question, empty_ws, cards))]
+
+    idx_by_doc = {d: i for i, d in enumerate(ws)}
+    # Ensure candidate-rescued docs use their matched candidate temporarily for clause period extraction
+    effective_cards = []
+    for i, c in enumerate(cards_list):
+        if (c.get("entity") or "").strip():
+            effective_cards.append(c)
+        else:
+            cands = [n for n in (c.get("name_candidates") or []) if isinstance(n, str) and not _AUDITOR_GUARD.search(n)]
+            effective_cards.append({**c, "entity": cands[0] if cands else ""})
+
+    per_idx = clause_periods(question, effective_cards, matched_all={idx_by_doc[d]: 1 for d in named})
+    groups = {}
+    for d in named:
+        i = idx_by_doc[d]
+        ck = company_key(effective_cards[i].get("entity")) or d
+        groups.setdefault(ck, []).append(d)
+
+    out = []
+    for ck, co_docs in groups.items():
+        cy = set().union(*(per_idx.get(idx_by_doc[d], (qy, []))[0] for d in co_docs))
+        cp = list(dict.fromkeys(p for d in co_docs for p in per_idx.get(idx_by_doc[d], (set(), []))[1]))
+        out.extend(_filter_company_docs(co_docs, cards, cy, cp))
+    seen = set(out)
+    return [d for d in ws if d in seen] if out else named
 
 
 def coverage(card):

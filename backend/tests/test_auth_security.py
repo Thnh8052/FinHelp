@@ -488,3 +488,32 @@ def test_nobody_uploads_into_someone_elses_notebook(upload):
     state, post = upload
     state["user"], state["notebook"] = "bob", NotebookRecord(notebook_id="nb", owner_id="alice", title="a")
     assert post("nb") == 403
+
+
+def test_guard_timeout_defaults_to_ten_seconds():
+    assert settings.GUARD_TIMEOUT_SECONDS == 10.0
+
+
+def test_client_ip_only_trusts_forwarded_header_from_trusted_proxies(monkeypatch):
+    from app.shared.rate_limit import client_ip
+
+    req = types.SimpleNamespace(client=types.SimpleNamespace(host="127.0.0.1"), headers={"x-forwarded-for": "203.0.113.9, 10.0.0.1"})
+    monkeypatch.setattr(settings, "TRUSTED_PROXY_IPS", [])
+    assert client_ip(req) == "127.0.0.1"
+    monkeypatch.setattr(settings, "TRUSTED_PROXY_IPS", ["127.0.0.1"])
+    assert client_ip(req) == "203.0.113.9"
+    bad = types.SimpleNamespace(client=types.SimpleNamespace(host="127.0.0.1"), headers={"x-forwarded-for": "not-an-ip"})
+    assert client_ip(bad) == "127.0.0.1"
+
+
+def test_excessive_page_pdf_is_refused_before_storage(upload, monkeypatch):
+    import fitz
+
+    state, post = upload
+    monkeypatch.setattr(settings, "MAX_PDF_PAGES", 2)
+    with fitz.open() as doc:
+        for i in range(3):
+            doc.new_page().insert_text((72, 72), f"Page {i + 1}")
+        pdf_bytes = doc.tobytes()
+    assert post(GUEST_NOTEBOOK, pdf_bytes) == 422
+    assert state["last"].json()["detail"]["code"] == "pdf_too_many_pages"

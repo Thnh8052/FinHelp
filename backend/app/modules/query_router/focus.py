@@ -1,4 +1,5 @@
-"""What the conversation is about (`notebooks.focus_state`) and how a short follow-up is completed from it. Pure rules: no model, no database.
+"""What the conversation is about (`notebooks.focus_state`): the topic line the follow-up rewrite model reads. Pure rules: no model, no database.
+(The code fill of short follow-ups, fill_from_focus, was removed 30/11/2026: every follow-up goes to the model, experiments/rewrite_always.)
 
 The state keeps {document_ids, fiscal_years, metric}. Company names are read from the catalog when the state is used, so editing a catalog cannot
 leave them stale, and a document that is no longer selected simply stops counting: the system never widens the scope by itself.
@@ -7,7 +8,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence
 
-from app.modules.query_router.catalog_route import STOP, company_matches, question_years, words
+from app.modules.query_router.catalog_route import company_matches, question_years, words
 
 # key: (Vietnamese label, English label, how a question writes it). The first match wins, so specific items come before the general ones.
 METRICS: Dict[str, tuple] = {
@@ -45,9 +46,6 @@ METRICS: Dict[str, tuple] = {
     "roa": ("ROA", "ROA", r"\broa\b|return on assets"),
 }
 _METRIC = {key: re.compile(item[2], re.I) for key, item in METRICS.items()}
-_QUARTER = re.compile(r"\bQ[1-4]\b|\bquarter\b|\bquý\b", re.I)
-_PREVIOUS = re.compile(r"\b(?:the )?(?:year before|previous year|prior year|last year)\b|\ba year earlier\b|năm trước|năm ngoái|kỳ trước", re.I)
-_COMPARE = re.compile(r"so với|compared|versus|\bvs\b", re.I)
 _ANY_METRIC = re.compile("|".join(item[2] for item in METRICS.values()), re.I)
 _YEAR_WRITTEN = re.compile(r"(?<![\d.,$])(?:fy\s?)?(?:19|20)\d{2}(?!\d)", re.I)
 # What a bare follow-up may contain besides the item, company and period: anything else ("who audited it", "why did it fall") is a question of its own
@@ -66,16 +64,6 @@ class Focus:
 
 def metric_in(text: str) -> Optional[str]:
     return next((key for key, rx in _METRIC.items() if rx.search(text or "")), None)
-
-
-def short_name(company: str) -> str:
-    """The name as a person writes it: "PepsiCo, Inc." -> "PepsiCo", "The Coca-Cola Company" -> "Coca-Cola"."""
-    parts = company.split()
-    while len(parts) > 1 and parts[-1].strip(",.").lower() in STOP:
-        parts.pop()
-    while len(parts) > 1 and parts[0].lower() in STOP:
-        parts.pop(0)
-    return " ".join(parts).rstrip(",.")
 
 
 def focus_view(state: Optional[Dict[str, Any]], document_ids: Sequence[str], sources: Sequence[Any]) -> Optional[Focus]:
@@ -103,50 +91,8 @@ def _cards(sources: Sequence[Any]) -> List[Dict[str, Any]]:
     return [{"entity": s.company or s.file_name, "aliases": s.aliases, "ticker": s.ticker} for s in sources]
 
 
-def _together(names: Sequence[str], vi: bool) -> str:
-    return (" và " if vi else " and ").join(names)
-
-
 def _only_slots(question: str, cards: Sequence[Dict[str, Any]], matches: Dict[int, int]) -> bool:
     """The question says nothing but an item, a company, a period and connecting words."""
     words_left = re.findall(r"[^\W_]+", _YEAR_WRITTEN.sub(" ", _ANY_METRIC.sub(" ", re.sub(r"['’]s\b", "", question))))
     named_words = {w for i in matches for w in words(cards[i].get("entity"))}  # "Coca" and "Cola" of Coca-Cola
     return all(w.lower() in _FILLER or w.lower() in named_words or set(company_matches(re.sub(rf"(?<!\w){re.escape(w)}(?!\w)", " ", question), cards)) != set(matches) for w in words_left)
-
-
-def _years_of(companies: Sequence[str], years: List[int], sources: Sequence[Any]) -> List[int]:
-    """The topic's years for newly named companies, when each one's reports cover them; else the years of those reports (18/11: Costco's 2015 is
-    not Amazon's period when the only Amazon report is for 2018)."""
-    covered = {c: set() for c in companies}
-    for s in sources:
-        if s.company in covered:
-            covered[s.company] |= set(s.years_covered) | {s.fiscal_year}
-    if all(set(years) <= ys for ys in covered.values()):
-        return years
-    return sorted({s.fiscal_year for s in sources if s.company in covered and s.fiscal_year}, reverse=True)
-
-
-def fill_from_focus(question: str, focus: Optional[Focus], sources: Sequence[Any], lang: str) -> Optional[str]:
-    """A complete question from a short follow-up and the focus, in the question's language; None when the slots do not settle it (the model then rewrites it)."""
-    if not focus or _QUARTER.search(question):
-        return None
-    vi = lang == "vi"
-    cards = _cards(sources)
-    matches = company_matches(question, cards)
-    if not _only_slots(question, cards, matches) or not (metric_in(question) or matches or question_years(question) or _PREVIOUS.search(question)):
-        return None
-    named = list(dict.fromkeys(sources[i].company for i in sorted(matches) if sources[i].company))
-    companies = [short_name(c) for c in (named or focus.companies)]
-    metric = metric_in(question) or focus.metric
-    years = sorted(question_years(question), reverse=True) or _years_of(named, focus.years, sources)
-    if not metric or not companies or len(years) != 1:
-        return None
-    year, label = years[0], METRICS[metric][0 if vi else 1]
-    if _PREVIOUS.search(question):
-        if _COMPARE.search(question):
-            return (f"So sánh {label} của {_together(companies, vi)} năm {year} với năm {year - 1}" if vi
-                    else f"Compare the {label} of {_together(companies, vi)} in {year} with {year - 1}")
-        year -= 1
-    if len(companies) > 1:
-        return f"So sánh {label} của {_together(companies, vi)} năm {year}" if vi else f"Compare the {label} of {_together(companies, vi)} in {year}"
-    return f"{label[0].upper() + label[1:]} của {companies[0]} năm {year} là bao nhiêu?" if vi else f"What was the {label} of {companies[0]} in {year}?"

@@ -150,9 +150,8 @@ def test_the_evidence_that_ties_a_question_to_the_reports_is_found_with_or_witho
 def test_follow_ups_need_history():
     assert act("And the net income?", [NIKE19, NIKE23], history=HIST).action == "rewrite_followup"
     assert act("Còn lợi nhuận ròng thì sao?", [NIKE19, NIKE23], history=HIST).action == "rewrite_followup"
-    assert act("And the net income?", [NIKE19, NIKE23]).action == "ask_clarify"
-    d = act("No, I meant FY2019", [NIKE19, NIKE23], history=HIST)
-    assert d.action == "rewrite_followup" and "correction" in d.flags
+    assert act("And the net income?", [NIKE19, NIKE23]).action not in ("rewrite_followup", "ask_clarify")  # no earlier answer: searched as typed (30/11)
+    assert act("No, I meant FY2019", [NIKE19, NIKE23], history=HIST).action == "rewrite_followup"
     assert act("And what was Nike's net income in FY2023?", [NIKE23]).action == "proceed"  # complete question that starts with "And"
     assert act("What does that page say?", [NIKE23], history=HIST).action == "use_previous_citations"
     assert act("What does that page say?", [NIKE23]).action == "ask_clarify"
@@ -400,7 +399,7 @@ async def test_follow_up_is_rewritten_shown_and_answered(monkeypatch):
 
     monkeypatch.setattr(orch_mod, "rewrite_followup", fails)
     r = await orch.execute_query("And the net income?", "nb", document_ids=["d2"], history=HIST)
-    assert r["intent"] == "ask_clarify" and r["charged"] is False
+    assert r.get("intent") != "ask_clarify" and seen["answers"][-1][0] == "And the net income?"  # a failed rewrite searches the message as typed (30/11)
 
 
 async def test_several_questions_are_answered_one_by_one_with_distinct_citations(monkeypatch):

@@ -221,6 +221,10 @@ class Settings(BaseSettings):
     # Accounts one IP address may open per day (each gets its own daily questions): without it a script opened 25 accounts in a row (red-team 19/11).
     # Raise it like the guest limits for a demo where everyone registers from one network.
     REGISTRATIONS_PER_IP_DAILY: int = 10
+    # Direct reverse-proxy hops whose X-Forwarded-For / X-Real-IP headers may be trusted for per-client rate limiting (empty = always use socket host).
+    TRUSTED_PROXY_IPS: List[str] = []
+    # Maximum pages allowed on PDF upload so compact multi-thousand-page PDFs cannot stall ingestion workers.
+    MAX_PDF_PAGES: int = 800
     # Tokens every chat question of the day may spend together (UTC day; all accounts and guests; guard, planner and answer calls): past it no new question
     # starts until the next day (429 daily_budget_used). Per-account limits alone let many accounts spend without end (red-team 19/11, LLM10). A question
     # measured 19/11 used about 18,000 tokens, so 20,000,000 is about 1,100 questions, a few dollars at most. 0 = no ceiling.
@@ -262,7 +266,7 @@ class Settings(BaseSettings):
     GUARD_SAMPLE_RATE: float = 0.02
     # The label off_topic also turns a message away, only when the rules found nothing that ties it to a report ("two keys": 0 of 234 wrongly turned away).
     GUARD_OFF_TOPIC_ENABLED: bool = True
-    GUARD_TIMEOUT_SECONDS: float = 3.0  # the guard failing or taking longer lets the message through (recorded in the trace)
+    GUARD_TIMEOUT_SECONDS: float = 10.0  # the guard failing or taking longer lets the message through (recorded in the trace)
 
     model_config = SettingsConfigDict(
         env_file=".env",

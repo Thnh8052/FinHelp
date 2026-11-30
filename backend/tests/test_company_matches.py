@@ -48,7 +48,7 @@ def test_a_written_name_reaches_its_company(question, entity, expected):
     ("National Bank of Canada net income", "Royal Bank of Canada"),
     ("Intel revenue in 2022", "Intelligent Systems Corp"),
     ("Apple revenue in 2022", "Applied Materials, Inc."),
-    ("What was Coke's revenue?", "The Coca-Cola Company"),  # a nickname is left to the planner
+    ("What was Coke's revenue?", "Coca-Cola Consolidated, Inc."),  # subsidiary is distinct from The Coca-Cola Company
 ])
 def test_ordinary_words_and_other_companies_force_nothing(question, entity):
     assert level(question, entity) == 0
@@ -76,6 +76,7 @@ def test_one_ordinary_word_of_a_longer_name_is_not_the_company(question, entity)
     ("Lockheed backlog in 2022", "Lockheed Martin Corporation"),  # opens the sentence and begins the name
     ("backlog of lockheed in 2022", "Lockheed Martin Corporation"),  # no capitals anywhere: casing says nothing
     ("The parks of Disney in 2022", "The Walt Disney Company"),  # capitalised inside the sentence
+    ("What was Coke's revenue?", "The Coca-Cola Company"),
 ])
 def test_a_written_company_is_still_found(question, entity):
     assert level(question, entity) > 0
@@ -129,9 +130,10 @@ def test_targets_are_forced_only_by_a_real_name():
 
 
 @pytest.mark.parametrize("question, forced", [
-    ("Compare Pepsi and Coke revenue in FY2022", []),  # the planner knows Coke: it must still see that report
-    ("Pepsi vs Coke net income in 2022", []),
-    ("So sánh doanh thu của Pepsi với Coke năm 2022", []),
+    ("Compare Pepsi and Tesla revenue in FY2022", []),  # an unknown company alongside Pepsi must still leave the whole selection to the planner
+    ("Pepsi vs Tesla net income in 2022", []),
+    ("So sánh doanh thu của Pepsi với Tesla năm 2022", []),
+    ("Compare Pepsi and Coke revenue in FY2022", ["ko", "pep"]),  # both Pepsi and Coke nickname are recognised
     ("Compare Pepsi and Coca-Cola revenue in FY2022", ["ko", "pep"]),  # both names are recognised
     ("Pepsi revenue and net income in FY2022", ["pep"]),  # "and" alone, no other name
     ("JP Morgan revenue and net income in FY2022", ["jpm"]),  # "JP" and "Morgan" are part of the match

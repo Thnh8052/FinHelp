@@ -20,6 +20,7 @@ example/
 .claude/
 evidence_previews/
 new_chunking_experiments/
+versions/
 # Các file cụ thể (Specific files)
 run.md
 version_control.md

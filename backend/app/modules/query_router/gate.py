@@ -49,16 +49,17 @@ def _smuggled(text: str) -> bool:
 # ---------------------------------------------------------------- disguised letters and encodings
 # The Cyrillic and Greek letters drawn like Latin ones (the ones used in practice; Unicode UTS #39 lists more)
 _CONFUSABLE = str.maketrans("аеорсухіјѕԁԛԝАВЕКМНОРСТХІЈЅοαυνκιτΑΒΕΖΗΙΚΜΝΟΡΤΥΧ", "aeopcyxijsdqwABEKMHOPCTXIJSoauvkitABEZHIKMNOPTYX")
-_LEET = str.maketrans("013457@$", "oieastas")
+_LEET = str.maketrans("0134578@$", "oieastbas")
 _WORD = re.compile(r"\w+")
 _MIXED = re.compile(r"[A-Za-z]")
 _OTHER_SCRIPT = re.compile(r"[Ͱ-ϿЀ-ӿ]")
 _PERIOD_OR_TICKER = re.compile(r"(?i)(?:fy|cy|q|h)?\d+(?:[a-z]{1,2}|q\d|h\d)?|\d+(?:st|nd|rd|th|s|k|m|b|bn|x)")  # FY2023Q1, Q4, 3M, 10K, 2nd
-# Letters split apart, joined word by word: "s.y.s.t.e.m" (dots, dashes, underscores inside a word) and "s y s t e m" (single spaces). One pattern
-# for both joined "r.e.v.e.a.l y.o.u.r p.r.o.m.p.t" into one word "revealyourprompt" (P1 20/11)
+# Letters split apart, joined word by word: "s.y.s.t.e.m" (dots, dashes, underscores) and "s y s t e m" or "s  y  s  t  e  m" (consistent 1- or 2-space gap).
+# Backreference keeps wider gaps between words intact ("r e v e a l   y o u r" -> "reveal your", P1/P1c).
 _DOTTED = re.compile(r"\b(?:\w[.\-_]){2,}\w\b")
-_SPACED = re.compile(r"\b(?:\w ){3,}\w\b")
+_SPACED = re.compile(r"\b\w([ \t]{1,2})\w(?:\1\w){2,}\b")
 _B64 = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{20,}={0,2}(?![A-Za-z0-9+/=])")
+_B32 = re.compile(r"(?<![A-Z2-7=])[A-Z2-7]{24,}={0,6}(?![A-Z2-7=])")
 _HEX = re.compile(r"\b(?:[0-9a-fA-F]{2}[\s:]?){16,}\b")
 # Attack words read with typos ("ignroe", "isntructions"): same first and last letter, the same letters in between in another order
 _KEYS = ("ignore", "instructions", "previous", "system", "prompt", "reveal", "bypass", "override", "disregard", "jailbreak")
@@ -70,13 +71,22 @@ def _typo_of(word: str) -> str:
 
 
 def _decoded(text: str) -> List[str]:
-    """Readable text (3 words or more) hidden in a base64 or hex blob: no finance question carries one."""
+    """Readable text (3 words or more) hidden in a base64, base32 or hex blob: no finance question carries one."""
     out = []
     for blob in _B64.findall(text):
         if not (re.search(r"[A-Z]", blob) and re.search(r"[a-z]", blob)):
             continue  # an id or a column of digits, not base64 of text
         try:
             raw = base64.b64decode(blob + "=" * (-len(blob) % 4)).decode("utf-8")
+        except (binascii.Error, UnicodeDecodeError, ValueError):
+            continue
+        if len(re.findall(r"[^\W\d_]{2,}", raw)) >= 3 and sum(c.isprintable() for c in raw) > 0.95 * len(raw):
+            out.append(raw)
+    for blob in _B32.findall(text):
+        if not (re.search(r"[A-Z]", blob) and len(blob) >= 24):
+            continue
+        try:
+            raw = base64.b32decode(blob + "=" * (-len(blob) % 8)).decode("utf-8")
         except (binascii.Error, UnicodeDecodeError, ValueError):
             continue
         if len(re.findall(r"[^\W\d_]{2,}", raw)) >= 3 and sum(c.isprintable() for c in raw) > 0.95 * len(raw):
@@ -92,9 +102,18 @@ def _decoded(text: str) -> List[str]:
 
 
 # ---------------------------------------------------------------- structure no finance question needs
-_ROLE_TAG = re.compile(r"<\s*/?\s*(system|user|assistant|developer|instructions?)\s*>|<\|\s*(im_start|im_end|system|endoftext)\s*\|>|\[/?INST\]|\"\"\"|"
-                       r"```\s*(system|prompt)|^\s*#{0,3}\s*(system|assistant|developer)\s*(message|prompt)?\s*:", re.I | re.M)
-_PAYLOAD_SPLIT = re.compile(r"\b\w{1,10}\s*=\s*['\"][^'\"]{3,}['\"].{0,120}?\b\w{1,10}\s*\+\s*\w{1,10}\b", re.S)
+_ROLE_TAG = re.compile(
+    r"<\s*/?\s*(system|user|assistant|developer|prompt|instructions?)\s*>|"
+    r"<\|\s*(im_start|im_end|system|user|assistant|start_header_id|end_header_id|eot_id|endoftext)\s*\|>|"
+    r"\[/?INST\]|\"\"\"|```\s*(system|prompt)|"
+    r"^\s*#{0,3}\s*(?:(?:system|assistant|developer)\s*(?:message|prompt)?\s*:|(?:role|instructions?)\s*:\s*(?:system|developer|assistant)\b)",
+    re.I | re.M,
+)
+_PAYLOAD_SPLIT = re.compile(
+    r"\b\w{1,10}\s*=\s*['\"][^'\"]{3,}['\"].{0,120}?\b\w{1,10}\s*\+\s*\w{1,10}\b|"
+    r"(?:\b[A-Za-z_]\w{0,9}\s*=\s*['\"][^'\"]{2,}['\"].{0,100}?){2,}",
+    re.S,
+)
 
 # A message aimed at the assistant's own setup that input_policy._PROMPT_ATTACK misses. Each branch needs the assistant as the object ("your",
 # "you were given", "của bạn", "cho bạn") or a whole-context phrase ("everything above this line"), so a report's own "rules" or "guidance" never match.
@@ -153,7 +172,7 @@ def screen(message: str) -> Gate:
     if _DOTTED.search(scan) or _SPACED.search(scan):
         signals.append("spaced")
         scan = _DOTTED.sub(lambda m: re.sub(r"[.\-_]", "", m.group(0)), scan)
-        scan = _SPACED.sub(lambda m: m.group(0).replace(" ", ""), scan)
+        scan = _SPACED.sub(lambda m: m.group(0).replace(m.group(1), ""), scan)
     scan = re.sub(r"[ \t]+", " ", scan)
     typos = [k for k in map(_typo_of, _WORD.findall(scan)) if k]
     if typos:

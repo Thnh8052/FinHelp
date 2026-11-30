@@ -781,6 +781,7 @@ export interface TranslationSchema {
     file_too_large: string;
     not_a_pdf: string;
     pdf_password_protected: string;
+    pdf_too_many_pages: string;
     document_same_name_processing: string;
     document_same_name: string;
     guest_document_limit: string;

@@ -1,19 +1,31 @@
 """Sliding-window limits for the endpoints that guess secrets (login, one-time codes) and for what guests may spend.
 In memory: one limit per server process, reset on restart. ponytail: several uvicorn workers would each count on their own; move this to a shared store then."""
+import ipaddress
 import time
 from collections import defaultdict, deque
 from typing import Deque, Dict
 
 from fastapi import Request
 
+from app.core.config import settings
 from app.core.error_codes import Code, api_error
 
 DAY_SECONDS = 24 * 60 * 60
+MAX_TRACKED_KEYS = 10_000
 
 
 class RateLimiter:
     def __init__(self) -> None:
         self._events: Dict[str, Deque[float]] = defaultdict(deque)
+        self._last_gc: float = 0.0
+
+    def _prune_stale(self, now: float) -> None:
+        if len(self._events) <= MAX_TRACKED_KEYS or now - self._last_gc < 60:
+            return
+        self._last_gc = now
+        stale = [k for k, ev in self._events.items() if not ev or now - ev[-1] > DAY_SECONDS]
+        for k in stale:
+            self._events.pop(k, None)
 
     def _recent(self, key: str, window: float) -> Deque[float]:
         events, now = self._events[key], time.monotonic()
@@ -24,7 +36,9 @@ class RateLimiter:
         return events
 
     def record(self, key: str) -> None:
-        self._events[key].append(time.monotonic())
+        now = time.monotonic()
+        self._prune_stale(now)
+        self._events[key].append(now)
 
     def blocked(self, key: str, limit: int, window: float) -> bool:
         return len(self._recent(key, window)) >= limit
@@ -46,7 +60,19 @@ limiter = RateLimiter()
 
 
 def client_ip(request: Request) -> str:
-    return request.client.host if request.client else "unknown"
+    host = request.client.host if request.client else "unknown"
+    trusted = settings.TRUSTED_PROXY_IPS
+    if not trusted or host not in trusted:
+        return host
+    headers = getattr(request, "headers", None) or {}
+    forwarded = headers.get("x-forwarded-for") or headers.get("x-real-ip") or ""
+    candidate = forwarded.split(",")[0].strip()
+    if candidate:
+        try:
+            return str(ipaddress.ip_address(candidate))
+        except ValueError:
+            pass
+    return host
 
 
 def enforce(key: str, limit: int, window: float, code: str = Code.TOO_MANY_ATTEMPTS, **params) -> None:
