@@ -21,7 +21,7 @@ def orchestrator(monkeypatch, retrieved, plan=()):
     async def no_unlisted(query, scope):
         return []
 
-    async def retrieve(query, notebook_id, scope, forced=None):
+    async def retrieve(query, notebook_id, scope, forced=None, **kw):
         return RetrievalResult(scope, {"amd": AMD.label, "nv": NV.label}, list(plan), ["revenue"], list(retrieved), "planner", {})
 
     monkeypatch.setattr(orch, "find_unlisted", no_unlisted)

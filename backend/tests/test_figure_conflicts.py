@@ -52,7 +52,7 @@ async def test_the_note_reaches_the_answer_prompt_in_both_languages(monkeypatch)
     orch, _ = _orchestrator(docs, monkeypatch)
     seen = []
 
-    async def retrieve(query, notebook_id, scope, forced=None):
+    async def retrieve(query, notebook_id, scope, forced=None, **kw):
         return orch_mod.RetrievalResult(scope, {"a17": "Amazon | 10-K | FY2017", "a19": "Amazon | 10-K | FY2019"}, [], [], [dict(A17), dict(A19)], "targets_planner")
 
     async def generate(question, chunks, notes=None, max_tokens=1200):

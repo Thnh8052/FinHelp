@@ -340,6 +340,7 @@ async def test_a_message_the_guard_turns_away_gets_its_refusal_when_the_search_f
         raise ServiceUnavailableError("worker_down")
 
     orch.hybrid_search.retrieve_research = down
+    orch.hybrid_search.retrieve_multi_doc = down  # both Nike files are searched since G3 only suggests (01/12/2026)
     fake_guard(monkeypatch, "personal_data", delay=0.1)
     r = await orch.execute_query("What was Nike's revenue? Give me the home address of Nike's CEO", "nb", document_ids=["d1", "d2"])
     assert r["intent"] == "refuse_sensitive"
