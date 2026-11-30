@@ -180,8 +180,11 @@ def test_catalog_card_carries_uncertainty_and_candidates_and_resolver_supports_n
     assert resolve([Target("SAP SE", 2024)], filings)[0].document_ids == ["sap24"]
 
 
-# ---------------------------------------------------------------- 3. KH-18 Full R5 & R4 Emergency Fallback
-async def test_kh18_full_r5_reuses_and_adapts_planner_subqueries_for_missed_docs(monkeypatch):
+# ---------------------------------------------------------------- 3. KH-18 R5 repair & R4
+async def test_kh18_r5_searches_a_missed_named_doc_with_the_question_only(monkeypatch):
+    """A named document the plan misses gets ONE search with the question (KH-18). The "full R5" that also gave it the planner's sub-queries with
+    the company renamed was measured 30/11/2026 on Gold v2 (versions/, same plans): +0/-2 questions and +8 % rerank pairs (its extra lanes pushed
+    the evidence out of the chunk budget), so it was removed at the owner's request."""
     seen = {}
 
     class FakeSearch:
@@ -204,8 +207,8 @@ async def test_kh18_full_r5_reuses_and_adapts_planner_subqueries_for_missed_docs
     q = "Compare Coke and Pepsi operating income in 2023"
     await retrieval_step.retrieve_for_scope(FakeSearch(), q, "nb", docs)
     d2_queries = [pq for pq, pd in seen["plan"] if "d2" in pd]
-    assert q in d2_queries
-    assert any("operating income" in pq.lower() and "coca" not in pq.lower() for pq in d2_queries)
+    assert d2_queries == [q]  # the question alone, no renamed planner sub-query
+    assert seen["plan"] == [("Coca-Cola operating income and net revenues", ["d1"]), (q, ["d2"])]
 
 
 async def test_r4_stays_the_measured_route_without_a_model_call_and_within_the_old_budget(monkeypatch):
