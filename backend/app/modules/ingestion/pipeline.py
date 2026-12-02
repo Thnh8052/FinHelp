@@ -23,6 +23,7 @@ from app.modules.ingestion.chunker import FinancialChunkerService
 from app.modules.ingestion.catalog import needs_vlm, read_catalog, read_catalog_vlm, years_covered, years_printed
 from app.modules.ingestion.doc_header import company_candidates, extract_document_header
 from app.modules.ingestion.fair_slots import FairSlots
+from app.modules.ingestion.hidden_text import MIN_LETTERS as HIDDEN_MIN_LETTERS, hidden_pages_safely, letters
 from app.modules.ingestion.image_regions import read_regions_if_enabled
 from app.modules.ingestion.page_quality import rescue_if_enabled, start_early_ocr
 from app.modules.ingestion.parse_check import check_safely
@@ -46,6 +47,16 @@ def flag_instruction_like(chunks) -> None:
             chunk.flags = [*chunk.flags, "suspicious_instruction"]
 
 
+def flag_hidden_text(chunks, hidden: Dict[int, List[str]]) -> None:
+    """Adds "hidden_text" to the chunks of a page with hidden text (hidden_text.py) that hold some of it: the hidden spans of 4 letters or more found in the
+    chunk must make 10 letters together; case and whitespace do not matter."""
+    for chunk in chunks:
+        content = " ".join(chunk.content.lower().split())
+        spans = {" ".join(s.lower().split()) for s in hidden.get(chunk.page, ())}
+        if sum(letters(s) for s in spans if letters(s) >= 4 and s in content) >= HIDDEN_MIN_LETTERS and "hidden_text" not in chunk.flags:
+            chunk.flags = [*chunk.flags, "hidden_text"]
+
+
 @dataclass
 class _Job:
     pipeline: "IngestionPipeline"
@@ -59,6 +70,7 @@ class _Job:
     chunks: list = field(default_factory=list)
     catalog: Optional[asyncio.Task] = None
     early_ocr: Optional[asyncio.Future] = None  # scanned pages read by OCR while Docling parses (page_quality.start_early_ocr)
+    hidden_text: Optional[asyncio.Future] = None  # {page: hidden texts}, looked for while Docling parses (hidden_text.py); awaited before the chunks are flagged
     timings: Dict[str, float] = field(default_factory=dict)  # seconds per stage, stored on the job record
     issues: Dict[str, List[int]] = field(default_factory=dict)  # pages for the user to check (parse_check.py), saved on the document
 
@@ -162,7 +174,7 @@ class IngestionPipeline:
 
     async def _fail(self, job: _Job, exc: Exception) -> None:
         logger.error(f"Ingestion job {job.job_id} failed: {exc!r}", exc_info=True)
-        for task in (job.catalog, job.early_ocr):
+        for task in (job.catalog, job.early_ocr, job.hidden_text):
             if task is not None and not task.done():
                 task.cancel()
         await self._cleanup(job.document_id)
@@ -201,6 +213,8 @@ class IngestionPipeline:
                     raise IngestionError(Code.SYSTEM_NOT_READY)
             # 1. Parsing; the scanned pages (known from the PDF alone) are read by OCR meanwhile (owner 22/11)
             job.early_ocr = start_early_ocr(job.pdf_path)
+            if settings.HIDDEN_TEXT_CHECK_ENABLED:  # text a reader cannot see, from the PDF alone: runs in a thread meanwhile, flags the chunks in _index
+                job.hidden_text = asyncio.ensure_future(hidden_pages_safely(job.pdf_path, job.timings))
             await self.job_repo.update_progress(job.job_id, "docling", 20)
             t0, info = time.perf_counter(), {}
             job.pages, job.engine = await self._parse(job, session, info)
@@ -278,6 +292,8 @@ class IngestionPipeline:
             for chunk, weights in zip(chunks, sparse):
                 chunk.sparse_weights = weights
             flag_instruction_like(chunks)  # indirect prompt injection: kept as content, flagged for the trace and the answer prompt
+            if job.hidden_text is not None:
+                flag_hidden_text(chunks, await job.hidden_text)  # text the page does not show: kept, flagged the same way
             # 4. Persist: MongoDB is the source of truth for text, Qdrant only holds vectors + filters
             t0 = time.perf_counter()
             await self.chunk_repo.save_chunks(chunks)

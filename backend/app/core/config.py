@@ -106,6 +106,11 @@ class Settings(BaseSettings):
     FIGURE_MODEL: str = "gpt-4.1-mini"
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
     API_READ_CONCURRENCY: int = 4  # requests in flight at once for one document (Chandra pages, image regions)
+    # Text the PDF carries but a reader of the page cannot see (white on white, tiny, invisible, transparent, off the page, in a layer that is off, under a shape): found at
+    # upload from the PDF alone, no model and no API (ingestion/hidden_text.py, research PDF_INPUT 01/12); its chunks get the flag "hidden_text". The note that tells the
+    # answer model about such excerpts (orchestrator.HIDDEN_TEXT_NOTE) is on: wording approved by the owner 01/12.
+    HIDDEN_TEXT_CHECK_ENABLED: bool = True
+    HIDDEN_TEXT_NOTE_ENABLED: bool = True
     DOCLING_MODE: str = "accurate"  # "accurate" | "fast"
     DOCLING_DEVICE: str = "auto"  # auto | cuda | cpu
     DOCLING_TIMEOUT_SECONDS: int = 3600
