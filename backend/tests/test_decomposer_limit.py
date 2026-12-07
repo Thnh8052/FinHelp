@@ -20,3 +20,17 @@ async def test_at_most_three_sub_queries_are_kept(monkeypatch):
     monkeypatch.setattr(decomposer, "chat_completion", five)
     assert settings.SUBQUERY_COUNT == 3
     assert (await decomposer.decompose_query("What was the cash conversion cycle?"))[1] == ["a", "b", "c"]
+
+
+async def test_the_decomposer_calls_the_model_with_thinking_off(monkeypatch):
+    """VT-03 (07/12): thinking off kept compl@6 at 86.67 % on FinanceBench 150 and cut the decomposer median 2.07 -> 1.13 s; the owner adopted it 08/12."""
+    decomposer._cache.clear()
+    seen = {}
+
+    async def record(messages, **kw):
+        seen.update(kw)
+        return json.dumps({"queries": ["a"]})
+
+    monkeypatch.setattr(decomposer, "chat_completion", record)
+    await decomposer.decompose_query("What was Costco's revenue in 2020?")
+    assert seen.get("thinking") is False
