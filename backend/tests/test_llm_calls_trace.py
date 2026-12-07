@@ -16,13 +16,9 @@ class Client:
     def __init__(self, replies):
         self.replies = list(replies)
 
-    async def __aenter__(self):
-        return self
+    is_closed = False
 
-    async def __aexit__(self, *exc):
-        return False
-
-    async def post(self, url, headers=None, json=None):
+    async def post(self, url, headers=None, json=None, timeout=None):
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
@@ -34,7 +30,7 @@ class Client:
 def replies(monkeypatch):
     queue = []
     monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "k")
-    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda timeout: Client(queue))
+    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda **kw: Client(queue))
 
     async def no_wait(seconds):
         return None
@@ -70,7 +66,7 @@ async def test_a_cut_reply_that_is_asked_again_is_one_record_with_both_attempts_
 
 
 async def test_a_call_that_never_answers_is_recorded_as_failed_and_still_raises(replies, calls):
-    replies += [httpx.ConnectError("no route"), httpx.ConnectError("no route")]
+    replies += [httpx.ConnectError("no route")] * 4  # each attempt is tried twice (stale-connection repeat)
     with pytest.raises(llm_client.LLMUnavailableError):
         await llm_client.chat_completion([{"role": "user", "content": "q"}], purpose="answer", retries=2)
     assert len(calls) == 1 and calls[0]["status"] == "failed" and calls[0]["attempts"] == 2 and calls[0]["purpose"] == "answer"
@@ -88,14 +84,14 @@ async def test_a_streamed_call_records_the_seconds_to_its_first_piece(monkeypatc
     monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "k")
     seen = []
 
-    async def streamed(client, url, headers, payload, on_delta):
+    async def streamed(client, url, headers, payload, on_delta, **kw):
         on_delta("The ")
         on_delta("answer")
         llm_client._record_usage(USAGE)
         return 200, "The answer", "stop"
 
     monkeypatch.setattr(llm_client, "_streamed", streamed)
-    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda timeout: Client([]))
+    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda **kw: Client([]))
     assert await llm_client.chat_completion([{"role": "user", "content": "q"}], purpose="answer", on_delta=seen.append) == "The answer"
     assert seen == ["The ", "answer"]  # the listener still gets every piece
     rec = calls[0]

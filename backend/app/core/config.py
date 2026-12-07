@@ -80,6 +80,10 @@ class Settings(BaseSettings):
     # (LLMTruncatedError) that the answer shows as a sorry for the system's limit, never as "not found".
     LLM_MIN_MAX_TOKENS: int = 24000
     LLM_MAX_TOKENS_CEILING: int = 32000
+    # Per-request limits of the kept-alive client (the read timeout is the call's own `timeout`): setting up the connection, sending the body, waiting for a free connection.
+    LLM_CONNECT_TIMEOUT: float = 5.0
+    LLM_WRITE_TIMEOUT: float = 10.0
+    LLM_POOL_TIMEOUT: float = 5.0
 
     # Email Service (SendGrid)
     SENDGRID_API_KEY: Optional[str] = Field(default=None, repr=False)

@@ -19,6 +19,7 @@ from app.infrastructure.database.qdrant import QdrantManager
 from app.modules.ingestion.pipeline import IngestionPipeline
 from app.modules.ingestion.recatalog import recatalog_rule_documents
 from app.modules.notebooks.purge import purge_expired_guests
+from app.modules.generation import llm_client
 from app.modules.retrieval import gpu_client
 from app.modules.retrieval.warmup import warm_chunk_tokenizer, warm_guard, warm_models
 from app.shared.health import check_services
@@ -81,6 +82,7 @@ async def lifespan(app: FastAPI):
 
     logger.info("Shutting down DATN Finance backend application...")
     await gpu_client.close()
+    await llm_client.close()
     await MongoManager.close_database_connection()
     await QdrantManager.close_qdrant_connection()
 
