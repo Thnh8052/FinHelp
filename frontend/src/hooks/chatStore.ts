@@ -53,3 +53,11 @@ export const doneAnswering = (st: StageByChat, chatId: string): StageByChat => {
   const { [chatId]: _done, ...rest } = st;
   return rest;
 };
+
+/** "Try again" under "the system is busy": the failed question and its error note leave the list, the question is then sent again as new. */
+export const withoutFailed = (messages: ChatMessage[], noteId: string): ChatMessage[] => {
+  const at = messages.findIndex((m) => m.message_id === noteId);
+  if (at < 0) return messages;
+  const from = at > 0 && messages[at - 1].role === "user" ? at - 1 : at;
+  return [...messages.slice(0, from), ...messages.slice(at + 1)];
+};
