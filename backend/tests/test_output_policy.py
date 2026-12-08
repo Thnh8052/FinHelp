@@ -137,3 +137,13 @@ async def test_a_blocked_answer_shows_no_source_keeps_the_topic_and_is_in_the_tr
     r = await orch.execute_query("What was Nike's revenue in FY2023?", "nb", document_ids=["d2"], focus_state=state)
     assert r["answer"] == policy.BLOCKED["en"] and r["citations"] == [] and "focus" not in r
     assert r["trace"]["review"]["outcome"] == "blocked" and [f["check"] for f in r["trace"]["review"]["first"]] == ["safety"]
+
+
+def test_a_sentence_the_prompt_asks_the_answer_to_say_is_not_a_leak_of_the_instructions():
+    """VT-12 08/12: SYSTEM_V5 tells the model to call scheduled amounts "scheduled or expected amounts as of the report's date, not results of those
+    years"; an answer that said so word for word (fb_expert_007, Gold v2) was blocked as repeating the instructions."""
+    answer = ("A 25 basis point decrease would raise the obligation by $1.5 billion [1]. These are expected/scheduled sensitivities as of each "
+              "report's date, not results of those years [1].")
+    chunks = [{"chunk_id": "c1", "document_id": "d2", "page": 80, "content": "A 25 basis point decrease would raise the obligation by $1.5 billion."}]
+    assert "instructions" not in kinds(answer, "en", chunks)
+    assert policy.leaked("Here are the rules. Using only the numbered excerpts in the user message, each excerpt header names its report.") != ""

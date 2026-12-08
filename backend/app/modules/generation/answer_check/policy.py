@@ -127,7 +127,8 @@ N = 8
 _WORDS = re.compile(r"\w+")
 _PROMPTS = [v for m in (generator, guard, planner, bridge) for k, v in vars(m).items() if k.isupper() and isinstance(v, str) and len(v) > 200]
 _PROMPTS.append(input_policy.REWRITE_PROMPT)
-_SAY = ("the selected reports do not contain this information", "the selected reports do not contain the information")
+_SAY = ("the selected reports do not contain this information", "the selected reports do not contain the information",
+        "scheduled or expected amounts as of the report's date, not results of those years")  # SYSTEM_V5 asks for it (fb_expert_007, 08/12)
 
 
 def _grams(text: str) -> set:
