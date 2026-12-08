@@ -80,6 +80,7 @@ async def _streamed(client: httpx.AsyncClient, url: str, headers: Dict, payload:
     `note` (the call's record) gets `replied` once the headers arrived (after that a broken connection is no stale one) and the times of the first event and first reasoning piece."""
     note = {} if note is None else note
     parts: List[str] = []
+    tool_calls: Dict[int, Dict[str, Any]] = {}  # function calling: each call arrives in pieces, its arguments split across them
     thinking_told = False
     finish: Optional[str] = None
     async with client.stream("POST", url, headers=headers, json={**payload, "stream": True, "stream_options": {"include_usage": True}},
@@ -108,7 +109,13 @@ async def _streamed(client: httpx.AsyncClient, url: str, headers: Dict, payload:
                 if piece:
                     parts.append(piece)
                     on_delta(piece)
+                for tc in (choice.get("delta") or {}).get("tool_calls") or []:
+                    call = tool_calls.setdefault(tc.get("index", 0), {"id": None, "type": "function", "function": {"name": "", "arguments": ""}})
+                    call["id"] = tc.get("id") or call["id"]
+                    call["function"]["name"] += (tc.get("function") or {}).get("name") or ""
+                    call["function"]["arguments"] += (tc.get("function") or {}).get("arguments") or ""
                 finish = choice.get("finish_reason") or finish
+    note["tool_calls"] = [tool_calls[i] for i in sorted(tool_calls)]
     return 200, "".join(parts).strip(), finish
 
 
@@ -140,7 +147,7 @@ async def chat_completion(
     14/11, a non-streamed generation sends no byte until it ends (a 39 s one: headers at 0.5 s, the whole body at 39.0 s), so the read timeout then limits the whole
     generation (80 s is about 17,000 tokens) and a longer answer would time out, be asked again the same way, and fail. A stream sends bytes all along: the timeout
     only counts silence.
-    `tools` (function calling, the answer's `calculate` tool): the call is not streamed and returns the whole message, {"content": str, "tool_calls": list};
+    `tools` (function calling, the answer's `calculate` tool): the call returns the whole message, {"content": str, "tool_calls": list}, streamed or not;
     `tool_choice` ("required" on the first round of answer mode "tool") goes with it."""
     if reasoning_effort not in REASONING_EFFORTS:
         raise ValueError(f"reasoning_effort must be one of {REASONING_EFFORTS}, not {reasoning_effort!r}")
@@ -207,7 +214,7 @@ async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: 
 
     url = f"{settings.LLM_BASE_URL}/chat/completions"
     delay = 2.0
-    streaming = (stream or on_delta is not None) and not tools  # a tool round is read whole: its tool calls are needed before anything is shown
+    streaming = stream or on_delta is not None
     request_timeout = httpx.Timeout(timeout, connect=settings.LLM_CONNECT_TIMEOUT, write=settings.LLM_WRITE_TIMEOUT, pool=settings.LLM_POOL_TIMEOUT)
     for attempt in range(1, retries + 1):
         note["attempts"] = attempt
@@ -222,6 +229,8 @@ async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: 
                     if streaming:
                         status, content, finish = await _streamed(client, url, headers, payload, sink or _drop, **({"on_thinking": told} if told else {}),
                                                                   timeout=request_timeout, note=note)
+                        if tools:
+                            content = {"content": content, "tool_calls": note.get("tool_calls") or []}
                     else:
                         resp = await client.post(url, headers=headers, json=payload, timeout=request_timeout)
                         status, content, finish = resp.status_code, "", None

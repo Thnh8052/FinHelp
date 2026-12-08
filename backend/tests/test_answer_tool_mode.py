@@ -8,7 +8,7 @@ import pytest
 
 from app.core.config import settings
 from app.modules.generation import calculator, generator, llm_client
-from tests.test_llm_client_transport import MSG, api, calls  # noqa: F401  (fixtures)
+from tests.test_llm_client_transport import MSG, api, calls, sse  # noqa: F401  (fixtures)
 
 
 @pytest.fixture(autouse=True)
@@ -56,7 +56,12 @@ def fake(monkeypatch):
 
     async def chat_completion(messages, **kw):
         sent.append({"messages": [dict(m) for m in messages], **kw})
-        return replies.pop(0)
+        reply = replies.pop(0)
+        text = reply["content"] if isinstance(reply, dict) else reply
+        for i in range(0, len(text), 50):  # a stream: the content arrives in pieces of 50 characters
+            if kw.get("on_delta"):
+                kw["on_delta"](text[i:i + 50])
+        return reply
 
     monkeypatch.setattr(calculator, "chat_completion", chat_completion)
     return sent, replies
@@ -70,7 +75,7 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
     assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] for s in sent)
     assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
     assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422.0})}
-    assert shown == ["The answer [1]."]
+    assert shown == ["The answer [1]."] and all(s["stream"] for s in sent)  # a short text is held to the end of its round, then shown
 
 
 async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
@@ -123,3 +128,33 @@ async def test_the_trace_says_which_answer_mode_wrote_the_answer(monkeypatch):
     orch, _ = _orchestrator(NIKE_BOTH, monkeypatch)
     r = await orch.execute_query("What was Nike's revenue?", "nb", document_ids=["d1", "d2"])
     assert r["trace"]["answer_mode"] == "tool"
+
+
+async def test_text_written_before_a_tool_call_is_not_shown(fake):
+    sent, replies = fake
+    replies += [_tool_reply("1 + 1"), {**_tool_reply("2 + 2"), "content": "Let me check."}, {"content": "Final [1].", "tool_calls": []}]
+    shown = []
+    assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "Final [1]."
+    assert "".join(shown) == "Final [1]."
+
+
+async def test_a_long_text_is_streamed_once_it_passes_the_hold(fake):
+    sent, replies = fake
+    long = "x" * (calculator.HOLD_CHARS + 150)
+    replies += [_tool_reply("1 + 1"), {"content": long, "tool_calls": []}]
+    shown = []
+    await calculator.answer(MSG, purpose="answer", on_delta=shown.append)
+    assert "".join(shown) == long and len(shown) >= 2
+
+
+async def test_a_streamed_call_with_tools_rebuilds_the_tool_calls_from_the_pieces(api, calls):  # noqa: F811
+    def pieces(req):
+        return httpx.Response(200, text=sse(
+            {"choices": [{"delta": {"tool_calls": [{"index": 0, "id": "t0", "type": "function", "function": {"name": "calculate", "arguments": '{"expr'}}]}}]},
+            {"choices": [{"delta": {"tool_calls": [{"index": 0, "function": {"arguments": 'ession": "1 + 1"}'}}]}}]},
+            {"choices": [{"delta": {}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 5, "completion_tokens": 2}}))
+    api.handler = pieces
+    shown = []
+    msg = await llm_client.chat_completion(MSG, thinking=False, tools=[calculator.TOOL], stream=True, on_delta=shown.append, purpose="answer")
+    assert msg == {"content": "", "tool_calls": [{"id": "t0", "type": "function", "function": {"name": "calculate", "arguments": '{"expression": "1 + 1"}'}}]}
+    assert api.bodies[0]["stream"] is True and shown == [] and calls[0]["finish_reason"] == "tool_calls"
