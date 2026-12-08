@@ -700,6 +700,7 @@ export const vi: TranslationSchema = {
       tokens: "{n} token",
       latency: "{s} giây",
       citations: "{n} trích dẫn",
+      citationsOfExcerpts: "{n} trích dẫn · {m} đoạn",
       search: "Tìm trong câu hỏi, câu trả lời, người hỏi",
       filterAll: "Tất cả",
       filterFlagged: "Bị báo sai",

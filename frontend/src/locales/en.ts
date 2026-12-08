@@ -700,6 +700,7 @@ export const en: TranslationSchema = {
       tokens: "{n} tokens",
       latency: "{s} s",
       citations: "{n} citations",
+      citationsOfExcerpts: "{n} citations · {m} excerpts",
       search: "Search questions, answers, users",
       filterAll: "All",
       filterFlagged: "Reported",

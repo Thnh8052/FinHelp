@@ -183,6 +183,13 @@ def top_users(rows: List[Dict[str, Any]], owners: Dict[str, Dict[str, Any]], lim
     return [{"username": name, "tokens": n} for name, n in sorted(tokens.items(), key=lambda kv: -kv[1])[:limit]]
 
 
+def cited_count(citations: List[Dict[str, Any]]) -> int:
+    """How many excerpts the answer cites: every excerpt sent is stored, "cited" says which ones its [n] use. When no excerpt says (older
+    messages, multi-question answers), all of them, as before."""
+    known = [c.get("cited") for c in citations if isinstance(c.get("cited"), bool)]
+    return sum(known) if known else len(citations)
+
+
 async def _answers(db: AsyncIOMotorDatabase, query: Dict[str, Any], limit: int, newest_by: str = "created_at",
                    extra: Optional[Callable[[Dict[str, Any]], Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     """Assistant answers matching `query`, newest first by `newest_by`, each with the question asked just before it and who asked. `extra` adds fields
@@ -206,7 +213,8 @@ async def _answers(db: AsyncIOMotorDatabase, query: Dict[str, Any], limit: int, 
             "model": a.get("model_used"),
             "rating": a.get("user_rating"),
             "rated_at": a.get("rated_at"),
-            "citations": len(a.get("citations") or []),
+            "citations": cited_count(a.get("citations") or []),
+            "excerpts": len(a.get("citations") or []),
             "created_at": a.get("created_at"),
             **owners.get(a["notebook_id"], {"owner_type": "unknown", "username": None, "notebook_title": None}),
             **(extra(a) if extra else {}),
