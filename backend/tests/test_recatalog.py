@@ -26,6 +26,8 @@ class Collection:
         return Cursor()
 
     async def update_one(self, query, update):
+        if not update or not all(k.startswith("$") for k in update):  # as pymongo: housekeeping failed every round on this (08/12/2026)
+            raise ValueError("update only works with $ operators")
         self.updates.append((query, update))
 
 
@@ -53,7 +55,7 @@ async def test_a_rule_catalog_is_read_again_by_the_model_from_the_chunks(monkeyp
                              {"page_number": 2, "text": "Independent auditor's report"}]
     query, update = d["documents"].updates[0]
     assert query == {"document_id": "d1", "metadata.catalog_source": "rule"}  # not if the owner edited it meanwhile
-    assert update["metadata.report_type"] == "annual financial statements" and update["metadata.catalog_source"] == "api"
+    assert update["$set"]["metadata.report_type"] == "annual financial statements" and update["$set"]["metadata.catalog_source"] == "api"
     q = d["documents"].queries[0]
     assert q["metadata.catalog_source"] == "rule" and q["metadata.catalog_confirmed"] == {"$ne": True} and q["status"] == "ready"
 

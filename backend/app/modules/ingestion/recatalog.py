@@ -39,7 +39,7 @@ async def recatalog_rule_documents(db) -> int:
             continue
         await db[collections.DOCUMENTS_COLLECTION].update_one(
             {"document_id": doc["document_id"], "metadata.catalog_source": "rule"},  # the owner may have edited it while the model read
-            {f"metadata.{k}": v for k, v in header.items()},
+            {"$set": {f"metadata.{k}": v for k, v in header.items()}},
         )
         done += 1
         logger.info(f"Catalog of {doc['document_id']} read again by the model (was the rule fallback)")
