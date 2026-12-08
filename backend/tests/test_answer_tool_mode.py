@@ -112,39 +112,16 @@ async def test_the_trace_says_which_answer_mode_wrote_the_answer(monkeypatch):
     assert r["trace"]["answer_mode"] == "tool"
 
 
-# ---------------------------------------------------------------- the loop (plan and first tool calls in one round, owner 08/12)
-async def test_the_plan_and_the_tool_calls_come_in_one_round_and_the_results_go_back(fake):
+# ---------------------------------------------------------------- the loop (owner 08/12: version 3, no plan)
+async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_the_model(fake):
     sent, replies = fake
-    replies += [{**_tool_reply("4,033 - 3,611"), "content": "<plan>parts: growth</plan>"}, {"content": "The answer [1].", "tool_calls": []}]
-    shown, plans = [], []
-    token = calculator.PLANS.set(plans)
-    try:
-        assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
-    finally:
-        calculator.PLANS.reset(token)
-    assert [s["tool_choice"] for s in sent] == ["auto", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] and s["stream"] for s in sent)
-    assert sent[1]["messages"][-2]["content"] == "<plan>parts: growth</plan>" and sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
+    replies += [_tool_reply("4,033 - 3,611"), {"content": "The answer [1].", "tool_calls": []}]
+    shown = []
+    assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
+    assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] and s["stream"] for s in sent)
+    assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
     assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422.0})}
-    assert plans == ["parts: growth"] and shown == ["The answer [1]."]
-
-
-async def test_an_answer_with_no_calculation_comes_in_one_round_without_its_plan(fake):
-    sent, replies = fake
-    replies += [{"content": "<plan>lookup: revenue FY2020</plan>\nRevenue was **USD 5 million** [1].", "tool_calls": []}]
-    shown = []
-    assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "Revenue was **USD 5 million** [1]."
-    assert len(sent) == 1 and "".join(shown) == "Revenue was **USD 5 million** [1]."
-
-
-async def test_a_calculation_written_without_the_tool_is_dropped_and_asked_again_with_the_tool(fake):
-    sent, replies = fake
-    replies += [{"content": "<plan>margin 2022</plan>\nMargin = 210 / 1,672 = 13.1% [1].", "tool_calls": []},
-                _tool_reply("210 / 1,672"), {"content": "Margin was **12.6%** [1].", "tool_calls": []}]
-    shown = []
-    assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "Margin was **12.6%** [1]."
-    assert [s["tool_choice"] for s in sent] == ["auto", "required", None]
-    assert sent[1]["messages"][-1] == {"role": "assistant", "content": "<plan>margin 2022</plan>"}
-    assert "".join(shown) == "Margin was **12.6%** [1]."  # the dropped answer was never shown
+    assert shown == ["The answer [1]."]
 
 
 async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
@@ -185,5 +162,6 @@ async def test_a_streamed_call_with_tools_rebuilds_the_tool_calls_from_the_piece
     assert api.bodies[0]["stream"] is True and shown == [] and calls[0]["finish_reason"] == "tool_calls"
 
 
-def test_the_calculation_lines_ask_for_a_hidden_plan_first():
-    assert "Before anything else, write a short plan between <plan> and </plan>. The app removes it; the user never sees it." in generator.CALC_LINES
+def test_the_calculation_lines_are_the_measured_ones_without_a_plan():
+    assert generator.CALC_LINES.startswith("\n\nCalculations\n- Call the `calculate` tool for every calculated figure")
+    assert "<plan>" not in generator.CALC_LINES and not hasattr(calculator, "PLANS")

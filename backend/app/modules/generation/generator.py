@@ -410,12 +410,6 @@ _NT_SHAPE_TAIL = """     - Compare like items; do not add rows that only one ent
 """
 CALC_LINES = """
 
-Plan
-- Before anything else, write a short plan between <plan> and </plan>. The app removes it; the user never sees it.
-  At most 6 short lines: the parts of the question to answer; for each period the question names, the report period
-  it maps to (label and dates); for each metric, the definition or formula you will use (the question's own when it
-  gives one) and the line items; what will be compared or ranked, and how.
-
 Calculations
 - Call the `calculate` tool for every calculated figure, even a single subtraction or division, and use the value it returns.
   Never compute a result yourself.
