@@ -426,9 +426,15 @@ def _to_nt(system: str) -> str:
 SYSTEM_V5_NT = _to_nt(SYSTEM_V5)
 
 
+# Live check 08/12: Vietnamese answers kept the English label "Calculation" (owner approved this line; only tool mode has the label)
+CALC_LABEL_VI = '\n- The question is in Vietnamese: write the "Calculation" label as "Cách tính".'
+
+
 def tool_messages(messages: List[Dict[str, str]]) -> List[Dict[str, str]]:
     """build_messages' messages for answer mode "tool": the system message in its NT shape, the calculation lines last (as measured)."""
-    return [dict(messages[0], content=_to_nt(messages[0]["content"]) + CALC_LINES), *messages[1:]]
+    system = messages[0]["content"]
+    label = CALC_LABEL_VI if LANGUAGE_VI_V5 in system else ""
+    return [dict(messages[0], content=_to_nt(system) + CALC_LINES + label), *messages[1:]]
 
 META_OPEN, META_CLOSE = "<answer_meta>", "</answer_meta>"
 STATUSES = ("answered", "partial", "not_found", "clarify")

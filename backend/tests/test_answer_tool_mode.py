@@ -165,3 +165,11 @@ async def test_a_streamed_call_with_tools_rebuilds_the_tool_calls_from_the_piece
 def test_the_calculation_lines_are_the_measured_ones_without_a_plan():
     assert generator.CALC_LINES.startswith("\n\nCalculations\n- Call the `calculate` tool for every calculated figure")
     assert "<plan>" not in generator.CALC_LINES and not hasattr(calculator, "PLANS")
+
+
+def test_a_vietnamese_question_gets_the_vietnamese_calculation_label():
+    """Live check 08/12: Vietnamese answers kept the English label "Calculation"; tool mode tells the model the Vietnamese word."""
+    vi = generator.tool_messages(generator.build_messages("ctx", "Lợi nhuận ròng của Amazon năm 2018 tăng bao nhiêu phần trăm?"))[0]["content"]
+    en = generator.tool_messages(generator.build_messages("ctx", "How much did Amazon's net income grow in 2018?"))[0]["content"]
+    assert vi.endswith(generator.CALC_LINES + generator.CALC_LABEL_VI) and 'write the "Calculation" label as "Cách tính".' in generator.CALC_LABEL_VI
+    assert en.endswith(generator.CALC_LINES) and "Cách tính" not in en
