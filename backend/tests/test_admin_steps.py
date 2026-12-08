@@ -197,3 +197,25 @@ def test_a_single_document_question_has_no_plan_but_a_split_of_the_question_and_
     s = by_step(explain(trace(routing="targets_single", plan=[], sub_queries=["consolidated statements of income"])))
     assert (s["plan"]["code"], s["plan"]["outcome"]) == ("split", "ok")
     assert by_step(explain(trace(intent="empty_plan", plan=[], sub_queries=[])))["plan"]["code"] == "empty"  # only a stop at the plan is an empty plan
+
+
+TOOL_CALLS = [
+    {"purpose": "guard", "seconds": 0.52, "status": "ok", "attempts": 1, "prompt_tokens": 805, "completion_tokens": 6, "reasoning_tokens": 0},
+    {"purpose": "plan", "seconds": 2.14, "status": "ok", "attempts": 1, "prompt_tokens": 1337, "completion_tokens": 309, "reasoning_tokens": 243},
+    {"purpose": "answer", "seconds": 1.07, "status": "ok", "attempts": 1, "finish_reason": "tool_calls", "prompt_tokens": 15952, "completion_tokens": 38, "reasoning_tokens": 0},
+    {"purpose": "answer", "seconds": 2.94, "status": "ok", "attempts": 1, "finish_reason": "stop", "prompt_tokens": 16009, "completion_tokens": 555, "reasoning_tokens": 0},
+]
+
+
+def test_the_write_step_counts_only_the_answer_calls_and_says_the_answer_mode():
+    """UI check 08/12: in tool mode the write step showed the whole request's tokens (34,103 in) and the planner's 243 thinking tokens."""
+    w = by_step(explain(trace(llm_calls=TOOL_CALLS, answer_mode="tool")))["write"]
+    f = w["facts"]
+    assert (f["prompt_tokens"], f["completion_tokens"], f["reasoning_tokens"]) == (31961, 593, 0)
+    assert (f["rounds"], f["answer_mode"], f["attempts"], f["status"]) == (2, "tool", 2, "ok") and w["outcome"] == "ok"
+
+
+def test_a_failed_later_answer_round_is_a_warning_on_the_write_step():
+    calls = TOOL_CALLS[:3] + [dict(TOOL_CALLS[3], status="failed", attempts=4)]
+    w = by_step(explain(trace(llm_calls=calls, answer_mode="tool")))["write"]
+    assert w["outcome"] == "warn" and w["facts"]["status"] == "failed" and w["facts"]["attempts"] == 5
