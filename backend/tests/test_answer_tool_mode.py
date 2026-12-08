@@ -73,7 +73,8 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
     shown = []
     assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
     plan_call, sent = sent[0], sent[1:]
-    assert plan_call["stop"] == ["</plan>"] and plan_call.get("tools") is None and plan_call["thinking"] is False
+    # the plan round sends the same tools as every round (tool_choice "none"): the prompt starts the same way, so the next round hits the API's cache
+    assert plan_call["stop"] == ["</plan>"] and plan_call["tools"] == [calculator.TOOL] and plan_call["tool_choice"] == "none" and plan_call["thinking"] is False
     assert sent[0]["messages"][-1] == {"role": "assistant", "content": "<plan>parts: growth; periods: FY2022</plan>"}
     assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] for s in sent)
     assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
@@ -85,7 +86,8 @@ async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
     sent, replies = fake
     replies += ["<plan>parts: growth; periods: FY2022"] + [_tool_reply("1 + 1")] * calculator.MAX_TOOL_ROUNDS + [{"content": "Done.", "tool_calls": []}]
     assert await calculator.answer(MSG, purpose="answer") == "Done."
-    assert len(sent) == calculator.MAX_TOOL_ROUNDS + 2 and sent[-1]["tools"] is None and sent[-2]["tools"] == [calculator.TOOL]
+    assert len(sent) == calculator.MAX_TOOL_ROUNDS + 2 and sent[-1]["tool_choice"] == "none" and sent[-2]["tool_choice"] is None
+    assert all(s["tools"] == [calculator.TOOL] for s in sent)
 
 
 # ---------------------------------------------------------------- the API call
@@ -165,7 +167,7 @@ async def test_a_streamed_call_with_tools_rebuilds_the_tool_calls_from_the_piece
 
 async def test_the_plan_is_kept_for_the_trace_and_never_shown(fake):
     sent, replies = fake
-    replies += ["<plan>parts: growth", _tool_reply("1 + 1"), {"content": "Answer [1].", "tool_calls": []}]
+    replies += [{"content": "<plan>parts: growth", "tool_calls": []}, _tool_reply("1 + 1"), {"content": "Answer [1].", "tool_calls": []}]
     shown, plans = [], []
     token = calculator.PLANS.set(plans)
     try:
