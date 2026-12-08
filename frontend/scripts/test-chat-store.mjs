@@ -3,7 +3,7 @@
 //
 //   node scripts/test-chat-store.mjs
 import assert from "node:assert/strict";
-import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, olderMessages, pageCursor, putMessages, startAnswering, withoutFailed } from "../src/hooks/chatStore.ts";
+import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, olderMessages, pageCursor, putMessages, startAnswering, resendOf, withoutFailed } from "../src/hooks/chatStore.ts";
 
 let failed = 0;
 const check = (name, fn) => {
@@ -142,6 +142,15 @@ check("try again: an error note with no question before it (should not happen) r
 check("try again on a note that is gone changes nothing", () => {
   const list = [msg("q1", "a"), msg("a1", "a", "assistant")];
   assert.deepEqual(withoutFailed(list, "msg_err_9"), list);
+});
+
+check("try again repeats a failed typed question as typed, with its @ tags", () => {
+  const note = { ...msg("msg_err_1", "a", "assistant"), query: "Revenue 2023?", failed: { mentions: ["d1"] } };
+  assert.deepEqual(resendOf(note), ["Revenue 2023?", ["d1"], undefined, undefined]);
+});
+check("try again repeats a failed click as the same click (search deeper stays deeper, on the same answer)", () => {
+  const note = { ...msg("msg_err_1", "a", "assistant"), query: "Revenue 2023?", failed: { mentions: [], retryOf: "msg_42", mode: "deeper" } };
+  assert.deepEqual(resendOf(note), ["Revenue 2023?", [], "msg_42", "deeper"]);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall passed");

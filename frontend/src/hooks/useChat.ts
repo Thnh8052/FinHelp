@@ -3,7 +3,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { ApiError, errorText, signInHelps } from "../services/api";
 import { chatService } from "../services/chat";
 import { AskMode, ChatMessage, ChatStage, ClickKind } from "../types/chat";
-import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, MessagesByChat, olderMessages, pageCursor, putMessages, startAnswering, StageByChat, withoutFailed } from "./chatStore";
+import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, MessagesByChat, olderMessages, pageCursor, putMessages, startAnswering, StageByChat, resendOf, withoutFailed } from "./chatStore";
 import { ShowToast } from "./useToast";
 
 interface ChatOptions {
@@ -70,7 +70,7 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
     const failedBefore = retryOf ? messages.find((m) => m.message_id === retryOf && m.failed) : undefined;
     if (failedBefore) {
       putIn(notebookId, (prev) => withoutFailed(prev, failedBefore.message_id));
-      return sendMessage(queryText, failedBefore.failed?.mentions);
+      return sendMessage(...resendOf(failedBefore));
     }
     if (selectedDocIds.length === 0) {
       showToast(t.toasts.selectFiling, "warning");
@@ -88,7 +88,7 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
     });
     // a system error or a lost connection: the note offers "Try again" (a refusal such as a quota does not, asking again would not help)
     const errorNote = (content: string): ChatMessage => ({
-      ...assistantNote("msg_err", content), query: queryText, failed: { mentions }, actions: { try_again: true },
+      ...assistantNote("msg_err", content), query: queryText, failed: { mentions, retryOf, mode }, actions: { try_again: true },
     });
     // a question asked again by a button is marked as such (on the question, while waiting, on its answer, on the answer clicked)
     const click: ClickKind | undefined = retryOf ? mode ?? "chooser" : undefined;
