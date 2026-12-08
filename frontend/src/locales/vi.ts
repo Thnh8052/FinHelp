@@ -171,6 +171,7 @@ export const vi: TranslationSchema = {
     chooseSourcesLegend: "Chọn tài liệu để hỏi lại",
     searchDeeper: "Tìm kỹ hơn",
     searchDeeperCost: "tính 1 lượt hỏi, khoảng 25 giây",
+    mentionAll: "tất cả nguồn đã chọn",
     tryAgain: "Thử lại",
     searchAll: "Vẫn tìm trong mọi nguồn",
     clickAsk: { deeper: "Tìm kỹ hơn", again: "Thử lại", chooser: "Hỏi lại với tài liệu đã chọn", everywhere: "Vẫn tìm trong mọi nguồn", retry: "Hỏi lại" },
