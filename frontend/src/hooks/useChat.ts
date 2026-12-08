@@ -3,7 +3,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { ApiError, errorText, signInHelps } from "../services/api";
 import { chatService } from "../services/chat";
 import { AskMode, ChatMessage, ChatStage, ClickKind } from "../types/chat";
-import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, MessagesByChat, olderMessages, pageCursor, putMessages, startAnswering, StageByChat } from "./chatStore";
+import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, MessagesByChat, olderMessages, pageCursor, putMessages, startAnswering, StageByChat, resendOf, withoutFailed } from "./chatStore";
 import { ShowToast } from "./useToast";
 
 interface ChatOptions {
@@ -66,6 +66,12 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
   const loginWarning = (detail: string) => showToast(detail, "warning", t.toasts.signInNow, onLoginRequired);
 
   const sendMessage = async (queryText: string, mentions?: string[], retryOf?: string, mode?: AskMode) => {
+    // "Try again" under "the system is busy": that note exists only on this page, so the question is sent again as new, its failed copy removed
+    const failedBefore = retryOf ? messages.find((m) => m.message_id === retryOf && m.failed) : undefined;
+    if (failedBefore) {
+      putIn(notebookId, (prev) => withoutFailed(prev, failedBefore.message_id));
+      return sendMessage(...resendOf(failedBefore));
+    }
     if (selectedDocIds.length === 0) {
       showToast(t.toasts.selectFiling, "warning");
       return;
@@ -79,6 +85,10 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
       role: "assistant",
       content,
       created_at: new Date().toISOString(),
+    });
+    // a system error or a lost connection: the note offers "Try again" (a refusal such as a quota does not, asking again would not help)
+    const errorNote = (content: string): ChatMessage => ({
+      ...assistantNote("msg_err", content), query: queryText, failed: { mentions, retryOf, mode }, actions: { try_again: true },
     });
     // a question asked again by a button is marked as such (on the question, while waiting, on its answer, on the answer clicked)
     const click: ClickKind | undefined = retryOf ? mode ?? "chooser" : undefined;
@@ -176,10 +186,10 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
         } else {
           showToast(detail, "error");
         }
-        put((prev) => [...prev, assistantNote("msg_err", `⚠️ ${detail}`)]);
+        put((prev) => [...prev, err.status >= 500 ? errorNote(`⚠️ ${detail}`) : assistantNote("msg_err", `⚠️ ${detail}`)]);
       } else {
         showToast(t.workspace.connectionFailed, "error");
-        put((prev) => [...prev, assistantNote("msg_err", `⚠️ ${t.workspace.connectionFailed}`)]);
+        put((prev) => [...prev, errorNote(`⚠️ ${t.workspace.connectionFailed}`)]);
       }
     } finally {
       markAnswering((marks) => doneAnswering(marks, chatId));

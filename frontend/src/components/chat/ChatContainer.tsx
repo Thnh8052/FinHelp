@@ -3,6 +3,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { AskMode, ChatMessage, ChatStage, CitationItem, MentionOption } from "../../types/chat";
 import { SourceCard } from "./SourceCard";
 import { AnswerActions, SourceChooser } from "./AnswerActions";
+import { mentionMatches as matchMentions, picked } from "./mentions";
 import { displayNumbers, renumber } from "../../utils/citationNumbers";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { barIndex, STAGES, waitingText } from "./waiting";
@@ -111,14 +112,9 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
 
   // "@" vừa gõ ở cuối ô nhập: hiện danh sách tài liệu nguồn để chọn
   const mentionQuery = /(?:^|\s)@([^\s@]*)$/.exec(input)?.[1];
-  const mentionMatches =
-    mentionQuery === undefined
-      ? []
-      : mentionOptions.filter(
-        (o) => !mentions.includes(o.document_id) && o.label.toLowerCase().includes(mentionQuery.toLowerCase())
-      );
+  const mentionMatches = mentionQuery === undefined ? [] : matchMentions(mentionQuery, mentionOptions, mentions, t.workspace.mentionAll);
   const pickMention = (o: MentionOption) => {
-    setMentions([...mentions, o.document_id]);
+    setMentions(picked(mentions, o.document_id, mentionOptions));
     setInput(input.replace(/@[^\s@]*$/, ""));
   };
   const labelOf = (id: string) => mentionOptions.find((o) => o.document_id === id)?.label || id;

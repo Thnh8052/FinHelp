@@ -3,7 +3,7 @@
 //
 //   node scripts/test-chat-store.mjs
 import assert from "node:assert/strict";
-import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, olderMessages, pageCursor, putMessages, startAnswering } from "../src/hooks/chatStore.ts";
+import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, olderMessages, pageCursor, putMessages, startAnswering, resendOf, withoutFailed } from "../src/hooks/chatStore.ts";
 
 let failed = 0;
 const check = (name, fn) => {
@@ -128,6 +128,29 @@ check("finishing A leaves B answering", () => {
 check("asking again in A while A is answering (not possible from the box, but safe): back to the first stage", () => {
   const st = startAnswering(moveStage(startAnswering({}, "a"), "a", "writing"), "a");
   assert.equal(st.a, "understanding");
+});
+
+// ---------------------------------------------------------------- "try again" after "the system is busy"
+check("try again after a failed question: the question and its error note leave, the rest stays", () => {
+  const list = [msg("q1", "a"), msg("a1", "a", "assistant"), msg("q2", "a"), { ...msg("msg_err_1", "a", "assistant"), failed: { mentions: [] } }];
+  assert.deepEqual(withoutFailed(list, "msg_err_1").map((m) => m.message_id), ["q1", "a1"]);
+});
+check("try again: an error note with no question before it (should not happen) removes only itself", () => {
+  const list = [msg("a1", "a", "assistant"), { ...msg("msg_err_1", "a", "assistant"), failed: {} }];
+  assert.deepEqual(withoutFailed(list, "msg_err_1").map((m) => m.message_id), ["a1"]);
+});
+check("try again on a note that is gone changes nothing", () => {
+  const list = [msg("q1", "a"), msg("a1", "a", "assistant")];
+  assert.deepEqual(withoutFailed(list, "msg_err_9"), list);
+});
+
+check("try again repeats a failed typed question as typed, with its @ tags", () => {
+  const note = { ...msg("msg_err_1", "a", "assistant"), query: "Revenue 2023?", failed: { mentions: ["d1"] } };
+  assert.deepEqual(resendOf(note), ["Revenue 2023?", ["d1"], undefined, undefined]);
+});
+check("try again repeats a failed click as the same click (search deeper stays deeper, on the same answer)", () => {
+  const note = { ...msg("msg_err_1", "a", "assistant"), query: "Revenue 2023?", failed: { mentions: [], retryOf: "msg_42", mode: "deeper" } };
+  assert.deepEqual(resendOf(note), ["Revenue 2023?", [], "msg_42", "deeper"]);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall passed");

@@ -46,6 +46,8 @@ export interface ChatMessage {
   clicked?: ClickKind | "";
   /** Số tài liệu đã đánh dấu khi bấm "Hỏi lại" (chỉ có trong phiên đang mở). */
   clickCount?: number;
+  /** Ghi chú lỗi "hệ thống đang bận" / mất kết nối (chỉ có trên trang này): nút "Thử lại" gửi lại câu hỏi như lúc gửi (câu gõ, hoặc đúng lần bấm nút trên đúng câu trả lời đó). */
+  failed?: { mentions?: string[]; retryOf?: string; mode?: AskMode };
 }
 
 /** Nút dưới câu trả lời (backend orchestrator.answer_actions; docs/VERSION_4/CODE_MODEL_DECISIONS_2026-11-17.md mục 4.2).

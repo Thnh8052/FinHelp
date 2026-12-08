@@ -1,6 +1,6 @@
 // Messages and "answering" marks kept per chat, so an answer that is still being written belongs to the chat it was asked in
 // even when the reader has opened another one. Pure functions, tested by scripts/test-chat-store.mjs.
-import type { ChatMessage, ChatStage } from "../types/chat";
+import type { AskMode, ChatMessage, ChatStage } from "../types/chat";
 
 export type MessagesByChat = Record<string, ChatMessage[]>;
 /** The chats whose answer is being written, each with its stage. */
@@ -53,3 +53,16 @@ export const doneAnswering = (st: StageByChat, chatId: string): StageByChat => {
   const { [chatId]: _done, ...rest } = st;
   return rest;
 };
+
+/** "Try again" under "the system is busy": the failed question and its error note leave the list, the question is then sent again as new. */
+export const withoutFailed = (messages: ChatMessage[], noteId: string): ChatMessage[] => {
+  const at = messages.findIndex((m) => m.message_id === noteId);
+  if (at < 0) return messages;
+  const from = at > 0 && messages[at - 1].role === "user" ? at - 1 : at;
+  return [...messages.slice(0, from), ...messages.slice(at + 1)];
+};
+
+/** What "Try again" sends: the failed question as it was sent, a click (search deeper, ask again...) as the same click on the same answer
+ * (the server kept no trace of a failed click, so it allows it again). */
+export const resendOf = (note: ChatMessage): [string, string[] | undefined, string | undefined, AskMode | undefined] =>
+  [note.query ?? "", note.failed?.mentions, note.failed?.retryOf, note.failed?.mode];
