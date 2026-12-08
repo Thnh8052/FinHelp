@@ -2,7 +2,7 @@ import os
 # PyTorch CUDA Allocator: chong phan manh VRAM va tu dong nha cache tren Windows
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:128,garbage_collection_threshold:0.8")
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -264,6 +264,10 @@ class Settings(BaseSettings):
     # "v5" (the default since 19/11, owner): v4.1's three fixes, rules for interim periods, amounts dated after the period end, report names and
     # statuses; measured equal to v4 on 64 questions with tidier tables (docs/VERSION_4/PROMPT_V5_DRAFT_2026-11-19.md section 5). v4 stays selectable.
     GENERATION_PROMPT: str = "v5"
+    # How the answer is written (VT-12, 08/12): "think" = the model thinks first (the default); "tool" = thinking off, SYSTEM_V5_NT and the
+    # `calculate` tool (generation/calculator.py), Gold v2 180/200 against 181/200 with the answer call's p95 6.96 s against 19.98 s; not yet
+    # checked on Vietnamese questions. A per-question choice (a question classifier) can later pass the mode to generate_answer instead.
+    ANSWER_MODE: Literal["think", "tool"] = "think"
     # The answer is checked before it is shown (generation/answer_check/policy.py): advice, leaked instructions, internal names, foul language.
     OUTPUT_POLICY_ENABLED: bool = True
     # The guard (query_router/guard.py): one short language-model call per message, beside the search, gives the message one label; a message

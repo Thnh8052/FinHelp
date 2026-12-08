@@ -4,7 +4,7 @@ import time
 import weakref
 from collections import Counter
 from contextvars import ContextVar
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import httpx
 
@@ -125,7 +125,9 @@ async def chat_completion(
     purpose: str = "",
     on_thinking: Optional[Callable[[], None]] = None,
     reasoning_effort: Optional[str] = None,
-) -> str:
+    tools: Optional[List[Dict[str, Any]]] = None,
+    tool_choice: Optional[str] = None,
+) -> Union[str, Dict[str, Any]]:
     """What the call is for (`purpose`: guard, plan, answer...) and how long it took go into the request's llm_calls (REQUEST_CALLS).
     Call the DeepSeek chat-completions API (temperature 0) with timeout and exponential backoff.
     `max_tokens` is raised to LLM_MIN_MAX_TOKENS: the reasoning of deepseek-flash counts against it, and a small budget made the
@@ -137,7 +139,9 @@ async def chat_completion(
     `stream=True` (or an `on_delta`) receives EVERY attempt as a stream even with no one listening. Needed for a call that may write for a long time: measured
     14/11, a non-streamed generation sends no byte until it ends (a 39 s one: headers at 0.5 s, the whole body at 39.0 s), so the read timeout then limits the whole
     generation (80 s is about 17,000 tokens) and a longer answer would time out, be asked again the same way, and fail. A stream sends bytes all along: the timeout
-    only counts silence."""
+    only counts silence.
+    `tools` (function calling, the answer's `calculate` tool): the call is not streamed and returns the whole message, {"content": str, "tool_calls": list};
+    `tool_choice` ("required" on the first round of answer mode "tool") goes with it."""
     if reasoning_effort not in REASONING_EFFORTS:
         raise ValueError(f"reasoning_effort must be one of {REASONING_EFFORTS}, not {reasoning_effort!r}")
     if reasoning_effort == "none":
@@ -156,7 +160,7 @@ async def chat_completion(
     counts: Counter = Counter()
     token = _CALL.set(counts)
     try:
-        return await _complete(messages, max_tokens, json_mode, timeout, retries, on_delta, thinking, stream, note, on_thinking, sent_effort)
+        return await _complete(messages, max_tokens, json_mode, timeout, retries, on_delta, thinking, stream, note, on_thinking, sent_effort, tools, tool_choice)
     except asyncio.CancelledError:  # the guard gives up on a slow call
         note["status"] = "cancelled"
         raise
@@ -178,7 +182,8 @@ def _since(note: Dict, key: str, started: float) -> Optional[float]:
 
 async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: bool, timeout: float, retries: int, on_delta: Optional[Callable[[str], None]],
                     thinking: bool, stream: bool, note: Dict, on_thinking: Optional[Callable[[], None]] = None,
-                    reasoning_effort: Optional[str] = None) -> str:
+                    reasoning_effort: Optional[str] = None, tools: Optional[List[Dict[str, Any]]] = None,
+                    tool_choice: Optional[str] = None) -> Union[str, Dict[str, Any]]:
     if not settings.DEEPSEEK_API_KEY:
         raise LLMUnavailableError(Code.LLM_NOT_CONFIGURED)
 
@@ -194,11 +199,15 @@ async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: 
         payload["thinking"] = {"type": "disabled"}
     if reasoning_effort:
         payload["reasoning_effort"] = reasoning_effort
+    if tools:
+        payload["tools"] = tools
+        if tool_choice:
+            payload["tool_choice"] = tool_choice
     headers = {"Authorization": f"Bearer {settings.DEEPSEEK_API_KEY}", "Content-Type": "application/json"}
 
     url = f"{settings.LLM_BASE_URL}/chat/completions"
     delay = 2.0
-    streaming = stream or on_delta is not None
+    streaming = (stream or on_delta is not None) and not tools  # a tool round is read whole: its tool calls are needed before anything is shown
     request_timeout = httpx.Timeout(timeout, connect=settings.LLM_CONNECT_TIMEOUT, write=settings.LLM_WRITE_TIMEOUT, pool=settings.LLM_POOL_TIMEOUT)
     for attempt in range(1, retries + 1):
         note["attempts"] = attempt
@@ -221,6 +230,8 @@ async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: 
                             _record_usage(body.get("usage"))
                             choice = body["choices"][0]
                             content, finish = (choice["message"].get("content") or "").strip(), choice.get("finish_reason")
+                            if tools:
+                                content = {"content": content, "tool_calls": choice["message"].get("tool_calls") or []}
                     break
                 except _BROKEN_CONNECTION as exc:
                     if fresh or note["replied"]:  # once only, and never after the reply began (pieces may already be on screen)
