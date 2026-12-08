@@ -8,12 +8,18 @@ A round that may still call the tool holds back its first HOLD_CHARS characters:
 dropped, not shown. A longer text is passed on and stays on screen even if a tool call follows; the final event carries the whole checked answer.
 """
 import json
+from contextvars import ContextVar
 from typing import Any, Callable, Dict, List, Optional
 
 from app.core.logging import logger
 from app.modules.generation.answer_check.calculations import evaluate
 from app.modules.generation.llm_client import chat_completion
 
+# First a short hidden plan (owner approved 08/12): the parts of the question, period mapping, definitions, what is compared; written in its own
+# round that stops at "</plan>", so the model works out what thinking would have before it computes and writes. Never shown, never in the answer.
+PLAN_OPEN, PLAN_CLOSE = "<plan>", "</plan>"
+PLAN_MAX_TOKENS = 400
+PLANS: ContextVar = ContextVar("answer_plans", default=None)  # the request's plans (a list, set by the caller) for its trace
 MAX_TOOL_ROUNDS = 4
 HOLD_CHARS = 200
 MAX_TOKENS = 4096  # no reasoning to pay for; a Gold v2 answer is about 700 tokens (a cut reply is asked again with twice the budget)
@@ -63,6 +69,11 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
                  on_delta: Optional[Callable[[str], None]] = None) -> str:
     """The answer written with the tool. Each API round is one call record (purpose as given); raises what chat_completion raises."""
     msgs = list(messages)
+    plan = await chat_completion(msgs, max_tokens=PLAN_MAX_TOKENS, thinking=False, purpose=f"{purpose}_plan", stop=[PLAN_CLOSE])
+    if isinstance(plan, str) and plan.lstrip().startswith(PLAN_OPEN):  # a reply that is no plan (the answer itself) is dropped
+        msgs.append({"role": "assistant", "content": plan.strip() + PLAN_CLOSE})
+        if PLANS.get() is not None:
+            PLANS.get().append(plan.strip()[len(PLAN_OPEN):].strip())
     for rounds in range(MAX_TOOL_ROUNDS + 1):
         offer = rounds < MAX_TOOL_ROUNDS
         listener = _Held(on_delta, hold=offer)

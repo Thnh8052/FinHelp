@@ -69,9 +69,12 @@ def fake(monkeypatch):
 
 async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_the_model(fake):
     sent, replies = fake
-    replies += [_tool_reply("4,033 - 3,611"), {"content": "The answer [1].", "tool_calls": []}]
+    replies += ["<plan>parts: growth; periods: FY2022", _tool_reply("4,033 - 3,611"), {"content": "The answer [1].", "tool_calls": []}]
     shown = []
     assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
+    plan_call, sent = sent[0], sent[1:]
+    assert plan_call["stop"] == ["</plan>"] and plan_call.get("tools") is None and plan_call["thinking"] is False
+    assert sent[0]["messages"][-1] == {"role": "assistant", "content": "<plan>parts: growth; periods: FY2022</plan>"}
     assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] for s in sent)
     assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
     assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422.0})}
@@ -80,9 +83,9 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
 
 async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
     sent, replies = fake
-    replies += [_tool_reply("1 + 1")] * calculator.MAX_TOOL_ROUNDS + [{"content": "Done.", "tool_calls": []}]
+    replies += ["<plan>parts: growth; periods: FY2022"] + [_tool_reply("1 + 1")] * calculator.MAX_TOOL_ROUNDS + [{"content": "Done.", "tool_calls": []}]
     assert await calculator.answer(MSG, purpose="answer") == "Done."
-    assert len(sent) == calculator.MAX_TOOL_ROUNDS + 1 and sent[-1]["tools"] is None and sent[-2]["tools"] == [calculator.TOOL]
+    assert len(sent) == calculator.MAX_TOOL_ROUNDS + 2 and sent[-1]["tools"] is None and sent[-2]["tools"] == [calculator.TOOL]
 
 
 # ---------------------------------------------------------------- the API call
@@ -132,7 +135,7 @@ async def test_the_trace_says_which_answer_mode_wrote_the_answer(monkeypatch):
 
 async def test_text_written_before_a_tool_call_is_not_shown(fake):
     sent, replies = fake
-    replies += [_tool_reply("1 + 1"), {**_tool_reply("2 + 2"), "content": "Let me check."}, {"content": "Final [1].", "tool_calls": []}]
+    replies += ["<plan>parts: growth; periods: FY2022", _tool_reply("1 + 1"), {**_tool_reply("2 + 2"), "content": "Let me check."}, {"content": "Final [1].", "tool_calls": []}]
     shown = []
     assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "Final [1]."
     assert "".join(shown) == "Final [1]."
@@ -141,7 +144,7 @@ async def test_text_written_before_a_tool_call_is_not_shown(fake):
 async def test_a_long_text_is_streamed_once_it_passes_the_hold(fake):
     sent, replies = fake
     long = "x" * (calculator.HOLD_CHARS + 150)
-    replies += [_tool_reply("1 + 1"), {"content": long, "tool_calls": []}]
+    replies += ["<plan>parts: growth; periods: FY2022", _tool_reply("1 + 1"), {"content": long, "tool_calls": []}]
     shown = []
     await calculator.answer(MSG, purpose="answer", on_delta=shown.append)
     assert "".join(shown) == long and len(shown) >= 2
@@ -158,3 +161,31 @@ async def test_a_streamed_call_with_tools_rebuilds_the_tool_calls_from_the_piece
     msg = await llm_client.chat_completion(MSG, thinking=False, tools=[calculator.TOOL], stream=True, on_delta=shown.append, purpose="answer")
     assert msg == {"content": "", "tool_calls": [{"id": "t0", "type": "function", "function": {"name": "calculate", "arguments": '{"expression": "1 + 1"}'}}]}
     assert api.bodies[0]["stream"] is True and shown == [] and calls[0]["finish_reason"] == "tool_calls"
+
+
+async def test_the_plan_is_kept_for_the_trace_and_never_shown(fake):
+    sent, replies = fake
+    replies += ["<plan>parts: growth", _tool_reply("1 + 1"), {"content": "Answer [1].", "tool_calls": []}]
+    shown, plans = [], []
+    token = calculator.PLANS.set(plans)
+    try:
+        await calculator.answer(MSG, purpose="answer", on_delta=shown.append)
+    finally:
+        calculator.PLANS.reset(token)
+    assert plans == ["parts: growth"] and "".join(shown) == "Answer [1]." and sent[0]["purpose"] == "answer_plan"
+
+
+async def test_a_reply_that_is_not_a_plan_is_dropped(fake):
+    sent, replies = fake
+    replies += ["Revenue was 5 [1].", _tool_reply("1 + 1"), {"content": "Answer [1].", "tool_calls": []}]
+    assert await calculator.answer(MSG, purpose="answer") == "Answer [1]."
+    assert sent[1]["messages"] == MSG and sent[1]["tool_choice"] == "required"
+
+
+def test_the_calculation_lines_ask_for_a_hidden_plan_first():
+    assert "Before anything else, write a short plan between <plan> and </plan>. The app removes it; the user never sees it." in generator.CALC_LINES
+
+
+async def test_a_stop_sequence_goes_to_the_api(api):  # noqa: F811
+    await llm_client.chat_completion(MSG, thinking=False, stop=["</plan>"])
+    assert api.bodies[0]["stop"] == ["</plan>"]
