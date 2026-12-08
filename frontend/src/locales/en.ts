@@ -567,7 +567,7 @@ export const en: TranslationSchema = {
         items: "Search items", queries: "Queries", excerpts: "Excerpts sent to the model", pages: "Pages", embed_seconds: "Embedding the question", vector_seconds: "Vector search",
         bm25_seconds: "Keyword search (BM25)", mongo_text_seconds: "Text search", rerank_seconds: "Rerank", hydrate_seconds: "Loading the text", degraded: "Steps dropped for time",
         first_text_seconds: "To the first text", prompt_tokens: "Tokens in", completion_tokens: "Tokens out", reasoning_tokens: "Thinking tokens", notes: "Notes sent to the model",
-        status: "Status", attempts: "Attempts", findings: "Findings", unverified_figures: "Figures not matched", search_more: "Search deeper button",
+        status: "Status", attempts: "Attempts", answer_mode: "Answer mode (think / tool)", rounds: "Model rounds", findings: "Findings", unverified_figures: "Figures not matched", search_more: "Search deeper button",
         chooser: "Documents to switch", edit_question: "Edit the question button", try_again: "Try again button",
         waited_seconds: "Waited for the guard label before going on", candidates: "Candidates found", rerank_pairs: "Pairs sent to rerank", tokens: "Tokens used", max_tokens: "Token budget",
         why: "Why it is there",

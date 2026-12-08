@@ -567,7 +567,7 @@ export const vi: TranslationSchema = {
         items: "Số lượt tìm", queries: "Truy vấn", excerpts: "Đoạn gửi cho mô hình", pages: "Số trang", embed_seconds: "Mã hóa câu hỏi", vector_seconds: "Tìm theo vectơ",
         bm25_seconds: "Tìm theo từ khóa (BM25)", mongo_text_seconds: "Tìm chữ", rerank_seconds: "Chấm lại", hydrate_seconds: "Lấy nội dung", degraded: "Bước bị bỏ vì chậm",
         first_text_seconds: "Tới chữ đầu tiên", prompt_tokens: "Token vào", completion_tokens: "Token ra", reasoning_tokens: "Token suy nghĩ", notes: "Ghi chú gửi cho mô hình",
-        status: "Trạng thái", attempts: "Số lần thử", findings: "Điểm cần xem", unverified_figures: "Số chưa đối chiếu được", search_more: "Nút Tìm kỹ hơn",
+        status: "Trạng thái", attempts: "Số lần thử", answer_mode: "Chế độ trả lời (think / tool)", rounds: "Số vòng gọi mô hình", findings: "Điểm cần xem", unverified_figures: "Số chưa đối chiếu được", search_more: "Nút Tìm kỹ hơn",
         chooser: "Tài liệu để đổi", edit_question: "Nút Sửa câu hỏi", try_again: "Nút Thử lại",
         waited_seconds: "Chờ nhãn guard trước khi đi tiếp", candidates: "Ứng viên tìm được", rerank_pairs: "Cặp gửi chấm lại", tokens: "Token đã dùng", max_tokens: "Ngân sách token",
         why: "Vì sao có",

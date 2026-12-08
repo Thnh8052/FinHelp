@@ -45,6 +45,17 @@ def _answer_call(t: Dict[str, Any]) -> Dict[str, Any]:
     return next((c for c in (t.get("llm_calls") or []) if c.get("purpose") == "answer"), {})
 
 
+def _answer_calls(t: Dict[str, Any], llm: Dict[str, Any]) -> Dict[str, Any]:
+    """The answer's own calls added up: answer mode "tool" makes one call per tool round (UI check 08/12: the step showed the whole request's tokens,
+    the planner's thinking included). A trace without call records keeps the request's totals; status is the first call's that was not ok."""
+    calls = [c for c in (t.get("llm_calls") or []) if c.get("purpose") == "answer"]
+    if not calls:
+        return {k: llm.get(k) for k in ("prompt_tokens", "completion_tokens", "reasoning_tokens")}
+    bad = next((c.get("status") for c in calls if c.get("status") not in (None, "ok")), None)
+    return {**{k: sum(c.get(k) or 0 for c in calls) for k in ("prompt_tokens", "completion_tokens", "reasoning_tokens")},
+            "attempts": sum(c.get("attempts") or 0 for c in calls), "status": bad or calls[-1].get("status"), "rounds": len(calls)}
+
+
 def explain(trace: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     t = trace or {}
     stop = _stopped_at(t)
@@ -85,10 +96,11 @@ def explain(trace: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                                 max_tokens=funnel.get("max_tokens"), **parts)
 
     if timings.get("generate") is not None or _answer_call(t):
-        call = _answer_call(t)
+        call = _answer_calls(t, llm)
         steps["write"] = _step("write", "warn" if call.get("status") not in (None, "ok") else "ok", None, timings.get("generate"), first_text_seconds=_num(timings.get("first_text")),
-                               prompt_tokens=llm.get("prompt_tokens"), completion_tokens=llm.get("completion_tokens"), reasoning_tokens=llm.get("reasoning_tokens"),
-                               notes=len(t.get("notes") or []) or None, status=call.get("status"), attempts=call.get("attempts"))
+                               prompt_tokens=call.get("prompt_tokens"), completion_tokens=call.get("completion_tokens"), reasoning_tokens=call.get("reasoning_tokens"),
+                               notes=len(t.get("notes") or []) or None, status=call.get("status"), attempts=call.get("attempts"),
+                               rounds=call.get("rounds") if (call.get("rounds") or 0) > 1 else None, answer_mode=t.get("answer_mode"))
 
     if review or verification or meta:
         unverified = verification.get("unverified_figures") or []
