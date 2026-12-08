@@ -4,7 +4,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { CitationItem } from "../../types/chat";
 import { DocumentRecord, documentLabel } from "../../types/notebook";
 import { documentService } from "../../services/documents";
-import { bandsFor, figureLines, hasTextLayer, locateExcerpt, type Box, type PageItem } from "./locateExcerpt";
+import { bandsFor, chunkLines, figureLines, hasTextLayer, locateExcerpt, type Box, type PageItem } from "./locateExcerpt";
 import { ChevronDown, ExternalLink, Maximize2, Minimize2 } from "lucide-react";
 import {
   FileTextIcon,
@@ -56,7 +56,7 @@ export const SourceViewer: React.FC<SourceViewerProps> = ({
   const [viewportWidth, setViewportWidth] = useState(0);
   // How the page was last drawn (the scale the lines of the excerpt are placed with) and the lines found for the active citation
   const [pageView, setPageView] = useState<{ page: number; transform: number[]; width: number } | null>(null);
-  // boxes: lines of the excerpt; figures: lines with the numbers the answer states; scanned: the page has no text layer, so nothing can be marked
+  // boxes: lines of the excerpt (only when no figure line is on the page); figures: lines with the numbers the answer states; scanned: the page has no text layer, so nothing can be marked
   const [marks, setMarks] = useState<{ page: number; boxes: Box[]; figures: Box[]; found: number; scanned?: boolean } | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -206,7 +206,7 @@ export const SourceViewer: React.FC<SourceViewerProps> = ({
       const stated = figureLines(items, activeCitation.figures ?? []); // the lines of the numbers the answer states: the evidence itself, marked stronger
       setMarks({
         page: currentPage,
-        boxes: bandsFor(items, located.items, pageView.transform, pageView.width),
+        boxes: bandsFor(items, chunkLines(located.items, stated), pageView.transform, pageView.width),
         figures: bandsFor(items, stated, pageView.transform, pageView.width),
         found: located.found + stated.length,
         scanned: !hasTextLayer(items),
