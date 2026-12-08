@@ -1,0 +1,24 @@
+03:29:30 | ===== END-TO-END pymupdf_sliding | mode live ================================
+03:29:30 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+03:29:30 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.05 USD
+03:29:34 |   Q financebench_id_01148 | excerpts 6 pages [29, 54, 30, 5, 104, 52] | in 8,077 out 233 (thinking 64) | 2.26 s | 0.00221 USD | answered / accepted | 'Amcor operates primarily in the packaging industry (flexible and rigid packaging for food,'
+03:29:35 |   Q financebench_id_03882 | excerpts 6 pages [50, 111, 4, 112, 68, 48] | in 8,624 out 279 (thinking 191) | 3.28 s | 0.00243 USD | answered / accepted | "Amcor's FY2020 year-end net trade receivables were USD 1,615.9 million."
+03:29:36 |   Q financebench_id_01981 | excerpts 6 pages [5, 45, 85, 109, 29, 49] | in 7,763 out 546 (thinking 385) | 3.22 s | 0.00249 USD | answered / accepted | "Yes — Amex's FY2022 10-K says Card Member retention remained high in 2022 alongside record"
+03:29:37 |   Q financebench_id_01275 | excerpts 6 pages [43, 30, 39, 29, 44, 64] | in 8,109 out 335 (thinking 234) | 2.83 s | 0.00235 USD | answered / accepted | 'Operating activities provided the most cash in FY2023: $1,824 million, versus cash used in'
+03:29:38 |   Q financebench_id_01488 | excerpts 6 pages [1, 4, 25, 14, 22, 24] | in 8,390 out 220 (thinking 110) | 2.81 s | 0.00229 USD | answered / accepted | "Johnson & Johnson's Consumer Health business, now Kenvue Inc., is treated as a discontinue"
+03:29:40 |   Q financebench_id_01482 | excerpts 2 pages [3, 2] | in 3,963 out 494 (thinking 349) | 3.37 s | 0.00129 USD | answered / accepted | 'The shareholder proposal for a congruency report on net-zero emissions policies was defeat'
+03:29:41 |   Q financebench_id_02419 | excerpts 6 pages [17, 37, 13, 41, 40, 64] | in 7,635 out 581 (thinking 323) | 3.44 s | 0.00250 USD | answered / accepted | 'No — as of Q2 2023 Pfizer reports no spin-off of a large business segment; it cites only t'
+03:29:41 |   Q financebench_id_02119 | excerpts 6 pages [81, 3, 2, 161, 83, 81] | in 8,339 out 976 (thinking 623) | 5.44 s | 0.00318 USD | answered / accepted | 'Based on 1Q21 book value, each JPMorgan common share would receive about USD 82.31 (common'
+03:29:43 |   Q financebench_id_02024 | excerpts 6 pages [91, 94, 88, 37, 33, 36] | in 8,091 out 462 (thinking 298) | 2.93 s | 0.00249 USD | answered / accepted | "Verizon's FY2021 10-K estimated 2024 benefit payments of $1,097 million for pensions and $"
+03:29:44 |   Q financebench_id_00499 | excerpts 6 pages [40, 39, 48, 33, 19, 41] | in 8,062 out 2,424 (thinking 2,122) | 13.53 s | 0.00484 USD | answered / accepted | '3M appears moderately capital-intensive, not highly capital-intensive, in FY2022: capex wa'
+03:29:44 | ===== summary ===============================================================
+03:29:44 |   questions = 10
+03:29:44 |   answered = 10
+03:29:44 |   errors = 0
+03:29:44 |   not_run = 0
+03:29:44 |   missing = 0
+03:29:44 |   cost_usd_new = 0.026084
+03:29:44 |   cost_usd_total = 0.026084
+03:29:44 |   blocked = 0
+03:29:44 |   not_found = 0
+03:29:44 |   questions logged = 10 | elapsed = 14.3 s

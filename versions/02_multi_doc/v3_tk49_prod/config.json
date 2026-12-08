@@ -1,0 +1,13 @@
+{
+  "version_id": "v3_tk49_prod",
+  "track": "multi_doc",
+  "title": "TK-49 Production Config on Docling st1024 (window top-15 >600 tok, rel20, q_lane_per_doc, 13k cl100k)",
+  "dataset": "gold_v2_200_company_split (heldout_50)",
+  "chunk_method": "st1024",
+  "embedding": "BAAI/bge-m3",
+  "planner": "DeepSeek PROMPT_SUBQ_V3 + KH-18 R5 repair (one question lane per missed named doc)",
+  "first_stage": "0.7 z(dense) + 0.3 z(BM25) top-20 + question lane per planned doc + global question lane",
+  "reranker": "Qwen3-Reranker-0.6B top-15 + sliding windows (200w/150w) for non-table chunks >600 tok (top-15)",
+  "budget": "rel_threshold=0.2, min_chunks=60, 13,000 cl100k tokens (+25 header/chunk)",
+  "notes": "TK-49 settings with the production routing code (company matching of main 6940a2f + question-only R5 lane, same as v4), so v3 -> v4 isolates the Chandra chunk store and winrank K=10."
+}

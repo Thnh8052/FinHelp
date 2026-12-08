@@ -1,0 +1,590 @@
+{
+  "version_id": "single_v3_chandra_final",
+  "method": "st1024_chandra",
+  "chunks": 16201,
+  "stores": {
+    "single": {
+      "R0": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 30.0,
+          "std_R@4": 54.67,
+          "std_R@6": 61.33,
+          "std_R@10": 72.0,
+          "std_MRR": 0.4351,
+          "std_MRR@10": 0.4206,
+          "std_R@4096tok": 58.0
+        },
+        "strict_metric": {
+          "strict_R@1": 30.0,
+          "strict_R@4": 53.33,
+          "strict_R@6": 61.33,
+          "strict_R@10": 72.0,
+          "strict_R@20": 85.33,
+          "compl@6": 50.0,
+          "compl@6_multi": 28.57,
+          "compl@6_page_text": 48.67,
+          "MRR@10": 0.4178,
+          "nDCG@6": 0.4286,
+          "docHit@6": 100.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 55.33,
+          "ctx_union_50": 71.33,
+          "ctx_union_80": 48.0,
+          "ctx_company_cov": 72.0
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 2,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 17
+        },
+        "budget": {
+          "ctx_tok@4": 2920.4,
+          "ctx_tok@6": 4439.2,
+          "ctx_tok@10": 7350.0
+        }
+      },
+      "R1": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 46.0,
+          "std_R@4": 74.0,
+          "std_R@6": 79.33,
+          "std_R@10": 84.0,
+          "std_MRR": 0.5943,
+          "std_MRR@10": 0.5889,
+          "std_R@4096tok": 76.0
+        },
+        "strict_metric": {
+          "strict_R@1": 46.0,
+          "strict_R@4": 74.0,
+          "strict_R@6": 79.33,
+          "strict_R@10": 84.0,
+          "strict_R@20": 85.33,
+          "compl@6": 73.33,
+          "compl@6_multi": 62.86,
+          "compl@6_page_text": 72.0,
+          "MRR@10": 0.5873,
+          "nDCG@6": 0.6156,
+          "docHit@6": 100.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 75.33,
+          "ctx_union_50": 86.0,
+          "ctx_union_80": 68.67,
+          "ctx_company_cov": 86.0
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 9
+        },
+        "budget": {
+          "ctx_tok@4": 3032.8,
+          "ctx_tok@6": 4516.2,
+          "ctx_tok@10": 7445.5
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 19.39,
+          "rerank_tokens_per_q": 16691.5,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      },
+      "R1f": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 38.67,
+          "std_R@4": 67.33,
+          "std_R@6": 73.33,
+          "std_R@10": 82.0,
+          "std_MRR": 0.5347,
+          "std_MRR@10": 0.5278,
+          "std_R@4096tok": 70.0
+        },
+        "strict_metric": {
+          "strict_R@1": 38.67,
+          "strict_R@4": 67.33,
+          "strict_R@6": 73.33,
+          "strict_R@10": 82.0,
+          "strict_R@20": 85.33,
+          "compl@6": 62.67,
+          "compl@6_multi": 40.0,
+          "compl@6_page_text": 61.33,
+          "MRR@10": 0.5261,
+          "nDCG@6": 0.5413,
+          "docHit@6": 100.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 67.33,
+          "ctx_union_50": 80.0,
+          "ctx_union_80": 60.67,
+          "ctx_company_cov": 80.67
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 16
+        },
+        "budget": {
+          "ctx_tok@4": 3006.9,
+          "ctx_tok@6": 4507.7,
+          "ctx_tok@10": 7418.0
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 19.39,
+          "rerank_tokens_per_q": 16691.5,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      },
+      "R2": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 40.67,
+          "std_R@4": 76.0,
+          "std_R@6": 85.33,
+          "std_R@10": 91.33,
+          "std_MRR": 0.5789,
+          "std_MRR@10": 0.574,
+          "std_R@4096tok": 81.33
+        },
+        "strict_metric": {
+          "strict_R@1": 40.0,
+          "strict_R@4": 75.33,
+          "strict_R@6": 85.33,
+          "strict_R@10": 91.33,
+          "strict_R@20": 96.67,
+          "compl@6": 72.67,
+          "compl@6_multi": 42.86,
+          "compl@6_page_text": 71.33,
+          "MRR@10": 0.5687,
+          "nDCG@6": 0.5957,
+          "docHit@6": 100.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 76.0,
+          "ctx_union_50": 87.33,
+          "ctx_union_80": 70.67,
+          "ctx_company_cov": 87.33
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 1,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 19
+        },
+        "budget": {
+          "ctx_tok@4": 3059.4,
+          "ctx_tok@6": 4533.1,
+          "ctx_tok@10": 7405.9
+        }
+      },
+      "R3": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 55.33,
+          "std_R@4": 83.33,
+          "std_R@6": 90.0,
+          "std_R@10": 95.33,
+          "std_MRR": 0.6909,
+          "std_MRR@10": 0.6891,
+          "std_R@4096tok": 86.67
+        },
+        "strict_metric": {
+          "strict_R@1": 55.33,
+          "strict_R@4": 83.33,
+          "strict_R@6": 90.0,
+          "strict_R@10": 95.33,
+          "strict_R@20": 96.67,
+          "compl@6": 86.67,
+          "compl@6_multi": 77.14,
+          "compl@6_page_text": 85.33,
+          "MRR@10": 0.6874,
+          "nDCG@6": 0.7228,
+          "docHit@6": 100.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 90.67,
+          "ctx_union_50": 96.67,
+          "ctx_union_80": 83.33,
+          "ctx_company_cov": 96.67
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 5
+        },
+        "budget": {
+          "ctx_tok@4": 3036.7,
+          "ctx_tok@6": 4545.4,
+          "ctx_tok@10": 7491.6
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 19.39,
+          "rerank_tokens_per_q": 16770.8,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      },
+      "R3f": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 51.33,
+          "std_R@4": 87.33,
+          "std_R@6": 91.33,
+          "std_R@10": 95.33,
+          "std_MRR": 0.6641,
+          "std_MRR@10": 0.6624,
+          "std_R@4096tok": 88.0
+        },
+        "strict_metric": {
+          "strict_R@1": 51.33,
+          "strict_R@4": 86.67,
+          "strict_R@6": 91.33,
+          "strict_R@10": 95.33,
+          "strict_R@20": 96.67,
+          "compl@6": 86.67,
+          "compl@6_multi": 77.14,
+          "compl@6_page_text": 86.0,
+          "MRR@10": 0.662,
+          "nDCG@6": 0.7071,
+          "docHit@6": 100.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 91.33,
+          "ctx_union_50": 95.33,
+          "ctx_union_80": 83.33,
+          "ctx_company_cov": 95.33
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 1,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 7
+        },
+        "budget": {
+          "ctx_tok@4": 3035.8,
+          "ctx_tok@6": 4567.2,
+          "ctx_tok@10": 7462.9
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 19.39,
+          "rerank_tokens_per_q": 16770.8,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      }
+    },
+    "shared": {
+      "R0": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 20.67,
+          "std_R@4": 41.33,
+          "std_R@6": 50.67,
+          "std_R@10": 56.67,
+          "std_MRR": 0.3209,
+          "std_MRR@10": 0.307,
+          "std_R@4096tok": 48.0
+        },
+        "strict_metric": {
+          "strict_R@1": 20.67,
+          "strict_R@4": 40.67,
+          "strict_R@6": 49.33,
+          "strict_R@10": 56.0,
+          "strict_R@20": 68.0,
+          "compl@6": 36.67,
+          "compl@6_multi": 11.43,
+          "compl@6_page_text": 36.0,
+          "MRR@10": 0.3042,
+          "nDCG@6": 0.315,
+          "docHit@6": 93.33
+        },
+        "context_metric": {
+          "ctx_anypage_50": 44.67,
+          "ctx_union_50": 53.33,
+          "ctx_union_80": 36.0,
+          "ctx_company_cov": 61.33
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 1,
+          "boundary_clipped_hits_k6": 2,
+          "boundary_clipped_hits_k10": 1,
+          "partial_multipage_hits_k6": 19
+        },
+        "budget": {
+          "ctx_tok@4": 2867.9,
+          "ctx_tok@6": 4251.7,
+          "ctx_tok@10": 7220.1
+        }
+      },
+      "R1": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 44.0,
+          "std_R@4": 60.67,
+          "std_R@6": 63.33,
+          "std_R@10": 67.33,
+          "std_MRR": 0.5207,
+          "std_MRR@10": 0.5144,
+          "std_R@4096tok": 61.33
+        },
+        "strict_metric": {
+          "strict_R@1": 44.0,
+          "strict_R@4": 60.67,
+          "strict_R@6": 63.33,
+          "strict_R@10": 67.33,
+          "strict_R@20": 68.0,
+          "compl@6": 52.67,
+          "compl@6_multi": 31.43,
+          "compl@6_page_text": 52.0,
+          "MRR@10": 0.5128,
+          "nDCG@6": 0.5054,
+          "docHit@6": 91.33
+        },
+        "context_metric": {
+          "ctx_anypage_50": 57.33,
+          "ctx_union_50": 68.67,
+          "ctx_union_80": 50.67,
+          "ctx_company_cov": 74.67
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 16
+        },
+        "budget": {
+          "ctx_tok@4": 3019.5,
+          "ctx_tok@6": 4522.2,
+          "ctx_tok@10": 7418.8
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 20.0,
+          "rerank_tokens_per_q": 17525.6,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      },
+      "R1f": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 30.67,
+          "std_R@4": 56.67,
+          "std_R@6": 59.33,
+          "std_R@10": 66.0,
+          "std_MRR": 0.431,
+          "std_MRR@10": 0.4234,
+          "std_R@4096tok": 58.0
+        },
+        "strict_metric": {
+          "strict_R@1": 30.67,
+          "strict_R@4": 56.0,
+          "strict_R@6": 58.67,
+          "strict_R@10": 66.0,
+          "strict_R@20": 68.0,
+          "compl@6": 48.0,
+          "compl@6_multi": 31.43,
+          "compl@6_page_text": 48.0,
+          "MRR@10": 0.4211,
+          "nDCG@6": 0.4259,
+          "docHit@6": 94.67
+        },
+        "context_metric": {
+          "ctx_anypage_50": 55.33,
+          "ctx_union_50": 64.0,
+          "ctx_union_80": 46.67,
+          "ctx_company_cov": 70.67
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 1,
+          "boundary_clipped_hits_k6": 1,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 16
+        },
+        "budget": {
+          "ctx_tok@4": 2964.6,
+          "ctx_tok@6": 4370.9,
+          "ctx_tok@10": 7284.1
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 20.0,
+          "rerank_tokens_per_q": 17525.6,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      },
+      "R2": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 10.0,
+          "std_R@4": 27.33,
+          "std_R@6": 34.67,
+          "std_R@10": 44.0,
+          "std_MRR": 0.2104,
+          "std_MRR@10": 0.1909,
+          "std_R@4096tok": 34.0
+        },
+        "strict_metric": {
+          "strict_R@1": 10.0,
+          "strict_R@4": 27.33,
+          "strict_R@6": 34.67,
+          "strict_R@10": 44.0,
+          "strict_R@20": 57.33,
+          "compl@6": 24.67,
+          "compl@6_multi": 8.57,
+          "compl@6_page_text": 24.67,
+          "MRR@10": 0.1909,
+          "nDCG@6": 0.1969,
+          "docHit@6": 60.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 28.0,
+          "ctx_union_50": 30.67,
+          "ctx_union_80": 22.67,
+          "ctx_company_cov": 39.33
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 15
+        },
+        "budget": {
+          "ctx_tok@4": 2714.4,
+          "ctx_tok@6": 4127.8,
+          "ctx_tok@10": 6915.8
+        }
+      },
+      "R3": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 38.0,
+          "std_R@4": 48.0,
+          "std_R@6": 52.67,
+          "std_R@10": 57.33,
+          "std_MRR": 0.4433,
+          "std_MRR@10": 0.4335,
+          "std_R@4096tok": 50.0
+        },
+        "strict_metric": {
+          "strict_R@1": 38.0,
+          "strict_R@4": 48.0,
+          "strict_R@6": 52.67,
+          "strict_R@10": 57.33,
+          "strict_R@20": 57.33,
+          "compl@6": 42.67,
+          "compl@6_multi": 28.57,
+          "compl@6_page_text": 42.67,
+          "MRR@10": 0.4335,
+          "nDCG@6": 0.4163,
+          "docHit@6": 82.0
+        },
+        "context_metric": {
+          "ctx_anypage_50": 48.0,
+          "ctx_union_50": 52.67,
+          "ctx_union_80": 40.67,
+          "ctx_company_cov": 59.33
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 15
+        },
+        "budget": {
+          "ctx_tok@4": 2893.6,
+          "ctx_tok@6": 4354.2,
+          "ctx_tok@10": 7193.6
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 20.0,
+          "rerank_tokens_per_q": 16799.4,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      },
+      "R3f": {
+        "questions": 150,
+        "multi_page_questions": 35,
+        "paper_metric": {
+          "std_R@1": 20.67,
+          "std_R@4": 46.0,
+          "std_R@6": 51.33,
+          "std_R@10": 56.0,
+          "std_MRR": 0.3324,
+          "std_MRR@10": 0.3214,
+          "std_R@4096tok": 50.67
+        },
+        "strict_metric": {
+          "strict_R@1": 20.67,
+          "strict_R@4": 46.0,
+          "strict_R@6": 51.33,
+          "strict_R@10": 56.0,
+          "strict_R@20": 57.33,
+          "compl@6": 40.0,
+          "compl@6_multi": 22.86,
+          "compl@6_page_text": 40.0,
+          "MRR@10": 0.3214,
+          "nDCG@6": 0.3261,
+          "docHit@6": 76.67
+        },
+        "context_metric": {
+          "ctx_anypage_50": 44.67,
+          "ctx_union_50": 50.67,
+          "ctx_union_80": 37.33,
+          "ctx_company_cov": 54.67
+        },
+        "paper_vs_strict_diagnostics": {
+          "boundary_clipped_hits_k4": 0,
+          "boundary_clipped_hits_k6": 0,
+          "boundary_clipped_hits_k10": 0,
+          "partial_multipage_hits_k6": 17
+        },
+        "budget": {
+          "ctx_tok@4": 2826.3,
+          "ctx_tok@6": 4237.1,
+          "ctx_tok@10": 7095.1
+        },
+        "rerank": {
+          "pool": 20,
+          "rerank_pairs_per_q": 20.0,
+          "rerank_tokens_per_q": 16799.4,
+          "newly_scored_pairs": 0,
+          "live_score_sec": 0.0
+        }
+      }
+    }
+  },
+  "live_timing": {
+    "sample_n": 30,
+    "rerank_mean_s": 2.566,
+    "rerank_median_s": 2.52,
+    "rerank_p90_s": 2.938,
+    "cache_parity_max_abs_delta": 0.009381
+  }
+}

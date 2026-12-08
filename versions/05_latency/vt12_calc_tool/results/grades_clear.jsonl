@@ -1,0 +1,8 @@
+{"id": "financebench_id_02608", "on": true, "tool": true, "note": ""}
+{"id": "financebench_id_00283", "on": true, "tool": true, "note": "both about 70 = 10 % of 700; gold 77.78 = 700/9 is a gold arithmetic error"}
+{"id": "financebench_id_00299", "on": true, "tool": true, "note": ""}
+{"id": "financebench_id_00605", "on": true, "tool": true, "note": ""}
+{"id": "financebench_id_00606", "on": true, "tool": false, "note": "tool: says the change cannot be determined; on reads 'deleveraged' as a rise in percent of net sales"}
+{"id": "financebench_id_00651", "on": true, "tool": true, "note": ""}
+{"id": "financebench_id_01902", "on": true, "tool": true, "note": ""}
+{"id": "financebench_id_01911", "on": true, "tool": true, "note": "both -3.25x and say negative EBIT does not cover interest; gold 'zero'"}

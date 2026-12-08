@@ -1,0 +1,56 @@
+2026-12-08 08:39:58,845 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_02608 failed 7.25s plan Nones
+  fb financebench_id_00283 failed 3.77s plan Nones
+2026-12-08 08:40:09,332 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_00605 failed 6.59s plan Nones
+  fb financebench_id_00606 failed 4.89s plan Nones
+2026-12-08 08:40:22,363 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_00651 failed 9.34s plan Nones
+  fb financebench_id_01902 failed 3.1s plan Nones
+2026-12-08 08:40:33,785 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_01911 failed 6.67s plan Nones
+  fb financebench_id_02419 failed 3.05s plan Nones
+2026-12-08 08:40:42,302 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_04672 control 4.06s plan Nones
+  fb financebench_id_00839 control 3.12s plan Nones
+2026-12-08 08:40:49,814 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_10499 control 5.43s plan Nones
+2026-12-08 08:40:55,434 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_00288 control 5.85s plan Nones
+2026-12-08 08:41:01,894 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_04784 control 6.75s plan Nones
+2026-12-08 08:41:07,590 | INFO     | datn_finance:102 - calculate: the first reply computed without the tool; asked again
+  fb financebench_id_03471 control 4.75s plan Nones
+  fb financebench_id_02416 control 2.45s plan Nones
+  fb financebench_id_00603 control 3.06s plan Nones
+[e2e_production_multi_doc] ===== END-TO-END production_multi_doc | mode live ===========================
+[e2e_production_multi_doc] code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+[e2e_production_multi_doc] unlisted-company check: 8 questions need it | cached 8 | asked now 0 (0.00000 USD)
+[e2e_production_multi_doc] questions 20 | answered already 0 | to ask now 20 | spending cap 0.075 USD
+[e2e_production_multi_doc] ===== summary ===============================================================
+[e2e_production_multi_doc]   questions = 20
+[e2e_production_multi_doc]   answered = 20
+[e2e_production_multi_doc]   fixed_replies = 0
+[e2e_production_multi_doc]   unlisted_check_usd = 0.001925
+[e2e_production_multi_doc]   errors = 0
+[e2e_production_multi_doc]   not_run = 0
+[e2e_production_multi_doc]   missing = 0
+[e2e_production_multi_doc]   cost_usd_new = 0.0384
+[e2e_production_multi_doc]   cost_usd_total = 0.0384
+[e2e_production_multi_doc]   blocked = 0
+[e2e_production_multi_doc]   not_found = 0
+[e2e_production_multi_doc]   questions logged = 20 | elapsed = 55.1 s
+FinanceBench part spent 0.0228 USD (peak prices)
+{
+  "questions": 20,
+  "answered": 20,
+  "fixed_replies": 0,
+  "unlisted_check_usd": 0.001925,
+  "errors": 0,
+  "not_run": 0,
+  "missing": 0,
+  "cost_usd_new": 0.0384,
+  "cost_usd_total": 0.0384,
+  "blocked": 0,
+  "not_found": 0
+}

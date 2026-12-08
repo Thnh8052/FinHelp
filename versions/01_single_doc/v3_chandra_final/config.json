@@ -1,0 +1,9 @@
+{
+  "version_id": "single_v3_chandra_final",
+  "description": "Final Single-Doc production pipeline (production code; the single-doc search path is unchanged since 9bab31e): Hybrid Parsing (Docling + Chandra 116 rescued pages on eval_84) + st1024_chandra (16,201 chunks) + BGE-M3 + Qwen3-Reranker-0.6B + fresh sub-queries (R0..R3f).",
+  "parser": "Docling + postprocess + Chandra rescue (commit 9bab31e, 116 pages replaced in eval_84)",
+  "chunking": "st1024_chandra (16,201 chunks)",
+  "embedder": "BAAI/bge-m3 (1024-dim, max_length 1280)",
+  "reranker": "Qwen/Qwen3-Reranker-0.6B (pool=20, top_k=6, RRF fusion for R3f)",
+  "subquery_model": "deepseek-flash (same fresh snapshot as v2 to isolate Chandra parsing impact)"
+}

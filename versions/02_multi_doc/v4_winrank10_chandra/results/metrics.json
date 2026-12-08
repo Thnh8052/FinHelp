@@ -1,0 +1,183 @@
+{
+  "version_id": "v4_winrank10_chandra",
+  "method": "st1024_chandra",
+  "summary": {
+    "questions": 200,
+    "scored": 187,
+    "behavior_no_evidence": 13,
+    "all": {
+      "n": 187,
+      "page_compl_pct": 90.37,
+      "page_compl_cnt": "169/187",
+      "strict_compl_pct": 90.37,
+      "page_R_pct": 98.93,
+      "full_doc_hit_pct": 99.47,
+      "ctx_doc_pct": 98.93,
+      "ctx_slot_pct": 94.12
+    },
+    "dev": {
+      "n": 129,
+      "page_compl_pct": 93.02,
+      "page_compl_cnt": "120/129",
+      "strict_compl_pct": 93.02,
+      "page_R_pct": 99.22,
+      "full_doc_hit_pct": 100.0,
+      "ctx_doc_pct": 99.22,
+      "ctx_slot_pct": 96.12
+    },
+    "test": {
+      "n": 58,
+      "page_compl_pct": 84.48,
+      "page_compl_cnt": "49/58",
+      "strict_compl_pct": 84.48,
+      "page_R_pct": 98.28,
+      "full_doc_hit_pct": 98.28,
+      "ctx_doc_pct": 98.28,
+      "ctx_slot_pct": 89.66
+    },
+    "loss_stage_pct": {
+      "chosen": 96.15,
+      "cut_by_selection": 2.31,
+      "below_rerank_head": 0.77,
+      "not_in_pool": 0.77
+    },
+    "loss_stage_counts": {
+      "chosen": 750,
+      "cut_by_selection": 18,
+      "not_in_pool": 6,
+      "below_rerank_head": 6
+    },
+    "by_structure": {
+      "cross_company": {
+        "n": 78,
+        "page_compl_pct": 88.46
+      },
+      "cross_company_evolution": {
+        "n": 2,
+        "page_compl_pct": 100.0
+      },
+      "cross_company_multi_year": {
+        "n": 4,
+        "page_compl_pct": 75.0
+      },
+      "cross_year": {
+        "n": 60,
+        "page_compl_pct": 90.0
+      },
+      "full_cross": {
+        "n": 9,
+        "page_compl_pct": 88.89
+      },
+      "single_doc": {
+        "n": 12,
+        "page_compl_pct": 100.0
+      },
+      "underspecified": {
+        "n": 16,
+        "page_compl_pct": 93.75
+      },
+      "workspace_all": {
+        "n": 6,
+        "page_compl_pct": 100.0
+      }
+    },
+    "doc_routing": {
+      "all": {
+        "n": 187,
+        "full_pct": 99.47,
+        "exact_pct": 96.26,
+        "docs_mean": 2.14,
+        "extra_docs_mean": 0.03,
+        "missing_cnt": 1
+      },
+      "dev": {
+        "n": 129,
+        "full_pct": 100.0,
+        "exact_pct": 96.9,
+        "docs_mean": 2.21,
+        "extra_docs_mean": 0.03,
+        "missing_cnt": 0
+      },
+      "test": {
+        "n": 58,
+        "full_pct": 98.28,
+        "exact_pct": 94.83,
+        "docs_mean": 1.98,
+        "extra_docs_mean": 0.03,
+        "missing_cnt": 1
+      }
+    },
+    "behavior_summary": {
+      "n": 13,
+      "routing_counts": {
+        "planner": 7,
+        "empty_plan": 6
+      },
+      "empty_plan_count": 6
+    },
+    "budget": {
+      "mean_chunks": 14.38,
+      "mean_ctx_cl100k": 10646,
+      "asked_pairs_mean": 129.05,
+      "asked_tokens_mean": 81964
+    },
+    "robustness_wrong_plans": {
+      "k3_u0": {
+        "n": 165,
+        "full_pct": 99.39,
+        "exact_pct": 96.97,
+        "docs_mean": 2.28,
+        "extra_docs_mean": 0.02,
+        "missing_cnt": 1
+      },
+      "k3_u1": {
+        "n": 164,
+        "full_pct": 100.0,
+        "exact_pct": 97.56,
+        "docs_mean": 2.29,
+        "extra_docs_mean": 0.02,
+        "missing_cnt": 0
+      },
+      "k3_u2": {
+        "n": 39,
+        "full_pct": 100.0,
+        "exact_pct": 94.87,
+        "docs_mean": 3.15,
+        "extra_docs_mean": 0.05,
+        "missing_cnt": 0
+      },
+      "k3_u3": {
+        "n": 4,
+        "full_pct": 100.0,
+        "exact_pct": 75.0,
+        "docs_mean": 4.25,
+        "extra_docs_mean": 0.25,
+        "missing_cnt": 0
+      },
+      "k4": {
+        "n": 185,
+        "full_pct": 95.14,
+        "exact_pct": 0.0,
+        "docs_mean": 3.08,
+        "extra_docs_mean": 1.02,
+        "missing_cnt": 9
+      },
+      "k5": {
+        "n": 185,
+        "full_pct": 95.14,
+        "exact_pct": 0.0,
+        "docs_mean": 3.99,
+        "extra_docs_mean": 1.94,
+        "missing_cnt": 9
+      }
+    }
+  },
+  "live_timing": {
+    "sample_n": 30,
+    "mean_s": 9.258,
+    "median_s": 8.904,
+    "p90_s": 13.472,
+    "mean_pairs": 156.57,
+    "cache_parity_max_abs_delta": 0.007778
+  }
+}

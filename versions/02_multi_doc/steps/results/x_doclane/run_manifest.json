@@ -1,0 +1,48 @@
+{
+  "version_id": "step_x_doclane",
+  "track": "multi_doc_step",
+  "mode": "replay",
+  "timestamp": "2026-12-04T01:53:18+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "id": "x_doclane",
+    "base": "u2",
+    "factor": "Bỏ làn câu hỏi gốc trong từng báo cáo",
+    "variant": "backend",
+    "overrides": {
+      "MULTIDOC_DENSE_WEIGHT": 0.7,
+      "MULTIDOC_RERANK_TOP_N": 15,
+      "MULTIDOC_QUESTION_KEEP": 3,
+      "MULTIDOC_REL_THRESHOLD": 0.2,
+      "MULTIDOC_MIN_CHUNKS": 60,
+      "MULTIDOC_CHUNKS_PER_FILE": 4,
+      "MULTIDOC_PLANNED_MAX_TOKENS": 13000,
+      "MULTIDOC_TOKEN_UNIT": "cl100k",
+      "MULTIDOC_QUESTION_LANE_PER_DOC": false,
+      "RERANK_WINDOWS_ENABLED": true,
+      "RERANK_WINDOW_MIN_TOKENS": 600,
+      "RERANK_WINDOW_TOP_K": 10
+    },
+    "r5": true,
+    "chunks": "st1024_chandra",
+    "milestone": null,
+    "group": "loo"
+  },
+  "inputs": {},
+  "outputs": {
+    "metrics": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\02_multi_doc\\steps\\results\\x_doclane\\metrics.json"
+  }
+}

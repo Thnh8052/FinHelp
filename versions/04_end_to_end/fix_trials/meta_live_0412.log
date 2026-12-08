@@ -1,0 +1,31 @@
+questions 27 (production_multi_doc 9, production_single_doc 18) | calls still to make 54 | upper estimate 0.229 USD
+spent now 0.0699 USD
+control: valid block 21/27 | statuses {'answered': 24, 'not_found': 1, 'partial': 2} | visible chars mean 822 (stored answers 799)
+reminder: valid block 23/27 | statuses {'answered': 25, 'partial': 2} | visible chars mean 744 (stored answers 799)
+   multi_doc mdg_b01_011: control True partial | reminder True partial | stored shown "Costco's net sales in FY2015 (the 52 weeks ended August 30, 2015) were"
+   multi_doc mdg_b03_004: control True answered | reminder True answered | stored shown "Both figures are CVS Health's full-year (12 months ended December 31) "
+   multi_doc mdg_b04_006: control True partial | reminder True partial | stored shown "Both figures are full-year amounts: Lockheed Martin's repurchases are "
+   multi_doc mdg_b09_002: control True answered | reminder True answered | stored shown 'General Mills’ total headcount fell slightly, while the U.S. share of '
+   multi_doc fb_expert_014: control True answered | reminder True answered | stored shown "**Scope:** the figures come from Johnson & Johnson's FY2017 10-K (fisc"
+   multi_doc mdg_b12_008: control True answered | reminder True answered | stored shown 'Comparable sales growth was **8.0% at Ulta Beauty** for the 13 weeks e'
+   multi_doc mdg_b12_010: control True answered | reminder False answered | stored shown 'Foot Locker’s sales in its most recent reported quarter, the thirteen '
+   multi_doc mdg_b18_009: control True answered | reminder True answered | stored shown 'The two reports both use the label FY2021 but cover different fiscal y'
+   multi_doc mdg_b20_009: control True answered | reminder True answered | stored shown "FedEx Corporation's net income for fiscal 2023 (year ended May 31, 202"
+   single_doc financebench_id_04672: control True answered | reminder True answered | stored shown "At December 31, 2018, 3M's net property, plant and equipment (PPNE) wa"
+   single_doc financebench_id_01858: control True answered | reminder True answered | stored shown "**Scope:** Figures are from 3M's FY2023 Q2 Form 10-Q (period ended Jun"
+   single_doc financebench_id_01319: control True answered | reminder True answered | stored shown "AES Corporation's FY2022 consolidated statement of operations does not"
+   single_doc financebench_id_00995: control True answered | reminder True answered | stored shown "AMD's FY2022 10-K (fiscal year ended December 31, 2022, a 53-week year"
+   single_doc financebench_id_01279: control False answered | reminder False answered | stored shown "**Operating activities** brought in the most cash in AMD's FY2022, at "
+   single_doc financebench_id_00720: control False answered | reminder True answered | stored shown "American Express's FY2022 10-K does not report a cost of revenues or g"
+   single_doc financebench_id_01964: control False answered | reminder False answered | stored shown "As of December 31, 2022, American Express's largest liability was **Cu"
+   single_doc financebench_id_01275: control True answered | reminder True answered | stored shown 'For Best Buy in FY2023 (fiscal year ended January 28, 2023), **operati'
+   single_doc financebench_id_04209: control False answered | reminder True answered | stored shown "At the end of FY2021 (August 29, 2021), Costco's total assets were **U"
+   single_doc financebench_id_01490: control True answered | reminder False answered | stored shown 'Johnson & Johnson disclosed that the separation of its Consumer Health'
+   single_doc financebench_id_01491: control True answered | reminder True answered | stored shown 'Johnson & Johnson reported **$13.2 billion** in cash proceeds from the'
+   single_doc financebench_id_00382: control True answered | reminder True answered | stored shown '**Las Vegas Strip Resorts** had the highest FY2022 EBITDAR contributio'
+   single_doc financebench_id_04980: control True answered | reminder True answered | stored shown "In PepsiCo's FY2021 Consolidated Statement of Cash Flows, capital spen"
+   single_doc financebench_id_00735: control True not_found | reminder True answered | stored shown 'The selected excerpts do not identify any specific, materially importa'
+   single_doc financebench_id_01328: control False answered | reminder True answered | stored shown "PepsiCo's FY2022 consolidated statement of income does not explicitly "
+   single_doc financebench_id_01476: control False answered | reminder True answered | stored shown 'PepsiCo raised its FY2023 core constant currency EPS growth guidance t'
+   single_doc financebench_id_00724: control True answered | reminder True answered | stored shown '**Developed Rest of World** had the largest percentage decline: revenu'
+   single_doc financebench_id_00746: control True answered | reminder True answered | stored shown "Ulta Beauty's FY2023 10-K cover page lists only one class of securitie"

@@ -1,0 +1,263 @@
+{
+  "seed": 20261130,
+  "mode": "replay",
+  "single_doc": {
+    "sample_ids": [
+      "financebench_id_00302",
+      "financebench_id_00382",
+      "financebench_id_00407",
+      "financebench_id_00438",
+      "financebench_id_00521",
+      "financebench_id_00566",
+      "financebench_id_00585",
+      "financebench_id_00684",
+      "financebench_id_00720",
+      "financebench_id_00724",
+      "financebench_id_00822",
+      "financebench_id_00859",
+      "financebench_id_01077",
+      "financebench_id_01091",
+      "financebench_id_01319",
+      "financebench_id_01328",
+      "financebench_id_01351",
+      "financebench_id_01474",
+      "financebench_id_01491",
+      "financebench_id_01928",
+      "financebench_id_02981",
+      "financebench_id_03069",
+      "financebench_id_03471",
+      "financebench_id_03849",
+      "financebench_id_04080",
+      "financebench_id_04103",
+      "financebench_id_04854",
+      "financebench_id_06272",
+      "financebench_id_06741",
+      "financebench_id_10420"
+    ],
+    "R2": {
+      "n_questions": 30,
+      "mean_chunk_jaccard": 0.6963,
+      "metrics": {
+        "strict_R@6": {
+          "runs_pct": {
+            "run_1": 80.0,
+            "run_2": 80.0,
+            "run_3": 83.33
+          },
+          "mean_pct": 81.11,
+          "std_pct": 1.57,
+          "min_pct": 80.0,
+          "max_pct": 83.33,
+          "agreement_3of3_cnt": "24/30",
+          "agreement_3of3_pct": 80.0,
+          "always_pass": 21,
+          "always_fail": 3,
+          "flips": 6,
+          "flip_ids": [
+            "financebench_id_00684",
+            "financebench_id_00720",
+            "financebench_id_01077",
+            "financebench_id_01328",
+            "financebench_id_01351",
+            "financebench_id_01928"
+          ]
+        },
+        "compl@6": {
+          "runs_pct": {
+            "run_1": 66.67,
+            "run_2": 70.0,
+            "run_3": 76.67
+          },
+          "mean_pct": 71.11,
+          "std_pct": 4.16,
+          "min_pct": 66.67,
+          "max_pct": 76.67,
+          "agreement_3of3_cnt": "22/30",
+          "agreement_3of3_pct": 73.33,
+          "always_pass": 17,
+          "always_fail": 5,
+          "flips": 8,
+          "flip_ids": [
+            "financebench_id_00684",
+            "financebench_id_00720",
+            "financebench_id_01077",
+            "financebench_id_01328",
+            "financebench_id_01351",
+            "financebench_id_01928",
+            "financebench_id_03849",
+            "financebench_id_04080"
+          ]
+        }
+      }
+    },
+    "R3f": {
+      "n_questions": 30,
+      "mean_chunk_jaccard": 0.7739,
+      "metrics": {
+        "strict_R@6": {
+          "runs_pct": {
+            "run_1": 90.0,
+            "run_2": 93.33,
+            "run_3": 93.33
+          },
+          "mean_pct": 92.22,
+          "std_pct": 1.57,
+          "min_pct": 90.0,
+          "max_pct": 93.33,
+          "agreement_3of3_cnt": "26/30",
+          "agreement_3of3_pct": 86.67,
+          "always_pass": 25,
+          "always_fail": 1,
+          "flips": 4,
+          "flip_ids": [
+            "financebench_id_00566",
+            "financebench_id_00585",
+            "financebench_id_01077",
+            "financebench_id_01328"
+          ]
+        },
+        "compl@6": {
+          "runs_pct": {
+            "run_1": 86.67,
+            "run_2": 90.0,
+            "run_3": 90.0
+          },
+          "mean_pct": 88.89,
+          "std_pct": 1.57,
+          "min_pct": 86.67,
+          "max_pct": 90.0,
+          "agreement_3of3_cnt": "26/30",
+          "agreement_3of3_pct": 86.67,
+          "always_pass": 24,
+          "always_fail": 2,
+          "flips": 4,
+          "flip_ids": [
+            "financebench_id_00566",
+            "financebench_id_00585",
+            "financebench_id_01077",
+            "financebench_id_01328"
+          ]
+        },
+        "ctx_union_50": {
+          "runs_pct": {
+            "run_1": 90.0,
+            "run_2": 96.67,
+            "run_3": 96.67
+          },
+          "mean_pct": 94.45,
+          "std_pct": 3.14,
+          "min_pct": 90.0,
+          "max_pct": 96.67,
+          "agreement_3of3_cnt": "28/30",
+          "agreement_3of3_pct": 93.33,
+          "always_pass": 27,
+          "always_fail": 1,
+          "flips": 2,
+          "flip_ids": [
+            "financebench_id_00566",
+            "financebench_id_01328"
+          ]
+        }
+      }
+    }
+  },
+  "multi_doc": {
+    "sample_ids": [
+      "fb_expert_007",
+      "fb_expert_012",
+      "fb_expert_020",
+      "mdg_b04_002",
+      "mdg_b04_003",
+      "mdg_b04_004",
+      "mdg_b04_005",
+      "mdg_b04_008",
+      "mdg_b04_009",
+      "mdg_b04_011",
+      "mdg_b04_017",
+      "mdg_b05_006",
+      "mdg_b06_001",
+      "mdg_b06_011",
+      "mdg_b07_005",
+      "mdg_b11_001",
+      "mdg_b11_003",
+      "mdg_b11_005",
+      "mdg_b11_006",
+      "mdg_b11_010",
+      "mdg_b14_002",
+      "mdg_b14_003",
+      "mdg_b14_004",
+      "mdg_b14_008",
+      "mdg_b14_009",
+      "mdg_b19_003",
+      "mdg_b19_005",
+      "mdg_b19_007",
+      "mdg_b21_001",
+      "mdg_sup_017"
+    ],
+    "v4_winrank10_chandra": {
+      "n_questions": 30,
+      "mean_chunk_jaccard": 0.8632,
+      "metrics": {
+        "page_compl": {
+          "runs_pct": {
+            "run_1": 86.67,
+            "run_2": 83.33,
+            "run_3": 83.33
+          },
+          "mean_pct": 84.44,
+          "std_pct": 1.57,
+          "min_pct": 83.33,
+          "max_pct": 86.67,
+          "agreement_3of3_cnt": "28/30",
+          "agreement_3of3_pct": 93.33,
+          "always_pass": 24,
+          "always_fail": 4,
+          "flips": 2,
+          "flip_ids": [
+            "fb_expert_007",
+            "mdg_b11_005"
+          ]
+        },
+        "strict_compl": {
+          "runs_pct": {
+            "run_1": 86.67,
+            "run_2": 83.33,
+            "run_3": 83.33
+          },
+          "mean_pct": 84.44,
+          "std_pct": 1.57,
+          "min_pct": 83.33,
+          "max_pct": 86.67,
+          "agreement_3of3_cnt": "28/30",
+          "agreement_3of3_pct": 93.33,
+          "always_pass": 24,
+          "always_fail": 4,
+          "flips": 2,
+          "flip_ids": [
+            "fb_expert_007",
+            "mdg_b11_005"
+          ]
+        },
+        "ctx_slot": {
+          "runs_pct": {
+            "run_1": 90.0,
+            "run_2": 90.0,
+            "run_3": 86.67
+          },
+          "mean_pct": 88.89,
+          "std_pct": 1.57,
+          "min_pct": 86.67,
+          "max_pct": 90.0,
+          "agreement_3of3_cnt": "29/30",
+          "agreement_3of3_pct": 96.67,
+          "always_pass": 26,
+          "always_fail": 3,
+          "flips": 1,
+          "flip_ids": [
+            "fb_expert_007"
+          ]
+        }
+      }
+    }
+  }
+}

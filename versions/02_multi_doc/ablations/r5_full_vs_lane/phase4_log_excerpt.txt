@@ -1,0 +1,8 @@
+# phase4.log (30/11/2026, full R5 = renamed sub-queries per missed named doc, before the revert in PR #26)
+[v3_tk49_prod | live] Gold v2 (187 scored: 129 dev / 58 test):
+  page_compl All=88.24% (165/187) | Dev=89.92% (116/129) | Test=84.48% (49/58) | strict=88.24% | ctxDoc=97.86% ctxSlot=93.05% | chunks=14.74 cl100k=10947 pairs=176.47
+[v4_winrank10_chandra | live] Gold v2 (187 scored: 129 dev / 58 test):
+  page_compl All=88.24% (165/187) | Dev=90.70% (117/129) | Test=82.76% (48/58) | strict=88.24% | ctxDoc=98.40% ctxSlot=93.05% | chunks=14.71 cl100k=10870 pairs=144.91
+# phase4_rerun.log (same night, after the revert: one question lane per missed named doc)
+[v4_winrank10_chandra | live] Gold v2 (187 scored: 129 dev / 58 test):
+  page_compl All=89.30% (167/187) | Dev=91.47% (118/129) | Test=84.48% (49/58) | strict=89.30% | ctxDoc=98.40% ctxSlot=93.58% | chunks=14.57 cl100k=10813 pairs=134.0

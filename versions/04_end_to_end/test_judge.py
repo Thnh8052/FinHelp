@@ -1,0 +1,104 @@
+"""Tests for judge.py: the LLM judge (gpt-6-luna) on the production multi-doc answers, with the machine grader as cross-check. No network: the HTTP call is faked."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+for p in (str(HERE), str(HERE.parent)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import judge  # noqa: E402
+
+GOLD = {"financebench_id": "q1", "question": "What was X's revenue in FY2019?", "answer": "X's FY2019 revenue was $1,000 million.",
+        "justification": "Sources: s1 page 20.", "behavior": "answer",
+        "answer_spec": "{'answer_type': 'multi_value', 'values': {'revenue_fy2019_musd': 1000.0}}"}
+ABSTAIN = {"financebench_id": "q2", "question": "What was X's revenue in FY2030?", "answer": "The reports do not cover FY2030.",
+           "justification": "", "behavior": "not_available", "answer_spec": "{'answer_type': 'abstain'}"}
+
+
+def rec(id_, text, status="answered", outcome="accepted"):
+    return {"id": id_, "answer_shown": text, "answer_raw": text + '\n\n<answer_meta>{"status": "answered"}</answer_meta>', "status": status, "outcome": outcome}
+
+
+def fake_post(replies):
+    calls = []
+
+    def post(payload):
+        calls.append(payload)
+        content = replies.pop(0)
+        return {"choices": [{"message": {"content": content}}], "usage": {"prompt_tokens": 1000, "completion_tokens": 100}}
+    return post, calls
+
+
+def test_messages_carry_question_gold_justification_and_the_shown_answer():
+    msgs = judge.messages(GOLD, rec("q1", "Revenue was USD 1.0 billion."))
+    user = msgs[1]["content"]
+    for part in (GOLD["question"], GOLD["answer"], "Sources: s1 page 20.", "Revenue was USD 1.0 billion.", "revenue_fy2019_musd", "answer"):
+        assert part in user
+    assert "<answer_meta>" not in user
+    assert msgs[0]["content"] == judge.SYSTEM
+
+
+def test_payload_uses_luna_low_effort_json():
+    p = judge.payload(judge.messages(GOLD, rec("q1", "x")))
+    assert p["model"] == "gpt-6-luna" and p["reasoning_effort"] == "low" and p["response_format"] == {"type": "json_object"}
+
+
+def test_three_labels_only_and_a_bad_label_is_retried():
+    post, calls = fake_post(['{"grade": "partial", "note": "n"}', '{"grade": "correct", "note": "fee matches"}'])
+    out = judge.judge_one(GOLD, rec("q1", "x"), post, sleep=lambda s: None)
+    assert out["grade"] == "correct" and out["note"] == "fee matches" and out["error"] == "" and len(calls) == 2
+    assert set(judge.LABELS) == {"correct", "incorrect", "not_answered"}
+
+
+def test_cost_from_usage():
+    post, _ = fake_post(['{"grade": "incorrect", "note": "n"}'])
+    out = judge.judge_one(GOLD, rec("q1", "x"), post, sleep=lambda s: None)
+    assert abs(out["usd"] - (1000 * judge.PRICE["in"] + 100 * judge.PRICE["out"])) < 1e-12
+
+
+def test_machine_grade_reads_a_string_spec_and_fixed_replies_count_as_not_found():
+    assert judge.machine_grade(GOLD, rec("q1", "Revenue was $1,000 million.")) is True
+    assert judge.machine_grade(GOLD, rec("q1", "Revenue was $700 million.")) is False
+    fixed = rec("q2", "The selected sources do not seem to contain this information.", status=None, outcome="fixed_reply")
+    assert judge.machine_grade(ABSTAIN, fixed) is True
+
+
+def test_disagreement_when_judge_and_machine_differ():
+    assert judge.disagrees("correct", False) and judge.disagrees("incorrect", True) and judge.disagrees("not_answered", True)
+    assert not judge.disagrees("correct", True) and not judge.disagrees("incorrect", False)
+
+
+def test_run_is_resumable_and_stops_at_the_cap(tmp_path):
+    out = tmp_path / "judge.jsonl"
+    out.write_text(json.dumps({"id": "q1", "grade": "correct", "note": "", "usd": 0.0, "error": ""}) + "\n", encoding="utf-8")
+    golds = {"q1": GOLD, "q2": ABSTAIN}
+    recs = [rec("q1", "a"), rec("q2", "b")]
+    post, calls = fake_post(['{"grade": "correct", "note": "says not covered"}'])
+    judge.run(golds, recs, out, post, cap=1.0, workers=1, sleep=lambda s: None)
+    assert len(calls) == 1 and calls[0]["messages"][1]["content"].count(ABSTAIN["question"]) == 1
+    got = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines()]
+    assert [g["id"] for g in got] == ["q1", "q2"]
+    post2, calls2 = fake_post([])
+    out2 = tmp_path / "j2.jsonl"
+    out2.write_text(json.dumps({"id": "q0", "grade": "correct", "usd": 5.0, "error": ""}) + "\n", encoding="utf-8")
+    judge.run(golds, recs, out2, post2, cap=1.0, workers=1, sleep=lambda s: None)
+    assert calls2 == []
+
+
+def test_records_never_hold_the_key(tmp_path, monkeypatch):
+    monkeypatch.setattr(judge, "api_key", lambda: "sk-SECRET")
+    post, _ = fake_post(['{"grade": "correct", "note": "n"}'])
+    out = tmp_path / "j.jsonl"
+    judge.run({"q1": GOLD}, [rec("q1", "a")], out, post, cap=1.0, workers=1, sleep=lambda s: None)
+    assert "sk-SECRET" not in out.read_text(encoding="utf-8")
+
+
+def test_summary_counts_and_lists_disagreements():
+    judged = {"q1": {"grade": "correct", "note": "ok"}, "q2": {"grade": "incorrect", "note": "figure given"}}
+    md = judge.summary({"q1": GOLD, "q2": ABSTAIN}, {"q1": rec("q1", "Revenue was $1,000 million."), "q2": rec("q2", "It is not available.")}, judged)
+    assert "correct | 1" in md and "incorrect | 1" in md
+    assert "q2" in md.split("Disagreements")[1] and "q1" not in md.split("Disagreements")[1]

@@ -1,0 +1,49 @@
+08:41:19 | ===== END-TO-END production_multi_doc | mode live ===========================
+08:41:19 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+08:41:19 | unlisted-company check: 8 questions need it | cached 8 | asked now 0 (0.00000 USD)
+08:41:39 | questions 20 | answered already 0 | to ask now 20 | spending cap 0.075 USD
+08:41:42 | calculate: the first reply computed without the tool; asked again
+08:41:43 | calculate: the first reply computed without the tool; asked again
+08:41:43 | calculate: the first reply computed without the tool; asked again
+08:41:43 | calculate: the first reply computed without the tool; asked again
+08:41:46 |   Q mdg_sup_013 | excerpts 15 pages [58, 60, 92, 87, 94, 89, 87, 82, 93, 88, 144, 140, 91, 86, 96] | in 39,570 out 1,361 (thinking 0) | 6.41 s | 0.00206 USD | answered / accepted | 'Interest coverage (operating income / interest, net) was 3.15x in FY2018 and 3.06x in FY20'
+08:41:47 |   Q mdg_b02_009 | excerpts 19 pages [59, 63, 42, 65, 60, 77, 74, 79, 125, 32, 64, 123, 32, 62, 32, 60, 110, 61, 117] | in 47,723 out 1,461 (thinking 0) | 7.34 s | 0.00218 USD | answered / accepted | "On reported net income Intel's FY2015 margin (20.6%) slightly exceeded eBay's (20.1%), but"
+08:41:48 |   Q mdg_b04_008 | excerpts 16 pages [8, 33, 26, 19, 37, 38, 66, 25, 35, 4, 19, 34, 25, 36, 26, 57] | in 46,372 out 1,982 (thinking 0) | 8.27 s | 0.00282 USD | answered / accepted | "Lockheed Martin's end-2019 backlog of 144.0 USD billion was about 2.52x Boeing's end-2016 "
+08:41:48 |   Q mdg_b04_002 | excerpts 14 pages [67, 59, 104, 8, 10, 33, 60, 19, 61, 68, 63, 71, 102, 32] | in 42,216 out 1,990 (thinking 0) | 8.37 s | 0.00282 USD | answered / accepted | 'Headcount fell from approximately 126,000 at 12/31/2015 to approximately 110,000 at 12/31/'
+08:41:50 | calculate: the first reply computed without the tool; asked again
+08:41:51 |   Q fb_expert_007 | excerpts 18 pages [49, 59, 50, 59, 88, 50, 90, 95, 87, 52, 63, 92, 27, 89, 85, 42, 76, 58] | in 15,878 out 815 (thinking 0) | 3.87 s | 0.00111 USD | answered / accepted | 'Boeing: 25 bp discount-rate change at 31 Dec 2016 moves PBO by -$2,218m/+$2,793m and net p'
+08:41:52 |   Q mdg_b08_002 | excerpts 14 pages [47, 46, 46, 45, 114, 108, 51, 52, 46, 38, 69, 50, 72, 73] | in 14,820 out 1,131 (thinking 0) | 4.54 s | 0.00151 USD | answered / accepted | 'FY2021 vs FY2020: EMEA grew fastest (+7.8%, +859 USD million), Asia Pacific +4.4%, America'
+08:41:53 |   Q fb_expert_009 | excerpts 19 pages [64, 30, 102, 106, 17, 37, 4, 57, 65, 14, 14, 102, 15, 103, 45, 95, 49, 101, 64] | in 15,433 out 1,057 (thinking 0) | 4.58 s | 0.00142 USD | answered / accepted | "AMD's FY2018 10-K reports $2,435 million of obligations to GF ($1,200M in 2019, $715M in 2"
+08:41:54 |   Q mdg_b11_010 | excerpts 12 pages [35, 36, 61, 94, 30, 93, 96, 90, 31, 38, 95, 89] | in 12,117 out 203 (thinking 0) | 1.22 s | 0.00038 USD | answered / accepted | "Activision Blizzard's FY2020 (year ended December 31, 2020) total net revenues were USD 8,"
+08:41:55 |   Q mdg_b07_005 | excerpts 16 pages [96, 134, 99, 69, 82, 113, 110, 113, 215, 182, 146, 178, 133, 166, 81, 109] | in 63,694 out 1,794 (thinking 0) | 9.21 s | 0.00282 USD | answered / accepted | "AES's dividend-to-operating-cash-flow ratio rose from 12.7% in FY2017 (317/2,489) to 21.1%"
+08:41:55 |   Q mdg_b10_006 | excerpts 18 pages [41, 74, 80, 4, 39, 73, 45, 60, 20, 81, 42, 23, 88, 6, 26, 40, 29, 43] | in 30,567 out 1,005 (thinking 0) | 4.62 s | 0.00149 USD | answered / accepted | "J&J's Pharmaceutical segment was 47.4% of FY2017 revenue (36,256/76,450) vs PepsiCo's larg"
+08:41:56 | calculate: the first reply computed without the tool; asked again
+08:41:57 |   Q mdg_b14_009 | excerpts 13 pages [3, 6, 2, 2, 5, 32, 1, 4, 23, 6, 3, 21, 30] | in 11,929 out 167 (thinking 0) | 1.17 s | 0.00032 USD | answered / accepted | "Operating income for the quarter ended June 30, 2023: Corning USD 279 million; McDonald's "
+08:41:58 |   Q fb_expert_014 | excerpts 18 pages [87, 99, 81, 99, 90, 88, 17, 87, 102, 89, 101, 92, 100, 100, 12, 103, 92, 91] | in 15,165 out 1,061 (thinking 0) | 4.37 s | 0.00142 USD | answered / accepted | 'FY2017 10-K: numerous opioid suits by state and local governments, MDL approved December 2'
+08:42:00 | calculate: the first reply computed without the tool; asked again
+08:42:00 | calculate: the first reply computed without the tool; asked again
+08:42:00 |   Q fb_expert_011 | excerpts 17 pages [55, 40, 47, 35, 124, 91, 41, 90, 123, 95, 90, 90, 88, 56, 51, 61, 122] | in 46,996 out 1,487 (thinking 0) | 7.45 s | 0.00222 USD | answered / accepted | 'Digital online channels (digitally-distributed subscriptions, licensing royalties, value-a'
+08:42:02 | calculate: the first reply computed without the tool; asked again
+08:42:04 |   Q mdg_b16_007 | excerpts 10 pages [53, 61, 39, 58, 55, 70, 92, 67, 38, 39] | in 29,294 out 1,597 (thinking 0) | 6.95 s | 0.00224 USD | answered / accepted | "AMD's quick ratio improved from 1.08 in FY2017 to 1.21 in FY2018 (cash + marketable securi"
+08:42:04 | calculate: the first reply computed without the tool; asked again
+08:42:05 |   Q mdg_b13_012 | excerpts 14 pages [4, 7, 2, 1, 6, 7, 35, 11, 9, 36, 5, 12, 9, 14] | in 44,620 out 2,215 (thinking 0) | 9.36 s | 0.00310 USD | answered / accepted | 'Revenue rose from 7,837 USD million (quarter ended 2022-10-31) to 8,603 USD million (quart'
+08:42:06 |   Q mdg_b17_002 | excerpts 13 pages [11, 80, 11, 68, 53, 135, 72, 8, 54, 96, 503, 59, 85] | in 37,783 out 1,849 (thinking 0) | 7.87 s | 0.00260 USD | answered / accepted | 'US share of employees: Coca-Cola 11.7% (10,100 of 86,200 at 2019-12-31), PepsiCo 43.0% (11'
+08:42:07 |   Q mdg_b19_011 | excerpts 16 pages [120, 32, 118, 70, 116, 122, 38, 312, 38, 71, 111, 45, 70, 37, 39, 39] | in 15,343 out 460 (thinking 0) | 2.59 s | 0.00071 USD | partial / accepted | 'MGM Resorts FY2016 net revenues were USD 9,455,123 thousand; Caesars Entertainment is not '
+08:42:07 | calculate: the first reply computed without the tool; asked again
+08:42:08 |   Q mdg_sup_021 | excerpts 18 pages [41, 63, 59, 42, 16, 40, 48, 74, 60, 77, 123, 33, 117, 60, 32, 64, 32, 33] | in 54,889 out 1,389 (thinking 0) | 8.03 s | 0.00222 USD | answered / accepted | "Intel FY2015 R&D intensity was 21.9% (12,128/55,355) vs eBay's 10.7% (923/8,592), a gap of"
+08:42:10 | calculate: the first reply computed without the tool; asked again
+08:42:12 |   Q mdg_b18_002 | excerpts 16 pages [57, 59, 58, 99, 48, 39, 164, 65, 68, 45, 49, 96, 302, 259, 82, 229] | in 45,536 out 1,670 (thinking 0) | 8.19 s | 0.00246 USD | partial / accepted | 'Microsoft FY2021 working capital is positive at 95,749 USD million (184,406 − 88,657); JPM'
+08:42:14 |   Q mdg_b20_005 | excerpts 16 pages [52, 85, 49, 83, 29, 68, 105, 114, 28, 114, 54, 37, 34, 36, 56, 31] | in 46,024 out 1,698 (thinking 0) | 7.49 s | 0.00249 USD | answered / accepted | 'FedEx is more capital-intensive: FY2023 capex was 6.8% of revenue and 0.70x operating cash'
+08:42:14 | ===== summary ===============================================================
+08:42:14 |   questions = 20
+08:42:14 |   answered = 20
+08:42:14 |   fixed_replies = 0
+08:42:14 |   unlisted_check_usd = 0.001925
+08:42:14 |   errors = 0
+08:42:14 |   not_run = 0
+08:42:14 |   missing = 0
+08:42:14 |   cost_usd_new = 0.0384
+08:42:14 |   cost_usd_total = 0.0384
+08:42:14 |   blocked = 0
+08:42:14 |   not_found = 0
+08:42:14 |   questions logged = 20 | elapsed = 55.1 s

@@ -1,0 +1,2 @@
+{"request_sha": "43f79970961dbf997994dcfba4c816444ffe98bc628b088f5d5010e42f04dc91", "rounds": 1, "calls": [{"round": 1, "expression": "1", "value": 1.0}], "finish_reason": "stop"}
+{"request_sha": "9c046c014a937abfb49016bae20113f91e0877acbcbe9d3b8bea936fd5dbdbea", "rounds": 1, "calls": [{"round": 1, "expression": "2,877 - 673", "value": 2204.0}, {"round": 1, "expression": "19,017 - 8,183", "value": 10834.0}], "finish_reason": "stop"}

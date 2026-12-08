@@ -1,0 +1,55 @@
+{
+  "version_id": "single_v1_docling_sliding",
+  "track": "single_doc",
+  "mode": "replay",
+  "timestamp": "2026-12-04T01:46:31+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "version_id": "single_v1_docling_sliding",
+    "description": "2x2 factorial ablation on Docling raw (84 eval_84 PDFs): {fixed 256 cl100k, sliding 1024/128} x {bge-base-en-v1.5 (512 tok), BGE-M3 (8192 tok)} -> L1, L1b, L2 (512-tok truncation diagnostic), L3.",
+    "parser": "Docling raw (experiments/outputs/parsing/1_docling_raw/eval_84, 84 docs)",
+    "variants": {
+      "L1_docraw_tok256_bgebase": {
+        "chunking": "fixed 256 cl100k",
+        "embedder": "BAAI/bge-base-en-v1.5"
+      },
+      "L1b_docraw_tok256_bgem3": {
+        "chunking": "fixed 256 cl100k",
+        "embedder": "BAAI/bge-m3"
+      },
+      "L2_docraw_s1024_bgebase": {
+        "chunking": "sliding 1024/128 bge-m3 tok",
+        "embedder": "BAAI/bge-base-en-v1.5 (truncated at 512 tok)"
+      },
+      "L3_docraw_s1024_bgem3": {
+        "chunking": "sliding 1024/128 bge-m3 tok",
+        "embedder": "BAAI/bge-m3"
+      }
+    }
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\data\\gold_v1\\financebench_150\\financebench_open_source.jsonl",
+      "sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877"
+    },
+    "docling_raw_dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\outputs\\parsing\\1_docling_raw\\eval_84",
+    "chunks_L1_docraw_tok256.jsonl": "d800b6099f8980c6fee08e8e267a88754e8ce839e2e5c4d55239a56eacb65e9b",
+    "chunks_L23_docraw_s1024.jsonl": "559343f5da3629268f76f88f2e206af93b7139590823416b6fbb3d51c10bdcef"
+  },
+  "outputs": {
+    "metrics": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\01_single_doc\\v1_docling_sliding\\results\\metrics.json"
+  }
+}

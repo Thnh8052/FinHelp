@@ -1,0 +1,127 @@
+
+== Phase 3 plans (run 1) (187 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner       184 ( 98.4%)  184 ( 98.4%)    2.10     0.00
+  r5            187 (100.0%)  172 ( 92.0%)    2.38     0.27
+  g3            180 ( 96.3%)  139 ( 74.3%)    3.01     0.94
+  ladder        186 ( 99.5%)  180 ( 96.3%)    2.14     0.03
+  production    179 ( 95.7%)  177 ( 94.7%)    2.09     0.02
+  r5_first      186 ( 99.5%)  180 ( 96.3%)    2.14     0.03
+  confirm       184 ( 98.4%)  184 ( 98.4%)    2.10     0.00
+  g3_then_add   186 ( 99.5%)  182 ( 97.3%)    2.13     0.02
+
+== 30 test questions, run 1 (30 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner        29 ( 96.7%)   29 ( 96.7%)    1.97     0.00
+  r5             30 (100.0%)   27 ( 90.0%)    2.53     0.53
+  g3             29 ( 96.7%)   21 ( 70.0%)    3.60     1.63
+  ladder         29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+  production     28 ( 93.3%)   27 ( 90.0%)    1.97     0.03
+  r5_first       29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+  confirm        29 ( 96.7%)   29 ( 96.7%)    1.97     0.00
+  g3_then_add    29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+
+== 30 test questions, run_2 (30 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner        28 ( 93.3%)   28 ( 93.3%)    1.93     0.00
+  r5             30 (100.0%)   27 ( 90.0%)    2.53     0.53
+  g3             29 ( 96.7%)   21 ( 70.0%)    3.60     1.63
+  ladder         29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+  production     28 ( 93.3%)   27 ( 90.0%)    1.97     0.03
+  r5_first       29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+  confirm        28 ( 93.3%)   28 ( 93.3%)    1.93     0.00
+  g3_then_add    28 ( 93.3%)   27 ( 90.0%)    1.97     0.03
+
+== 30 test questions, run_3 (30 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner        29 ( 96.7%)   29 ( 96.7%)    1.97     0.00
+  r5             30 (100.0%)   27 ( 90.0%)    2.53     0.53
+  g3             29 ( 96.7%)   21 ( 70.0%)    3.60     1.63
+  ladder         29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+  production     28 ( 93.3%)   27 ( 90.0%)    1.97     0.03
+  r5_first       29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+  confirm        29 ( 96.7%)   29 ( 96.7%)    1.97     0.00
+  g3_then_add    29 ( 96.7%)   28 ( 93.3%)    2.00     0.03
+
+== 17/11 plans (187 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner       185 ( 98.9%)  185 ( 98.9%)    2.10     0.00
+  r5            187 (100.0%)  172 ( 92.0%)    2.38     0.27
+  g3            180 ( 96.3%)  139 ( 74.3%)    3.01     0.94
+  ladder        186 ( 99.5%)  180 ( 96.3%)    2.14     0.03
+  production    179 ( 95.7%)  177 ( 94.7%)    2.09     0.02
+  r5_first      186 ( 99.5%)  180 ( 96.3%)    2.14     0.03
+  confirm       185 ( 98.9%)  185 ( 98.9%)    2.10     0.00
+  g3_then_add   186 ( 99.5%)  182 ( 97.3%)    2.13     0.02
+
+== wrong plans k3_u0 (165 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner         0 (  0.0%)    0 (  0.0%)    1.25     0.00
+  r5            165 (100.0%)  160 ( 97.0%)    2.33     0.07
+  g3            158 ( 95.8%)  130 ( 78.8%)    2.92     0.71
+  ladder        164 ( 99.4%)  160 ( 97.0%)    2.28     0.02
+  production    157 ( 95.2%)  156 ( 94.5%)    2.22     0.02
+  r5_first      164 ( 99.4%)  160 ( 97.0%)    2.28     0.02
+  confirm         0 (  0.0%)    0 (  0.0%)    1.25     0.00
+  g3_then_add   160 ( 97.0%)  159 ( 96.4%)    2.25     0.02
+
+== wrong plans k3_u1 (164 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner         0 (  0.0%)    0 (  0.0%)    1.25     0.00
+  r5            164 (100.0%)  160 ( 97.6%)    2.29     0.02
+  g3            157 ( 95.7%)  130 ( 79.3%)    2.88     0.67
+  ladder        164 (100.0%)  160 ( 97.6%)    2.29     0.02
+  production    157 ( 95.7%)  156 ( 95.1%)    2.23     0.02
+  r5_first      164 (100.0%)  160 ( 97.6%)    2.29     0.02
+  confirm         0 (  0.0%)    0 (  0.0%)    1.25     0.00
+  g3_then_add   162 ( 98.8%)  159 ( 97.0%)    2.27     0.02
+
+== wrong plans k3_u2 (39 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner         0 (  0.0%)    0 (  0.0%)    2.08     0.00
+  r5             39 (100.0%)   37 ( 94.9%)    3.15     0.05
+  g3             35 ( 89.7%)   30 ( 76.9%)    3.23     0.26
+  ladder         39 (100.0%)   37 ( 94.9%)    3.15     0.05
+  production     35 ( 89.7%)   35 ( 89.7%)    3.00     0.03
+  r5_first       39 (100.0%)   37 ( 94.9%)    3.15     0.05
+  confirm         0 (  0.0%)    0 (  0.0%)    2.08     0.00
+  g3_then_add    38 ( 97.4%)   37 ( 94.9%)    3.10     0.03
+
+== wrong plans k3_u3 (4 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner         0 (  0.0%)    0 (  0.0%)    2.50     0.00
+  r5              4 (100.0%)    3 ( 75.0%)    4.25     0.25
+  g3              3 ( 75.0%)    2 ( 50.0%)    3.75     0.25
+  ladder          4 (100.0%)    3 ( 75.0%)    4.25     0.25
+  production      3 ( 75.0%)    3 ( 75.0%)    3.50     0.00
+  r5_first        4 (100.0%)    3 ( 75.0%)    4.25     0.25
+  confirm         0 (  0.0%)    0 (  0.0%)    2.50     0.00
+  g3_then_add     3 ( 75.0%)    3 ( 75.0%)    3.75     0.00
+
+== wrong plans k4 (185 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner         0 (  0.0%)    0 (  0.0%)    2.09     1.00
+  r5            185 (100.0%)  170 ( 91.9%)    2.38     0.27
+  g3            178 ( 96.2%)  137 ( 74.1%)    3.02     0.95
+  ladder        176 ( 95.1%)    0 (  0.0%)    3.08     1.02
+  production    169 ( 91.4%)  137 ( 74.1%)    2.25     0.24
+  r5_first      176 ( 95.1%)  170 ( 91.9%)    2.14     0.08
+  confirm        13 (  7.0%)    0 (  0.0%)    1.30     0.14
+  g3_then_add   173 ( 93.5%)    0 (  0.0%)    3.05     1.02
+
+== wrong plans k5 (185 questions)
+  strategy             full        exact  docs/q  extra/q
+  planner         0 (  0.0%)    0 (  0.0%)    1.93     1.93
+  r5            185 (100.0%)  170 ( 91.9%)    2.38     0.27
+  g3            178 ( 96.2%)  137 ( 74.1%)    3.02     0.95
+  ladder        176 ( 95.1%)    0 (  0.0%)    3.99     1.94
+  production    169 ( 91.4%)  137 ( 74.1%)    2.39     0.38
+  r5_first      176 ( 95.1%)  170 ( 91.9%)    2.14     0.08
+  confirm       172 ( 93.0%)    0 (  0.0%)    3.91     1.91
+  g3_then_add   169 ( 91.4%)    0 (  0.0%)    3.95     1.94
+
+saved C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\ablations\g3_forcing_vs_suggest\doc_routing_strategies.json
+
+real	0m9.980s
+user	0m0.000s
+sys	0m0.031s

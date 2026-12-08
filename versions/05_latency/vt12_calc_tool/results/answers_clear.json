@@ -1,0 +1,334 @@
+[
+ {
+  "id": "financebench_id_02608",
+  "original_question": "In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place.",
+  "question": "Using the income statement, what is Best Buy's FY2015 - FY2017 3 year average net profit margin (as a %)? Define net profit margin as net earnings attributable to Best Buy Co., Inc. shareholders divided by revenue, for each year, then average the three margins. Answer in units of percents and round to one decimal place.",
+  "gold_answer": "2.8%",
+  "on": {
+   "answer": "Net profit margin = Net earnings attributable to Best Buy Co., Inc. shareholders ÷ Revenue; 3-year average = (FY2015 margin + FY2016 margin + FY2017 margin) ÷ 3.\n\n- FY2015 (fiscal year ended January 31, 2015): revenue $40,339 million; net earnings attributable to Best Buy Co., Inc. shareholders $1,233 million [1]\n- FY2016 (fiscal year ended January 30, 2016): revenue $39,528 million; net earnings attributable to Best Buy Co., Inc. shareholders $897 million [1]\n- FY2017 (fiscal year ended January 28, 2017): revenue $39,403 million; net earnings attributable to Best Buy Co., Inc. shareholders $1,228 million [1]\n\nCalculation:\n- FY2015: 1,233 ÷ 40,339 = 3.0566%\n- FY2016: 897 ÷ 39,528 = 2.2693%\n- FY2017: 1,228 ÷ 39,403 = 3.1165%\n- Average: (3.0566% + 2.2693% + 3.1165%) ÷ 3 = 2.8141%\n\nBest Buy's FY2015–FY2017 three-year average net profit margin is **2.8%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Best Buy's FY2015-FY2017 three-year average net profit margin is 2.8%, based on net earnings attributable to shareholders divided by revenue for each year.\", \"citations\": [1]}</answer_meta>",
+   "sec": 6.04,
+   "usage": {
+    "prompt_tokens": 6014,
+    "completion_tokens": 1488,
+    "total_tokens": 7502,
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 254,
+    "calls": 1,
+    "reasoning_tokens": 1134
+   },
+   "usd_peak": 0.001896
+  },
+  "tool": {
+   "answer": "Best Buy's FY2015–FY2017 three-year average net profit margin (net earnings attributable to Best Buy Co., Inc. shareholders ÷ revenue) is **2.8%**.\n\n| Metric | FY2017 (USD million) | FY2016 (USD million) | FY2015 (USD million) |\n| :--- | ---: | ---: | ---: |\n| Revenue | 39,403 [1] | 39,528 [1] | 40,339 [1] |\n| Net earnings attributable to Best Buy Co., Inc. shareholders | 1,228 [1] | 897 [1] | 1,233 [1] |\n| Net profit margin (%) | 3.1 [1] | 2.3 [1] | 3.1 [1] |\n\nNotes\n- Fiscal years end January 28, 2017, January 30, 2016 and January 31, 2015 respectively; each is a 12-month year [1].\n- Margins are computed from the consolidated statements of earnings; the report itself does not print a net profit margin line.\n\nCalculation\n- FY2017: 1,228 / 39,403 = 0.031165 → 3.1%\n- FY2016: 897 / 39,528 = 0.022693 → 2.3%\n- FY2015: 1,233 / 40,339 = 0.030566 → 3.1%\n- Average: (0.031165 + 0.022693 + 0.030566) / 3 = 0.028141 → **2.8%**\n\nThe three-year average net profit margin is **2.8%**, with FY2016 the weakest year at 2.3%.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Best Buy's FY2015-FY2017 three-year average net profit margin is 2.8% (FY2017 3.1%, FY2016 2.3%, FY2015 3.1%).\", \"citations\": [1]}</answer_meta>",
+   "sec": 4.06,
+   "usage": {
+    "prompt_tokens": 19556,
+    "completion_tokens": 638,
+    "total_tokens": 20194,
+    "prompt_cache_hit_tokens": 18944,
+    "prompt_cache_miss_tokens": 612,
+    "calls": 3
+   },
+   "usd_peak": 0.001063,
+   "tool_calls": [
+    {
+     "round": 1,
+     "expression": "1,228 / 39,403",
+     "value": 0.0311651397
+    },
+    {
+     "round": 1,
+     "expression": "897 / 39,528",
+     "value": 0.0226927747
+    },
+    {
+     "round": 1,
+     "expression": "1,233 / 40,339",
+     "value": 0.0305659535
+    },
+    {
+     "round": 2,
+     "expression": "(0.0311651397 + 0.0226927747 + 0.0305659535) / 3",
+     "value": 0.0281412893
+    }
+   ],
+   "rounds": 2,
+   "finish_reason": "stop"
+  }
+ },
+ {
+  "id": "financebench_id_00283",
+  "original_question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+  "question": "Pfizer has incurred most of the total costs it expects for the separation of Upjohn. In USD million, how much of the expected total separation cost is still to be incurred in the future?",
+  "gold_answer": "77.78",
+  "tool": {
+   "answer": "The expected total separation cost is approximately $700 million, of which about 90% had been incurred since inception and through Q2 2023, leaving roughly **$70 million** still to be incurred [2].\n\n- Expected total cost: approximately $700 million [2]\n- Share incurred to date: approximately 90% [2]\n- Remaining: 700 × (1 − 0.90) = **$70 million** (derived; the report gives the total and the percentage, not the remaining amount directly)\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"About USD 70 million of the approximately USD 700 million expected Upjohn separation cost remains to be incurred (90% already incurred through Q2 2023).\", \"citations\": [2]}</answer_meta>",
+   "sec": 1.57,
+   "usage": {
+    "prompt_tokens": 7107,
+    "completion_tokens": 171,
+    "total_tokens": 7278,
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 195,
+    "calls": 1
+   },
+   "usd_peak": 0.000305,
+   "tool_calls": [],
+   "rounds": 0,
+   "finish_reason": "stop"
+  },
+  "on": {
+   "answer": "Pfizer expects total Upjohn separation costs of approximately **USD 700 million**, of which approximately 90% had been incurred through Q2 2023, leaving approximately **USD 70 million** still to be incurred in the future [2].",
+   "sec": 2.1,
+   "usage": {
+    "prompt_tokens": 6751,
+    "completion_tokens": 248,
+    "total_tokens": 6999,
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 223,
+    "calls": 1,
+    "reasoning_tokens": 197
+   },
+   "usd_peak": 0.000404
+  }
+ },
+ {
+  "id": "financebench_id_00299",
+  "original_question": "Which of JPM's business segments had the lowest net revenue in 2021 Q1?",
+  "question": "Among all of JPM's segments shown in its 2021 Q1 segment results, including Corporate, which segment had the lowest net revenue?",
+  "gold_answer": "Corporate. Its net revenue was -$473 million.",
+  "on": {
+   "answer": "In Q1 2021 (three months ended March 31, 2021), the **Corporate** segment had the lowest total net revenue, at **$(473) million** (a net revenue loss), compared with Commercial Banking at $2,393 million and the other segments [6].",
+   "sec": 2.14,
+   "usage": {
+    "prompt_tokens": 7140,
+    "completion_tokens": 262,
+    "total_tokens": 7402,
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 228,
+    "calls": 1,
+    "reasoning_tokens": 201
+   },
+   "usd_peak": 0.000424
+  },
+  "tool": {
+   "answer": "Among JPMorgan Chase's segments in the 2021 Q1 10-Q segment results (three months ended March 31, 2021, managed basis), the **Corporate segment had the lowest net revenue, at a net loss of $473 million** [6].\n\n| Segment | Net revenue, Q1 2021 (USD millions) |\n| :--- | ---: |\n| Consumer & Community Banking | 12,517 [6] |\n| Corporate & Investment Bank | 14,605 [6] |\n| Commercial Banking | 2,393 [6] |\n| Asset & Wealth Management | 4,077 [6] |\n| Corporate | (473) [6] |\n| Total | 33,119 [6] |\n\nNotes\n- Figures are managed-basis total net revenue for the three months ended March 31, 2021; Corporate's negative figure is a net revenue loss, so it is the lowest of the five segments [6].\n- The Corporate segment's loss is discussed in the Corporate results, where net revenue fell $639 million, driven by lower net interest income on lower rates, partly offset by higher noninterest revenue [5].\n\nConclusion: **Corporate, with net revenue of –$473 million, was the lowest-revenue segment in Q1 2021** [6].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Corporate had the lowest net revenue in Q1 2021, a net loss of $473 million.\", \"citations\": [6, 5]}</answer_meta>",
+   "sec": 2.0,
+   "usage": {
+    "prompt_tokens": 7496,
+    "completion_tokens": 323,
+    "total_tokens": 7819,
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 200,
+    "calls": 1
+   },
+   "usd_peak": 0.000491,
+   "tool_calls": [],
+   "rounds": 0,
+   "finish_reason": "stop"
+  }
+ },
+ {
+  "id": "financebench_id_00605",
+  "original_question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+  "question": "In this question FY2023 means the 12 months ended January 28, 2023 (which Ulta Beauty calls fiscal 2022), and Q4 of FY2023 is the last quarter of that period. What percent of Ulta Beauty's total spend on stock repurchases for FY2023 occurred in Q4 of FY2023?",
+  "gold_answer": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+  "tool": {
+   "answer": "In FY2023 (the 52 weeks ended January 28, 2023, which Ulta Beauty labels fiscal 2022), Q4 repurchases of $328.1 million were **36.5%** of the year's $900.0 million total [2].\n\n- Formula: Q4 repurchase cost ÷ full-year repurchase cost × 100\n- Ulta Beauty, Q4 FY2023 (13 weeks ended January 28, 2023): repurchased 722,457 shares at a cost of $328.1 million [2]\n- Ulta Beauty, FY2023 (52 weeks ended January 28, 2023): repurchased 2.2 million shares at a cost of $900.0 million [2]; the cash flow statement shows \"Repurchase of common shares\" of $900,033 thousand for the same period [1]\n- Calculation: 328.1 / 900.0 × 100 = 36.46%\n\nNote: the cash flow statement also shows a separate \"Purchase of treasury shares\" line of $6,992 thousand for FY2023 [1]; it is not part of the share repurchase program figures above, so it was excluded.\n\n**Q4 accounted for about 36.5% of FY2023 stock repurchase spending.**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Q4 FY2023 repurchases of $328.1 million were 36.5% of the $900.0 million spent on repurchases in FY2023.\", \"citations\": [2, 1]}</answer_meta>",
+   "sec": 2.14,
+   "usage": {
+    "prompt_tokens": 14642,
+    "completion_tokens": 388,
+    "total_tokens": 15030,
+    "prompt_cache_hit_tokens": 14208,
+    "prompt_cache_miss_tokens": 434,
+    "calls": 2
+   },
+   "usd_peak": 0.000681,
+   "tool_calls": [
+    {
+     "round": 1,
+     "expression": "328.1 / 900.0 * 100",
+     "value": 36.4555555556
+    }
+   ],
+   "rounds": 1,
+   "finish_reason": "stop"
+  },
+  "on": {
+   "answer": "Mapping FY2023 to Ulta Beauty’s fiscal 2022 (52 weeks ended January 28, 2023), Q4 repurchases of $328.1 million [2] were **36.5%** of the $900.0 million full-year repurchase spend [2] ($328.1 million ÷ $900.0 million × 100).\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Q4 repurchases of $328.1 million were 36.5% of FY2023 repurchase spend of $900.0 million.\", \"citations\": [2]}</answer_meta>",
+   "sec": 2.69,
+   "usage": {
+    "prompt_tokens": 6931,
+    "completion_tokens": 567,
+    "total_tokens": 7498,
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 147,
+    "calls": 1,
+    "reasoning_tokens": 430
+   },
+   "usd_peak": 0.000765
+  }
+ },
+ {
+  "id": "financebench_id_00606",
+  "original_question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+  "question": "In this question FY2023 means the 12 months ended January 28, 2023 (which Ulta Beauty calls fiscal 2022), and wages expense means store payroll and benefits. Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+  "gold_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+  "on": {
+   "answer": "FY2023 here is the 52 weeks ended January 28, 2023, which Ulta Beauty labels fiscal 2022.\n\nThe excerpts do not disclose store payroll and benefits as a separate dollar amount, so the percentage cannot be computed. The only evidence is qualitative: the FY2023 release attributes part of the offset to the full-year SG&A improvement to \"**deleverage of store payroll and benefits due to wage investments**\" [4], i.e. an increase in wages expense as a percent of net sales — direction only, no figure. (SG&A as a whole fell to **23.5%** of net sales from 23.9% [1][4]; in Q4 it fell to 23.6% from 23.8%, also partly offset by store payroll and benefits deleverage [4].)\n\n<answer_meta>{\"status\": \"partial\", \"short_answer\": \"Store payroll and benefits are not quantified in the excerpts; the FY2023 release only says they deleveraged (rose as a percent of net sales) due to wage investments, while total SG&A fell to 23.5% of net sales from 23.9%.\", \"citations\": [1, 4]}</answer_meta>",
+   "sec": 4.31,
+   "usage": {
+    "prompt_tokens": 7170,
+    "completion_tokens": 746,
+    "total_tokens": 7916,
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 258,
+    "calls": 1,
+    "reasoning_tokens": 484
+   },
+   "usd_peak": 0.001014
+  },
+  "tool": {
+   "answer": "I could not find a wages expense figure in the selected reports. Ulta Beauty's FY2023 (the 52 weeks ended January 28, 2023, which the report calls fiscal 2022) earnings release discusses store payroll and benefits only qualitatively — as a source of SG&A deleverage \"due to wage investments\" in both the fourth quarter and the full year — and does not disclose a store payroll and benefits amount or its percentage of net sales [4]. The income statement shows only total SG&A expenses, not the wages component [1].\n\nFor context, the disclosed totals were:\n\n| Metric | FY2023 (52 weeks ended Jan 28, 2023) | FY2022 (52 weeks ended Jan 29, 2022) |\n| :--- | ---: | ---: |\n| Net sales (USD thousands) | 10,208,580 [1] | 8,630,889 [1] |\n| SG&A expenses (USD thousands) | 2,395,299 [1] | 2,061,545 [1] |\n| SG&A as % of net sales | 23.5% [1] | 23.9% [1] |\n\nNotes\n- SG&A as a percent of net sales fell from 23.9% to 23.5%, but SG&A includes marketing, incentive compensation, corporate overhead and other costs, so it is not a substitute for the wages expense ratio.\n- The report attributes part of the SG&A improvement to leverage of incentive compensation and marketing, partly offset by deleverage of store payroll and benefits from wage investments [4]; that wording does not quantify the wages ratio's direction.\n\nConclusion: the selected reports do not disclose store payroll and benefits, so **whether wages expense as a percent of net sales rose or fell in FY2023 cannot be determined from them**.\n\n<answer_meta>{\"status\": \"partial\", \"short_answer\": \"Store payroll and benefits (wages expense) is not disclosed in the selected reports, so its change as a percent of net sales in FY2023 cannot be determined; total SG&A fell to 23.5% of net sales from 23.9%.\", \"citations\": [1, 4]}</answer_meta>",
+   "sec": 2.46,
+   "usage": {
+    "prompt_tokens": 7526,
+    "completion_tokens": 468,
+    "total_tokens": 7994,
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 230,
+    "calls": 1
+   },
+   "usd_peak": 0.000674,
+   "tool_calls": [],
+   "rounds": 0,
+   "finish_reason": "stop"
+  }
+ },
+ {
+  "id": "financebench_id_00651",
+  "original_question": "Is growth in JnJ's adjusted EPS expected to accelerate in FY2023?",
+  "question": "Compare Johnson & Johnson's expected FY2023 growth in adjusted operational EPS (excluding currency, at the mid-point of guidance) with its FY2022 adjusted EPS growth. Is the growth expected to accelerate in FY2023?",
+  "gold_answer": "No, rate of growth in adjusted EPS is expected to decelerate slightly from 3.6% in FY2022 to 3.5% in FY2023.",
+  "tool": {
+   "answer": "Johnson & Johnson's FY2023 guidance (issued January 2023) points to adjusted operational EPS growth of **3.5%** at the mid-point, versus **3.6%** adjusted EPS growth in FY2022 — so growth is expected to be marginally slower, not faster.\n\n| Metric | FY2022 (actual) | FY2023 (guidance, mid-point) | Difference (pp) |\n| :--- | ---: | ---: | ---: |\n| Adjusted EPS (diluted), $ | 10.15 [1][2] | 10.55 [3] | — |\n| Adjusted EPS growth vs. prior year, % | 3.6 [1][2] | 4.0 [3] | +0.4 |\n| Adjusted operational EPS (diluted), $ | 10.70 [6] | 10.50 [3] | — |\n| Adjusted operational EPS growth vs. prior year, % | — | 3.5 [3] | — |\n\nNotes\n- The FY2023 figures are forward-looking guidance as of the January 2023 release, not results; the FY2022 figures are twelve-month actuals.\n- The two growth rates are not on the same basis: FY2022's 3.6% is reported adjusted EPS growth (includes currency effects), while the FY2023 3.5% is adjusted operational EPS growth (excludes translational currency). The FY2023 guidance also gives reported adjusted EPS growth of 4.0% at the mid-point [3].\n- FY2022 adjusted operational EPS of $10.70 is disclosed [6], but no FY2021 operational adjusted EPS is given, so FY2022 operational growth cannot be computed from the excerpts.\n- FY2023 guidance excludes COVID-19 Vaccine [3].\n\nCalculation\n- Difference in growth rates: 3.5 − 3.6 = **−0.1 percentage points**.\n\nOn the figures available, expected FY2023 adjusted operational EPS growth (3.5%) is slightly below FY2022's reported adjusted EPS growth (3.6%), so the excerpts do not show an acceleration; a like-for-like comparison would need FY2022 operational growth, which is not disclosed.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"No: FY2023 guidance mid-point adjusted operational EPS growth of 3.5% is slightly below FY2022 adjusted EPS growth of 3.6% (−0.1 pp), though the two are on different bases.\", \"citations\": [1, 2, 3, 6]}</answer_meta>",
+   "sec": 2.99,
+   "usage": {
+    "prompt_tokens": 14588,
+    "completion_tokens": 595,
+    "total_tokens": 15183,
+    "prompt_cache_hit_tokens": 14208,
+    "prompt_cache_miss_tokens": 380,
+    "calls": 2
+   },
+   "usd_peak": 0.000913,
+   "tool_calls": [
+    {
+     "round": 1,
+     "expression": "3.5 - 3.6",
+     "value": -0.1
+    }
+   ],
+   "rounds": 1,
+   "finish_reason": "stop"
+  },
+  "on": {
+   "answer": "The comparison uses Johnson & Johnson’s Q4/full-year 2022 earnings release: FY2022 is the twelve months ended 2022, while FY2023 is the January 2023 guidance, an expected amount rather than a reported result.\n\n| Metric | FY2021 actual | FY2022 actual | FY2023 guidance mid-point | FY2022 growth | FY2023 expected growth |\n| :--- | ---: | ---: | ---: | ---: | ---: |\n| Adjusted EPS (diluted), USD | 9.80 [1][2] | 10.15 [1][2] | — | 3.6% [2] | — |\n| Adjusted operational EPS (diluted), USD | — | — | 10.50 [3] | — | 3.5% [3] |\n\n**Notes**\n- FY2022 growth is reported adjusted EPS growth and includes currency effects; the FY2023 guidance metric is adjusted operational EPS, which excludes translational currency. The excerpts do not provide a FY2022 operational adjusted EPS growth comparative, so the comparison is not strictly like-for-like.\n- FY2023 guidance range for adjusted operational EPS growth is 2.5%–4.5%, with a 3.5% mid-point [3]; these are expected amounts as of January 2023, not FY2023 results.\n- pp = percentage points.\n\n**Formula and inputs**\n- FY2022 adjusted EPS growth = ($10.15 − $9.80) ÷ $9.80 = 3.6% (rounded; printed as 3.6%) [1][2].\n- FY2023 expected adjusted operational EPS growth at the guidance mid-point = 3.5% [3].\n- Difference = 3.5% − 3.6% = **−0.1 pp**.\n\nOn the available figures, growth is **not expected to accelerate**; it is expected to be slightly lower, by about **0.1 percentage point**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"No. J&J's FY2023 guidance mid-point for adjusted operational EPS growth is 3.5%, slightly below FY2022 adjusted EPS growth of 3.6%, so expected growth decelerates by about 0.1 percentage point rather than accelerating.\", \"citations\": [1, 2, 3]}</answer_meta>",
+   "sec": 17.7,
+   "usage": {
+    "prompt_tokens": 6907,
+    "completion_tokens": 4689,
+    "total_tokens": 11596,
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 251,
+    "calls": 1,
+    "reasoning_tokens": 4179
+   },
+   "usd_peak": 0.005742
+  }
+ },
+ {
+  "id": "financebench_id_01902",
+  "original_question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+  "question": "Which Best Buy product category performed the best in the domestic (USA) market during Q2 of FY2024, measured by comparable sales growth?",
+  "gold_answer": "The entertainment segment experienced the highest growth of 9% during Q2 FY2024, primarily from gaming division.",
+  "on": {
+   "answer": "In Best Buy's Domestic segment, **Entertainment** had the highest comparable sales growth in Q2 FY2024 (three months ended July 29, 2023), at **9.0%** [4].",
+   "sec": 2.19,
+   "usage": {
+    "prompt_tokens": 6717,
+    "completion_tokens": 366,
+    "total_tokens": 7083,
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 189,
+    "calls": 1,
+    "reasoning_tokens": 320
+   },
+   "usd_peak": 0.000535
+  },
+  "tool": {
+   "answer": "In Q2 FY2024 (three months ended July 29, 2023), the best-performing Domestic category by comparable sales growth was **Entertainment, at +9.0%** [4].\n\n| Domestic category (Q2 FY2024) | Comparable sales % change | Revenue mix |\n| :--- | ---: | ---: |\n| Entertainment | 9.0% [4] | 6% [4] |\n| Services | 7.6% [4] | 6% [4] |\n| Other | 2.4% [4] | 1% [4] |\n| Consumer Electronics | (5.7)% [4] | 30% [4] |\n| Computing and Mobile Phones | (6.4)% [4] | 41% [4] |\n| Appliances | (16.1)% [4] | 16% [4] |\n| Total Domestic | (6.3)% [4] | 100% [4] |\n\nNotes\n- \"Domestic\" is Best Buy's US segment; the International segment (Canada) is reported separately and is not included here [1][2].\n- The report attributes the Entertainment growth primarily to gaming, partially offset by declines in virtual reality and drones [3].\n- Revenue mix is shown for context only; the ranking uses comparable sales growth as the question specifies.\n\nConclusion: Entertainment was the only Domestic category with a comparable sales gain above 8%, making it **the strongest performer at +9.0%** in Q2 FY2024 [4].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Entertainment was Best Buy's best-performing Domestic category in Q2 FY2024, with comparable sales up 9.0%.\", \"citations\": [1, 2, 3, 4]}</answer_meta>",
+   "sec": 2.02,
+   "usage": {
+    "prompt_tokens": 7073,
+    "completion_tokens": 390,
+    "total_tokens": 7463,
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 161,
+    "calls": 1
+   },
+   "usd_peak": 0.000558,
+   "tool_calls": [],
+   "rounds": 0,
+   "finish_reason": "stop"
+  }
+ },
+ {
+  "id": "financebench_id_01911",
+  "original_question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+  "question": "What was MGM's FY2022 interest coverage ratio? Use Adjusted EBIT as the numerator, derived from the Adjusted EBITDAR reconciliation by removing depreciation and amortization and rent expense, and annual interest expense as the denominator. If Adjusted EBIT is negative, say what that means for the ratio.",
+  "gold_answer": "As adjusted EBIT is negative, coverage ratio is zero",
+  "tool": {
+   "answer": "MGM's FY2022 Adjusted EBIT was negative, so the interest coverage ratio is **−3.25x** (Adjusted EBIT of −$1,935,362 thousand ÷ interest expense of $594,954 thousand) [1].\n\n**Formula (as specified):** Adjusted EBIT = Adjusted EBITDAR − Depreciation and amortization − Triple-net operating lease and ground lease rent expense; ratio = Adjusted EBIT ÷ Interest expense, net of amounts capitalized.\n\n**Inputs (MGM Resorts, twelve months ended December 31, 2022, USD thousands) [1]:**\n- Adjusted EBITDAR: 3,497,254\n- Depreciation and amortization: 3,482,050\n- Triple-net operating lease and ground lease rent expense: 1,950,566\n- Interest expense, net of amounts capitalized: 594,954\n\n**Calculation:**\n- Adjusted EBIT = 3,497,254 − 3,482,050 − 1,950,566 = **−1,935,362**\n- Ratio = −1,935,362 ÷ 594,954 = **−3.25x**\n\n**What a negative Adjusted EBIT means:** the company's Adjusted EBITDAR did not cover its depreciation/amortization plus lease rent, so Adjusted EBIT was below zero. A negative numerator makes the coverage ratio negative and economically meaningless as a coverage measure — it does not mean interest was covered 3.25 times; it indicates that, on this definition, operating earnings before interest were insufficient to cover interest expense at all. The result is driven by the very large noncash amortization of the MGM Grand Paradise gaming subconcession and the higher triple-net lease rent expense in 2022 [3].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"MGM FY2022 interest coverage on the specified basis is -3.25x: Adjusted EBIT of -$1,935,362 thousand divided by interest expense of $594,954 thousand; a negative Adjusted EBIT means operating earnings on this definition did not cover interest.\", \"citations\": [1, 3]}</answer_meta>",
+   "sec": 3.01,
+   "usage": {
+    "prompt_tokens": 13127,
+    "completion_tokens": 562,
+    "total_tokens": 13689,
+    "prompt_cache_hit_tokens": 12672,
+    "prompt_cache_miss_tokens": 455,
+    "calls": 2
+   },
+   "usd_peak": 0.000887,
+   "tool_calls": [
+    {
+     "round": 1,
+     "expression": "3,497,254 - 3,482,050 - 1,950,566",
+     "value": -1935362.0
+    },
+    {
+     "round": 1,
+     "expression": "(3,497,254 - 3,482,050 - 1,950,566) / 594,954",
+     "value": -3.2529607331
+    }
+   ],
+   "rounds": 1,
+   "finish_reason": "stop"
+  },
+  "on": {
+   "answer": "**Formula:** Adjusted EBIT = Adjusted EBITDAR − depreciation and amortization − rent expense; interest coverage = Adjusted EBIT ÷ interest expense.\n\n- MGM Resorts, FY2022 (twelve months ended December 31, 2022), Adjusted EBITDAR: **$3,497,254 thousand** [1]\n- Depreciation and amortization: **$3,482,050 thousand** [1]\n- Triple-net operating lease and ground lease rent expense: **$1,950,566 thousand** [1]\n- Interest expense, net of amounts capitalized: **$594,954 thousand** [1]\n\n**Calculation:** $3,497,254 − $3,482,050 − $1,950,566 = **−$1,935,362 thousand** Adjusted EBIT.\n\nInterest coverage = −$1,935,362 ÷ $594,954 = **−3.25x**.\n\nBecause Adjusted EBIT is negative under the requested definition, the ratio is negative and not meaningful as a conventional coverage measure; it indicates that FY2022 Adjusted EBIT did not cover annual interest expense.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"MGM's FY2022 interest coverage using Adjusted EBIT was -3.25x; negative Adjusted EBIT means the ratio is not meaningful as a conventional coverage measure and EBIT did not cover interest.\", \"citations\": [1]}</answer_meta>",
+   "sec": 3.71,
+   "usage": {
+    "prompt_tokens": 6135,
+    "completion_tokens": 922,
+    "total_tokens": 7057,
+    "prompt_cache_hit_tokens": 5888,
+    "prompt_cache_miss_tokens": 247,
+    "calls": 1,
+    "reasoning_tokens": 620
+   },
+   "usd_peak": 0.001216
+  }
+ }
+]

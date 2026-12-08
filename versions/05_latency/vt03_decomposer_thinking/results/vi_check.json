@@ -1,0 +1,842 @@
+[
+ {
+  "question": "Doanh thu thuần của Costco năm 2015 là bao nhiêu?",
+  "on": {
+   "search_query": "What is Costco's net revenue for 2015?",
+   "queries": [
+    "net sales",
+    "net revenue",
+    "total revenue"
+   ],
+   "sec": 2.25,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 322,
+    "completion_tokens": 230,
+    "total_tokens": 552,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 194,
+    "calls": 1,
+    "reasoning_tokens": 186
+   },
+   "usd_peak": 0.000335
+  },
+  "off": {
+   "search_query": "What was Costco's net revenue in 2015?",
+   "queries": [
+    "net sales net revenue total revenue",
+    "consolidated statements of income net sales",
+    "net sales by segment merchandise categories"
+   ],
+   "sec": 1.06,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 297,
+    "completion_tokens": 57,
+    "total_tokens": 354,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 169,
+    "calls": 1
+   },
+   "usd_peak": 0.00012
+  }
+ },
+ {
+  "question": "Lợi nhuận ròng của Amazon năm 2018 là bao nhiêu?",
+  "off": {
+   "search_query": "What was Amazon's net income in 2018?",
+   "queries": [
+    "net income (loss) attributable to Amazon.com, Inc. consolidated statement of operations",
+    "net income per share diluted basic weighted average shares outstanding",
+    "net income (loss) reconciliation net cash provided by operating activities"
+   ],
+   "sec": 0.97,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 300,
+    "completion_tokens": 78,
+    "total_tokens": 378,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 172,
+    "calls": 1
+   },
+   "usd_peak": 0.000146
+  },
+  "on": {
+   "search_query": "What is Amazon's net profit for 2018?",
+   "queries": [
+    "consolidated statements of operations net income (loss)",
+    "net income (loss) attributable to shareholders",
+    "net income (loss) per diluted share"
+   ],
+   "sec": 2.71,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 325,
+    "completion_tokens": 385,
+    "total_tokens": 710,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 197,
+    "calls": 1,
+    "reasoning_tokens": 320
+   },
+   "usd_peak": 0.000522
+  }
+ },
+ {
+  "question": "So sánh tỷ suất lợi nhuận gộp của Costco năm 2020 và 2015.",
+  "on": {
+   "search_query": "Compare Costco's gross profit margin in 2020 and 2015.",
+   "queries": [
+    "gross profit margin gross profit divided by net sales",
+    "consolidated statements of income net sales merchandise costs gross profit",
+    "selected financial data net sales gross profit five-year summary"
+   ],
+   "sec": 3.15,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 335,
+    "completion_tokens": 486,
+    "total_tokens": 821,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 207,
+    "calls": 1,
+    "reasoning_tokens": 404
+   },
+   "usd_peak": 0.000646
+  },
+  "off": {
+   "search_query": "Compare Costco's gross profit margin in 2020 and 2015.",
+   "queries": [
+    "net sales and merchandise costs cost of goods sold",
+    "gross profit gross margin",
+    "consolidated statements of income net sales total revenue"
+   ],
+   "sec": 0.98,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 310,
+    "completion_tokens": 65,
+    "total_tokens": 375,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 182,
+    "calls": 1
+   },
+   "usd_peak": 0.000133
+  }
+ },
+ {
+  "question": "Dòng tiền từ hoạt động kinh doanh của 3M năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What was 3M's cash flow from operating activities in 2022?",
+   "queries": [
+    "net cash provided by operating activities",
+    "cash flows from operating activities consolidated statement of cash flows",
+    "net cash provided by (used in) operating activities 2022"
+   ],
+   "sec": 1.44,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 305,
+    "completion_tokens": 74,
+    "total_tokens": 379,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 177,
+    "calls": 1
+   },
+   "usd_peak": 0.000143
+  },
+  "on": {
+   "search_query": "What is 3M's cash flow from operating activities in 2022?",
+   "queries": [
+    "net cash provided by operating activities",
+    "cash flows from operating activities",
+    "consolidated statement of cash flows operating activities"
+   ],
+   "sec": 1.75,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 330,
+    "completion_tokens": 225,
+    "total_tokens": 555,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 202,
+    "calls": 1,
+    "reasoning_tokens": 169
+   },
+   "usd_peak": 0.000331
+  }
+ },
+ {
+  "question": "Chi phí vốn (capex) của Best Buy năm tài chính 2023 là bao nhiêu?",
+  "on": {
+   "search_query": "What was Best Buy's capital expenditure (capex) for fiscal year 2023?",
+   "queries": [
+    "purchases of property and equipment capital expenditures cash flow statement",
+    "capital expenditures investing activities cash flows",
+    "capital spending additions to property and equipment"
+   ],
+   "sec": 2.26,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 330,
+    "completion_tokens": 318,
+    "total_tokens": 648,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 202,
+    "calls": 1,
+    "reasoning_tokens": 254
+   },
+   "usd_peak": 0.000443
+  },
+  "off": {
+   "search_query": "What was Best Buy's capital expenditure (capex) in fiscal year 2023?",
+   "queries": [
+    "capital expenditures purchases of property and equipment cash flow statement",
+    "additions to property and equipment capital spending investing activities",
+    "capital expenditures definition purchases of property plant and equipment"
+   ],
+   "sec": 0.93,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 305,
+    "completion_tokens": 72,
+    "total_tokens": 377,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 177,
+    "calls": 1
+   },
+   "usd_peak": 0.00014
+  }
+ },
+ {
+  "question": "Tỷ lệ thanh toán hiện hành của Adobe năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What is Adobe's current ratio in 2022?",
+   "queries": [
+    "total current assets and total current liabilities balance sheet",
+    "current assets: cash and cash equivalents, short-term investments, trade receivables, prepaid expenses",
+    "current liabilities: trade payables, accrued expenses, deferred revenue, current portion of debt"
+   ],
+   "sec": 1.32,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 303,
+    "completion_tokens": 83,
+    "total_tokens": 386,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 175,
+    "calls": 1
+   },
+   "usd_peak": 0.000153
+  },
+  "on": {
+   "search_query": "What is Adobe's current ratio for 2022?",
+   "queries": [
+    "current ratio current assets divided by current liabilities definition",
+    "balance sheet total current assets: cash and cash equivalents, short-term investments, accounts receivable, prepaid expenses",
+    "balance sheet total current liabilities: accounts payable, accrued expenses, deferred revenue, debt due within one year"
+   ],
+   "sec": 1.46,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 328,
+    "completion_tokens": 144,
+    "total_tokens": 472,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 200,
+    "calls": 1,
+    "reasoning_tokens": 53
+   },
+   "usd_peak": 0.000234
+  }
+ },
+ {
+  "question": "Biên lợi nhuận hoạt động của Microsoft năm 2023 thay đổi thế nào so với năm 2022?",
+  "on": {
+   "search_query": "How did Microsoft's operating margin change in 2023 compared to 2022?",
+   "queries": [
+    "consolidated statements of income operating income and revenue for current and prior year",
+    "operating margin operating income divided by revenue comparison with prior year",
+    "MD&A discussion of changes in operating income, revenue, and operating expenses versus prior year"
+   ],
+   "sec": 2.47,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 337,
+    "completion_tokens": 355,
+    "total_tokens": 692,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 209,
+    "calls": 1,
+    "reasoning_tokens": 277
+   },
+   "usd_peak": 0.000489
+  },
+  "off": {
+   "search_query": "How did Microsoft's operating margin change in 2023 compared to 2022?",
+   "queries": [
+    "operating income and operating margin",
+    "income statements: revenue, cost of revenue, operating expenses, operating income",
+    "operating income (loss) by segment and total operating income"
+   ],
+   "sec": 1.23,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 312,
+    "completion_tokens": 75,
+    "total_tokens": 387,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 184,
+    "calls": 1
+   },
+   "usd_peak": 0.000146
+  }
+ },
+ {
+  "question": "Tổng nợ dài hạn của Boeing cuối năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What is Boeing's total long-term debt at the end of 2022?",
+   "queries": [
+    "long-term debt non-current portion of debt and finance lease obligations",
+    "total debt current and long-term borrowings notes payable",
+    "long-term debt balance sheet liabilities"
+   ],
+   "sec": 0.97,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 303,
+    "completion_tokens": 72,
+    "total_tokens": 375,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 175,
+    "calls": 1
+   },
+   "usd_peak": 0.00014
+  },
+  "on": {
+   "search_query": "What is Boeing's total long-term debt at the end of 2022?",
+   "queries": [
+    "long-term debt current portion of long-term debt short-term debt and current portion of long-term debt total debt balance sheet",
+    "long-term debt less current portion noncurrent liabilities consolidated balance sheets",
+    "long-term debt including current portion notes to financial statements borrowings"
+   ],
+   "sec": 2.91,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 328,
+    "completion_tokens": 429,
+    "total_tokens": 757,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 200,
+    "calls": 1,
+    "reasoning_tokens": 339
+   },
+   "usd_peak": 0.000576
+  }
+ },
+ {
+  "question": "Pfizer chi bao nhiêu cho nghiên cứu và phát triển năm 2021?",
+  "on": {
+   "search_query": "How much did Pfizer spend on research and development in 2021?",
+   "queries": [
+    "research and development expense income statement",
+    "R&D expenses research and development costs",
+    "research and development expense note"
+   ],
+   "sec": 2.18,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 326,
+    "completion_tokens": 219,
+    "total_tokens": 545,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 198,
+    "calls": 1,
+    "reasoning_tokens": 168
+   },
+   "usd_peak": 0.000323
+  },
+  "off": {
+   "search_query": "How much did Pfizer spend on research and development in 2021?",
+   "queries": [
+    "research and development expenses",
+    "research and development costs income statement",
+    "R&D expense by segment or business"
+   ],
+   "sec": 1.49,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 301,
+    "completion_tokens": 61,
+    "total_tokens": 362,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 173,
+    "calls": 1
+   },
+   "usd_peak": 0.000126
+  }
+ },
+ {
+  "question": "Cổ tức trên mỗi cổ phiếu của Coca-Cola năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What was Coca-Cola's dividend per share in 2022?",
+   "queries": [
+    "dividends declared per share common stock",
+    "dividends per share basic and diluted",
+    "dividends paid common stock statement of cash flows"
+   ],
+   "sec": 0.91,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 304,
+    "completion_tokens": 61,
+    "total_tokens": 365,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 176,
+    "calls": 1
+   },
+   "usd_peak": 0.000127
+  },
+  "on": {
+   "search_query": "What was Coca-Cola's dividend per share in 2022?",
+   "queries": [
+    "dividends per share common stock",
+    "cash dividends declared per share",
+    "statement of stockholders' equity dividends per share"
+   ],
+   "sec": 1.81,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 329,
+    "completion_tokens": 228,
+    "total_tokens": 557,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 201,
+    "calls": 1,
+    "reasoning_tokens": 171
+   },
+   "usd_peak": 0.000335
+  }
+ },
+ {
+  "question": "Doanh thu quý 3 năm tài chính 2023 của Costco tăng bao nhiêu phần trăm so với cùng kỳ?",
+  "on": {
+   "search_query": "By what percentage did Costco's revenue in the third quarter of fiscal 2023 increase compared with the same period last year?",
+   "queries": [
+    "net sales increase percentage third quarter compared with prior year",
+    "total revenue net sales three months ended comparison prior year",
+    "comparable sales increase third quarter"
+   ],
+   "sec": 2.89,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 337,
+    "completion_tokens": 409,
+    "total_tokens": 746,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 209,
+    "calls": 1,
+    "reasoning_tokens": 330
+   },
+   "usd_peak": 0.000554
+  },
+  "off": {
+   "search_query": "By what percentage did Costco's revenue increase in the third quarter of fiscal 2023 compared to the same period last year?",
+   "queries": [
+    "net sales total revenue third quarter fiscal 2023 compared to prior year",
+    "percentage increase net sales revenue year-over-year quarterly comparison",
+    "consolidated statements of income net sales three months ended"
+   ],
+   "sec": 1.67,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 312,
+    "completion_tokens": 90,
+    "total_tokens": 402,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 184,
+    "calls": 1
+   },
+   "usd_peak": 0.000164
+  }
+ },
+ {
+  "question": "Hàng tồn kho của Walmart cuối năm tài chính 2023 là bao nhiêu?",
+  "off": {
+   "search_query": "What is Walmart's inventory at the end of fiscal year 2023?",
+   "queries": [
+    "inventory balance sheet current assets merchandise inventories",
+    "inventories net of allowances consolidated balance sheets",
+    "inventory disclosure notes valuation method LIFO FIFO"
+   ],
+   "sec": 0.95,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 303,
+    "completion_tokens": 67,
+    "total_tokens": 370,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 175,
+    "calls": 1
+   },
+   "usd_peak": 0.000134
+  },
+  "on": {
+   "search_query": "What is Walmart's inventory at the end of fiscal year 2023?",
+   "queries": [
+    "inventories balance sheet current assets",
+    "merchandise inventories consolidated balance sheets",
+    "inventory note balance at fiscal year end"
+   ],
+   "sec": 1.64,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 328,
+    "completion_tokens": 211,
+    "total_tokens": 539,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 200,
+    "calls": 1,
+    "reasoning_tokens": 146
+   },
+   "usd_peak": 0.000314
+  }
+ },
+ {
+  "question": "Tỷ suất sinh lời trên tài sản (ROA) của Nike năm 2022 là bao nhiêu?",
+  "on": {
+   "search_query": "What is Nike's return on assets (ROA) for 2022?",
+   "queries": [
+    "consolidated statements of income net income / net earnings",
+    "consolidated balance sheets total assets, including average total assets beginning and end of period",
+    "return on assets ROA net income divided by average total assets"
+   ],
+   "sec": 1.98,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 333,
+    "completion_tokens": 293,
+    "total_tokens": 626,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 205,
+    "calls": 1,
+    "reasoning_tokens": 223
+   },
+   "usd_peak": 0.000414
+  },
+  "off": {
+   "search_query": "What is Nike's return on assets (ROA) for 2022?",
+   "queries": [
+    "net income attributable to Nike and total assets",
+    "consolidated balance sheet total assets current and non-current",
+    "consolidated statements of income net income"
+   ],
+   "sec": 1.35,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 308,
+    "completion_tokens": 71,
+    "total_tokens": 379,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 180,
+    "calls": 1
+   },
+   "usd_peak": 0.00014
+  }
+ },
+ {
+  "question": "Số vòng quay hàng tồn kho của Costco năm 2020 là bao nhiêu?",
+  "off": {
+   "search_query": "What is Costco's inventory turnover ratio for 2020?",
+   "queries": [
+    "inventory turnover ratio cost of goods sold divided by average inventory",
+    "cost of goods sold merchandise costs consolidated statements of income",
+    "merchandise inventory balance sheet beginning and ending inventory"
+   ],
+   "sec": 1.19,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 304,
+    "completion_tokens": 70,
+    "total_tokens": 374,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 176,
+    "calls": 1
+   },
+   "usd_peak": 0.000138
+  },
+  "on": {
+   "search_query": "What was Costco's inventory turnover ratio in 2020?",
+   "queries": [
+    "cost of sales / cost of goods sold / merchandise costs income statement",
+    "inventories / merchandise inventory balance sheet beginning and ending inventory",
+    "average inventory calculation beginning inventory plus ending inventory divided by two"
+   ],
+   "sec": 2.17,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 329,
+    "completion_tokens": 311,
+    "total_tokens": 640,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 201,
+    "calls": 1,
+    "reasoning_tokens": 235
+   },
+   "usd_peak": 0.000434
+  }
+ },
+ {
+  "question": "Amazon có bao nhiêu nhân viên vào cuối năm 2020?",
+  "on": {
+   "search_query": "How many employees did Amazon have at the end of 2020?",
+   "queries": [
+    "number of employees at end of year",
+    "full-time and part-time employees headcount",
+    "human capital employees workforce"
+   ],
+   "sec": 1.83,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 322,
+    "completion_tokens": 242,
+    "total_tokens": 564,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 194,
+    "calls": 1,
+    "reasoning_tokens": 184
+   },
+   "usd_peak": 0.000349
+  },
+  "off": {
+   "search_query": "How many employees did Amazon have at the end of 2020?",
+   "queries": [
+    "number of employees at end of period full-time and part-time employees",
+    "total headcount employees year-end",
+    "human capital employees workforce disclosure"
+   ],
+   "sec": 1.14,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 297,
+    "completion_tokens": 54,
+    "total_tokens": 351,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 169,
+    "calls": 1
+   },
+   "usd_peak": 0.000116
+  }
+ },
+ {
+  "question": "EPS pha loãng của PepsiCo năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What is PepsiCo's diluted EPS for 2022?",
+   "queries": [
+    "diluted earnings per share net income attributable to PepsiCo weighted average diluted shares outstanding",
+    "consolidated statement of income net income attributable to PepsiCo diluted",
+    "weighted average shares outstanding diluted common shares"
+   ],
+   "sec": 1.19,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 299,
+    "completion_tokens": 82,
+    "total_tokens": 381,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 171,
+    "calls": 1
+   },
+   "usd_peak": 0.00015
+  },
+  "on": {
+   "search_query": "What is PepsiCo's diluted EPS for 2022?",
+   "queries": [
+    "diluted earnings per share EPS",
+    "weighted average diluted shares outstanding EPS note",
+    "net income attributable to PepsiCo income statement"
+   ],
+   "sec": 2.89,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 324,
+    "completion_tokens": 454,
+    "total_tokens": 778,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 196,
+    "calls": 1,
+    "reasoning_tokens": 403
+   },
+   "usd_peak": 0.000604
+  }
+ },
+ {
+  "question": "Khấu hao và phân bổ của Verizon năm 2021 là bao nhiêu?",
+  "on": {
+   "search_query": "What is Verizon's depreciation and amortization for 2021?",
+   "queries": [
+    "depreciation and amortization",
+    "depreciation and amortization expense in the cash flow statement",
+    "depreciation and amortization expense in the income statement"
+   ],
+   "sec": 1.8,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 325,
+    "completion_tokens": 257,
+    "total_tokens": 582,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 197,
+    "calls": 1,
+    "reasoning_tokens": 192
+   },
+   "usd_peak": 0.000368
+  },
+  "off": {
+   "search_query": "What was Verizon's depreciation and amortization in 2021?",
+   "queries": [
+    "depreciation and amortization expense",
+    "depreciation and amortization cash flow statement adjustments",
+    "depreciation expense and amortization of intangible assets"
+   ],
+   "sec": 1.28,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 300,
+    "completion_tokens": 66,
+    "total_tokens": 366,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 172,
+    "calls": 1
+   },
+   "usd_peak": 0.000132
+  }
+ },
+ {
+  "question": "Tỷ lệ nợ trên vốn chủ sở hữu của AMD năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What is AMD's debt-to-equity ratio in 2022?",
+   "queries": [
+    "total debt short-term borrowings current portion of long-term debt long-term debt",
+    "total shareholders' equity stockholders' equity total equity",
+    "debt-to-equity ratio total liabilities divided by shareholders' equity"
+   ],
+   "sec": 1.1,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 309,
+    "completion_tokens": 77,
+    "total_tokens": 386,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 181,
+    "calls": 1
+   },
+   "usd_peak": 0.000147
+  },
+  "on": {
+   "search_query": "What is AMD's debt-to-equity ratio in 2022?",
+   "queries": [
+    "total liabilities current liabilities non-current liabilities balance sheet",
+    "total debt short-term borrowings current portion of long-term debt long-term debt",
+    "total shareholders' equity stockholders' equity total equity balance sheet"
+   ],
+   "sec": 2.87,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 334,
+    "completion_tokens": 378,
+    "total_tokens": 712,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 206,
+    "calls": 1,
+    "reasoning_tokens": 300
+   },
+   "usd_peak": 0.000516
+  }
+ },
+ {
+  "question": "Doanh thu theo khu vực địa lý của Apple năm 2023 gồm những gì?",
+  "on": {
+   "search_query": "What are Apple's net sales by geographic region in 2023?",
+   "queries": [
+    "net sales by geographic region",
+    "revenue by reportable segment Americas Europe Greater China Japan Asia Pacific",
+    "disaggregation of net sales by geographic area"
+   ],
+   "sec": 2.3,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 331,
+    "completion_tokens": 264,
+    "total_tokens": 595,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 203,
+    "calls": 1,
+    "reasoning_tokens": 197
+   },
+   "usd_peak": 0.000378
+  },
+  "off": {
+   "search_query": "What does Apple's 2023 revenue by geographic region consist of?",
+   "queries": [
+    "net sales by reportable segment geographic region Americas Europe Greater China Japan Rest of Asia Pacific",
+    "revenue disaggregation by geographic area countries regions",
+    "segment net sales by geographic region table"
+   ],
+   "sec": 1.14,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 306,
+    "completion_tokens": 79,
+    "total_tokens": 385,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 178,
+    "calls": 1
+   },
+   "usd_peak": 0.000149
+  }
+ },
+ {
+  "question": "Lợi nhuận trước thuế của Johnson & Johnson năm 2022 là bao nhiêu?",
+  "off": {
+   "search_query": "What was Johnson & Johnson's pre-tax income in 2022?",
+   "queries": [
+    "income before provision for taxes on income",
+    "earnings before income taxes and noncontrolling interest",
+    "income before taxes consolidated statement of earnings"
+   ],
+   "sec": 1.23,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 304,
+    "completion_tokens": 66,
+    "total_tokens": 370,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 176,
+    "calls": 1
+   },
+   "usd_peak": 0.000133
+  },
+  "on": {
+   "search_query": "What was Johnson & Johnson's profit before tax in 2022?",
+   "queries": [
+    "income before provision for taxes",
+    "income before income taxes",
+    "earnings before taxes"
+   ],
+   "sec": 1.47,
+   "status": "ok",
+   "usage": {
+    "prompt_tokens": 329,
+    "completion_tokens": 182,
+    "total_tokens": 511,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 201,
+    "calls": 1,
+    "reasoning_tokens": 134
+   },
+   "usd_peak": 0.000279
+  }
+ }
+]

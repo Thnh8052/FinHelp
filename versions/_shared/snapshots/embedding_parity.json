@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-11-30T21:11:41+07:00",
+  "remote_url": "https://<remote-gpu-tunnel>",
+  "health": {
+    "status": "ready",
+    "gpus": [
+      {
+        "gpu": 0,
+        "name": "Tesla T4",
+        "vram_free_gib": 9.35,
+        "vram_total_gib": 14.56
+      },
+      {
+        "gpu": 1,
+        "name": "Tesla T4",
+        "vram_free_gib": 9.38,
+        "vram_total_gib": 14.56
+      }
+    ],
+    "docling_idle": 2,
+    "docling_total": 2,
+    "versions": {
+      "docling": "2.127.0",
+      "docling-core": "2.108.0",
+      "docling-ibm-models": "4.0.4",
+      "docling-parse": "7.27.1",
+      "torch": "2.11.0+cu130"
+    }
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "emb_dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\embedding\\audit_2026-11-25\\st1024\\eval_84",
+      "n_chunks": 16157,
+      "n_sample": 20,
+      "min_cosine": 1.0,
+      "mean_cosine": 1.0,
+      "passed": true,
+      "threshold": 0.9995,
+      "method": "st1024",
+      "corpus": "eval_84"
+    },
+    {
+      "emb_dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\embedding\\audit_2026-11-25\\st1024_chandra\\eval_84",
+      "n_chunks": 16201,
+      "n_sample": 20,
+      "min_cosine": 1.0,
+      "mean_cosine": 1.0,
+      "passed": true,
+      "threshold": 0.9995,
+      "method": "st1024_chandra",
+      "corpus": "eval_84"
+    },
+    {
+      "emb_dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\embedding\\audit_2026-11-25\\st1024\\heldout_50",
+      "n_chunks": 10048,
+      "n_sample": 20,
+      "min_cosine": 1.0,
+      "mean_cosine": 1.0,
+      "passed": true,
+      "threshold": 0.9995,
+      "method": "st1024",
+      "corpus": "heldout_50"
+    },
+    {
+      "emb_dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\embedding\\audit_2026-11-25\\st1024_chandra\\heldout_50",
+      "n_chunks": 10053,
+      "n_sample": 20,
+      "min_cosine": 1.0,
+      "mean_cosine": 1.0,
+      "passed": true,
+      "threshold": 0.9995,
+      "method": "st1024_chandra",
+      "corpus": "heldout_50"
+    }
+  ]
+}

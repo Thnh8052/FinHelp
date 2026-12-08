@@ -1,0 +1,51 @@
+{
+  "version_id": "single_v0_paper_baselines",
+  "track": "single_doc",
+  "mode": "replay",
+  "timestamp": "2026-12-04T01:46:15+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "version_id": "single_v0_paper_baselines",
+    "description": "Paper baselines on 84 eval_84 PDFs & 150 FinanceBench questions: BL1 (Islam et al. 2023: PyMuPDF + Recursive 1024 chars / overlap 30 per page + bge-base-en-v1.5) and BL2 (Jimeno Yepes et al. 2024: PyMuPDF + fixed 256 cl100k tokens / 0 overlap whole doc + bge-base-en-v1.5).",
+    "parser": "PyMuPDF (fitz, rebuilt fresh from 84 PDFs)",
+    "embedder": "BAAI/bge-base-en-v1.5 (local CUDA/CPU, no query prefix)",
+    "variants": {
+      "BL1_fb_lc1024": {
+        "chunk_size_chars": 1024,
+        "overlap_chars": 30,
+        "per_page": true,
+        "paper_k": 4
+      },
+      "BL2_cp_tok256": {
+        "chunk_size_cl100k": 256,
+        "overlap_tokens": 0,
+        "per_page": false,
+        "paper_k": 10
+      }
+    }
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\data\\gold_v1\\financebench_150\\financebench_open_source.jsonl",
+      "sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877"
+    },
+    "chunks_BL1_sha256": "551430a04e6cb66ff0f944930cf6c30aa5a1d27b5b14d0e186dc10acd7d409d9",
+    "chunks_BL2_sha256": "58ff48fa5c4aba8a06a326cce542ced23bc9b5c13417dabe5eb0c224f2049977"
+  },
+  "outputs": {
+    "metrics": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\01_single_doc\\v0_paper_baselines\\results\\metrics.json"
+  }
+}

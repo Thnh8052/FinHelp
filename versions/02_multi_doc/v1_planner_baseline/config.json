@@ -1,0 +1,13 @@
+{
+  "version_id": "v1_planner_baseline",
+  "track": "multi_doc",
+  "title": "Planner Baseline (dense | item-fus8 | rr6, no BM25, no R5)",
+  "dataset": "gold_v2_200_company_split (heldout_50)",
+  "chunk_method": "st1024",
+  "embedding": "BAAI/bge-m3",
+  "planner": "DeepSeek PROMPT_SUBQ_V3 (snapshot gold_v2_plans.json)",
+  "first_stage": "BGE-M3 dense per (item, doc) (expand_plan limit=8)",
+  "reranker": "Qwen3-Reranker-0.6B top-8 RRF fusion (fuse_with_rerank)",
+  "budget": "hard round_robin_merge(6)",
+  "notes": "First planner-based multi-doc retrieval architecture before Hybrid BM25, R5 repair, and dynamic budget."
+}

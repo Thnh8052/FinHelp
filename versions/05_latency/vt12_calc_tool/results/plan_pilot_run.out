@@ -1,0 +1,47 @@
+  fb financebench_id_02608 failed 6.31s plan 1.91s
+  fb financebench_id_00283 failed 3.59s plan 1.29s
+  fb financebench_id_00605 failed 4.75s plan 1.12s
+  fb financebench_id_00606 failed 5.61s plan 1.27s
+  fb financebench_id_00651 failed 5.3s plan 1.07s
+  fb financebench_id_01902 failed 5.57s plan 1.17s
+  fb financebench_id_01911 failed 5.0s plan 1.36s
+  fb financebench_id_02419 failed 4.87s plan 1.51s
+  fb financebench_id_04672 control 2.68s plan 0.91s
+  fb financebench_id_00839 control 4.12s plan 0.97s
+  fb financebench_id_10499 control 3.39s plan 0.89s
+  fb financebench_id_00288 control 4.62s plan 1.3s
+  fb financebench_id_04784 control 5.23s plan 1.01s
+  fb financebench_id_03471 control 3.71s plan 0.88s
+  fb financebench_id_02416 control 4.28s plan 1.31s
+  fb financebench_id_00603 control 4.3s plan 1.13s
+[e2e_production_multi_doc] ===== END-TO-END production_multi_doc | mode live ===========================
+[e2e_production_multi_doc] code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+[e2e_production_multi_doc] unlisted-company check: 8 questions need it | cached 8 | asked now 0 (0.00000 USD)
+[e2e_production_multi_doc] questions 20 | answered already 0 | to ask now 20 | spending cap 0.125 USD
+[e2e_production_multi_doc] ===== summary ===============================================================
+[e2e_production_multi_doc]   questions = 20
+[e2e_production_multi_doc]   answered = 16
+[e2e_production_multi_doc]   fixed_replies = 0
+[e2e_production_multi_doc]   unlisted_check_usd = 0.001925
+[e2e_production_multi_doc]   errors = 0
+[e2e_production_multi_doc]   not_run = 4
+[e2e_production_multi_doc]   missing = 4
+[e2e_production_multi_doc]   cost_usd_new = 0.141884
+[e2e_production_multi_doc]   cost_usd_total = 0.141884
+[e2e_production_multi_doc]   blocked = 0
+[e2e_production_multi_doc]   not_found = 0
+[e2e_production_multi_doc]   questions logged = 16 | elapsed = 54.4 s
+FinanceBench part spent 0.0644 USD (peak prices)
+{
+  "questions": 20,
+  "answered": 16,
+  "fixed_replies": 0,
+  "unlisted_check_usd": 0.001925,
+  "errors": 0,
+  "not_run": 4,
+  "missing": 4,
+  "cost_usd_new": 0.141884,
+  "cost_usd_total": 0.141884,
+  "blocked": 0,
+  "not_found": 0
+}

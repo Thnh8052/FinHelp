@@ -1,0 +1,27 @@
+[e2e_production_single_doc] ===== END-TO-END production_single_doc | mode live ==========================
+[e2e_production_single_doc] code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+[e2e_production_single_doc] questions 150 | answered already 0 | to ask now 150 | spending cap 0.8 USD
+[e2e_production_single_doc] ===== summary ===============================================================
+[e2e_production_single_doc]   questions = 150
+[e2e_production_single_doc]   answered = 150
+[e2e_production_single_doc]   fixed_replies = 0
+[e2e_production_single_doc]   errors = 0
+[e2e_production_single_doc]   not_run = 0
+[e2e_production_single_doc]   missing = 0
+[e2e_production_single_doc]   cost_usd_new = 0.363408
+[e2e_production_single_doc]   cost_usd_total = 0.363408
+[e2e_production_single_doc]   blocked = 0
+[e2e_production_single_doc]   not_found = 1
+[e2e_production_single_doc]   questions logged = 150 | elapsed = 161.7 s
+{
+  "questions": 150,
+  "answered": 150,
+  "fixed_replies": 0,
+  "errors": 0,
+  "not_run": 0,
+  "missing": 0,
+  "cost_usd_new": 0.363408,
+  "cost_usd_total": 0.363408,
+  "blocked": 0,
+  "not_found": 1
+}

@@ -1,0 +1,9 @@
+{
+  "version_id": "single_v2_st1024_rerank_subq",
+  "description": "Docling postprocessed (25/11) + structure-aware st1024 + BGE-M3 dense + Qwen3-Reranker-0.6B (pool 20) + fresh DeepSeek sub-queries (prompt 19/11, top 3): R0 -> R1 -> R2 -> R3 -> R3f.",
+  "parser": "Docling + postprocess (audit_b5_2026-11-25/pp, 84 docs)",
+  "chunking": "st1024 (page-bounded, table header repeat, 16,157 chunks)",
+  "embedder": "BAAI/bge-m3 (1024-dim, max_length 1280)",
+  "reranker": "Qwen/Qwen3-Reranker-0.6B (pool=20, top_k=6, RRF fusion for R3f)",
+  "subquery_model": "deepseek-flash (backend/app/modules/query_router/decomposer.py, prompt 19/11)"
+}

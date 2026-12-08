@@ -1,0 +1,306 @@
+[
+ {
+  "answer": "The three fiscal years are the 12-month periods ended January 28, 2017 (FY2017), January 30, 2016 (FY2016) and January 31, 2015 (FY2015), as labelled in the consolidated statements of earnings [1].\n\nCalculation: net profit margin = net earnings attributable to Best Buy Co., Inc. shareholders ÷ revenue, then simple average of the three yearly margins.\n\n- Best Buy, revenue, FY2017: 39,403 USD million [1]\n- Best Buy, net earnings attributable to Best Buy Co., Inc. shareholders, FY2017: 1,228 USD million [1]\n- Best Buy, revenue, FY2016: 39,528 USD million [1]\n- Best Buy, net earnings attributable to Best Buy Co., Inc. shareholders, FY2016: 897 USD million [1]\n- Best Buy, revenue, FY2015: 40,339 USD million [1]\n- Best Buy, net earnings attributable to Best Buy Co., Inc. shareholders, FY2015: 1,233 USD million [1]\n\nSteps: FY2017 = 1,228 / 39,403 = 0.031165 → 3.1%; FY2016 = 897 / 39,528 = 0.022693 → 2.3%; FY2015 = 1,233 / 40,339 = 0.030566 → 3.1%; average = (0.031165 + 0.022693 + 0.030566) / 3 = 0.028141 → 2.8%.\n\n| Metric | Period | Net earnings attributable (USD million) | Revenue (USD million) | Net profit margin (%) |\n| :--- | :--- | ---: | ---: | ---: |\n| Net profit margin | FY2017 (ended Jan 28, 2017) | 1,228 [1] | 39,403 [1] | 3.1 |\n| Net profit margin | FY2016 (ended Jan 30, 2016) | 897 [1] | 39,528 [1] | 2.3 |\n| Net profit margin | FY2015 (ended Jan 31, 2015) | 1,233 [1] | 40,339 [1] | 3.1 |\n| 3-year average | FY2015–FY2017 | — | — | 2.8 |\n\nNotes:\n- I used net earnings attributable to Best Buy Co., Inc. shareholders (i.e., after discontinued operations), consistent with the bottom line of the income statement; using net earnings from continuing operations would give a different margin.\n- The average is the simple mean of the three annual margins, not total earnings divided by total revenue.\n\nThe FY2015–FY2017 three-year average net profit margin is **2.8%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Best Buy's FY2015-FY2017 three-year average net profit margin is 2.8% (3.1%, 2.3% and 3.1% by year).\", \"citations\": [1]}</answer_meta>",
+  "plan": "- Question: 3-year average net profit margin, FY2015–FY2017, Best Buy.\n- Map: FY2017 = year ended January 28, 2017; FY2016 = ended January 30, 2016; FY2015 = ended January 31, 2015 (all 12-month years).\n- Formula: net profit margin = net earnings attributable to Best Buy Co., Inc. shareholders ÷ revenue, per year; then simple average of the three yearly margins.\n- Inputs from the consolidated statements of earnings [1]: revenue 39,403 / 39,528 / 40,339; net earnings attributable 1,228 / 897 / 1,233 ($ millions).\n- Compute each margin and the average with the tool; present table and verdict.",
+  "sec": 6.31,
+  "plan_sec": 1.91,
+  "rounds": 3,
+  "usage": {
+   "prompt_tokens": 26826,
+   "completion_tokens": 1017,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 16896,
+   "prompt_cache_miss_tokens": 9930
+  },
+  "usd_peak": 0.004301,
+  "id": "financebench_id_02608",
+  "group": "failed",
+  "question": "In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place.",
+  "gold_answer": "2.8%"
+ },
+ {
+  "answer": "Pfizer expects to incur total costs of approximately **$700 million** in connection with separating Upjohn, of which approximately 90% had been incurred since inception and through the second quarter of 2023 [2].\n\nCalculation (remaining amount, derived from the two disclosed figures):\n- Total expected separation costs: approximately $700 million [2]\n- Share incurred to date: approximately 90% [2]\n- Remaining: 700 × (1 − 0.90) = **70.0** → approximately **$70 million**\n\nNote: the report gives the total and the percentage incurred, not a separate remaining figure; the $70 million is my derivation and is an expected future amount as of the Q2 2023 filing, not a reported result.\n\n**Pfizer expects roughly $70 million of the ~$700 million Upjohn separation costs to be incurred in the future** (about 10% remaining as of the second quarter of 2023).\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Pfizer expects total Upjohn separation costs of ~$700 million, ~90% already incurred through Q2 2023, leaving roughly $70 million to be incurred in the future.\", \"citations\": [2]}</answer_meta>",
+  "plan": null,
+  "sec": 3.59,
+  "plan_sec": 1.29,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 21617,
+   "completion_tokens": 469,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11136,
+   "prompt_cache_miss_tokens": 10481
+  },
+  "usd_peak": 0.003774,
+  "id": "financebench_id_00283",
+  "group": "failed",
+  "question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+  "gold_answer": "77.78"
+ },
+ {
+  "answer": "Scope note: the report labels the fiscal year ended January 28, 2023 as fiscal 2022 (its 2023Q4 earnings release); I treat that 52-week year as the \"FY 2023\" in the question, and Q4 as the 13 weeks ended January 28, 2023.\n\nCalculation: Q4 repurchases ÷ full-year repurchases × 100\n\n- Ulta Beauty, share repurchases in Q4 (13 weeks ended January 28, 2023): **$328.1 million** [2]\n- Ulta Beauty, share repurchases in the full year (52 weeks ended January 28, 2023): **$900.0 million** [2] (cash flow statement: repurchase of common shares $900,033 thousand [1])\n- Step: 328.1 / 900.0 × 100 = 36.4556 → **36.5%**\n\n| Metric | Ulta Beauty FY ended Jan 28, 2023 (USD million) |\n| :--- | ---: |\n| Share repurchases, Q4 (13 weeks) | 328.1 [2] |\n| Share repurchases, full year (52 weeks) | 900.0 [2] |\n| Q4 share of full-year repurchases (%) | 36.5 |\n\nNotes\n- The Q4 amount covers 722,457 shares repurchased at a cost of $328.1 million; the full-year amount covers 2.2 million shares at $900.0 million [2].\n- The cash flow statement shows the same full-year outflow ($900,033 thousand) [1]; the $0.03 million difference is rounding in the release's millions presentation.\n\n**About 36.5% of Ulta Beauty's FY share repurchases (year ended January 28, 2023) occurred in the fourth quarter.**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Q4 repurchases of $328.1 million were 36.5% of the $900.0 million repurchased in the fiscal year ended January 28, 2023.\", \"citations\": [1, 2]}</answer_meta>",
+  "plan": "- Map \"FY 2023\" to the report's fiscal year ended January 28, 2023 (Ulta labels it fiscal 2022; the report is the 2023Q4 earnings release).\n- Q4 = 13 weeks ended January 28, 2023.\n- Inputs: Q4 repurchase cost $328.1 million [2]; full-year repurchase cost $900.0 million [2] (cash flow statement: repurchase of common shares $900,033 thousand [1]).\n- Formula: Q4 / FY × 100, rounded to one decimal.",
+  "sec": 4.75,
+  "plan_sec": 1.12,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 22353,
+   "completion_tokens": 645,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11392,
+   "prompt_cache_miss_tokens": 10961
+  },
+  "usd_peak": 0.004131,
+  "id": "financebench_id_00605",
+  "group": "failed",
+  "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+  "gold_answer": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022."
+ },
+ {
+  "answer": "The selected reports do not contain a wages expense line, so wages expense as a percent of net sales cannot be computed for FY2023. The excerpts are Ulta Beauty's fourth-quarter and fiscal 2022 results release (periods ended January 28, 2023 and January 29, 2022); they contain no fiscal 2023 results, only a fiscal 2023 outlook, and no wage or payroll dollar figure for any period.\n\nCalculation (for the closest reported line, SG&A, not wages):\n- Formula: SG&A expense ÷ net sales\n- Ulta Beauty, SG&A expense, 13 weeks ended January 28, 2023: **USD 762.7 million** [3]\n- Ulta Beauty, net sales, 13 weeks ended January 28, 2023: **USD 3,226.8 million** [3]\n- Ulta Beauty, SG&A expense, 13 weeks ended January 29, 2022: **USD 650.0 million** [3]\n- Ulta Beauty, net sales, 13 weeks ended January 29, 2022: **USD 2,729.4 million** [3]\n- Step 1: 762.7 / 3,226.8 = 0.2364 → 23.6%\n- Step 2: 650.0 / 2,729.4 = 0.2381 → 23.8%\n\n| Metric | Ulta Beauty Q4 FY2022 (13 weeks ended Jan 28, 2023) | Ulta Beauty Q4 FY2021 (13 weeks ended Jan 29, 2022) |\n| :--- | ---: | ---: |\n| SG&A expense (USD million) | 762.7 [3] | 650.0 [3] |\n| Net sales (USD million) | 3,226.8 [3] | 2,729.4 [3] |\n| SG&A as % of net sales | 23.6% [3] | 23.8% [3] |\n\nNotes\n- The reports describe store payroll and benefits qualitatively only: in the fourth quarter of fiscal 2022, SG&A as a percentage of net sales decreased to 23.6% from 23.8%, \"partially offset by deleverage of store payroll and benefits due to wage investments\" [4]; for the full fiscal year, SG&A fell to 23.5% from 23.9%, also partly offset by \"deleverage of store payroll and benefits due to wage investments\" [4]. No dollar amount for wages or store payroll is given, so a wages-to-sales ratio cannot be derived.\n- The fiscal 2023 outlook in the release gives net sales of $10.95–11.05 billion and an operating margin of 14.7%–15.0% [6]; these are planned amounts as of the report date, not results, and include no wage line.\n- If \"FY2023\" was meant as the fiscal year ended January 28, 2023 (labelled fiscal 2022 in the report), the answer is still not available: wages expense is not disclosed for that year either.\n\n**Conclusion: the question cannot be answered from these reports — Ulta Beauty's wages expense as a percent of net sales is not disclosed for FY2023 or any period shown, so neither an increase nor a decrease can be established; the only related disclosure is that store payroll and benefits deleveraged in fiscal 2022 due to wage investments [4].**\n\n<answer_meta>{\"status\": \"not_found\", \"short_answer\": \"Wages expense is not disclosed in the selected reports, so its change as a percent of net sales in FY2023 cannot be determined; the reports only note store payroll deleverage from wage investments in fiscal 2022.\", \"citations\": [3, 4, 6]}</answer_meta>",
+  "plan": "- Question asks about FY2023 wages expense as % of net sales; excerpts are Ulta's Q4/FY2022 earnings release (periods ended Jan 28, 2023 = fiscal 2022, and Jan 29, 2022 = fiscal 2021).\n- Check whether any excerpt reports wages expense or store payroll as a dollar line item.\n- If not disclosed, state that; note the closest information (SG&A commentary on store payroll deleverage, FY2023 outlook).",
+  "sec": 5.61,
+  "plan_sec": 1.27,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 23096,
+   "completion_tokens": 1013,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11776,
+   "prompt_cache_miss_tokens": 11320
+  },
+  "usd_peak": 0.004682,
+  "id": "financebench_id_00606",
+  "group": "failed",
+  "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+  "gold_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022."
+ },
+ {
+  "answer": "The FY2023 figure here is guidance issued with the Q4 2022 release (January 2023 outlook), not a reported result; FY2022 is the twelve months ended January 1, 2023 as reported in that release.\n\n**Calculation**\nFormula: adjusted EPS (diluted) growth = (FY2023 guided mid-point − FY2022 actual) / FY2022 actual; compared with the FY2022 growth rate as printed.\n\n- Johnson & Johnson, Adjusted net earnings per share (Diluted), twelve months 2022: **$10.15** [1][6]\n- Johnson & Johnson, Adjusted net earnings per share (Diluted), twelve months 2021: **$9.80** [1][6]\n- Johnson & Johnson, FY2022 adjusted EPS growth as printed: **3.6%** [1][2]\n- Johnson & Johnson, FY2023 Adjusted EPS (Diluted) guidance: **$10.45–$10.65**, mid-point **$10.55**, change vs. prior year **3.0%–5.0% / 4.0%** [3]\n- Step 1: (10.55 − 10.15) / 10.15 = **0.0394 → 3.9%** (consistent with the guided 4.0% mid-point)\n- Step 2: 4.0 − 3.6 = **0.4 percentage points**\n\n| Metric | Period | Value | Growth vs. prior year (%) |\n| :--- | :--- | ---: | ---: |\n| Adjusted EPS (diluted) | FY2022 actual (USD) | 10.15 [1] | 3.6 [1] |\n| Adjusted EPS (diluted) | FY2023 guidance mid-point (USD) | 10.55 [3] | 4.0 [3] |\n| Adjusted EPS (diluted) | FY2023 guidance range (USD) | 10.45–10.65 [3] | 3.0–5.0 [3] |\n\nNotes\n- The FY2023 amounts are forward-looking guidance as of the January 2023 release, not results of that year; the company does not provide GAAP forward measures, so the guidance is on an adjusted basis [3].\n- The guided growth excludes intangible amortization expense and special items, and the sales guidance excludes COVID-19 Vaccine [3]; the FY2022 adjusted EPS base is on the same non-GAAP basis [6].\n- The guidance range's upper end (5.0%) is above the FY2022 rate and its lower end (3.0%) is below it, so the direction depends on where in the range the outcome lands.\n\nOn the mid-point, guided FY2023 adjusted EPS growth of **4.0%** is only marginally above FY2022's **3.6%** (a **0.4 percentage-point** step-up), so the figures point to a slight, not a marked, acceleration.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Only marginally: guided FY2023 adjusted EPS growth of 4.0% at mid-point ($10.55) vs 3.6% in FY2022 ($10.15), a 0.4 pp step-up, with the range of 3.0%-5.0% straddling the prior-year rate.\", \"citations\": [1, 2, 3, 6]}</answer_meta>",
+  "plan": "- Question: does JnJ's adjusted EPS growth accelerate in FY2023?\n- FY2023 = guidance in the Q4 2022 earnings release (January 2023 outlook), not a reported period.\n- Metric: adjusted EPS (diluted) growth % — FY2022 actual vs FY2023 guidance mid-point.\n- Inputs: FY2022 adjusted EPS $10.15 [1][2][6]; FY2023 adjusted EPS guidance $10.45–$10.65, mid-point $10.55, change 3.0%–5.0% / 4.0% [3].\n- Compare FY2022 growth (3.6%) with FY2023 guided mid-point growth (4.0%) via calculate.",
+  "sec": 5.3,
+  "plan_sec": 1.07,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 22449,
+   "completion_tokens": 993,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11520,
+   "prompt_cache_miss_tokens": 10929
+  },
+  "usd_peak": 0.004539,
+  "id": "financebench_id_00651",
+  "group": "failed",
+  "question": "Is growth in JnJ's adjusted EPS expected to accelerate in FY2023?",
+  "gold_answer": "No, rate of growth in adjusted EPS is expected to decelerate slightly from 3.6% in FY2022 to 3.5% in FY2023."
+ },
+ {
+  "answer": "**Scope note:** Best Buy's FY2024 second quarter is the three months ended July 29, 2023 [1][6]. The report does not print category revenue in dollars for the Domestic segment; it gives only revenue mix percentages and comparable sales changes [4], so I derived category revenue as Domestic revenue × revenue mix.\n\n**Calculation**\n\nFormula: category revenue = Domestic segment revenue (Q2 FY2024) × revenue mix % of that category\n\n- Best Buy, Domestic segment revenue, three months ended July 29, 2023: **$8,890 million** [1]\n- Revenue mix, three months ended July 29, 2023: Computing and Mobile Phones 41%, Consumer Electronics 30%, Appliances 16%, Entertainment 6%, Services 6%, Other 1% [4]\n- Step 1: 8,890 × 0.41 = 3,644.9\n- Step 2: 8,890 × 0.30 = 2,667.0\n- Step 3: 8,890 × 0.16 = 1,422.4\n- Step 4: 8,890 × 0.06 = 533.4 (Entertainment)\n- Step 5: 8,890 × 0.06 = 533.4 (Services)\n- Step 6: 8,890 × 0.01 = 88.9\n\n| Category (Domestic, Q2 FY2024) | Revenue mix (%) | Derived revenue (USD million) | Comparable sales change (%) |\n| :--- | ---: | ---: | ---: |\n| Computing and Mobile Phones | 41 [4] | 3,644.9 | (6.4) [4] |\n| Consumer Electronics | 30 [4] | 2,667.0 | (5.7) [4] |\n| Appliances | 16 [4] | 1,422.4 | (16.1) [4] |\n| Entertainment | 6 [4] | 533.4 | 9.0 [4] |\n| Services | 6 [4] | 533.4 | 7.6 [4] |\n| Other | 1 [4] | 88.9 | 2.4 [4] |\n| Total | 100 [4] | 8,890 [1] | (6.3) [4] |\n\n**Notes**\n- Derived revenue is an approximation: the mix percentages are rounded to whole percentages, so the derived amounts sum to about $8,890 million only approximately.\n- Entertainment and Services have the same rounded 6% mix, so their derived revenue is identical; the report does not disclose which is larger in dollars.\n- By growth rate rather than size, Entertainment (+9.0%) and Services (+7.6%) were the only Domestic categories with comparable sales growth in the quarter [4].\n\n**Conclusion:** On a top-line basis, **Computing and Mobile Phones was the largest Domestic category in Q2 FY2024, at roughly $3.64 billion of the segment's $8,890 million revenue (41% mix)**, ahead of Consumer Electronics (~$2.67 billion) and Appliances (~$1.42 billion) [1][4].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Computing and Mobile Phones was the largest Domestic category in Q2 FY2024, with a 41% revenue mix of the $8,890 million Domestic revenue (about $3.64 billion derived), ahead of Consumer Electronics (30%) and Appliances (16%).\", \"citations\": [1, 4, 6]}</answer_meta>",
+  "plan": "- Question: best-performing Domestic (USA) product category by top line in Q2 FY2024.\n- Map: Best Buy FY2024 Q2 = three months ended July 29, 2023 (10-Q for quarter ended July 29, 2023).\n- Metric: \"top line\" = revenue; the report gives revenue mix % and comparable sales % change by category, not category revenue dollars.\n- Derive category revenue = Domestic revenue × revenue mix % (Domestic revenue $8,890M, Q2 FY2024).\n- Rank categories by derived revenue; note comparable sales change as secondary evidence.",
+  "sec": 5.57,
+  "plan_sec": 1.17,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 22039,
+   "completion_tokens": 1094,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11520,
+   "prompt_cache_miss_tokens": 10519
+  },
+  "usd_peak": 0.004538,
+  "id": "financebench_id_01902",
+  "group": "failed",
+  "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+  "gold_answer": "The entertainment segment experienced the highest growth of 9% during Q2 FY2024, primarily from gaming division."
+ },
+ {
+  "answer": "Adjusted EBIT is not reported directly, so I derived it as Adjusted EBITDAR less triple-net operating lease and ground lease rent expense (the standard EBITDAR-to-EBIT bridge), both for the twelve months ended December 31, 2022.\n\n**Calculation**\n- Formula: Adjusted EBIT = Adjusted EBITDAR − triple-net operating lease and ground lease rent expense; Interest coverage = Adjusted EBIT / Interest expense, net of amounts capitalized\n- MGM Resorts, Adjusted EBITDAR, twelve months ended December 31, 2022: **USD 3,497,254 thousand** [1]\n- MGM Resorts, Triple-net operating lease and ground lease rent expense, twelve months ended December 31, 2022: **USD 1,950,566 thousand** [1]\n- MGM Resorts, Interest expense, net of amounts capitalized, twelve months ended December 31, 2022: **USD 594,954 thousand** [1]\n- Step 1: 3,497,254 − 1,950,566 = 1,546,688 (Adjusted EBIT, USD thousands)\n- Step 2: 1,546,688 / 594,954 = 2.5997 → **2.60x**\n\n| Metric | Period | Amount (USD thousands) |\n| :--- | :--- | ---: |\n| Adjusted EBITDAR | Twelve months ended Dec 31, 2022 | 3,497,254 [1] |\n| Triple-net operating lease and ground lease rent expense | Twelve months ended Dec 31, 2022 | 1,950,566 [1] |\n| Adjusted EBIT (derived) | Twelve months ended Dec 31, 2022 | 1,546,688 [1] |\n| Interest expense, net of amounts capitalized | Twelve months ended Dec 31, 2022 | 594,954 [1] |\n| Interest coverage (Adjusted EBIT / interest expense) | Twelve months ended Dec 31, 2022 | 2.60x |\n\n**Notes**\n- The report does not print an \"Adjusted EBIT\" line; the derivation above uses the rent add-back that the Adjusted EBITDAR reconciliation itself includes, so it is a derived figure, not a reported one.\n- The denominator is interest expense net of capitalized amounts, i.e. the income-statement line, not gross interest incurred.\n- All figures are consolidated MGM Resorts International amounts for the full year 2022 (calendar year ended December 31, 2022).\n\nMGM's FY2022 interest coverage on this basis was **2.60x** (Adjusted EBIT of USD 1,546,688 thousand over interest expense of USD 594,954 thousand).\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"MGM FY2022 interest coverage = Adjusted EBIT of USD 1,546,688 thousand (Adjusted EBITDAR 3,497,254 less rent 1,950,566) / interest expense 594,954 thousand = 2.60x\", \"citations\": [1]}</answer_meta>",
+  "plan": "- Question: interest coverage = FY2022 Adjusted EBIT / FY2022 annual interest expense.\n- Adjusted EBIT is not printed; derive it as Adjusted EBITDAR minus triple-net operating lease and ground lease rent expense (FY2022, twelve months ended Dec 31, 2022).\n- Interest expense: \"Interest expense, net of amounts capitalized\", twelve months ended Dec 31, 2022.\n- Both from the same reconciliation table (MGM Resorts 2022Q4 earnings release, page 14), USD thousands.\n- Compute ratio with the tool; note the definition used.",
+  "sec": 5.0,
+  "plan_sec": 1.36,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 20053,
+   "completion_tokens": 882,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 10752,
+   "prompt_cache_miss_tokens": 9301
+  },
+  "usd_peak": 0.003913,
+  "id": "financebench_id_01911",
+  "group": "failed",
+  "question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+  "gold_answer": "As adjusted EBIT is negative, coverage ratio is zero"
+ },
+ {
+  "answer": "The excerpts do not describe a spin-off of a large business segment in progress as of Q2 2023. They describe the following:\n\n- **Segment structure:** Pfizer manages its commercial operations through two operating segments, Biopharma and Business Innovation, with Biopharma the only reportable segment; no separation of either is mentioned [1][5].\n- **Upjohn separation (past):** Pfizer expects to incur costs of approximately **$700 million** in connection with separating Upjohn, of which approximately **90%** (about **$630 million** on that basis) had been incurred since inception and through the second quarter of 2023 [1]. This is a completed separation whose remaining costs are still being incurred, not a new spin-off.\n- **Divestiture of a portfolio, not a segment:** In July 2023 Pfizer agreed to sell and license its early-stage rare disease gene therapy portfolio to Alexion (an AstraZeneca subsidiary) for total consideration of up to **$1 billion** plus tiered royalties, expected to close in Q3 2023 [1].\n- **Acquisition, not a spin-off:** The proposed Seagen acquisition (about **$43 billion** enterprise value, $229 per share in cash) was still pending, expected to close in late 2023 or early 2024 [5].\n- **Internal reorganization:** From July 2023 Pfizer reorganized its R&D operations into a new Oncology R&D platform and a consolidated Pfizer R&D platform for other therapeutic areas — an internal restructuring, not a spin-off [1].\n\nConclusion: based on these excerpts, **no large business segment spin-off is disclosed as of Q2 2023**; the only separation referenced is the already largely completed Upjohn separation (about 90% of roughly $700 million of costs incurred), alongside a portfolio divestiture to Alexion and the pending Seagen acquisition.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"No large segment spin-off is disclosed as of Q2 2023; the excerpts mention the largely completed Upjohn separation (~90% of ~$700 million costs incurred), a rare-disease gene therapy portfolio sale to Alexion, and the pending Seagen acquisition.\", \"citations\": [1, 5]}</answer_meta>",
+  "plan": "- Question: is Pfizer spinning off any large business segment as of Q2 2023?\n- Map Q2 2023 to the three and six months ended July 2, 2023 in Pfizer's Q2 2023 10-Q.\n- Look for divestiture/spin-off/separations: Upjohn separation costs, Alexion rare-disease gene therapy portfolio divestiture, Seagen acquisition, segment structure.\n- No calculation needed; report what the excerpts say and note what is not disclosed.",
+  "sec": 4.87,
+  "plan_sec": 1.51,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 20696,
+   "completion_tokens": 622,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11008,
+   "prompt_cache_miss_tokens": 9688
+  },
+  "usd_peak": 0.003719,
+  "id": "financebench_id_02419",
+  "group": "failed",
+  "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+  "gold_answer": "Yes, it's spinning off Upjohn."
+ },
+ {
+  "answer": "At December 31, 2018, 3M's net property, plant and equipment (net PP&E) was **USD 8.738 billion** [1].\n\nCalculation: net PP&E = property, plant and equipment 24,873 − accumulated depreciation 16,135 = 8,738 (USD millions) [1]; converted to billions by dividing by 1,000 → 8.738.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"3M's FY2018 year-end net PP&E was USD 8.738 billion (24,873 less 16,135, in USD millions).\", \"citations\": [1]}</answer_meta>",
+  "plan": null,
+  "sec": 2.68,
+  "plan_sec": 0.91,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 22288,
+   "completion_tokens": 289,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11392,
+   "prompt_cache_miss_tokens": 10896
+  },
+  "usd_peak": 0.003684,
+  "id": "financebench_id_04672",
+  "group": "control",
+  "question": "Assume that you are a public equities analyst. Answer the following question by primarily using information that is shown in the balance sheet: what is the year end FY2018 net PPNE for 3M? Answer in USD billions.",
+  "gold_answer": "$8.70"
+ },
+ {
+  "answer": "Yes. Mary N. Dillon, appointed President and Chief Executive Officer effective September 1, 2022, was previously Chief Executive Officer of Ulta Beauty, Inc. from July 2013 through June 2021 and its Executive Chair from June 2021 through June 2022 [1]. The press release describes her as having served as Ulta's CEO \"for eight years\" (July 2013–June 2021, i.e. **8 years** by the dates given) and as responsible for guiding it into \"the leading beauty destination in the U.S. and a successful omni-channel retailer with a best-in-class loyalty program,\" with a revenue CAGR of 16% and a tripling of market capitalization over her tenure [4].\n\nUlta is a specialty beauty retailer, so her CEO experience is in specialty retail — the same broad sector as Foot Locker, which the release describes as a specialty athletic retailer with approximately 2,800 stores in 28 countries plus websites and mobile apps [4][5]. She also served as President and CEO of United States Cellular Corporation (2010–2013), a telecom company, which is not a retail business [1].\n\nNotes:\n- The similarity is sector-level (specialty retail, omni-channel, loyalty-driven); the excerpts do not state that Ulta is a direct competitor or comparable in size to Foot Locker.\n- The 16% revenue CAGR and market-capitalization tripling are Ulta results during her tenure, not Foot Locker figures.\n\n**In short: yes — her most recent CEO role was at Ulta Beauty, a specialty retailer, which is the closest comparable in the excerpts, though the reports do not quantify how similar the two businesses are.**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Yes: Mary N. Dillon was CEO of Ulta Beauty, a specialty retailer, from July 2013 to June 2021 (about 8 years) before becoming Foot Locker CEO on September 1, 2022.\", \"citations\": [1, 4, 5]}</answer_meta>",
+  "plan": "- Question: does Foot Locker's new CEO (Mary N. Dillon) have prior CEO experience at a similar company?\n- Report: Foot Locker 8-K dated 2022-08-19 (succession announcement, press release, employment agreement).\n- Facts to extract: Dillon's prior roles (Ulta Beauty CEO/Executive Chair, U.S. Cellular CEO), and Foot Locker's business description for similarity.\n- No calculation needed; qualitative comparison of retail/consumer businesses.",
+  "sec": 4.12,
+  "plan_sec": 0.97,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 19958,
+   "completion_tokens": 579,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 10624,
+   "prompt_cache_miss_tokens": 9334
+  },
+  "usd_peak": 0.003559,
+  "id": "financebench_id_00839",
+  "group": "control",
+  "question": "Does Foot Locker's new CEO have previous CEO experience in a similar company to Footlocker?",
+  "gold_answer": "Yes. She was previous CEO of Ulta Beauty which means she had to manage a large retail company that has brick and mortar + online business. So yes she was a CEO in a similar company to Foot Locker before this."
+ },
+ {
+  "answer": "FY2019 here is the fiscal year ended December 28, 2019, and FY2018 the year ended December 29, 2018, as labelled in the consolidated statements.\n\n**Calculation**\n\nFormula: inventory turnover = FY2019 COGS ÷ average inventory of FY2018 and FY2019\n\n- Kraft Heinz, \"Cost of products sold\", FY2019 (year ended December 28, 2019): **USD 16,830 million** [4]\n- Kraft Heinz, \"Inventories\", December 28, 2019: **USD 2,721 million** [2]\n- Kraft Heinz, \"Inventories\", December 29, 2018: **USD 2,667 million** [2]\n- Average inventory = (2,721 + 2,667) ÷ 2 = **2,694.0** (USD million)\n- Inventory turnover = 16,830 ÷ 2,694.0 = **6.25**\n\n| Metric | Company | FY2019 (USD million) |\n| :--- | :--- | ---: |\n| Cost of products sold | Kraft Heinz | 16,830 [4] |\n| Inventories, December 28, 2019 | Kraft Heinz | 2,721 [2] |\n| Inventories, December 29, 2018 | Kraft Heinz | 2,667 [2] |\n| Average inventory | Kraft Heinz | 2,694.0 [2] |\n| Inventory turnover ratio (x) | Kraft Heinz | 6.25 [2][4] |\n\nNotes\n- Both inventory figures are year-end balances from the consolidated balance sheets; the average is the simple two-point average the question specifies.\n- COGS is taken as printed on the consolidated statement of income; no adjustment for depreciation or impairment was made.\n\nKraft Heinz's FY2019 inventory turnover ratio is **6.25 times**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Kraft Heinz FY2019 inventory turnover = 16,830 / ((2,721 + 2,667)/2) = 6.25x\", \"citations\": [2, 4]}</answer_meta>",
+  "plan": "- Map FY2019 to the fiscal year ended December 28, 2019; FY2018 to the year ended December 29, 2018.\n- COGS: \"Cost of products sold\" FY2019 from the income statement [4].\n- Average inventory: (FY2019 inventories + FY2018 inventories)/2 from the consolidated balance sheets [2].\n- Compute ratio with the tool, round to 2 decimals.",
+  "sec": 3.39,
+  "plan_sec": 0.89,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 22389,
+   "completion_tokens": 641,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11520,
+   "prompt_cache_miss_tokens": 10869
+  },
+  "usd_peak": 0.004099,
+  "id": "financebench_id_10499",
+  "group": "control",
+  "question": "What is Kraft Heinz's FY2019 inventory turnover ratio? Inventory turnover ratio is defined as: (FY2019 COGS) / (average inventory between FY2018 and FY2019). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the balance sheet and the P&L statement.",
+  "gold_answer": "6.25"
+ },
+ {
+  "answer": "Scope note: the question's \"FY 2023\" is read as Best Buy's fiscal 2023 year-end balance sheet date, January 28, 2023, and \"Q2 of FY2024\" as July 29, 2023, both in the Best Buy 2024Q2 10-Q.\n\nCalculation: change = Cash and cash equivalents at July 29, 2023 − Cash and cash equivalents at January 28, 2023; change (%) = change ÷ January 28, 2023 balance.\n- Best Buy, Cash and cash equivalents, July 29, 2023 (Q2 FY2024): **USD 1,093 million** [2][5]\n- Best Buy, Cash and cash equivalents, January 28, 2023 (FY2023 year-end): **USD 1,874 million** [2][5]\n- Best Buy, Cash and cash equivalents, July 30, 2022 (comparative): **USD 840 million** [2][5]\n- Step 1: 1,093 − 1,874 = −781 (USD million)\n- Step 2: −781 ÷ 1,874 = −0.4168 → −41.7%\n\n| Metric | Best Buy, Jan 28, 2023 (USD million) | Best Buy, Jul 29, 2023 (USD million) | Change (USD million) | Change (%) |\n| :--- | ---: | ---: | ---: | ---: |\n| Cash and cash equivalents | 1,874 [2][5] | 1,093 [2][5] | −781 | −41.7% |\n\nNotes\n- The report attributes the decrease from January 28, 2023 mainly to the timing and volume of inventory purchases and payments, dividend payments and capital expenditures, partly offset by earnings [2].\n- Total cash, cash equivalents and restricted cash (which adds restricted cash of USD 398 million at July 29, 2023 and USD 379 million at January 28, 2023) moved from USD 2,253 million to USD 1,491 million over the same dates [4].\n\nYes — cash and cash equivalents fell by **USD 781 million, or 41.7%, from USD 1,874 million at January 28, 2023 to USD 1,093 million at July 29, 2023** [2][5].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Yes: Best Buy's cash and cash equivalents dropped from USD 1,874 million at January 28, 2023 to USD 1,093 million at July 29, 2023, a decrease of USD 781 million (-41.7%).\", \"citations\": [2, 4, 5]}</answer_meta>",
+  "plan": "- Map labels: FY2023 year-end = January 28, 2023 balance sheet date; Q2 FY2024 = July 29, 2023 balance sheet date (Best Buy 2024Q2 10-Q).\n- Metric: Cash and cash equivalents, USD millions, from balance sheet and liquidity note.\n- Compute change = July 29, 2023 minus January 28, 2023; also show July 30, 2022 for context.\n- Verdict: drop or not.",
+  "sec": 4.62,
+  "plan_sec": 1.3,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 21799,
+   "completion_tokens": 793,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11392,
+   "prompt_cache_miss_tokens": 10407
+  },
+  "usd_peak": 0.004142,
+  "id": "financebench_id_00288",
+  "group": "control",
+  "question": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+  "gold_answer": "Yes, there was a decline of ~42% between FY2023 and Q2 of FY 2024."
+ },
+ {
+  "answer": "Scope note: FY2018 and FY2019 here are Walmart's fiscal years ended January 31, 2018 and January 31, 2019, as labelled in the consolidated statements of income.\n\nCalculation: operating income % margin = operating income ÷ total revenues; change = FY2019 margin − FY2018 margin (in percentage points).\n\n- Walmart, operating income, FY ended 31 Jan 2019: **21,957 USD million** [1]\n- Walmart, total revenues, FY ended 31 Jan 2019: **514,405 USD million** [1]\n- Walmart, operating income, FY ended 31 Jan 2018: **20,437 USD million** [1]\n- Walmart, total revenues, FY ended 31 Jan 2018: **500,343 USD million** [1]\n- FY2019 margin = 21,957 / 514,405 = 0.042684 → 4.3%\n- FY2018 margin = 20,437 / 500,343 = 0.040846 → 4.1%\n- Change = 0.042684 − 0.040846 = 0.001838 → 0.2 percentage points\n\n| Metric | Walmart FY2018 (USD million) | Walmart FY2019 (USD million) | Change (pp) |\n| :--- | ---: | ---: | ---: |\n| Operating income | 20,437 [1] | 21,957 [1] | — |\n| Total revenues | 500,343 [1] | 514,405 [1] | — |\n| Operating income % margin (%) | 4.1 [1] | 4.3 [1] | 0.2 |\n\nNotes:\n- The margin is computed on total revenues (net sales plus membership and other income), the denominator used in the statement of income; using net sales instead would give a slightly different level.\n- The change is expressed in percentage points, since it is a difference between two margins.\n\nThe unadjusted operating income % margin rose by **0.2 percentage points**, from about 4.1% in FY2018 to about 4.3% in FY2019.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Walmart's operating income % margin (operating income / total revenues) rose 0.2 percentage points, from 4.1% in FY2018 to 4.3% in FY2019.\", \"citations\": [1]}</answer_meta>",
+  "plan": "- Map FY2018 and FY2019 to Walmart's fiscal years ended January 31, 2018 and 2019.\n- Operating income % margin = operating income / total revenues (statement of income lines).\n- Compute margin for each year, then the change in percentage points, rounded to one decimal.",
+  "sec": 5.23,
+  "plan_sec": 1.01,
+  "rounds": 3,
+  "usage": {
+   "prompt_tokens": 29584,
+   "completion_tokens": 731,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 18688,
+   "prompt_cache_miss_tokens": 10896
+  },
+  "usd_peak": 0.004258,
+  "id": "financebench_id_04784",
+  "group": "control",
+  "question": "Based on the information provided primarily in the statement of income, what is the FY2018 - FY2019 change in unadjusted operating income % margin for Walmart? Answer in units of percents and round to one decimal place.",
+  "gold_answer": "0.2%"
+ },
+ {
+  "answer": "Scope note: FY2020 is the fiscal year ended May 31, 2020 (a 53-week year), so the balance sheet column dated May 31, 2020 is used [1][6].\n\nCalculation: working capital ratio = total current assets ÷ total current liabilities (the definition given in the question).\n\n- General Mills, total current assets, May 31, 2020: **USD 5,121.3 million** [1]\n- General Mills, total current liabilities, May 31, 2020: **USD 7,491.5 million** [1]\n- Step: 5,121.3 ÷ 7,491.5 = 0.6836 → **0.68**\n\n| Metric | Company | FY2020 (USD million) |\n| :--- | :--- | ---: |\n| Total current assets | General Mills | 5,121.3 [1] |\n| Total current liabilities | General Mills | 7,491.5 [1] |\n| Working capital ratio (current assets ÷ current liabilities) | General Mills | 0.68 [1] |\n\nNotes\n- Both figures come from the same balance sheet date, so no period mismatch arises.\n- The ratio is below 1.00, which on this definition means current liabilities exceeded current assets at that date; the balance sheet also shows current portion of long-term debt of 2,331.5 and notes payable of 279.0 within current liabilities [1].\n\nGeneral Mills's FY2020 working capital ratio, computed as total current assets divided by total current liabilities, was **0.68**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"General Mills FY2020 working capital ratio = 5,121.3 / 7,491.5 = 0.68\", \"citations\": [1, 6]}</answer_meta>",
+  "plan": "- Map FY2020 to the balance sheet date May 31, 2020 (fiscal year ended last Sunday in May).\n- Use the question's formula: total current assets / total current liabilities.\n- Inputs from the May 31, 2020 column of the Consolidated Balance Sheets [1].\n- Compute with the tool, round to two decimals, present table and verdict.",
+  "sec": 3.71,
+  "plan_sec": 0.88,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 23060,
+   "completion_tokens": 522,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 11648,
+   "prompt_cache_miss_tokens": 11412
+  },
+  "usd_peak": 0.00412,
+  "id": "financebench_id_03471",
+  "group": "control",
+  "question": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+  "gold_answer": "0.68"
+ },
+ {
+  "answer": "The acquisitions described in Note 2 of Pfizer's FY2021 10-K (fiscal year ended December 31, 2021) are Trillium, Array and Therachon.\n\n| Acquisition | Closing date | Consideration as printed | Citation |\n| :--- | :--- | ---: | ---: |\n| Trillium (clinical-stage immuno-oncology) | November 17, 2021 | $2.0 billion, net of cash acquired | [1] |\n| Array (commercial-stage biopharma, oncology) | July 30, 2019 | $11.2 billion total fair value ($10.9 billion, net of cash acquired) | [1] |\n| Therachon (clinical-stage biotech, rare diseases) | July 1, 2019 | $322 million total fair value ($317 million cash plus a $5 million prior investment); $340 million upfront plus up to $470 million in milestones | [2] |\n\nNotes\n- Trillium was accounted for as an asset acquisition, with a **$2.1 billion** acquired IPR&D charge recorded in Research and development expenses [1].\n- Array's purchase price allocation was finalized in 2020, including **$6.3 billion** of Identifiable intangible assets and **$6.1 billion** of Goodwill [2].\n- Therachon was also an asset acquisition, with a **$337 million** charge to Research and development expenses [2].\n- Array and Therachon closed in 2019, so their figures are prior-period transactions described in the FY2021 report, not FY2021 activity.\n\n**The three main acquisitions named in the report are Trillium (2021), Array (2019) and Therachon (2019).**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"The three main acquisitions named in Pfizer's FY2021 10-K are Trillium ($2.0 billion, 2021), Array ($11.2 billion, 2019) and Therachon ($322 million, 2019).\", \"citations\": [1, 2]}</answer_meta>",
+  "plan": "- Identify acquisitions named in the FY2021 10-K excerpts.\n- Trillium (Nov 17, 2021) [1]; Array (July 30, 2019) [1][2]; Therachon (July 1, 2019) [2].\n- Report each with consideration figures as printed; no calculation needed beyond listing.\n- Note that Array and Therachon are prior-year acquisitions described in the same note.",
+  "sec": 4.28,
+  "plan_sec": 1.31,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 18631,
+   "completion_tokens": 595,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 10112,
+   "prompt_cache_miss_tokens": 8519
+  },
+  "usd_peak": 0.00333,
+  "id": "financebench_id_02416",
+  "group": "control",
+  "question": "What are three main companies acquired by Pfizer mentioned in this 10K report?",
+  "gold_answer": "Trillium, Array, and Therachon"
+ },
+ {
+  "answer": "Note on period mapping: the release labels the year ended January 28, 2023 as \"fiscal 2022\" (with January 29, 2022 as fiscal 2021), so the question's \"end of FY2023\" corresponds to the January 28, 2023 balance sheet date in this report.\n\nCalculation: change in merchandise inventories = inventories at January 28, 2023 − inventories at January 29, 2022\n- Ulta Beauty, Merchandise inventories, net, January 28, 2023: **USD 1,603,451 thousand** [2]\n- Ulta Beauty, Merchandise inventories, net, January 29, 2022: **USD 1,499,218 thousand** [2]\n- Difference: **USD 104,233 thousand** (about $104.2 million) [2][3]\n\n| Metric | Ulta Beauty FY ended Jan 28, 2023 (USD thousand) | Ulta Beauty FY ended Jan 29, 2022 (USD thousand) | Change (USD thousand) |\n| :--- | ---: | ---: | ---: |\n| Merchandise inventories, net | 1,603,451 [2] | 1,499,218 [2] | 104,233 [2] |\n\nNotes\n- The release states the $104.2 million increase was \"primarily due to the opening of 47 new stores since January 29, 2022, inventory to support new brand launches and brand expansions, and inventory cost increases\" [3].\n- The same release reports 1,355 stores open at the end of the fourth quarter of fiscal 2022, versus 1,308 at the start of fiscal 2022 [1][3].\n\nThe increase in Ulta Beauty's merchandise inventories to **USD 1,603,451 thousand** at January 28, 2023 was driven, per the release, by **47 new stores opened since January 29, 2022, inventory to support new brand launches and brand expansions, and inventory cost increases** [3].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Inventories rose USD 104,233 thousand to USD 1,603,451 thousand at January 28, 2023, driven by 47 new stores, new brand launches and expansions, and inventory cost increases.\", \"citations\": [1, 2, 3]}</answer_meta>",
+  "plan": "- Question asks for the drivers of the merchandise inventories increase at end of FY2023.\n- The report is Ulta Beauty's 2023Q4 earnings release; its balance sheet dates are January 28, 2023 (fiscal 2022) and January 29, 2022 (fiscal 2021). The release labels the year ended January 28, 2023 as \"fiscal 2022\", so the question's \"FY2023\" maps to that year-end balance.\n- Use the balance sheet inventory figures and the narrative explanation of the increase.\n- No calculation needed beyond the stated increase; report the drivers as printed.",
+  "sec": 4.3,
+  "plan_sec": 1.13,
+  "rounds": 2,
+  "usage": {
+   "prompt_tokens": 22348,
+   "completion_tokens": 703,
+   "reasoning_tokens": 0,
+   "prompt_cache_hit_tokens": 13440,
+   "prompt_cache_miss_tokens": 8908
+  },
+  "usd_peak": 0.003597,
+  "id": "financebench_id_00603",
+  "group": "control",
+  "question": "What drove the increase in Ulta Beauty's merchandise inventories balance at end of FY2023?",
+  "gold_answer": "Increase in Merchandise inventories balance was driven by the opening of 47 new stores. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022."
+ }
+]

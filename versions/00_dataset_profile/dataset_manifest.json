@@ -1,0 +1,1354 @@
+{
+  "generated_at": "2026-11-30T14:20:46+07:00",
+  "backend_git_commit": "9bab31e",
+  "corpora": {
+    "eval_84": {
+      "dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\data\\pdfs\\eval_84",
+      "n_pdfs": 84,
+      "total_pages": 12013,
+      "pages_min": 4,
+      "pages_median": 128.5,
+      "pages_mean": 143.0,
+      "pages_p90": 242.4000000000001,
+      "pages_max": 549,
+      "total_size_mb": 157.86,
+      "doc_types": {
+        "10-K / Annual Report": 64,
+        "10-Q": 8,
+        "8-K": 6,
+        "Earnings Release": 6
+      },
+      "years": {
+        "2015": 3,
+        "2016": 3,
+        "2017": 5,
+        "2018": 6,
+        "2019": 7,
+        "2020": 8,
+        "2021": 10,
+        "2022": 24,
+        "2023": 17,
+        "2024": 1
+      },
+      "sha256_corpus": "85d59bcb3d63f41df9bd6ce8a777a7565fdcc774997390b0590cf438abbccaf7",
+      "docs": [
+        {
+          "file": "3M_2018_10K.pdf",
+          "doc_id": "3M_2018_10K",
+          "pages": 160,
+          "size_bytes": 1252586,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "3M_2022_10K.pdf",
+          "doc_id": "3M_2022_10K",
+          "pages": 252,
+          "size_bytes": 1655681,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "3M_2023Q2_10Q.pdf",
+          "doc_id": "3M_2023Q2_10Q",
+          "pages": 92,
+          "size_bytes": 5287301,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+          "doc_id": "ACTIVISIONBLIZZARD_2019_10K",
+          "pages": 198,
+          "size_bytes": 1274941,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "ADOBE_2015_10K.pdf",
+          "doc_id": "ADOBE_2015_10K",
+          "pages": 116,
+          "size_bytes": 1457725,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "ADOBE_2016_10K.pdf",
+          "doc_id": "ADOBE_2016_10K",
+          "pages": 112,
+          "size_bytes": 4171413,
+          "doc_type": "10-K / Annual Report",
+          "year": "2016"
+        },
+        {
+          "file": "ADOBE_2017_10K.pdf",
+          "doc_id": "ADOBE_2017_10K",
+          "pages": 107,
+          "size_bytes": 4028448,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "ADOBE_2022_10K.pdf",
+          "doc_id": "ADOBE_2022_10K",
+          "pages": 99,
+          "size_bytes": 620288,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "AES_2022_10K.pdf",
+          "doc_id": "AES_2022_10K",
+          "pages": 257,
+          "size_bytes": 4479324,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "AMAZON_2017_10K.pdf",
+          "doc_id": "AMAZON_2017_10K",
+          "pages": 85,
+          "size_bytes": 627047,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "AMAZON_2019_10K.pdf",
+          "doc_id": "AMAZON_2019_10K",
+          "pages": 83,
+          "size_bytes": 619184,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "AMCOR_2020_10K.pdf",
+          "doc_id": "AMCOR_2020_10K",
+          "pages": 195,
+          "size_bytes": 8364895,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "AMCOR_2022_8K_dated-2022-07-01.pdf",
+          "doc_id": "AMCOR_2022_8K_dated-2022-07-01",
+          "pages": 9,
+          "size_bytes": 147921,
+          "doc_type": "8-K",
+          "year": "2022"
+        },
+        {
+          "file": "AMCOR_2023_10K.pdf",
+          "doc_id": "AMCOR_2023_10K",
+          "pages": 156,
+          "size_bytes": 1108309,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "AMCOR_2023Q2_10Q.pdf",
+          "doc_id": "AMCOR_2023Q2_10Q",
+          "pages": 57,
+          "size_bytes": 455017,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "AMCOR_2023Q4_EARNINGS.pdf",
+          "doc_id": "AMCOR_2023Q4_EARNINGS",
+          "pages": 14,
+          "size_bytes": 244702,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "AMD_2015_10K.pdf",
+          "doc_id": "AMD_2015_10K",
+          "pages": 215,
+          "size_bytes": 2474122,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "AMD_2022_10K.pdf",
+          "doc_id": "AMD_2022_10K",
+          "pages": 121,
+          "size_bytes": 5122473,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "AMERICANEXPRESS_2022_10K.pdf",
+          "doc_id": "AMERICANEXPRESS_2022_10K",
+          "pages": 260,
+          "size_bytes": 2436166,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "AMERICANWATERWORKS_2020_10K.pdf",
+          "doc_id": "AMERICANWATERWORKS_2020_10K",
+          "pages": 152,
+          "size_bytes": 1437123,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "AMERICANWATERWORKS_2021_10K.pdf",
+          "doc_id": "AMERICANWATERWORKS_2021_10K",
+          "pages": 181,
+          "size_bytes": 1975636,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "AMERICANWATERWORKS_2022_10K.pdf",
+          "doc_id": "AMERICANWATERWORKS_2022_10K",
+          "pages": 306,
+          "size_bytes": 2729077,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "BESTBUY_2017_10K.pdf",
+          "doc_id": "BESTBUY_2017_10K",
+          "pages": 109,
+          "size_bytes": 776434,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "BESTBUY_2019_10K.pdf",
+          "doc_id": "BESTBUY_2019_10K",
+          "pages": 107,
+          "size_bytes": 782117,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "BESTBUY_2023_10K.pdf",
+          "doc_id": "BESTBUY_2023_10K",
+          "pages": 75,
+          "size_bytes": 703034,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "BESTBUY_2024Q2_10Q.pdf",
+          "doc_id": "BESTBUY_2024Q2_10Q",
+          "pages": 30,
+          "size_bytes": 442386,
+          "doc_type": "10-Q",
+          "year": "2024"
+        },
+        {
+          "file": "BLOCK_2016_10K.pdf",
+          "doc_id": "BLOCK_2016_10K",
+          "pages": 121,
+          "size_bytes": 864350,
+          "doc_type": "10-K / Annual Report",
+          "year": "2016"
+        },
+        {
+          "file": "BLOCK_2020_10K.pdf",
+          "doc_id": "BLOCK_2020_10K",
+          "pages": 158,
+          "size_bytes": 1159158,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "BOEING_2018_10K.pdf",
+          "doc_id": "BOEING_2018_10K",
+          "pages": 136,
+          "size_bytes": 967741,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "BOEING_2022_10K.pdf",
+          "doc_id": "BOEING_2022_10K",
+          "pages": 190,
+          "size_bytes": 1366995,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "COCACOLA_2017_10K.pdf",
+          "doc_id": "COCACOLA_2017_10K",
+          "pages": 197,
+          "size_bytes": 1790599,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "COCACOLA_2021_10K.pdf",
+          "doc_id": "COCACOLA_2021_10K",
+          "pages": 183,
+          "size_bytes": 9762541,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "COCACOLA_2022_10K.pdf",
+          "doc_id": "COCACOLA_2022_10K",
+          "pages": 183,
+          "size_bytes": 9485744,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "CORNING_2020_10K.pdf",
+          "doc_id": "CORNING_2020_10K",
+          "pages": 138,
+          "size_bytes": 1180865,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "CORNING_2021_10K.pdf",
+          "doc_id": "CORNING_2021_10K",
+          "pages": 125,
+          "size_bytes": 1131912,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "CORNING_2022_10K.pdf",
+          "doc_id": "CORNING_2022_10K",
+          "pages": 159,
+          "size_bytes": 1399926,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "COSTCO_2021_10K.pdf",
+          "doc_id": "COSTCO_2021_10K",
+          "pages": 76,
+          "size_bytes": 765319,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "CVSHEALTH_2018_10K.pdf",
+          "doc_id": "CVSHEALTH_2018_10K",
+          "pages": 392,
+          "size_bytes": 1868195,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "CVSHEALTH_2022_10K.pdf",
+          "doc_id": "CVSHEALTH_2022_10K",
+          "pages": 213,
+          "size_bytes": 1898137,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "FOOTLOCKER_2022_8K_dated-2022-05-20.pdf",
+          "doc_id": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "pages": 4,
+          "size_bytes": 116133,
+          "doc_type": "8-K",
+          "year": "2022"
+        },
+        {
+          "file": "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+          "doc_id": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+          "pages": 31,
+          "size_bytes": 316459,
+          "doc_type": "8-K",
+          "year": "2022"
+        },
+        {
+          "file": "GENERALMILLS_2019_10K.pdf",
+          "doc_id": "GENERALMILLS_2019_10K",
+          "pages": 140,
+          "size_bytes": 920782,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "GENERALMILLS_2020_10K.pdf",
+          "doc_id": "GENERALMILLS_2020_10K",
+          "pages": 127,
+          "size_bytes": 2342475,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "GENERALMILLS_2022_10K.pdf",
+          "doc_id": "GENERALMILLS_2022_10K",
+          "pages": 127,
+          "size_bytes": 1083414,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "JOHNSON_JOHNSON_2022_10K.pdf",
+          "doc_id": "JOHNSON_JOHNSON_2022_10K",
+          "pages": 151,
+          "size_bytes": 1941368,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+          "doc_id": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          "pages": 24,
+          "size_bytes": 729392,
+          "doc_type": "Earnings Release",
+          "year": "2022"
+        },
+        {
+          "file": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+          "doc_id": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          "pages": 27,
+          "size_bytes": 455282,
+          "doc_type": "8-K",
+          "year": "2023"
+        },
+        {
+          "file": "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+          "doc_id": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+          "pages": 24,
+          "size_bytes": 1212840,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "JPMORGAN_2021Q1_10Q.pdf",
+          "doc_id": "JPMORGAN_2021Q1_10Q",
+          "pages": 179,
+          "size_bytes": 2285253,
+          "doc_type": "10-Q",
+          "year": "2021"
+        },
+        {
+          "file": "JPMORGAN_2022_10K.pdf",
+          "doc_id": "JPMORGAN_2022_10K",
+          "pages": 382,
+          "size_bytes": 6947859,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "JPMORGAN_2022Q2_10Q.pdf",
+          "doc_id": "JPMORGAN_2022Q2_10Q",
+          "pages": 197,
+          "size_bytes": 2290421,
+          "doc_type": "10-Q",
+          "year": "2022"
+        },
+        {
+          "file": "JPMORGAN_2023Q2_10Q.pdf",
+          "doc_id": "JPMORGAN_2023Q2_10Q",
+          "pages": 217,
+          "size_bytes": 2573600,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "KRAFTHEINZ_2019_10K.pdf",
+          "doc_id": "KRAFTHEINZ_2019_10K",
+          "pages": 152,
+          "size_bytes": 1531923,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "LOCKHEEDMARTIN_2020_10K.pdf",
+          "doc_id": "LOCKHEEDMARTIN_2020_10K",
+          "pages": 132,
+          "size_bytes": 1372193,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "LOCKHEEDMARTIN_2021_10K.pdf",
+          "doc_id": "LOCKHEEDMARTIN_2021_10K",
+          "pages": 136,
+          "size_bytes": 1347017,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "LOCKHEEDMARTIN_2022_10K.pdf",
+          "doc_id": "LOCKHEEDMARTIN_2022_10K",
+          "pages": 130,
+          "size_bytes": 1398312,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "MGMRESORTS_2018_10K.pdf",
+          "doc_id": "MGMRESORTS_2018_10K",
+          "pages": 188,
+          "size_bytes": 1421540,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "MGMRESORTS_2020_10K.pdf",
+          "doc_id": "MGMRESORTS_2020_10K",
+          "pages": 150,
+          "size_bytes": 1383002,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "MGMRESORTS_2022_10K.pdf",
+          "doc_id": "MGMRESORTS_2022_10K",
+          "pages": 220,
+          "size_bytes": 1755866,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "MGMRESORTS_2022Q4_EARNINGS.pdf",
+          "doc_id": "MGMRESORTS_2022Q4_EARNINGS",
+          "pages": 15,
+          "size_bytes": 737922,
+          "doc_type": "Earnings Release",
+          "year": "2022"
+        },
+        {
+          "file": "MGMRESORTS_2023Q2_10Q.pdf",
+          "doc_id": "MGMRESORTS_2023Q2_10Q",
+          "pages": 62,
+          "size_bytes": 661891,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "MICROSOFT_2016_10K.pdf",
+          "doc_id": "MICROSOFT_2016_10K",
+          "pages": 121,
+          "size_bytes": 838415,
+          "doc_type": "10-K / Annual Report",
+          "year": "2016"
+        },
+        {
+          "file": "MICROSOFT_2023_10K.pdf",
+          "doc_id": "MICROSOFT_2023_10K",
+          "pages": 116,
+          "size_bytes": 726155,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "NETFLIX_2015_10K.pdf",
+          "doc_id": "NETFLIX_2015_10K",
+          "pages": 72,
+          "size_bytes": 578489,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "NETFLIX_2017_10K.pdf",
+          "doc_id": "NETFLIX_2017_10K",
+          "pages": 73,
+          "size_bytes": 651011,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "NIKE_2018_10K.pdf",
+          "doc_id": "NIKE_2018_10K",
+          "pages": 97,
+          "size_bytes": 962221,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "NIKE_2019_10K.pdf",
+          "doc_id": "NIKE_2019_10K",
+          "pages": 104,
+          "size_bytes": 909932,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "NIKE_2021_10K.pdf",
+          "doc_id": "NIKE_2021_10K",
+          "pages": 109,
+          "size_bytes": 877882,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "NIKE_2023_10K.pdf",
+          "doc_id": "NIKE_2023_10K",
+          "pages": 106,
+          "size_bytes": 3463188,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "PAYPAL_2022_10K.pdf",
+          "doc_id": "PAYPAL_2022_10K",
+          "pages": 134,
+          "size_bytes": 4371232,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "PEPSICO_2021_10K.pdf",
+          "doc_id": "PEPSICO_2021_10K",
+          "pages": 549,
+          "size_bytes": 2139398,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "PEPSICO_2022_10K.pdf",
+          "doc_id": "PEPSICO_2022_10K",
+          "pages": 503,
+          "size_bytes": 2993516,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "PEPSICO_2023_8K_dated-2023-05-05.pdf",
+          "doc_id": "PEPSICO_2023_8K_dated-2023-05-05",
+          "pages": 5,
+          "size_bytes": 102321,
+          "doc_type": "8-K",
+          "year": "2023"
+        },
+        {
+          "file": "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+          "doc_id": "PEPSICO_2023_8K_dated-2023-05-30",
+          "pages": 172,
+          "size_bytes": 1460889,
+          "doc_type": "8-K",
+          "year": "2023"
+        },
+        {
+          "file": "PEPSICO_2023Q1_EARNINGS.pdf",
+          "doc_id": "PEPSICO_2023Q1_EARNINGS",
+          "pages": 16,
+          "size_bytes": 987394,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "PFIZER_2021_10K.pdf",
+          "doc_id": "PFIZER_2021_10K",
+          "pages": 143,
+          "size_bytes": 1171782,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "Pfizer_2023Q2_10Q.pdf",
+          "doc_id": "Pfizer_2023Q2_10Q",
+          "pages": 72,
+          "size_bytes": 743533,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "ULTABEAUTY_2023_10K.pdf",
+          "doc_id": "ULTABEAUTY_2023_10K",
+          "pages": 105,
+          "size_bytes": 4954215,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+          "doc_id": "ULTABEAUTY_2023Q4_EARNINGS",
+          "pages": 9,
+          "size_bytes": 99758,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "VERIZON_2021_10K.pdf",
+          "doc_id": "VERIZON_2021_10K",
+          "pages": 120,
+          "size_bytes": 2098068,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "VERIZON_2022_10K.pdf",
+          "doc_id": "VERIZON_2022_10K",
+          "pages": 124,
+          "size_bytes": 2315268,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "WALMART_2018_10K.pdf",
+          "doc_id": "WALMART_2018_10K",
+          "pages": 304,
+          "size_bytes": 1599075,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "WALMART_2019_10K.pdf",
+          "doc_id": "WALMART_2019_10K",
+          "pages": 155,
+          "size_bytes": 7211754,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "WALMART_2020_10K.pdf",
+          "doc_id": "WALMART_2020_10K",
+          "pages": 170,
+          "size_bytes": 1132390,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        }
+      ]
+    },
+    "heldout_50": {
+      "dir": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\data\\pdfs\\heldout_50",
+      "n_pdfs": 50,
+      "total_pages": 7689,
+      "pages_min": 6,
+      "pages_median": 141.5,
+      "pages_mean": 153.8,
+      "pages_p90": 299.90000000000003,
+      "pages_max": 516,
+      "total_size_mb": 76.48,
+      "doc_types": {
+        "10-K / Annual Report": 37,
+        "10-Q": 6,
+        "Earnings Release": 4,
+        "8-K": 3
+      },
+      "years": {
+        "2015": 7,
+        "2016": 3,
+        "2017": 4,
+        "2018": 6,
+        "2019": 6,
+        "2020": 2,
+        "2021": 5,
+        "2022": 4,
+        "2023": 12,
+        "2024": 1
+      },
+      "sha256_corpus": "69496272b88c04669784d4f2c7a4f12417ca6516e345dbad7c744199647aae29",
+      "docs": [
+        {
+          "file": "ACTIVISIONBLIZZARD_2017_10K.pdf",
+          "doc_id": "ACTIVISIONBLIZZARD_2017_10K",
+          "pages": 163,
+          "size_bytes": 808406,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "ACTIVISIONBLIZZARD_2020_10K.pdf",
+          "doc_id": "ACTIVISIONBLIZZARD_2020_10K",
+          "pages": 154,
+          "size_bytes": 1153457,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "ADOBE_2018_10K.pdf",
+          "doc_id": "ADOBE_2018_10K",
+          "pages": 112,
+          "size_bytes": 4226085,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "AES_2017_10K.pdf",
+          "doc_id": "AES_2017_10K",
+          "pages": 184,
+          "size_bytes": 6671754,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "AES_2021_10K.pdf",
+          "doc_id": "AES_2021_10K",
+          "pages": 267,
+          "size_bytes": 2511838,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "AMAZON_2018_10K.pdf",
+          "doc_id": "AMAZON_2018_10K",
+          "pages": 89,
+          "size_bytes": 638004,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "AMCOR_2022_10K.pdf",
+          "doc_id": "AMCOR_2022_10K",
+          "pages": 144,
+          "size_bytes": 1055470,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "AMD_2018_10K.pdf",
+          "doc_id": "AMD_2018_10K",
+          "pages": 150,
+          "size_bytes": 2459354,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "AMERICANWATERWORKS_2018_10K.pdf",
+          "doc_id": "AMERICANWATERWORKS_2018_10K",
+          "pages": 221,
+          "size_bytes": 1531304,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "AMERICANWATERWORKS_2019_10K.pdf",
+          "doc_id": "AMERICANWATERWORKS_2019_10K",
+          "pages": 326,
+          "size_bytes": 1816284,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "APPLE_2023Q3_10Q.pdf",
+          "doc_id": "APPLE_2023Q3_10Q",
+          "pages": 29,
+          "size_bytes": 268231,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "BESTBUY_2023_8K_dated-2023-04-12.pdf",
+          "doc_id": "BESTBUY_2023_8K_dated-2023-04-12",
+          "pages": 148,
+          "size_bytes": 1180832,
+          "doc_type": "8-K",
+          "year": "2023"
+        },
+        {
+          "file": "BLOCK_2022_8K_dated-2022-01-28.pdf",
+          "doc_id": "BLOCK_2022_8K_dated-2022-01-28",
+          "pages": 133,
+          "size_bytes": 579908,
+          "doc_type": "8-K",
+          "year": "2022"
+        },
+        {
+          "file": "BOEING_2016_10K.pdf",
+          "doc_id": "BOEING_2016_10K",
+          "pages": 200,
+          "size_bytes": 1160528,
+          "doc_type": "10-K / Annual Report",
+          "year": "2016"
+        },
+        {
+          "file": "COCACOLA_2019_10K.pdf",
+          "doc_id": "COCACOLA_2019_10K",
+          "pages": 214,
+          "size_bytes": 1677379,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "CORNING_2016_10K.pdf",
+          "doc_id": "CORNING_2016_10K",
+          "pages": 171,
+          "size_bytes": 1068337,
+          "doc_type": "10-K / Annual Report",
+          "year": "2016"
+        },
+        {
+          "file": "CORNING_2023Q2_10Q.pdf",
+          "doc_id": "CORNING_2023Q2_10Q",
+          "pages": 46,
+          "size_bytes": 464735,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "COSTCO_2015_10K.pdf",
+          "doc_id": "COSTCO_2015_10K",
+          "pages": 84,
+          "size_bytes": 621316,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "COSTCO_2019_10K.pdf",
+          "doc_id": "COSTCO_2019_10K",
+          "pages": 76,
+          "size_bytes": 711370,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "CVSHEALTH_2015_10K.pdf",
+          "doc_id": "CVSHEALTH_2015_10K",
+          "pages": 198,
+          "size_bytes": 1148726,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "CVSHEALTH_2019_10K.pdf",
+          "doc_id": "CVSHEALTH_2019_10K",
+          "pages": 297,
+          "size_bytes": 1755827,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "EBAY_2015_10K.pdf",
+          "doc_id": "EBAY_2015_10K",
+          "pages": 116,
+          "size_bytes": 818332,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "EBAY_2019_10K.pdf",
+          "doc_id": "EBAY_2019_10K",
+          "pages": 148,
+          "size_bytes": 1161390,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "FEDEX_2023_annualreport.pdf",
+          "doc_id": "FEDEX_2023_annualreport",
+          "pages": 139,
+          "size_bytes": 2307753,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "FOOTLOCKER_2022_10Q.pdf",
+          "doc_id": "FOOTLOCKER_2022_10Q",
+          "pages": 42,
+          "size_bytes": 723598,
+          "doc_type": "10-Q",
+          "year": "2022"
+        },
+        {
+          "file": "GENERALMILLS_2021_10K.pdf",
+          "doc_id": "GENERALMILLS_2021_10K",
+          "pages": 122,
+          "size_bytes": 813588,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "GENERALMILLS_2023_10K.pdf",
+          "doc_id": "GENERALMILLS_2023_10K",
+          "pages": 236,
+          "size_bytes": 1994505,
+          "doc_type": "10-K / Annual Report",
+          "year": "2023"
+        },
+        {
+          "file": "INTEL_2015_10K.pdf",
+          "doc_id": "INTEL_2015_10K",
+          "pages": 149,
+          "size_bytes": 6245151,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "INTEL_2023Q1_EARNINGS.pdf",
+          "doc_id": "INTEL_2023Q1_EARNINGS",
+          "pages": 15,
+          "size_bytes": 538948,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "JOHNSON_JOHNSON_2017_10K.pdf",
+          "doc_id": "JOHNSON_JOHNSON_2017_10K",
+          "pages": 115,
+          "size_bytes": 2265401,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "JOHNSON_JOHNSON_2018_10K.pdf",
+          "doc_id": "JOHNSON_JOHNSON_2018_10K",
+          "pages": 126,
+          "size_bytes": 2672053,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "JPMORGAN_2021_10K.pdf",
+          "doc_id": "JPMORGAN_2021_10K",
+          "pages": 393,
+          "size_bytes": 5844405,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "LOCKHEEDMARTIN_2015_10K.pdf",
+          "doc_id": "LOCKHEEDMARTIN_2015_10K",
+          "pages": 147,
+          "size_bytes": 1248903,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "LOCKHEEDMARTIN_2019_10K.pdf",
+          "doc_id": "LOCKHEEDMARTIN_2019_10K",
+          "pages": 175,
+          "size_bytes": 1335683,
+          "doc_type": "10-K / Annual Report",
+          "year": "2019"
+        },
+        {
+          "file": "MCDONALDS_2023Q2_EARNINGS.pdf",
+          "doc_id": "MCDONALDS_2023Q2_EARNINGS",
+          "pages": 6,
+          "size_bytes": 306936,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "MCDONALDS_8K_dated-2023-08-14.pdf",
+          "doc_id": "MCDONALDS_8K_dated-2023-08-14",
+          "pages": 6,
+          "size_bytes": 140828,
+          "doc_type": "8-K",
+          "year": "2023"
+        },
+        {
+          "file": "MGMRESORTS_2016_10K.pdf",
+          "doc_id": "MGMRESORTS_2016_10K",
+          "pages": 328,
+          "size_bytes": 2257525,
+          "doc_type": "10-K / Annual Report",
+          "year": "2016"
+        },
+        {
+          "file": "MICROSOFT_2021_10K.pdf",
+          "doc_id": "MICROSOFT_2021_10K",
+          "pages": 116,
+          "size_bytes": 880287,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "NETFLIX_2023Q2_10Q.pdf",
+          "doc_id": "NETFLIX_2023Q2_10Q",
+          "pages": 38,
+          "size_bytes": 380564,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "NIKE_2015_10K.pdf",
+          "doc_id": "NIKE_2015_10K",
+          "pages": 193,
+          "size_bytes": 2014748,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        },
+        {
+          "file": "ORACLE_2020_10K.pdf",
+          "doc_id": "ORACLE_2020_10K",
+          "pages": 129,
+          "size_bytes": 1044886,
+          "doc_type": "10-K / Annual Report",
+          "year": "2020"
+        },
+        {
+          "file": "ORACLE_2021_10K.pdf",
+          "doc_id": "ORACLE_2021_10K",
+          "pages": 123,
+          "size_bytes": 1037893,
+          "doc_type": "10-K / Annual Report",
+          "year": "2021"
+        },
+        {
+          "file": "PAYPAL_2023Q2_10Q.pdf",
+          "doc_id": "PAYPAL_2023Q2_10Q",
+          "pages": 82,
+          "size_bytes": 1283070,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "PEPSICO_2017_10K.pdf",
+          "doc_id": "PEPSICO_2017_10K",
+          "pages": 516,
+          "size_bytes": 2183951,
+          "doc_type": "10-K / Annual Report",
+          "year": "2017"
+        },
+        {
+          "file": "PG_E_2018_10K.pdf",
+          "doc_id": "PG_E_2018_10K",
+          "pages": 230,
+          "size_bytes": 1448352,
+          "doc_type": "10-K / Annual Report",
+          "year": "2018"
+        },
+        {
+          "file": "PG_E_2022_10K.pdf",
+          "doc_id": "PG_E_2022_10K",
+          "pages": 352,
+          "size_bytes": 3072849,
+          "doc_type": "10-K / Annual Report",
+          "year": "2022"
+        },
+        {
+          "file": "SALESFORCE_2023Q3_10Q.pdf",
+          "doc_id": "SALESFORCE_2023Q3_10Q",
+          "pages": 77,
+          "size_bytes": 990194,
+          "doc_type": "10-Q",
+          "year": "2023"
+        },
+        {
+          "file": "SALESFORCE_2024Q2_EARNINGS.pdf",
+          "doc_id": "SALESFORCE_2024Q2_EARNINGS",
+          "pages": 16,
+          "size_bytes": 354468,
+          "doc_type": "Earnings Release",
+          "year": "2024"
+        },
+        {
+          "file": "ULTABEAUTY_2023Q2_EARNINGS.pdf",
+          "doc_id": "ULTABEAUTY_2023Q2_EARNINGS",
+          "pages": 10,
+          "size_bytes": 106346,
+          "doc_type": "Earnings Release",
+          "year": "2023"
+        },
+        {
+          "file": "WALMART_2015_10K.pdf",
+          "doc_id": "WALMART_2015_10K",
+          "pages": 138,
+          "size_bytes": 1208739,
+          "doc_type": "10-K / Annual Report",
+          "year": "2015"
+        }
+      ]
+    }
+  },
+  "datasets": {
+    "financebench_150": {
+      "file": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\data\\gold_v1\\financebench_150\\financebench_open_source.jsonl",
+      "sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877",
+      "n_questions": 150,
+      "n_companies": 32,
+      "n_unique_docs": 84,
+      "question_types": {
+        "metrics-generated": 50,
+        "domain-relevant": 50,
+        "novel-generated": 50
+      },
+      "single_page_questions": 115,
+      "multi_page_questions": 35,
+      "ev_pages_distribution": {
+        "1": 115,
+        "2": 33,
+        "3": 2
+      },
+      "total_evidence_items": 189,
+      "question_words_mean": 27.0,
+      "answer_words_mean": 12.7,
+      "chunks_st1024": 16157,
+      "chunks_st1024_chandra": 16201,
+      "chunks_st1024_chandra_tokens_median": 727
+    },
+    "gold_v2_200": {
+      "file": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\data\\gold_review\\multidoc_gold_200_v2_company_split.jsonl",
+      "sha256": "01e22dc22d37c5f4964f1b6fd7897d2cd27baf3d8125f38d4ba05b53748d0038",
+      "split_manifest_sha256": "7f57767f7089319bc85d648d3b6416c697f43f4fde227176d55f5f8814d2ac22",
+      "catalog_sha256": "9a2cd312e9646c4c8776e05243003b43712ebcb3e5786316ed0a3a9f2683a1bb",
+      "n_questions": 200,
+      "n_companies": 35,
+      "n_dev_questions": 140,
+      "n_test_questions": 60,
+      "n_scored_all": 187,
+      "n_scored_dev": 129,
+      "n_scored_test": 58,
+      "n_behavior_no_evidence": 13,
+      "n_behavior_dev": 11,
+      "n_behavior_test": 2,
+      "dev_companies": [
+        "ADOBE",
+        "AMAZON",
+        "AMCOR",
+        "AMD",
+        "APPLE",
+        "BESTBUY",
+        "BLOCK",
+        "COCACOLA",
+        "COSTCO",
+        "CVSHEALTH",
+        "EBAY",
+        "FEDEX",
+        "FOOTLOCKER",
+        "GENERALMILLS",
+        "INTEL",
+        "JOHNSON_JOHNSON",
+        "JPMORGAN",
+        "MICROSOFT",
+        "NETFLIX",
+        "NIKE",
+        "ORACLE",
+        "PAYPAL",
+        "PEPSICO",
+        "SALESFORCE",
+        "ULTABEAUTY",
+        "WALMART"
+      ],
+      "test_companies": [
+        "ACTIVISIONBLIZZARD",
+        "AES",
+        "AMERICANWATERWORKS",
+        "BOEING",
+        "CORNING",
+        "LOCKHEEDMARTIN",
+        "MCDONALDS",
+        "MGMRESORTS",
+        "PG_E"
+      ],
+      "dev_docs_count": 34,
+      "test_docs_count": 16,
+      "zero_required_doc_leakage": true,
+      "by_behavior": {
+        "answer": {
+          "dev": 113,
+          "test": 53,
+          "total": 166
+        },
+        "answer_all": {
+          "dev": 6,
+          "test": 0,
+          "total": 6
+        },
+        "answer_latest": {
+          "dev": 6,
+          "test": 3,
+          "total": 9
+        },
+        "clarify_or_answer_all": {
+          "dev": 4,
+          "test": 2,
+          "total": 6
+        },
+        "flag_out_of_scope": {
+          "dev": 6,
+          "test": 1,
+          "total": 7
+        },
+        "not_available": {
+          "dev": 5,
+          "test": 1,
+          "total": 6
+        }
+      },
+      "by_structure": {
+        "cross_company": {
+          "dev": 63,
+          "test": 15,
+          "total": 78
+        },
+        "cross_company_evolution": {
+          "dev": 2,
+          "test": 0,
+          "total": 2
+        },
+        "cross_company_multi_year": {
+          "dev": 2,
+          "test": 2,
+          "total": 4
+        },
+        "cross_year": {
+          "dev": 32,
+          "test": 28,
+          "total": 60
+        },
+        "full_cross": {
+          "dev": 7,
+          "test": 2,
+          "total": 9
+        },
+        "out_of_scope": {
+          "dev": 11,
+          "test": 2,
+          "total": 13
+        },
+        "single_doc": {
+          "dev": 6,
+          "test": 6,
+          "total": 12
+        },
+        "underspecified": {
+          "dev": 11,
+          "test": 5,
+          "total": 16
+        },
+        "workspace_all": {
+          "dev": 6,
+          "test": 0,
+          "total": 6
+        }
+      },
+      "by_required_docs": {
+        "0": {
+          "dev": 11,
+          "test": 2,
+          "total": 13
+        },
+        "1": {
+          "dev": 13,
+          "test": 9,
+          "total": 22
+        },
+        "2": {
+          "dev": 84,
+          "test": 42,
+          "total": 126
+        },
+        "3": {
+          "dev": 28,
+          "test": 7,
+          "total": 35
+        },
+        "4": {
+          "dev": 4,
+          "test": 0,
+          "total": 4
+        }
+      },
+      "workspace_size_min": 2,
+      "workspace_size_max": 9,
+      "workspace_size_mean": 6.17,
+      "total_evidence_items": 780,
+      "primary_evidence_items": 641,
+      "evidence_types": {
+        "text": 213,
+        "table": 558,
+        "technical_disclosure": 9
+      },
+      "question_words_mean": 25.1,
+      "answer_words_mean": 36.8,
+      "chunks_st1024": 10048,
+      "chunks_st1024_chandra": 10053,
+      "chunks_st1024_chandra_tokens_median": 741
+    }
+  },
+  "parsing_dirs": {
+    "docling_raw_84": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\parsing\\1_docling_raw\\eval_84",
+    "docling_pp_84": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\parsing_report\\audit_b5_2026-11-25\\pp\\eval_84",
+    "docling_pp_50": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\parsing_report\\audit_b5_2026-11-25\\pp\\heldout_50",
+    "chunks_audit": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\chunking_audit"
+  }
+}

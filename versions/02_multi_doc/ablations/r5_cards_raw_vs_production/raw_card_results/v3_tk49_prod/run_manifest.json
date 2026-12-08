@@ -1,0 +1,62 @@
+{
+  "version_id": "v3_tk49_prod",
+  "track": "multi_doc",
+  "mode": "live",
+  "timestamp": "2026-11-30T22:49:05+07:00",
+  "backend_git_commit": "05a28ba",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "version_id": "v3_tk49_prod",
+    "track": "multi_doc",
+    "title": "TK-49 Production Config on Docling st1024 (window top-15 >600 tok, rel20, q_lane_per_doc, 13k cl100k)",
+    "dataset": "gold_v2_200_company_split (heldout_50)",
+    "chunk_method": "st1024",
+    "embedding": "BAAI/bge-m3",
+    "planner": "DeepSeek PROMPT_SUBQ_V3 + KH-18 R5 repair (one question lane per missed named doc)",
+    "first_stage": "0.7 z(dense) + 0.3 z(BM25) top-20 + question lane per planned doc + global question lane",
+    "reranker": "Qwen3-Reranker-0.6B top-15 + sliding windows (200w/150w) for non-table chunks >600 tok (top-15)",
+    "budget": "rel_threshold=0.2, min_chunks=60, 13,000 cl100k tokens (+25 header/chunk)",
+    "notes": "TK-49 settings with the production routing code (company matching of main 6940a2f + question-only R5 lane, same as v4), so v3 -> v4 isolates the Chandra chunk store and winrank K=10."
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\data\\gold_review\\multidoc_gold_200_v2_company_split.jsonl",
+      "sha256": "01e22dc22d37c5f4964f1b6fd7897d2cd27baf3d8125f38d4ba05b53748d0038"
+    },
+    "catalog": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\cache\\multi_doc_planner\\catalog_vlm3.jsonl",
+      "sha256": "9a2cd312e9646c4c8776e05243003b43712ebcb3e5786316ed0a3a9f2683a1bb"
+    },
+    "plans_snapshot": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_shared\\snapshots\\gold_v2_plans.json",
+      "sha256": "1b7e52917835a5d0fd906d3a18ad0edca50abb10118a8ac8fd328bc1fa6de53b"
+    },
+    "chunk_method": "st1024",
+    "emb_chunk_ids": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\experiments\\outputs\\embedding\\audit_2026-11-25\\st1024\\heldout_50\\chunk_ids.json",
+      "sha256": "c53227c39a7d00826d74d5349d8e5d6b898d5525517605f12579dc5578aeb9af"
+    },
+    "qwen_snapshot": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_shared\\snapshots\\qwen_scores_gold_v2.jsonl",
+      "sha256": "250dd92972401ed2d412b56108c4cf633e67246e5c2f1384c8cb60c99e7b1396"
+    }
+  },
+  "outputs": {
+    "metrics": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\02_multi_doc\\v3_tk49_prod\\results\\metrics.json"
+  },
+  "extra": {
+    "live_timing": null
+  }
+}

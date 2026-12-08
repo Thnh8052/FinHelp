@@ -1,0 +1,4 @@
+on: compl@6 86.67 | strict R@6 92.00
+off: compl@6 86.67 | strict R@6 91.33
+per question (compl6): lost by OFF 4 ['financebench_id_01077', 'financebench_id_04103', 'financebench_id_01009', 'financebench_id_00302'] | gained by OFF 4 ['financebench_id_01928', 'financebench_id_00299', 'financebench_id_01328', 'financebench_id_00283'] | net 0
+rerank pairs scored live: 132

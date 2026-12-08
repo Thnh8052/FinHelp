@@ -1,0 +1,602 @@
+{
+ "financebench_id_03029": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04672": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00499": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01226": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01865": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00807": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00941": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01858": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_02987": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_07966": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04735": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_07507": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03856": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00438": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00591": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01319": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00540": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_10420": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_06655": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_08135": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_08286": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_03882": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01935": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00799": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01079": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01148": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00684": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01936": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01928": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01930": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03069": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00222": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00995": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01198": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00917": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01279": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00563": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00757": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00476": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01028": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00723": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00720": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01351": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01964": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01981": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_05718": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04254": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00070": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_02608": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04417": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00685": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01077": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01275": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00288": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00460": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01902": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04660": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_03838": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_07661": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_10285": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00517": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01091": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00678": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01290": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00464": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00494": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00585": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_03473": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_09724": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_06272": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_10130": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_02981": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01346": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00005": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04209": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_05915": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00790": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01107": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01244": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00839": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00822": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04103": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03471": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04854": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_10136": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00956": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00669": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00711": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00651": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01484": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01488": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01490": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01491": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01487": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00299": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_02119": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00206": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00394": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_02049": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_10499": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04412": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03031": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_03718": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04171": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_03849": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01254": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00382": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01911": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01912": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00407": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04700": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00552": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04458": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03282": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04302": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03531": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_04080": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01163": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00080": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04980": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01009": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00735": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_01328": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_03620": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04481": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01482": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00705": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00882": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01474": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_01476": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00302": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00702": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_02416": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00283": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00724": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_02419": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00746": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00521": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00601": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00603": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00605": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00606": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00859": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_02024": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00216": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_00215": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_00566": {
+  "A": "tool",
+  "B": "think"
+ },
+ "financebench_id_06247": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_04784": {
+  "A": "think",
+  "B": "tool"
+ },
+ "financebench_id_06741": {
+  "A": "think",
+  "B": "tool"
+ }
+}

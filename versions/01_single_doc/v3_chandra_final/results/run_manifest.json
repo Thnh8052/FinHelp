@@ -1,0 +1,54 @@
+{
+  "version_id": "single_v3_chandra_final",
+  "track": "single_doc",
+  "mode": "replay",
+  "timestamp": "2026-12-04T01:47:35+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "version_id": "single_v3_chandra_final",
+    "description": "Final Single-Doc production pipeline (production code; the single-doc search path is unchanged since 9bab31e): Hybrid Parsing (Docling + Chandra 116 rescued pages on eval_84) + st1024_chandra (16,201 chunks) + BGE-M3 + Qwen3-Reranker-0.6B + fresh sub-queries (R0..R3f).",
+    "parser": "Docling + postprocess + Chandra rescue (commit 9bab31e, 116 pages replaced in eval_84)",
+    "chunking": "st1024_chandra (16,201 chunks)",
+    "embedder": "BAAI/bge-m3 (1024-dim, max_length 1280)",
+    "reranker": "Qwen/Qwen3-Reranker-0.6B (pool=20, top_k=6, RRF fusion for R3f)",
+    "subquery_model": "deepseek-flash (same fresh snapshot as v2 to isolate Chandra parsing impact)"
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\data\\gold_v1\\financebench_150\\financebench_open_source.jsonl",
+      "sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877"
+    },
+    "subqueries_snapshot": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_shared\\snapshots\\fb150_subqueries.json",
+      "sha256": "8942c5ab9e6c071351b83e116058ac9b5f82ad658de4f725fb67249f454dfb2a"
+    },
+    "chunk_method": "st1024_chandra",
+    "emb_chunk_ids": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\outputs\\embedding\\audit_2026-11-25\\st1024_chandra\\eval_84\\chunk_ids.json",
+      "sha256": "ab66c55b4812e08215fde8a9202ca9f51c8daa8f7279d6574705a23a35f3f728"
+    },
+    "qwen_snapshot": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_shared\\snapshots\\qwen_scores_fb150.jsonl",
+      "sha256": "35ab93b3c8c3e6bb920da447a309ab23390610b2c118db68333fd1f692e10dfb"
+    }
+  },
+  "outputs": {
+    "metrics": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\01_single_doc\\v3_chandra_final\\results\\metrics.json"
+  },
+  "extra": {
+    "live_timing": null
+  }
+}

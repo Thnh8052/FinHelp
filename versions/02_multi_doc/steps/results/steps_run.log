@@ -1,0 +1,29 @@
+one-factor steps | mode replay | commit 1f353f4 | 2026-12-04 01:49:35 | 27 steps
+[p1        ] page_compl  14.44 (27/187) ctx_slot  26.20 | vs v0b: -18.72 pp +3/-38 | 10 s | Tìm riêng trong từng báo cáo (câu hỏi gốc × mọi báo cáo, chưa có planner)
+[p2        ] page_compl  28.88 (54/187) ctx_slot  45.45 | vs p1: +14.44 pp +29/-2 | 4 s | Planner chọn báo cáo (vẫn tìm bằng câu hỏi gốc)
+[p3        ] page_compl  40.64 (76/187) ctx_slot  58.82 | vs p2: +11.76 pp +37/-15 | 5 s | Câu hỏi con của planner | = v1_planner_baseline: EXACT
+[s0        ] page_compl  53.48 (100/187) ctx_slot  71.12 | vs p3: +12.83 pp +25/-1 | 6 s | Đường code production với lựa chọn của v1 (thứ tự Qwen thuần thay cho trộn RRF)
+[s1        ] page_compl  59.89 (112/187) ctx_slot  76.47 | vs s0: +6.42 pp +13/-1 | 7 s | Thêm BM25 (0,7 dense + 0,3 BM25)
+[s2        ] page_compl  60.96 (114/187) ctx_slot  78.61 | vs s1: +1.07 pp +5/-3 | 8 s | Reranker xem 15 đoạn đầu mỗi lượt tìm (thay vì 8)
+[s3        ] page_compl  58.82 (110/187) ctx_slot  77.01 | vs s2: -2.14 pp +3/-7 | 7 s | Thêm làn câu hỏi gốc trên mọi báo cáo đã chọn (giữ 3 đoạn)
+[s4        ] page_compl  59.36 (111/187) ctx_slot  78.07 | vs s3: +0.53 pp +1/-0 | 7 s | Thêm làn R5 (báo cáo được nêu tên mà planner bỏ sót)
+[s5a       ] page_compl  77.54 (145/187) ctx_slot  89.30 | vs s4: +18.18 pp +34/-0 | 8 s | Thêm chỗ: max(10, 4 × số báo cáo) đoạn thay vì 6 (chưa giới hạn token)
+[s5b       ] page_compl  73.80 (138/187) ctx_slot  86.63 | vs s5a: -3.74 pp +0/-7 | 7 s | Giới hạn 8.192 token (đếm theo token lưu kèm đoạn)
+[s6        ] page_compl  74.33 (139/187) ctx_slot  85.56 | vs s5b: +0.53 pp +8/-7 | 7 s | Bộ lọc rel 0,5 (bỏ đoạn dưới 50 % điểm Qwen tốt nhất của lượt tìm) | = v2_planner_q13af_rel50: EXACT
+[t1        ] page_compl  73.26 (137/187) ctx_slot  85.56 | vs s6: -1.07 pp +4/-6 | 7 s | rel 0,5 → 0,2
+[t2        ] page_compl  74.33 (139/187) ctx_slot  86.10 | vs t1: +1.07 pp +2/-0 | 8 s | Trần số đoạn 10 → 60 (gần như bỏ trần)
+[t3a       ] page_compl  75.40 (141/187) ctx_slot  86.63 | vs t2: +1.07 pp +2/-0 | 12 s | Đếm token như lời gọi trả lời (cl100k + dòng đầu đoạn), vẫn 8.192
+[t3b       ] page_compl  83.96 (157/187) ctx_slot  90.37 | vs t3a: +8.56 pp +16/-0 | 12 s | Ngân sách 8.192 → 13.000 token
+[t4        ] page_compl  87.70 (164/187) ctx_slot  93.05 | vs t3b: +3.74 pp +9/-2 | 13 s | Thêm làn câu hỏi gốc trong từng báo cáo đã chọn
+[t5        ] page_compl  89.84 (168/187) ctx_slot  93.58 | vs t4: +2.14 pp +7/-3 | 15 s | Cửa sổ rerank cho đoạn chữ dài > 600 token (15 đoạn đầu) | = v3_tk49_prod: EXACT
+[u1        ] page_compl  90.37 (169/187) ctx_slot  94.12 | vs t5: +0.53 pp +1/-0 | 13 s | Cửa sổ rerank chỉ cho 10 đoạn đầu (winrank K = 10)
+[u2        ] page_compl  90.37 (169/187) ctx_slot  94.12 | vs u1: +0.00 pp +0/-0 | 13 s | Kho đoạn Chandra (sửa trang scan / bảng hỏng) | = v4_winrank10_chandra: EXACT
+[x_bm25    ] page_compl  86.10 (161/187) ctx_slot  91.98 | vs u2: -4.28 pp +2/-10 | 13 s | Bỏ BM25 (chỉ dense)
+[x_r5      ] page_compl  89.30 (167/187) ctx_slot  93.05 | vs u2: -1.07 pp +0/-2 | 13 s | Bỏ làn R5
+[x_qlane   ] page_compl  90.91 (170/187) ctx_slot  94.12 | vs u2: +0.53 pp +1/-0 | 13 s | Bỏ làn câu hỏi gốc trên mọi báo cáo
+[x_doclane ] page_compl  86.10 (161/187) ctx_slot  90.91 | vs u2: -4.28 pp +4/-12 | 13 s | Bỏ làn câu hỏi gốc trong từng báo cáo
+[x_windows ] page_compl  87.70 (164/187) ctx_slot  93.05 | vs u2: -2.67 pp +2/-7 | 13 s | Bỏ cửa sổ rerank
+[x_rel     ] page_compl  89.84 (168/187) ctx_slot  93.05 | vs u2: -0.53 pp +4/-5 | 13 s | rel 0,2 → 0,5
+[x_budget  ] page_compl  76.47 (143/187) ctx_slot  87.70 | vs u2: -13.90 pp +0/-26 | 13 s | 13.000 → 8.192 token
+[x_rerank  ] page_compl  73.80 (138/187) ctx_slot  86.10 | vs u2: -16.58 pp +2/-33 | 14 s | Bỏ reranker (thứ tự bước tìm đầu)
+done: 27 steps in 276 s; details in steps/results/<step>/run.log

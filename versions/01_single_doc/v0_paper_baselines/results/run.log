@@ -1,0 +1,328 @@
+01:46:08 | ===== RUN single_v0_paper_baselines =========================================
+01:46:08 | mode = replay (cache only: 0 GPU, 0 API)
+01:46:08 | started = 2026-12-04T01:46:08+07:00
+01:46:08 | code commit = 1f353f4
+01:46:08 | log file = C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v0_paper_baselines\results\run.log
+01:46:08 | ===== configuration =========================================================
+01:46:08 |   version_id = single_v0_paper_baselines
+01:46:08 |   description = Paper baselines on 84 eval_84 PDFs & 150 FinanceBench questions: BL1 (Islam et al. 2023: PyMuPDF + Recursive 1024 chars / overlap 30 per page + bge-base-en-v1.5) and BL2 (Jimeno Yepes et al. 2024: PyMuPDF + fixed 256 cl100k tokens / 0 overlap whole doc + bge-base-en-v1.5).
+01:46:08 |   parser = PyMuPDF (fitz, rebuilt fresh from 84 PDFs)
+01:46:08 |   embedder = BAAI/bge-base-en-v1.5 (local CUDA/CPU, no query prefix)
+01:46:08 |   variants = {'BL1_fb_lc1024': {'chunk_size_chars': 1024, 'overlap_chars': 30, 'per_page': True, 'paper_k': 4}, 'BL2_cp_tok256': {'chunk_size_cl100k': 256, 'overlap_tokens': 0, 'per_page': False, 'paper_k': 10}}
+01:46:08 | ===== inputs ================================================================
+01:46:08 |   gold: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\data\gold_v1\financebench_150\financebench_open_source.jsonl  (0.93 MB, sha256 a5a2aa673e573e55, 150 lines)
+01:46:09 |   parsed PDFs: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v0_paper_baselines\work\parsed_pymupdf  (folder, 12,014 files)
+01:46:11 | ===== per question BL1_fb_lc1024, store single (rank = first strict hit, compl6 = every evidence page in the first 6) ===
+01:46:11 |   Q financebench_id_03029 3M_2018_10K metrics-generated ev_pages=[60] | BL1_fb_lc1024: rank=10 compl6=FAIL
+01:46:11 |   Q financebench_id_04672 3M_2018_10K metrics-generated ev_pages=[58] | BL1_fb_lc1024: rank=7 compl6=FAIL
+01:46:11 |   Q financebench_id_00499 3M_2022_10K domain-relevant ev_pages=[48, 50, 52] | BL1_fb_lc1024: rank=28 compl6=FAIL
+01:46:11 |   Q financebench_id_01226 3M_2022_10K domain-relevant ev_pages=[27] | BL1_fb_lc1024: rank=21 compl6=FAIL
+01:46:11 |   Q financebench_id_01865 3M_2022_10K novel-generated ev_pages=[25] | BL1_fb_lc1024: rank=94 compl6=FAIL
+01:46:11 |   Q financebench_id_00807 3M_2023Q2_10Q domain-relevant ev_pages=[5] | BL1_fb_lc1024: rank=35 compl6=FAIL
+01:46:11 |   Q financebench_id_00941 3M_2023Q2_10Q domain-relevant ev_pages=[1] | BL1_fb_lc1024: rank=17 compl6=FAIL
+01:46:11 |   Q financebench_id_01858 3M_2023Q2_10Q novel-generated ev_pages=[62] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_02987 ACTIVISIONBLIZZARD_2019_10K metrics-generated ev_pages=[69, 70] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_07966 ACTIVISIONBLIZZARD_2019_10K metrics-generated ev_pages=[70, 73] | BL1_fb_lc1024: rank=6 compl6=FAIL
+01:46:11 |   Q financebench_id_04735 ADOBE_2015_10K metrics-generated ev_pages=[59, 63] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_07507 ADOBE_2016_10K metrics-generated ev_pages=[62] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_03856 ADOBE_2017_10K metrics-generated ev_pages=[57, 61] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_00438 ADOBE_2022_10K domain-relevant ev_pages=[54] | BL1_fb_lc1024: rank=6 compl6=PASS
+01:46:11 |   Q financebench_id_00591 ADOBE_2022_10K novel-generated ev_pages=[57] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01319 AES_2022_10K domain-relevant ev_pages=[132] | BL1_fb_lc1024: rank=4 compl6=PASS
+01:46:11 |   Q financebench_id_00540 AES_2022_10K domain-relevant ev_pages=[130, 132] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_10420 AES_2022_10K metrics-generated ev_pages=[130, 132] | BL1_fb_lc1024: rank=6 compl6=FAIL
+01:46:11 |   Q financebench_id_06655 AMAZON_2017_10K metrics-generated ev_pages=[38, 40] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_08135 AMAZON_2017_10K metrics-generated ev_pages=[38] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_08286 AMAZON_2019_10K metrics-generated ev_pages=[38] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_03882 AMCOR_2020_10K metrics-generated ev_pages=[50] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_01935 AMCOR_2022_8K_dated-2022-07-01 novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_00799 AMCOR_2023_10K domain-relevant ev_pages=[52] | BL1_fb_lc1024: rank=17 compl6=FAIL
+01:46:11 |   Q financebench_id_01079 AMCOR_2023_10K domain-relevant ev_pages=[64] | BL1_fb_lc1024: rank=25 compl6=FAIL
+01:46:11 |   Q financebench_id_01148 AMCOR_2023_10K domain-relevant ev_pages=[5] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00684 AMCOR_2023_10K domain-relevant ev_pages=[50] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_01936 AMCOR_2023Q2_10Q novel-generated ev_pages=[15] | BL1_fb_lc1024: rank=14 compl6=FAIL
+01:46:11 |   Q financebench_id_01928 AMCOR_2023Q4_EARNINGS novel-generated ev_pages=[12] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_01930 AMCOR_2023Q4_EARNINGS novel-generated ev_pages=[10] | BL1_fb_lc1024: rank=22 compl6=FAIL
+01:46:11 |   Q financebench_id_03069 AMD_2015_10K metrics-generated ev_pages=[56, 60] | BL1_fb_lc1024: rank=4 compl6=FAIL
+01:46:11 |   Q financebench_id_00222 AMD_2022_10K domain-relevant ev_pages=[56] | BL1_fb_lc1024: rank=25 compl6=FAIL
+01:46:11 |   Q financebench_id_00995 AMD_2022_10K domain-relevant ev_pages=[4] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_01198 AMD_2022_10K domain-relevant ev_pages=[43] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00917 AMD_2022_10K domain-relevant ev_pages=[43] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01279 AMD_2022_10K domain-relevant ev_pages=[58] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00563 AMD_2022_10K novel-generated ev_pages=[48] | BL1_fb_lc1024: rank=33 compl6=FAIL
+01:46:11 |   Q financebench_id_00757 AMD_2022_10K novel-generated ev_pages=[12] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_00476 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[1] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01028 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[155] | BL1_fb_lc1024: rank=62 compl6=FAIL
+01:46:11 |   Q financebench_id_00723 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[96] | BL1_fb_lc1024: rank=174 compl6=FAIL
+01:46:11 |   Q financebench_id_00720 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[96] | BL1_fb_lc1024: rank=70 compl6=FAIL
+01:46:11 |   Q financebench_id_01351 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[44] | BL1_fb_lc1024: rank=17 compl6=FAIL
+01:46:11 |   Q financebench_id_01964 AMERICANEXPRESS_2022_10K novel-generated ev_pages=[98] | BL1_fb_lc1024: rank=36 compl6=FAIL
+01:46:11 |   Q financebench_id_01981 AMERICANEXPRESS_2022_10K novel-generated ev_pages=[45] | BL1_fb_lc1024: rank=29 compl6=FAIL
+01:46:11 |   Q financebench_id_05718 AMERICANWATERWORKS_2020_10K metrics-generated ev_pages=[86] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_04254 AMERICANWATERWORKS_2021_10K metrics-generated ev_pages=[86, 88] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00070 AMERICANWATERWORKS_2022_10K domain-relevant ev_pages=[81, 82] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_02608 BESTBUY_2017_10K metrics-generated ev_pages=[56] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_04417 BESTBUY_2019_10K metrics-generated ev_pages=[52] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_00685 BESTBUY_2023_10K domain-relevant ev_pages=[40] | BL1_fb_lc1024: rank=75 compl6=FAIL
+01:46:11 |   Q financebench_id_01077 BESTBUY_2023_10K domain-relevant ev_pages=[51] | BL1_fb_lc1024: rank=29 compl6=FAIL
+01:46:11 |   Q financebench_id_01275 BESTBUY_2023_10K domain-relevant ev_pages=[42] | BL1_fb_lc1024: rank=10 compl6=FAIL
+01:46:11 |   Q financebench_id_00288 BESTBUY_2024Q2_10Q novel-generated ev_pages=[20] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00460 BESTBUY_2024Q2_10Q novel-generated ev_pages=[17] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01902 BESTBUY_2024Q2_10Q novel-generated ev_pages=[18] | BL1_fb_lc1024: rank=7 compl6=FAIL
+01:46:11 |   Q financebench_id_04660 BLOCK_2016_10K metrics-generated ev_pages=[68] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_03838 BLOCK_2020_10K metrics-generated ev_pages=[86] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_07661 BLOCK_2020_10K metrics-generated ev_pages=[90] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_10285 BOEING_2018_10K metrics-generated ev_pages=[52] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00517 BOEING_2022_10K domain-relevant ev_pages=[62] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01091 BOEING_2022_10K domain-relevant ev_pages=[113] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00678 BOEING_2022_10K domain-relevant ev_pages=[55] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_01290 BOEING_2022_10K domain-relevant ev_pages=[8, 10, 14] | BL1_fb_lc1024: rank=50 compl6=FAIL
+01:46:11 |   Q financebench_id_00464 BOEING_2022_10K novel-generated ev_pages=[8] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_00494 BOEING_2022_10K novel-generated ev_pages=[9] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00585 BOEING_2022_10K novel-generated ev_pages=[55] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_03473 COCACOLA_2017_10K metrics-generated ev_pages=[74, 76] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_09724 COCACOLA_2021_10K metrics-generated ev_pages=[62] | BL1_fb_lc1024: rank=4 compl6=PASS
+01:46:11 |   Q financebench_id_06272 COCACOLA_2022_10K metrics-generated ev_pages=[63, 66] | BL1_fb_lc1024: rank=3 compl6=FAIL
+01:46:11 |   Q financebench_id_10130 CORNING_2020_10K metrics-generated ev_pages=[70, 72] | BL1_fb_lc1024: rank=7 compl6=FAIL
+01:46:11 |   Q financebench_id_02981 CORNING_2021_10K metrics-generated ev_pages=[65] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01346 CORNING_2022_10K domain-relevant ev_pages=[24] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00005 CORNING_2022_10K domain-relevant ev_pages=[60] | BL1_fb_lc1024: rank=44 compl6=FAIL
+01:46:11 |   Q financebench_id_04209 COSTCO_2021_10K metrics-generated ev_pages=[38] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_05915 CVSHEALTH_2018_10K metrics-generated ev_pages=[302, 304] | BL1_fb_lc1024: rank=3 compl6=FAIL
+01:46:11 |   Q financebench_id_00790 CVSHEALTH_2022_10K domain-relevant ev_pages=[108, 110] | BL1_fb_lc1024: rank=41 compl6=FAIL
+01:46:11 |   Q financebench_id_01107 CVSHEALTH_2022_10K domain-relevant ev_pages=[173, 174] | BL1_fb_lc1024: rank=3 compl6=FAIL
+01:46:11 |   Q financebench_id_01244 CVSHEALTH_2022_10K domain-relevant ev_pages=[68] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00839 FOOTLOCKER_2022_8K_dated_2022-08-19 novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=7 compl6=FAIL
+01:46:11 |   Q financebench_id_00822 FOOTLOCKER_2022_8K_dated-2022-05-20 novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_04103 GENERALMILLS_2019_10K metrics-generated ev_pages=[53, 55] | BL1_fb_lc1024: rank=2 compl6=FAIL
+01:46:11 |   Q financebench_id_03471 GENERALMILLS_2020_10K metrics-generated ev_pages=[50] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_04854 GENERALMILLS_2020_10K metrics-generated ev_pages=[52] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_10136 GENERALMILLS_2022_10K metrics-generated ev_pages=[45, 49] | BL1_fb_lc1024: rank=4 compl6=PASS
+01:46:11 |   Q financebench_id_00956 JOHNSON_JOHNSON_2022_10K domain-relevant ev_pages=[28] | BL1_fb_lc1024: rank=13 compl6=FAIL
+01:46:11 |   Q financebench_id_00669 JOHNSON_JOHNSON_2022_10K domain-relevant ev_pages=[34] | BL1_fb_lc1024: rank=130 compl6=FAIL
+01:46:11 |   Q financebench_id_00711 JOHNSON_JOHNSON_2022_10K domain-relevant ev_pages=[46, 47] | BL1_fb_lc1024: rank=6 compl6=FAIL
+01:46:11 |   Q financebench_id_00651 JOHNSON_JOHNSON_2022Q4_EARNINGS novel-generated ev_pages=[1] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01484 JOHNSON_JOHNSON_2022Q4_EARNINGS novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_01488 JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 novel-generated ev_pages=[4] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01490 JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 novel-generated ev_pages=[4] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01491 JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 novel-generated ev_pages=[4] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01487 JOHNSON_JOHNSON_2023Q2_EARNINGS novel-generated ev_pages=[10] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00299 JPMORGAN_2021Q1_10Q novel-generated ev_pages=[19] | BL1_fb_lc1024: rank=25 compl6=FAIL
+01:46:11 |   Q financebench_id_02119 JPMORGAN_2021Q1_10Q novel-generated ev_pages=[6] | BL1_fb_lc1024: rank=15 compl6=FAIL
+01:46:11 |   Q financebench_id_00206 JPMORGAN_2022_10K domain-relevant ev_pages=[3] | BL1_fb_lc1024: rank=- compl6=FAIL
+01:46:11 |   Q financebench_id_00394 JPMORGAN_2022Q2_10Q novel-generated ev_pages=[21] | BL1_fb_lc1024: rank=23 compl6=FAIL
+01:46:11 |   Q financebench_id_02049 JPMORGAN_2023Q2_10Q novel-generated ev_pages=[85] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_10499 KRAFTHEINZ_2019_10K metrics-generated ev_pages=[50, 52] | BL1_fb_lc1024: rank=3 compl6=FAIL
+01:46:11 |   Q financebench_id_04412 LOCKHEEDMARTIN_2020_10K metrics-generated ev_pages=[67, 69] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_03031 LOCKHEEDMARTIN_2021_10K metrics-generated ev_pages=[68] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_03718 LOCKHEEDMARTIN_2022_10K metrics-generated ev_pages=[63] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_04171 MGMRESORTS_2018_10K metrics-generated ev_pages=[57] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_03849 MGMRESORTS_2020_10K metrics-generated ev_pages=[65, 67] | BL1_fb_lc1024: rank=3 compl6=FAIL
+01:46:11 |   Q financebench_id_01254 MGMRESORTS_2022_10K domain-relevant ev_pages=[32] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_00382 MGMRESORTS_2022Q4_EARNINGS novel-generated ev_pages=[13] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_01911 MGMRESORTS_2022Q4_EARNINGS novel-generated ev_pages=[14] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01912 MGMRESORTS_2022Q4_EARNINGS novel-generated ev_pages=[3, 4] | BL1_fb_lc1024: rank=2 compl6=FAIL
+01:46:11 |   Q financebench_id_00407 MGMRESORTS_2023Q2_10Q novel-generated ev_pages=[11] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_04700 MICROSOFT_2016_10K metrics-generated ev_pages=[52] | BL1_fb_lc1024: rank=29 compl6=FAIL
+01:46:11 |   Q financebench_id_00552 MICROSOFT_2023_10K domain-relevant ev_pages=[60] | BL1_fb_lc1024: rank=18 compl6=FAIL
+01:46:11 |   Q financebench_id_04458 NETFLIX_2015_10K metrics-generated ev_pages=[40, 42] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_03282 NETFLIX_2017_10K metrics-generated ev_pages=[45] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_04302 NIKE_2018_10K metrics-generated ev_pages=[46] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_03531 NIKE_2019_10K metrics-generated ev_pages=[54] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_04080 NIKE_2021_10K metrics-generated ev_pages=[59, 61] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_01163 NIKE_2023_10K domain-relevant ev_pages=[62] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00080 PAYPAL_2022_10K domain-relevant ev_pages=[61] | BL1_fb_lc1024: rank=19 compl6=FAIL
+01:46:11 |   Q financebench_id_04980 PEPSICO_2021_10K metrics-generated ev_pages=[63] | BL1_fb_lc1024: rank=5 compl6=PASS
+01:46:11 |   Q financebench_id_01009 PEPSICO_2022_10K domain-relevant ev_pages=[4, 5] | BL1_fb_lc1024: rank=17 compl6=FAIL
+01:46:11 |   Q financebench_id_00735 PEPSICO_2022_10K domain-relevant ev_pages=[26] | BL1_fb_lc1024: rank=- compl6=FAIL
+01:46:11 |   Q financebench_id_01328 PEPSICO_2022_10K domain-relevant ev_pages=[78] | BL1_fb_lc1024: rank=29 compl6=FAIL
+01:46:11 |   Q financebench_id_03620 PEPSICO_2022_10K metrics-generated ev_pages=[62, 64] | BL1_fb_lc1024: rank=2 compl6=FAIL
+01:46:11 |   Q financebench_id_04481 PEPSICO_2022_10K metrics-generated ev_pages=[62, 64] | BL1_fb_lc1024: rank=4 compl6=PASS
+01:46:11 |   Q financebench_id_01482 PEPSICO_2023_8K_dated-2023-05-05 novel-generated ev_pages=[4] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00705 PEPSICO_2023_8K_dated-2023-05-30 novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00882 PEPSICO_2023_8K_dated-2023-05-30 novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01474 PEPSICO_2023Q1_EARNINGS novel-generated ev_pages=[1] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_01476 PEPSICO_2023Q1_EARNINGS novel-generated ev_pages=[1] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00302 PFIZER_2021_10K novel-generated ev_pages=[59] | BL1_fb_lc1024: rank=10 compl6=FAIL
+01:46:11 |   Q financebench_id_00702 PFIZER_2021_10K novel-generated ev_pages=[57] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_02416 PFIZER_2021_10K novel-generated ev_pages=[70, 71] | BL1_fb_lc1024: rank=1 compl6=FAIL
+01:46:11 |   Q financebench_id_00283 Pfizer_2023Q2_10Q novel-generated ev_pages=[41] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00724 Pfizer_2023Q2_10Q novel-generated ev_pages=[38] | BL1_fb_lc1024: rank=10 compl6=FAIL
+01:46:11 |   Q financebench_id_02419 Pfizer_2023Q2_10Q novel-generated ev_pages=[41] | BL1_fb_lc1024: rank=2 compl6=PASS
+01:46:11 |   Q financebench_id_00746 ULTABEAUTY_2023_10K domain-relevant ev_pages=[1] | BL1_fb_lc1024: rank=3 compl6=PASS
+01:46:11 |   Q financebench_id_00521 ULTABEAUTY_2023_10K domain-relevant ev_pages=[57] | BL1_fb_lc1024: rank=15 compl6=FAIL
+01:46:11 |   Q financebench_id_00601 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_00603 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[3] | BL1_fb_lc1024: rank=9 compl6=FAIL
+01:46:11 |   Q financebench_id_00605 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[3] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_00606 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[2] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_00859 VERIZON_2021_10K novel-generated ev_pages=[85] | BL1_fb_lc1024: rank=1 compl6=PASS
+01:46:11 |   Q financebench_id_02024 VERIZON_2021_10K novel-generated ev_pages=[63, 94] | BL1_fb_lc1024: rank=18 compl6=FAIL
+01:46:11 |   Q financebench_id_00216 VERIZON_2022_10K domain-relevant ev_pages=[56] | BL1_fb_lc1024: rank=77 compl6=FAIL
+01:46:11 |   Q financebench_id_00215 VERIZON_2022_10K domain-relevant ev_pages=[23, 56] | BL1_fb_lc1024: rank=10 compl6=FAIL
+01:46:11 |   Q financebench_id_00566 VERIZON_2022_10K domain-relevant ev_pages=[77] | BL1_fb_lc1024: rank=8 compl6=FAIL
+01:46:11 |   Q financebench_id_06247 WALMART_2018_10K metrics-generated ev_pages=[57, 59] | BL1_fb_lc1024: rank=22 compl6=FAIL
+01:46:11 |   Q financebench_id_04784 WALMART_2019_10K metrics-generated ev_pages=[48] | BL1_fb_lc1024: rank=11 compl6=FAIL
+01:46:11 |   Q financebench_id_06741 WALMART_2020_10K metrics-generated ev_pages=[51, 56] | BL1_fb_lc1024: rank=3 compl6=FAIL
+01:46:12 | ===== summary BL1_fb_lc1024, store single (47,607 chunks) ===================
+01:46:12 |   BL1_fb_lc1024 = std R@6 62.0% R@10 74.0% | strict R@6 62.0% compl@6 48.67% (multi-page 17.14%) MRR@10 0.4311 nDCG@6 0.4316 | ctxU50 51.33% | clipped@6 0 | tokens@6 1316.6
+01:46:12 |   questions logged = 150 | elapsed = 3.8 s
+01:46:12 | ===== summary BL1_fb_lc1024, store shared (47,607 chunks) ===================
+01:46:12 |   BL1_fb_lc1024 = std R@6 40.0% R@10 47.33% | strict R@6 39.33% compl@6 30.0% (multi-page 5.71%) MRR@10 0.2539 nDCG@6 0.2594 | ctxU50 25.33% | clipped@6 1 | tokens@6 1292.4
+01:46:12 |   questions logged = 150 | elapsed = 3.8 s
+01:46:14 | ===== per question BL2_cp_tok256, store single (rank = first strict hit, compl6 = every evidence page in the first 6) ===
+01:46:14 |   Q financebench_id_03029 3M_2018_10K metrics-generated ev_pages=[60] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_04672 3M_2018_10K metrics-generated ev_pages=[58] | BL2_cp_tok256: rank=6 compl6=PASS
+01:46:14 |   Q financebench_id_00499 3M_2022_10K domain-relevant ev_pages=[48, 50, 52] | BL2_cp_tok256: rank=78 compl6=FAIL
+01:46:14 |   Q financebench_id_01226 3M_2022_10K domain-relevant ev_pages=[27] | BL2_cp_tok256: rank=12 compl6=FAIL
+01:46:14 |   Q financebench_id_01865 3M_2022_10K novel-generated ev_pages=[25] | BL2_cp_tok256: rank=75 compl6=FAIL
+01:46:14 |   Q financebench_id_00807 3M_2023Q2_10Q domain-relevant ev_pages=[5] | BL2_cp_tok256: rank=51 compl6=FAIL
+01:46:14 |   Q financebench_id_00941 3M_2023Q2_10Q domain-relevant ev_pages=[1] | BL2_cp_tok256: rank=22 compl6=FAIL
+01:46:14 |   Q financebench_id_01858 3M_2023Q2_10Q novel-generated ev_pages=[62] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_02987 ACTIVISIONBLIZZARD_2019_10K metrics-generated ev_pages=[69, 70] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_07966 ACTIVISIONBLIZZARD_2019_10K metrics-generated ev_pages=[70, 73] | BL2_cp_tok256: rank=10 compl6=FAIL
+01:46:14 |   Q financebench_id_04735 ADOBE_2015_10K metrics-generated ev_pages=[59, 63] | BL2_cp_tok256: rank=2 compl6=FAIL
+01:46:14 |   Q financebench_id_07507 ADOBE_2016_10K metrics-generated ev_pages=[62] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_03856 ADOBE_2017_10K metrics-generated ev_pages=[57, 61] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00438 ADOBE_2022_10K domain-relevant ev_pages=[54] | BL2_cp_tok256: rank=30 compl6=FAIL
+01:46:14 |   Q financebench_id_00591 ADOBE_2022_10K novel-generated ev_pages=[57] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_01319 AES_2022_10K domain-relevant ev_pages=[132] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00540 AES_2022_10K domain-relevant ev_pages=[130, 132] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_10420 AES_2022_10K metrics-generated ev_pages=[130, 132] | BL2_cp_tok256: rank=1 compl6=FAIL
+01:46:14 |   Q financebench_id_06655 AMAZON_2017_10K metrics-generated ev_pages=[38, 40] | BL2_cp_tok256: rank=1 compl6=FAIL
+01:46:14 |   Q financebench_id_08135 AMAZON_2017_10K metrics-generated ev_pages=[38] | BL2_cp_tok256: rank=21 compl6=FAIL
+01:46:14 |   Q financebench_id_08286 AMAZON_2019_10K metrics-generated ev_pages=[38] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_03882 AMCOR_2020_10K metrics-generated ev_pages=[50] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_01935 AMCOR_2022_8K_dated-2022-07-01 novel-generated ev_pages=[2] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00799 AMCOR_2023_10K domain-relevant ev_pages=[52] | BL2_cp_tok256: rank=27 compl6=FAIL
+01:46:14 |   Q financebench_id_01079 AMCOR_2023_10K domain-relevant ev_pages=[64] | BL2_cp_tok256: rank=31 compl6=FAIL
+01:46:14 |   Q financebench_id_01148 AMCOR_2023_10K domain-relevant ev_pages=[5] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00684 AMCOR_2023_10K domain-relevant ev_pages=[50] | BL2_cp_tok256: rank=23 compl6=FAIL
+01:46:14 |   Q financebench_id_01936 AMCOR_2023Q2_10Q novel-generated ev_pages=[15] | BL2_cp_tok256: rank=21 compl6=FAIL
+01:46:14 |   Q financebench_id_01928 AMCOR_2023Q4_EARNINGS novel-generated ev_pages=[12] | BL2_cp_tok256: rank=16 compl6=FAIL
+01:46:14 |   Q financebench_id_01930 AMCOR_2023Q4_EARNINGS novel-generated ev_pages=[10] | BL2_cp_tok256: rank=14 compl6=FAIL
+01:46:14 |   Q financebench_id_03069 AMD_2015_10K metrics-generated ev_pages=[56, 60] | BL2_cp_tok256: rank=68 compl6=FAIL
+01:46:14 |   Q financebench_id_00222 AMD_2022_10K domain-relevant ev_pages=[56] | BL2_cp_tok256: rank=20 compl6=FAIL
+01:46:14 |   Q financebench_id_00995 AMD_2022_10K domain-relevant ev_pages=[4] | BL2_cp_tok256: rank=5 compl6=PASS
+01:46:14 |   Q financebench_id_01198 AMD_2022_10K domain-relevant ev_pages=[43] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_00917 AMD_2022_10K domain-relevant ev_pages=[43] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_01279 AMD_2022_10K domain-relevant ev_pages=[58] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_00563 AMD_2022_10K novel-generated ev_pages=[48] | BL2_cp_tok256: rank=5 compl6=PASS
+01:46:14 |   Q financebench_id_00757 AMD_2022_10K novel-generated ev_pages=[12] | BL2_cp_tok256: rank=6 compl6=PASS
+01:46:14 |   Q financebench_id_00476 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[1] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_01028 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[155] | BL2_cp_tok256: rank=74 compl6=FAIL
+01:46:14 |   Q financebench_id_00723 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[96] | BL2_cp_tok256: rank=- compl6=FAIL
+01:46:14 |   Q financebench_id_00720 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[96] | BL2_cp_tok256: rank=171 compl6=FAIL
+01:46:14 |   Q financebench_id_01351 AMERICANEXPRESS_2022_10K domain-relevant ev_pages=[44] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_01964 AMERICANEXPRESS_2022_10K novel-generated ev_pages=[98] | BL2_cp_tok256: rank=18 compl6=FAIL
+01:46:14 |   Q financebench_id_01981 AMERICANEXPRESS_2022_10K novel-generated ev_pages=[45] | BL2_cp_tok256: rank=49 compl6=FAIL
+01:46:14 |   Q financebench_id_05718 AMERICANWATERWORKS_2020_10K metrics-generated ev_pages=[86] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_04254 AMERICANWATERWORKS_2021_10K metrics-generated ev_pages=[86, 88] | BL2_cp_tok256: rank=1 compl6=FAIL
+01:46:14 |   Q financebench_id_00070 AMERICANWATERWORKS_2022_10K domain-relevant ev_pages=[81, 82] | BL2_cp_tok256: rank=12 compl6=FAIL
+01:46:14 |   Q financebench_id_02608 BESTBUY_2017_10K metrics-generated ev_pages=[56] | BL2_cp_tok256: rank=5 compl6=PASS
+01:46:14 |   Q financebench_id_04417 BESTBUY_2019_10K metrics-generated ev_pages=[52] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_00685 BESTBUY_2023_10K domain-relevant ev_pages=[40] | BL2_cp_tok256: rank=104 compl6=FAIL
+01:46:14 |   Q financebench_id_01077 BESTBUY_2023_10K domain-relevant ev_pages=[51] | BL2_cp_tok256: rank=52 compl6=FAIL
+01:46:14 |   Q financebench_id_01275 BESTBUY_2023_10K domain-relevant ev_pages=[42] | BL2_cp_tok256: rank=49 compl6=FAIL
+01:46:14 |   Q financebench_id_00288 BESTBUY_2024Q2_10Q novel-generated ev_pages=[20] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_00460 BESTBUY_2024Q2_10Q novel-generated ev_pages=[17] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_01902 BESTBUY_2024Q2_10Q novel-generated ev_pages=[18] | BL2_cp_tok256: rank=9 compl6=FAIL
+01:46:14 |   Q financebench_id_04660 BLOCK_2016_10K metrics-generated ev_pages=[68] | BL2_cp_tok256: rank=69 compl6=FAIL
+01:46:14 |   Q financebench_id_03838 BLOCK_2020_10K metrics-generated ev_pages=[86] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_07661 BLOCK_2020_10K metrics-generated ev_pages=[90] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_10285 BOEING_2018_10K metrics-generated ev_pages=[52] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00517 BOEING_2022_10K domain-relevant ev_pages=[62] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_01091 BOEING_2022_10K domain-relevant ev_pages=[113] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_00678 BOEING_2022_10K domain-relevant ev_pages=[55] | BL2_cp_tok256: rank=4 compl6=PASS
+01:46:14 |   Q financebench_id_01290 BOEING_2022_10K domain-relevant ev_pages=[8, 10, 14] | BL2_cp_tok256: rank=84 compl6=FAIL
+01:46:14 |   Q financebench_id_00464 BOEING_2022_10K novel-generated ev_pages=[8] | BL2_cp_tok256: rank=7 compl6=FAIL
+01:46:14 |   Q financebench_id_00494 BOEING_2022_10K novel-generated ev_pages=[9] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00585 BOEING_2022_10K novel-generated ev_pages=[55] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_03473 COCACOLA_2017_10K metrics-generated ev_pages=[74, 76] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_09724 COCACOLA_2021_10K metrics-generated ev_pages=[62] | BL2_cp_tok256: rank=4 compl6=PASS
+01:46:14 |   Q financebench_id_06272 COCACOLA_2022_10K metrics-generated ev_pages=[63, 66] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_10130 CORNING_2020_10K metrics-generated ev_pages=[70, 72] | BL2_cp_tok256: rank=11 compl6=FAIL
+01:46:14 |   Q financebench_id_02981 CORNING_2021_10K metrics-generated ev_pages=[65] | BL2_cp_tok256: rank=11 compl6=FAIL
+01:46:14 |   Q financebench_id_01346 CORNING_2022_10K domain-relevant ev_pages=[24] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00005 CORNING_2022_10K domain-relevant ev_pages=[60] | BL2_cp_tok256: rank=30 compl6=FAIL
+01:46:14 |   Q financebench_id_04209 COSTCO_2021_10K metrics-generated ev_pages=[38] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_05915 CVSHEALTH_2018_10K metrics-generated ev_pages=[302, 304] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_00790 CVSHEALTH_2022_10K domain-relevant ev_pages=[108, 110] | BL2_cp_tok256: rank=11 compl6=FAIL
+01:46:14 |   Q financebench_id_01107 CVSHEALTH_2022_10K domain-relevant ev_pages=[173, 174] | BL2_cp_tok256: rank=6 compl6=FAIL
+01:46:14 |   Q financebench_id_01244 CVSHEALTH_2022_10K domain-relevant ev_pages=[68] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00839 FOOTLOCKER_2022_8K_dated_2022-08-19 novel-generated ev_pages=[2] | BL2_cp_tok256: rank=8 compl6=FAIL
+01:46:14 |   Q financebench_id_00822 FOOTLOCKER_2022_8K_dated-2022-05-20 novel-generated ev_pages=[2] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_04103 GENERALMILLS_2019_10K metrics-generated ev_pages=[53, 55] | BL2_cp_tok256: rank=11 compl6=FAIL
+01:46:14 |   Q financebench_id_03471 GENERALMILLS_2020_10K metrics-generated ev_pages=[50] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_04854 GENERALMILLS_2020_10K metrics-generated ev_pages=[52] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_10136 GENERALMILLS_2022_10K metrics-generated ev_pages=[45, 49] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_00956 JOHNSON_JOHNSON_2022_10K domain-relevant ev_pages=[28] | BL2_cp_tok256: rank=47 compl6=FAIL
+01:46:14 |   Q financebench_id_00669 JOHNSON_JOHNSON_2022_10K domain-relevant ev_pages=[34] | BL2_cp_tok256: rank=199 compl6=FAIL
+01:46:14 |   Q financebench_id_00711 JOHNSON_JOHNSON_2022_10K domain-relevant ev_pages=[46, 47] | BL2_cp_tok256: rank=5 compl6=PASS
+01:46:14 |   Q financebench_id_00651 JOHNSON_JOHNSON_2022Q4_EARNINGS novel-generated ev_pages=[1] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_01484 JOHNSON_JOHNSON_2022Q4_EARNINGS novel-generated ev_pages=[2] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_01488 JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 novel-generated ev_pages=[4] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_01490 JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 novel-generated ev_pages=[4] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_01491 JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 novel-generated ev_pages=[4] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_01487 JOHNSON_JOHNSON_2023Q2_EARNINGS novel-generated ev_pages=[10] | BL2_cp_tok256: rank=3 compl6=PASS
+01:46:14 |   Q financebench_id_00299 JPMORGAN_2021Q1_10Q novel-generated ev_pages=[19] | BL2_cp_tok256: rank=9 compl6=FAIL
+01:46:14 |   Q financebench_id_02119 JPMORGAN_2021Q1_10Q novel-generated ev_pages=[6] | BL2_cp_tok256: rank=162 compl6=FAIL
+01:46:14 |   Q financebench_id_00206 JPMORGAN_2022_10K domain-relevant ev_pages=[3] | BL2_cp_tok256: rank=116 compl6=FAIL
+01:46:14 |   Q financebench_id_00394 JPMORGAN_2022Q2_10Q novel-generated ev_pages=[21] | BL2_cp_tok256: rank=7 compl6=FAIL
+01:46:14 |   Q financebench_id_02049 JPMORGAN_2023Q2_10Q novel-generated ev_pages=[85] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_10499 KRAFTHEINZ_2019_10K metrics-generated ev_pages=[50, 52] | BL2_cp_tok256: rank=5 compl6=FAIL
+01:46:14 |   Q financebench_id_04412 LOCKHEEDMARTIN_2020_10K metrics-generated ev_pages=[67, 69] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_03031 LOCKHEEDMARTIN_2021_10K metrics-generated ev_pages=[68] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_03718 LOCKHEEDMARTIN_2022_10K metrics-generated ev_pages=[63] | BL2_cp_tok256: rank=4 compl6=PASS
+01:46:14 |   Q financebench_id_04171 MGMRESORTS_2018_10K metrics-generated ev_pages=[57] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_03849 MGMRESORTS_2020_10K metrics-generated ev_pages=[65, 67] | BL2_cp_tok256: rank=5 compl6=FAIL
+01:46:14 |   Q financebench_id_01254 MGMRESORTS_2022_10K domain-relevant ev_pages=[32] | BL2_cp_tok256: rank=6 compl6=PASS
+01:46:14 |   Q financebench_id_00382 MGMRESORTS_2022Q4_EARNINGS novel-generated ev_pages=[13] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_01911 MGMRESORTS_2022Q4_EARNINGS novel-generated ev_pages=[14] | BL2_cp_tok256: rank=4 compl6=PASS
+01:46:14 |   Q financebench_id_01912 MGMRESORTS_2022Q4_EARNINGS novel-generated ev_pages=[3, 4] | BL2_cp_tok256: rank=1 compl6=FAIL
+01:46:14 |   Q financebench_id_00407 MGMRESORTS_2023Q2_10Q novel-generated ev_pages=[11] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_04700 MICROSOFT_2016_10K metrics-generated ev_pages=[52] | BL2_cp_tok256: rank=13 compl6=FAIL
+01:46:14 |   Q financebench_id_00552 MICROSOFT_2023_10K domain-relevant ev_pages=[60] | BL2_cp_tok256: rank=47 compl6=FAIL
+01:46:14 |   Q financebench_id_04458 NETFLIX_2015_10K metrics-generated ev_pages=[40, 42] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_03282 NETFLIX_2017_10K metrics-generated ev_pages=[45] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_04302 NIKE_2018_10K metrics-generated ev_pages=[46] | BL2_cp_tok256: rank=74 compl6=FAIL
+01:46:14 |   Q financebench_id_03531 NIKE_2019_10K metrics-generated ev_pages=[54] | BL2_cp_tok256: rank=17 compl6=FAIL
+01:46:14 |   Q financebench_id_04080 NIKE_2021_10K metrics-generated ev_pages=[59, 61] | BL2_cp_tok256: rank=1 compl6=FAIL
+01:46:14 |   Q financebench_id_01163 NIKE_2023_10K domain-relevant ev_pages=[62] | BL2_cp_tok256: rank=6 compl6=PASS
+01:46:14 |   Q financebench_id_00080 PAYPAL_2022_10K domain-relevant ev_pages=[61] | BL2_cp_tok256: rank=18 compl6=FAIL
+01:46:14 |   Q financebench_id_04980 PEPSICO_2021_10K metrics-generated ev_pages=[63] | BL2_cp_tok256: rank=151 compl6=FAIL
+01:46:14 |   Q financebench_id_01009 PEPSICO_2022_10K domain-relevant ev_pages=[4, 5] | BL2_cp_tok256: rank=22 compl6=FAIL
+01:46:14 |   Q financebench_id_00735 PEPSICO_2022_10K domain-relevant ev_pages=[26] | BL2_cp_tok256: rank=42 compl6=FAIL
+01:46:14 |   Q financebench_id_01328 PEPSICO_2022_10K domain-relevant ev_pages=[78] | BL2_cp_tok256: rank=20 compl6=FAIL
+01:46:14 |   Q financebench_id_03620 PEPSICO_2022_10K metrics-generated ev_pages=[62, 64] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_04481 PEPSICO_2022_10K metrics-generated ev_pages=[62, 64] | BL2_cp_tok256: rank=4 compl6=FAIL
+01:46:14 |   Q financebench_id_01482 PEPSICO_2023_8K_dated-2023-05-05 novel-generated ev_pages=[4] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_00705 PEPSICO_2023_8K_dated-2023-05-30 novel-generated ev_pages=[2] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00882 PEPSICO_2023_8K_dated-2023-05-30 novel-generated ev_pages=[2] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_01474 PEPSICO_2023Q1_EARNINGS novel-generated ev_pages=[1] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_01476 PEPSICO_2023Q1_EARNINGS novel-generated ev_pages=[1] | BL2_cp_tok256: rank=2 compl6=PASS
+01:46:14 |   Q financebench_id_00302 PFIZER_2021_10K novel-generated ev_pages=[59] | BL2_cp_tok256: rank=18 compl6=FAIL
+01:46:14 |   Q financebench_id_00702 PFIZER_2021_10K novel-generated ev_pages=[57] | BL2_cp_tok256: rank=18 compl6=FAIL
+01:46:14 |   Q financebench_id_02416 PFIZER_2021_10K novel-generated ev_pages=[70, 71] | BL2_cp_tok256: rank=2 compl6=FAIL
+01:46:14 |   Q financebench_id_00283 Pfizer_2023Q2_10Q novel-generated ev_pages=[41] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00724 Pfizer_2023Q2_10Q novel-generated ev_pages=[38] | BL2_cp_tok256: rank=21 compl6=FAIL
+01:46:14 |   Q financebench_id_02419 Pfizer_2023Q2_10Q novel-generated ev_pages=[41] | BL2_cp_tok256: rank=9 compl6=FAIL
+01:46:14 |   Q financebench_id_00746 ULTABEAUTY_2023_10K domain-relevant ev_pages=[1] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00521 ULTABEAUTY_2023_10K domain-relevant ev_pages=[57] | BL2_cp_tok256: rank=26 compl6=FAIL
+01:46:14 |   Q financebench_id_00601 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[2] | BL2_cp_tok256: rank=1 compl6=PASS
+01:46:14 |   Q financebench_id_00603 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[3] | BL2_cp_tok256: rank=14 compl6=FAIL
+01:46:14 |   Q financebench_id_00605 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[3] | BL2_cp_tok256: rank=9 compl6=FAIL
+01:46:14 |   Q financebench_id_00606 ULTABEAUTY_2023Q4_EARNINGS novel-generated ev_pages=[2] | BL2_cp_tok256: rank=6 compl6=PASS
+01:46:14 |   Q financebench_id_00859 VERIZON_2021_10K novel-generated ev_pages=[85] | BL2_cp_tok256: rank=7 compl6=FAIL
+01:46:14 |   Q financebench_id_02024 VERIZON_2021_10K novel-generated ev_pages=[63, 94] | BL2_cp_tok256: rank=21 compl6=FAIL
+01:46:14 |   Q financebench_id_00216 VERIZON_2022_10K domain-relevant ev_pages=[56] | BL2_cp_tok256: rank=62 compl6=FAIL
+01:46:14 |   Q financebench_id_00215 VERIZON_2022_10K domain-relevant ev_pages=[23, 56] | BL2_cp_tok256: rank=7 compl6=FAIL
+01:46:14 |   Q financebench_id_00566 VERIZON_2022_10K domain-relevant ev_pages=[77] | BL2_cp_tok256: rank=5 compl6=PASS
+01:46:14 |   Q financebench_id_06247 WALMART_2018_10K metrics-generated ev_pages=[57, 59] | BL2_cp_tok256: rank=20 compl6=FAIL
+01:46:14 |   Q financebench_id_04784 WALMART_2019_10K metrics-generated ev_pages=[48] | BL2_cp_tok256: rank=22 compl6=FAIL
+01:46:14 |   Q financebench_id_06741 WALMART_2020_10K metrics-generated ev_pages=[51, 56] | BL2_cp_tok256: rank=4 compl6=FAIL
+01:46:15 | ===== summary BL2_cp_tok256, store single (38,082 chunks) ===================
+01:46:15 |   BL2_cp_tok256 = std R@6 60.67% R@10 70.67% | strict R@6 54.0% compl@6 46.0% (multi-page 25.71%) MRR@10 0.3604 nDCG@6 0.3694 | ctxU50 44.0% | clipped@6 10 | tokens@6 1415.9
+01:46:15 |   questions logged = 300 | elapsed = 6.8 s
+01:46:15 | ===== summary BL2_cp_tok256, store shared (38,082 chunks) ===================
+01:46:15 |   BL2_cp_tok256 = std R@6 37.33% R@10 46.0% | strict R@6 33.33% compl@6 26.0% (multi-page 2.86%) MRR@10 0.1992 nDCG@6 0.2039 | ctxU50 21.33% | clipped@6 6 | tokens@6 1402.7
+01:46:15 |   questions logged = 300 | elapsed = 6.8 s

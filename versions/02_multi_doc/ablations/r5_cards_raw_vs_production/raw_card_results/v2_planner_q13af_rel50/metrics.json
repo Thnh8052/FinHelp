@@ -1,0 +1,99 @@
+{
+  "version_id": "v2_planner_q13af_rel50",
+  "method": "st1024",
+  "summary": {
+    "questions": 200,
+    "scored": 187,
+    "behavior_no_evidence": 13,
+    "all": {
+      "n": 187,
+      "page_compl_pct": 73.8,
+      "page_compl_cnt": "138/187",
+      "strict_compl_pct": 73.26,
+      "page_R_pct": 96.79,
+      "full_doc_hit_pct": 99.47,
+      "ctx_doc_pct": 94.65,
+      "ctx_slot_pct": 85.56
+    },
+    "dev": {
+      "n": 129,
+      "page_compl_pct": 77.52,
+      "page_compl_cnt": "100/129",
+      "strict_compl_pct": 76.74,
+      "page_R_pct": 97.67,
+      "full_doc_hit_pct": 100.0,
+      "ctx_doc_pct": 94.57,
+      "ctx_slot_pct": 89.92
+    },
+    "test": {
+      "n": 58,
+      "page_compl_pct": 65.52,
+      "page_compl_cnt": "38/58",
+      "strict_compl_pct": 65.52,
+      "page_R_pct": 94.83,
+      "full_doc_hit_pct": 98.28,
+      "ctx_doc_pct": 94.83,
+      "ctx_slot_pct": 75.86
+    },
+    "loss_stage_pct": {
+      "chosen": 89.1,
+      "cut_by_selection": 7.56,
+      "below_rerank_head": 0.77,
+      "not_in_pool": 2.56
+    },
+    "loss_stage_counts": {
+      "chosen": 695,
+      "cut_by_selection": 59,
+      "not_in_pool": 20,
+      "below_rerank_head": 6
+    },
+    "by_structure": {
+      "cross_company": {
+        "n": 78,
+        "page_compl_pct": 69.23
+      },
+      "cross_company_evolution": {
+        "n": 2,
+        "page_compl_pct": 100.0
+      },
+      "cross_company_multi_year": {
+        "n": 4,
+        "page_compl_pct": 25.0
+      },
+      "cross_year": {
+        "n": 60,
+        "page_compl_pct": 66.67
+      },
+      "full_cross": {
+        "n": 9,
+        "page_compl_pct": 88.89
+      },
+      "single_doc": {
+        "n": 12,
+        "page_compl_pct": 100.0
+      },
+      "underspecified": {
+        "n": 16,
+        "page_compl_pct": 93.75
+      },
+      "workspace_all": {
+        "n": 6,
+        "page_compl_pct": 100.0
+      }
+    },
+    "behavior_summary": {
+      "n": 13,
+      "routing_counts": {
+        "planner": 7,
+        "empty_plan": 6
+      },
+      "empty_plan_count": 6
+    },
+    "budget": {
+      "mean_chunks": 8.0,
+      "mean_ctx_cl100k": 5964,
+      "asked_pairs_mean": 63.39,
+      "asked_tokens_mean": 52964
+    }
+  }
+}

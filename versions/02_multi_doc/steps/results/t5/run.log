@@ -1,0 +1,656 @@
+01:51:44 | ===== RUN step_t5 ===========================================================
+01:51:44 | mode = replay (cache only: 0 GPU, 0 API)
+01:51:44 | started = 2026-12-04T01:51:44+07:00
+01:51:44 | code commit = 1f353f4
+01:51:44 | log file = C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\steps\results\t5\run.log
+01:51:45 | ===== configuration =========================================================
+01:51:45 |   variant = backend
+01:51:45 |   chunk store = st1024
+01:51:45 |   questions = 200 (187 scored)
+01:51:45 |   chunks = 10,048 in 50 documents
+01:51:45 |   R5 lane = True
+01:51:45 |   v1 lanes = plan
+01:51:45 |   settings given = {'MULTIDOC_DENSE_WEIGHT': 0.7, 'MULTIDOC_RERANK_TOP_N': 15, 'MULTIDOC_QUESTION_KEEP': 3, 'MULTIDOC_REL_THRESHOLD': 0.2, 'MULTIDOC_MIN_CHUNKS': 60, 'MULTIDOC_CHUNKS_PER_FILE': 4, 'MULTIDOC_PLANNED_MAX_TOKENS': 13000, 'MULTIDOC_TOKEN_UNIT': 'cl100k', 'MULTIDOC_QUESTION_LANE_PER_DOC': True, 'RERANK_WINDOWS_ENABLED': True, 'RERANK_WINDOW_MIN_TOKENS': 600, 'RERANK_WINDOW_TOP_K': 15}
+01:51:45 |   historical caches = True
+01:51:45 | ===== inputs ================================================================
+01:51:45 |   gold: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\data\gold_review\multidoc_gold_200_v2_company_split.jsonl  (1.13 MB, sha256 01e22dc22d37c5f4, 200 lines)
+01:51:45 |   catalog: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\cache\multi_doc_planner\catalog_vlm3.jsonl  (0.03 MB, sha256 9a2cd312e9646c4c, 50 lines)
+01:51:45 |   plans snapshot: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_shared\snapshots\gold_v2_plans.json  (0.13 MB, sha256 1b7e52917835a5d0)
+01:51:45 |   chunk ids: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\embedding\audit_2026-11-25\st1024\heldout_50\chunk_ids.json  (0.31 MB, sha256 c53227c39a7d0082)
+01:51:45 |   query vectors snapshot: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_shared\snapshots\query_vectors_gold_v2.pkl  (2.41 MB, sha256 5ab82c561934a4d1)
+01:51:45 |   rerank scores snapshot: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_shared\snapshots\qwen_scores_gold_v2.jsonl  (5.92 MB, sha256 a397614a34eaee62, 46,636 lines)
+01:51:45 |   wrong plans k3_u0: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\gold_v2\plans_wrong_k3_u0.json  (0.05 MB, sha256 85a2d06b39e3cf8c)
+01:51:45 |   wrong plans k3_u1: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\gold_v2\plans_wrong_k3_u1.json  (0.05 MB, sha256 8cb6e14560a1f3a5)
+01:51:45 |   wrong plans k3_u2: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\gold_v2\plans_wrong_k3_u2.json  (0.01 MB, sha256 179ac853dda38777)
+01:51:45 |   wrong plans k3_u3: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\gold_v2\plans_wrong_k3_u3.json  (0.00 MB, sha256 b5a9eaa2481ed0be)
+01:51:45 |   wrong plans k4: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\gold_v2\plans_wrong_k4.json  (0.07 MB, sha256 75067df84d7ac8de)
+01:51:45 |   wrong plans k5: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\_data\outputs\gold_v2\plans_wrong_k5.json  (0.07 MB, sha256 654c9c859f93b90a)
+01:51:45 |   cache query vectors: from cache 515 | embedded on GPU 0 | snapshot 572
+01:51:45 | ===== effective retrieval settings (production code, these values) ==========
+01:51:45 |   MULTIDOC_CANDIDATE_LIMIT = 4096
+01:51:45 |   MULTIDOC_CHUNKS_PER_FILE = 4
+01:51:45 |   MULTIDOC_DENSE_WEIGHT = 0.7
+01:51:45 |   MULTIDOC_ENABLED = True
+01:51:45 |   MULTIDOC_MAX_CHUNKS = 10
+01:51:45 |   MULTIDOC_MAX_SEARCHES = 8
+01:51:45 |   MULTIDOC_MAX_TOKENS = 8192
+01:51:45 |   MULTIDOC_MIN_CHUNKS = 60
+01:51:45 |   MULTIDOC_PER_ITEM_LIMIT = 20
+01:51:45 |   MULTIDOC_PLANNED_MAX_TOKENS = 13000
+01:51:45 |   MULTIDOC_QUESTION_KEEP = 3
+01:51:45 |   MULTIDOC_QUESTION_LANE_PER_DOC = True
+01:51:45 |   MULTIDOC_QUESTION_POOL = 15
+01:51:45 |   MULTIDOC_REL_THRESHOLD = 0.2
+01:51:45 |   MULTIDOC_RERANK_TOP_N = 15
+01:51:45 |   MULTIDOC_SEARCH_GUARD = 40
+01:51:45 |   MULTIDOC_TOKEN_UNIT = cl100k
+01:51:45 |   MULTIDOC_WHOLE_MESSAGE = False
+01:51:45 |   RERANK_DEADLINE_SECONDS = 30.0
+01:51:45 |   RERANK_ENABLED = True
+01:51:45 |   RERANK_SECONDS_PER_PAIR = 0.15
+01:51:45 |   RERANK_WINDOWS_ENABLED = True
+01:51:45 |   RERANK_WINDOW_MIN_TOKENS = 600
+01:51:45 |   RERANK_WINDOW_STRIDE = 150
+01:51:45 |   RERANK_WINDOW_TOP_K = 15
+01:51:45 |   RERANK_WINDOW_WORDS = 200
+01:51:48 | Planned search, 9 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.13s
+01:51:48 | Planned search, 7 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:48 | Planned search, 7 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:48 | Planned search, 7 searches, 2 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:48 | Planned search, 7 searches, 3 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:48 | Planned search, 9 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:48 | Planned search, 7 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:48 | Planned search, 5 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:48 | Planned search, 3 searches, 1 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:48 | Planned search, 10 searches, 3 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:48 | Planned search, 7 searches, 3 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:49 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:49 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:49 | Planned search, 10 searches, 3 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:49 | Planned search, 7 searches, 2 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:49 | Planned search, 5 searches, 2 documents: 10 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:49 | Planned search, 9 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:49 | Planned search, 9 searches, 3 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:49 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:49 | Planned search, 11 searches, 4 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.08s
+01:51:49 | Planned search, 5 searches, 2 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:49 | Planned search, 5 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:49 | Planned search, 10 searches, 3 documents: 20 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:49 | Planned search, 10 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:49 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.09s
+01:51:49 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:49 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:49 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:50 | Planned search, 7 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 5 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 5 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:50 | Planned search, 7 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:50 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 9 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:50 | Planned search, 10 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.06s
+01:51:50 | Planned search, 7 searches, 2 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:50 | Planned search, 7 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 6 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 7 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.23s
+01:51:50 | Planned search, 3 searches, 1 documents: 10 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:50 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:50 | Planned search, 10 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:51 | Planned search, 10 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:51 | Planned search, 5 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:51 | Planned search, 5 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.25s
+01:51:51 | Planned search, 5 searches, 2 documents: 20 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:51 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:51 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:51 | Planned search, 7 searches, 3 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.09s
+01:51:51 | Planned search, 3 searches, 1 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:51 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:51 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:51 | Planned search, 5 searches, 2 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:51 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:51 | Planned search, 10 searches, 3 documents: 8 chunks (ceiling 60 / 13000 tokens) in 0.09s
+01:51:52 | Planned search, 8 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.10s
+01:51:52 | Planned search, 5 searches, 2 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:52 | Planned search, 9 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.10s
+01:51:52 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.15s
+01:51:52 | Planned search, 5 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.07s
+01:51:52 | Planned search, 3 searches, 1 documents: 9 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:52 | Planned search, 7 searches, 3 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:52 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:52 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:52 | Planned search, 7 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:52 | Planned search, 9 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:52 | Planned search, 7 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:52 | Planned search, 5 searches, 2 documents: 2 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:52 | Planned search, 9 searches, 2 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:53 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:53 | Planned search, 7 searches, 2 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 5 searches, 2 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:53 | Planned search, 7 searches, 3 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.22s
+01:51:53 | Planned search, 5 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:53 | Planned search, 3 searches, 1 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:53 | Planned search, 5 searches, 2 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.12s
+01:51:53 | Planned search, 7 searches, 3 documents: 10 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 10 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:53 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 7 searches, 2 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 8 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.06s
+01:51:53 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:53 | Planned search, 3 searches, 1 documents: 8 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:53 | Planned search, 5 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:53 | Planned search, 7 searches, 2 documents: 23 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:53 | Planned search, 5 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 5 searches, 2 documents: 20 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:54 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:54 | Planned search, 7 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:54 | Planned search, 9 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:54 | Planned search, 9 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:54 | Planned search, 7 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.07s
+01:51:54 | Planned search, 3 searches, 1 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 10 searches, 3 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.16s
+01:51:54 | Planned search, 10 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:54 | Planned search, 5 searches, 2 documents: 6 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 5 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:54 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:54 | Planned search, 5 searches, 2 documents: 6 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 3 searches, 1 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 5 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:55 | Planned search, 6 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 3 searches, 1 documents: 5 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 6 searches, 2 documents: 10 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 6 searches, 1 documents: 20 chunks (ceiling 60 / 13000 tokens) in 0.11s
+01:51:55 | Planned search, 3 searches, 1 documents: 4 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 9 searches, 4 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.06s
+01:51:55 | Planned search, 10 searches, 5 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 13 searches, 4 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 5 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:55 | Planned search, 5 searches, 2 documents: 19 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 7 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 6 searches, 2 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 7 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 6 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:55 | Planned search, 5 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.11s
+01:51:55 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 4 searches, 1 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:55 | Planned search, 4 searches, 1 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:56 | Planned search, 3 searches, 1 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:56 | Planned search, 6 searches, 2 documents: 4 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:56 | Planned search, 6 searches, 3 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:56 | Planned search, 5 searches, 2 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:56 | Planned search, 7 searches, 3 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.16s
+01:51:56 | Planned search, 10 searches, 3 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:56 | Planned search, 7 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:56 | Planned search, 7 searches, 3 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:56 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:56 | Planned search, 7 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:56 | Planned search, 5 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:56 | Planned search, 3 searches, 1 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:56 | Planned search, 8 searches, 4 documents: 20 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:56 | Planned search, 10 searches, 3 documents: 23 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:56 | Planned search, 10 searches, 3 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.10s
+01:51:56 | Planned search, 10 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:56 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:56 | Planned search, 7 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:56 | Planned search, 4 searches, 1 documents: 9 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:57 | Planned search, 5 searches, 1 documents: 10 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:57 | Planned search, 5 searches, 2 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:57 | Planned search, 7 searches, 3 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:57 | Planned search, 7 searches, 3 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:57 | Planned search, 3 searches, 1 documents: 5 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:57 | Planned search, 4 searches, 2 documents: 7 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:57 | Planned search, 8 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:57 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:57 | Planned search, 6 searches, 2 documents: 7 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:57 | Planned search, 4 searches, 1 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:57 | Planned search, 8 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:57 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:57 | Planned search, 7 searches, 2 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:57 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.07s
+01:51:57 | Planned search, 3 searches, 1 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:57 | Planned search, 7 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.24s
+01:51:57 | Planned search, 8 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:58 | Planned search, 6 searches, 2 documents: 8 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:58 | Planned search, 7 searches, 2 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 7 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:58 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:58 | Planned search, 7 searches, 2 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 7 searches, 2 documents: 13 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:58 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 3 searches, 1 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:58 | Planned search, 3 searches, 1 documents: 4 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:58 | Planned search, 7 searches, 2 documents: 18 chunks (ceiling 60 / 13000 tokens) in 0.18s
+01:51:58 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 4 searches, 1 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 3 searches, 1 documents: 12 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:58 | Planned search, 5 searches, 2 documents: 14 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:58 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:58 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.05s
+01:51:59 | Planned search, 8 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.17s
+01:51:59 | Planned search, 3 searches, 1 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:59 | Planned search, 5 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.02s
+01:51:59 | Planned search, 8 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:59 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.04s
+01:51:59 | Planned search, 5 searches, 2 documents: 17 chunks (ceiling 60 / 13000 tokens) in 0.10s
+01:51:59 | Planned search, 7 searches, 2 documents: 16 chunks (ceiling 60 / 13000 tokens) in 0.03s
+01:51:59 | Planned search, 5 searches, 2 documents: 15 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:59 | Planned search, 4 searches, 1 documents: 11 chunks (ceiling 60 / 13000 tokens) in 0.07s
+01:51:59 | Planned search, 3 searches, 1 documents: 10 chunks (ceiling 60 / 13000 tokens) in 0.00s
+01:51:59 | Planned search, 3 searches, 1 documents: 9 chunks (ceiling 60 / 13000 tokens) in 0.01s
+01:51:59 | ===== per question: per_question.jsonl (PASS/FAIL = every evidence page in the chunks sent; lost = where a missing page was lost) ===
+01:51:59 |   Q mdg_b01_001 dev cross_year | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=15 tok=12391 pairs=362 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'annual membership fee U.S. Canada members' -> ['costco_2015_10k', 'costco_2019_10k']; 'member renewal rate U.S. Canada' -> ['costco_2015_10k', 'costco_2019_10k']; 'member renewal rate worldwide' -> ['costco_2015_10k', 'costco_2019_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k']
+01:51:59 |   Q mdg_b01_002 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=14 tok=12097 pairs=160 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'total paid members' -> ['costco_2015_10k', 'costco_2019_10k']; 'consolidated statements of income membership fees membership' -> ['costco_2015_10k', 'costco_2019_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k']
+01:51:59 |   Q mdg_b01_005 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=15 tok=12372 pairs=166 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income' -> ['costco_2015_10k', 'walmart_2015_10k']; 'consolidated statements of income net sales total revenues' -> ['costco_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b01_006 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=19 tok=12072 pairs=209 | page=PASS strict=PASS slot=PASS | lost: walmart_2015_10k p130 (cut_by_selection)
+01:51:59 |       plan: 'report of independent registered public accounting firm audi' -> ['costco_2015_10k', 'walmart_2015_10k']; 'report of independent registered public accounting firm offi' -> ['costco_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b01_007 dev full_cross | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=12 tok=10181 pairs=209 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows capital expenditures p' -> ['costco_2015_10k', 'costco_2019_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k', 'walmart_2015_10k']
+01:51:59 |   Q fb_expert_001 dev cross_company_evolution | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=16 tok=12431 pairs=245 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'operating leases weighted-average discount rate notes' -> ['cocacola_2019_10k', 'cvshealth_2019_10k']; 'operating leases weighted-average remaining lease term notes' -> ['cocacola_2019_10k', 'cvshealth_2019_10k']; 'operating lease liabilities total notes' -> ['cocacola_2019_10k', 'cvshealth_2019_10k'] | R5 named ['cocacola_2019_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b01_009 dev workspace_all | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=15 tok=12630 pairs=180 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['costco_2015_10k', 'costco_2019_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b01_010 dev underspecified | routing=planner plan=2 | docs searched=2 required=1 FULL extra=[costco_2015_10k] | chunks=14 tok=12392 pairs=132 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['costco_2019_10k']; 'consolidated statements of income cost of goods sold cost of' -> ['costco_2019_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k'], question lane added for ['costco_2015_10k']
+01:51:59 |   Q mdg_b01_011 dev out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[costco_2015_10k] | chunks=12 tok=10202 pairs=56 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['costco_2015_10k'] | R5 named ['costco_2015_10k']
+01:51:59 |   Q mdg_b01_013 dev cross_company | routing=planner plan=4 | docs searched=3 required=3 FULL | chunks=17 tok=12523 pairs=293 | page=FAIL strict=FAIL slot=FAIL | lost: costco_2019_10k p14 (cut_by_selection)
+01:51:59 |       plan: 'total warehouse locations' -> ['costco_2015_10k', 'costco_2019_10k']; 'international warehouse locations outside United States' -> ['costco_2015_10k', 'costco_2019_10k']; 'total retail units' -> ['walmart_2015_10k']; 'international retail units' -> ['walmart_2015_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b01_014 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=18 tok=12693 pairs=192 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'number of warehouses operated United States locations' -> ['costco_2015_10k', 'costco_2019_10k']; 'Sam's Club retail units United States unit counts' -> ['walmart_2015_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b02_002 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=11288 pairs=88 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income income from operations ope' -> ['ebay_2015_10k', 'ebay_2019_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k']
+01:51:59 |   Q mdg_b02_004 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12346 pairs=170 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'active buyers Marketplace StubHub' -> ['ebay_2015_10k', 'ebay_2019_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k']
+01:51:59 |   Q mdg_b02_005 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=19 tok=12542 pairs=193 | page=FAIL strict=FAIL slot=FAIL | lost: intel_2015_10k p17 (cut_by_selection)
+01:51:59 |       plan: 'consolidated statements of income net revenues total revenue' -> ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k']; 'number of employees year-end headcount' -> ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b02_006 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=19 tok=11283 pairs=164 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net revenues total revenue' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated statements of cash flows purchases of property ' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b02_007 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=10 tok=7870 pairs=91 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'gross unrecognized tax benefits beginning balance ending bal' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b02_008 dev cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=15 tok=9479 pairs=240 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated statements of cash flows net cash provided by i' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated statements of cash flows net cash provided by f' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b02_009 dev cross_company | routing=planner plan=3 | docs searched=3 required=2 FULL extra=[ebay_2019_10k] | chunks=19 tok=12415 pairs=196 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated statements of income net revenues total revenue' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated statements of income income from continuing ope' -> ['ebay_2015_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k'], question lane added for ['ebay_2019_10k']
+01:51:59 |   Q mdg_b02_010 dev workspace_all | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=10667 pairs=114 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income revenue t' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q fb_expert_002 dev cross_company | routing=planner plan=6 | docs searched=4 required=4 FULL | chunks=19 tok=12761 pairs=323 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'income taxes notes provisional tax charge Tax Cuts and Jobs ' -> ['johnson_johnson_2017_10k']; 'income taxes notes undistributed foreign earnings charge tra' -> ['johnson_johnson_2017_10k']; 'income taxes notes provisional net tax expense Tax Cuts and ' -> ['pepsico_2017_10k']; 'income taxes notes mandatory transition tax' -> ['pepsico_2017_10k']; 'income taxes notes provisional transition tax Tax Cuts and J' -> ['cocacola_2019_10k']; 'income taxes notes accumulated foreign earnings transition t' -> ['cocacola_2019_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k', 'cocacola_2019_10k'], question lane added for ['johnson_johnson_2018_10k']
+01:51:59 |   Q mdg_b02_012 dev underspecified | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=19 tok=12997 pairs=103 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income revenue net sales total re' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b02_016 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=14 tok=11091 pairs=162 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'reportable segments segment information' -> ['ebay_2015_10k', 'ebay_2019_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k']
+01:51:59 |   Q mdg_b02_017 dev full_cross | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=20 tok=12884 pairs=230 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income income fr' -> ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k']; 'consolidated statements of income net revenue net revenues t' -> ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b02_018 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=15 tok=11521 pairs=299 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'common stock repurchases share repurchase program' -> ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k']; 'remaining authorization share repurchase program' -> ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'ebay_2019_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b03_002 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=18 tok=12887 pairs=304 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'retail pharmacy locations store count' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k']; 'pharmacy benefit management PBM plan members membership' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b03_003 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12936 pairs=107 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b03_004 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12432 pairs=124 | page=FAIL strict=FAIL slot=PASS | lost: cvshealth_2019_10k p63 (not_in_pool)
+01:51:59 |       plan: 'consolidated statements of income income before income taxes' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b03_005 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12848 pairs=109 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income operating' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b03_010 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=18 tok=11957 pairs=138 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income net earnings' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k']; 'consolidated statements of cash flows dividends paid cash di' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b03_011 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=15 tok=12431 pairs=151 | page=FAIL strict=FAIL slot=PASS | lost: cvshealth_2015_10k p125 (cut_by_selection)
+01:51:59 |       plan: 'consolidated statements of income interest expense' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k']; 'consolidated statements of income total revenues net revenue' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b03_016 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=18 tok=12622 pairs=143 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'reportable segments segment information' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b04_001 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=14 tok=12285 pairs=138 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'total backlog' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_002 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=14 tok=11043 pairs=205 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings net sales revenues' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']; 'number of employees headcount workforce' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_003 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12970 pairs=114 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt long-term debt ne' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_004 test cross_year | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=16 tok=12192 pairs=287 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']; 'segment information net sales aeronautics' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']; 'F-35 program sales percentage total net sales aeronautics ne' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_005 test cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=16 tok=12765 pairs=312 | page=FAIL strict=FAIL slot=FAIL | lost: lockheedmartin_2015_10k p3 (below_rerank_head); lockheedmartin_2019_10k p3 (below_rerank_head)
+01:51:59 |       plan: 'U.S. Government sales percentage of total net sales revenue' -> ['boeing_2016_10k', 'lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']; 'consolidated statements of earnings operations net sales rev' -> ['boeing_2016_10k', 'lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_006 test cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=13 tok=8918 pairs=181 | page=FAIL strict=FAIL slot=FAIL | lost: boeing_2016_10k p41 (cut_by_selection)
+01:51:59 |       plan: 'consolidated statements of cash flows repurchases of common ' -> ['lockheedmartin_2019_10k', 'boeing_2016_10k']; 'consolidated statements of equity common stock repurchased s' -> ['lockheedmartin_2019_10k', 'boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_007 test cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=15 tok=11051 pairs=166 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets current assets total current ass' -> ['boeing_2016_10k', 'lockheedmartin_2019_10k']; 'consolidated balance sheets current liabilities total curren' -> ['boeing_2016_10k', 'lockheedmartin_2019_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_008 test cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=16 tok=12508 pairs=153 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'total backlog' -> ['lockheedmartin_2019_10k']; 'Defense Space Security total backlog' -> ['boeing_2016_10k']; 'contractual backlog unobligated backlog' -> ['boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_009 test cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12482 pairs=163 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net earnings net income' -> ['lockheedmartin_2019_10k', 'boeing_2016_10k']; 'consolidated statements of cash flows cash dividends paid di' -> ['lockheedmartin_2019_10k', 'boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q fb_expert_003 test cross_company_multi_year | routing=planner plan=3 | docs searched=3 required=3 FULL | chunks=15 tok=12343 pairs=281 | page=FAIL strict=FAIL slot=FAIL | lost: aes_2021_10k p106 (not_in_pool)
+01:51:59 |       plan: 'Camp fire claims charge' -> ['pg_e_2018_10k']; 'SB 901 securitization regulatory asset amount determined' -> ['pg_e_2022_10k']; 'consolidated statements of income asset impairment expense' -> ['aes_2021_10k'] | R5 named ['pg_e_2018_10k', 'pg_e_2022_10k', 'aes_2021_10k']
+01:51:59 |   Q mdg_b04_011 test underspecified | routing=planner plan=1 | docs searched=1 required=2 MISSING=[boeing_2016_10k] | chunks=10 tok=8359 pairs=62 | page=FAIL strict=FAIL slot=FAIL | lost: boeing_2016_10k p51 (not_in_pool)
+01:51:59 |       plan: 'consolidated statements of earnings net sales total revenues' -> ['lockheedmartin_2019_10k'] | R5 named nothing
+01:51:59 |   Q mdg_b04_015 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12975 pairs=185 | page=FAIL strict=FAIL slot=PASS | lost: lockheedmartin_2015_10k p3 (below_rerank_head); lockheedmartin_2019_10k p3 (not_in_pool)
+01:51:59 |       plan: 'business segments reportable segments segment names' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_016 test full_cross | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=16 tok=12586 pairs=240 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income revenues net sales total r' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k', 'boeing_2016_10k']; 'consolidated statements of cash flows capital expenditures p' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k', 'boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b04_017 test full_cross | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=15 tok=12706 pairs=287 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k', 'boeing_2016_10k']; 'consolidated statements of income net sales total revenues r' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k', 'boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_sup_020 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=14 tok=11104 pairs=145 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets cash and cash equivalents total ' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_sup_013 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=15 tok=10166 pairs=83 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income interest ' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k'] | R5 named ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']
+01:51:59 |   Q mdg_b05_003 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=20 tok=12258 pairs=93 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k'] | R5 named ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']
+01:51:59 |   Q mdg_b05_004 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12186 pairs=169 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'total capital investment capital expenditures' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']; 'regulated businesses capital investment capital expenditures' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k'] | R5 named ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']
+01:51:59 |   Q mdg_b05_006 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12530 pairs=98 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income diluted earnings per share' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']; 'consolidated statements of equity dividends declared per com' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k'] | R5 named ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']
+01:51:59 |   Q fb_expert_004 test cross_company | routing=planner plan=3 | docs searched=3 required=3 FULL | chunks=18 tok=12822 pairs=213 | page=FAIL strict=FAIL slot=FAIL | lost: activisionblizzard_2017_10k p19 (cut_by_selection)
+01:51:59 |       plan: 'consolidated balance sheets long-term debt' -> ['activisionblizzard_2017_10k']; 'long-term debt principal payments maturities notes' -> ['boeing_2016_10k']; 'net FAS/CAS pension benefit expected' -> ['lockheedmartin_2019_10k'] | R5 named ['activisionblizzard_2017_10k', 'boeing_2016_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b05_011 test underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=12 tok=8478 pairs=61 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating revenues total r' -> ['americanwaterworks_2019_10k'] | R5 named nothing
+01:51:59 |   Q mdg_b05_014 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=18 tok=11553 pairs=183 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'population served people served customers served' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']; 'geographies served service areas service territories states' -> ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k'] | R5 named ['americanwaterworks_2018_10k', 'americanwaterworks_2019_10k']
+01:51:59 |   Q mdg_b06_001 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12152 pairs=89 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income total revenues operating r' -> ['pg_e_2018_10k', 'pg_e_2022_10k'] | R5 named ['pg_e_2018_10k', 'pg_e_2022_10k']
+01:51:59 |   Q mdg_b06_004 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=13 tok=10025 pairs=86 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income interest expense total rev' -> ['pg_e_2018_10k', 'pg_e_2022_10k'] | R5 named ['pg_e_2018_10k', 'pg_e_2022_10k']
+01:51:59 |   Q mdg_sup_004 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12220 pairs=176 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net revenues net revenue t' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated balance sheets accounts receivable net' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q fb_expert_005 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=8 tok=6125 pairs=328 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'revenue recognition remaining performance obligations total ' -> ['amazon_2018_10k', 'microsoft_2021_10k', 'oracle_2021_10k']; 'remaining performance obligations expected recognition timin' -> ['amazon_2018_10k', 'microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['amazon_2018_10k', 'microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q fb_expert_006 dev cross_company | routing=planner plan=4 | docs searched=3 required=3 FULL | chunks=16 tok=12885 pairs=182 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'pension benefits weighted-average discount rate benefit obli' -> ['cocacola_2019_10k']; 'pension benefits U.S. plans weighted-average discount rate b' -> ['pepsico_2017_10k']; 'pension benefits international plans weighted-average discou' -> ['pepsico_2017_10k']; 'defined benefit pension obligations weighted-average discoun' -> ['amcor_2022_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k', 'amcor_2022_10k']
+01:51:59 |   Q mdg_b06_011 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=19 tok=12416 pairs=204 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'chapter 11 bankruptcy filing date' -> ['pg_e_2018_10k']; 'chapter 11 emergence date reorganization' -> ['pg_e_2022_10k'] | R5 named ['pg_e_2018_10k', 'pg_e_2022_10k']
+01:51:59 |   Q mdg_b21_001 test cross_year | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=14 tok=10940 pairs=317 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'unrecognized tax benefits gross notes' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'unrecognized tax benefits effective tax rate if recognized n' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'IRS agreement settlement unrecognized tax benefits reduction' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b07_005 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12574 pairs=169 | page=FAIL strict=FAIL slot=PASS | lost: aes_2021_10k p134 (cut_by_selection)
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['aes_2017_10k', 'aes_2021_10k']; 'consolidated statements of cash flows dividends paid cash di' -> ['aes_2017_10k', 'aes_2021_10k'] | R5 named ['aes_2017_10k', 'aes_2021_10k']
+01:51:59 |   Q mdg_b07_006 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=15 tok=12983 pairs=211 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'generation portfolio MW owned and/or operated' -> ['aes_2017_10k', 'aes_2021_10k'] | R5 named ['aes_2017_10k', 'aes_2021_10k']
+01:51:59 |   Q mdg_b07_008 test underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=9 tok=6433 pairs=66 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income revenue total revenues' -> ['aes_2021_10k'] | R5 named nothing
+01:51:59 |   Q fb_expert_007 test cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=18 tok=12960 pairs=189 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'pension obligations net periodic pension cost sensitivity di' -> ['boeing_2016_10k']; 'pension obligations discount rate assumptions notes' -> ['lockheedmartin_2015_10k', 'lockheedmartin_2019_10k'] | R5 named ['boeing_2016_10k', 'lockheedmartin_2015_10k', 'lockheedmartin_2019_10k']
+01:51:59 |   Q mdg_b07_012 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12612 pairs=200 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'reportable segments segment reporting' -> ['aes_2017_10k', 'aes_2021_10k'] | R5 named ['aes_2017_10k', 'aes_2021_10k']
+01:51:59 |   Q mdg_b08_001 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12493 pairs=170 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows payments for repurchas' -> ['oracle_2020_10k', 'oracle_2021_10k']; 'consolidated statements of stockholders equity repurchases o' -> ['oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_002 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=14 tok=12033 pairs=199 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'revenues by geographic region Americas EMEA Asia Pacific' -> ['oracle_2020_10k', 'oracle_2021_10k']; 'consolidated statements of operations total revenues' -> ['oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_003 dev cross_year | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=16 tok=12776 pairs=366 | page=FAIL strict=FAIL slot=FAIL | lost: oracle_2021_10k p49 (cut_by_selection)
+01:51:59 |       plan: 'consolidated statements of operations cloud services and lic' -> ['oracle_2020_10k', 'oracle_2021_10k']; 'cloud services and license support applications revenues' -> ['oracle_2020_10k', 'oracle_2021_10k']; 'cloud services and license support infrastructure revenues' -> ['oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_004 dev full_cross | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=16 tok=12704 pairs=181 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income revenues ' -> ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_005 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=2 tok=1508 pairs=177 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'full-time employees United States international total workfo' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_006 dev cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=12 tok=8988 pairs=365 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'total employees workforce' -> ['microsoft_2021_10k', 'oracle_2021_10k']; 'research and development employees' -> ['microsoft_2021_10k', 'oracle_2021_10k']; 'sales and marketing employees' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_007 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12424 pairs=164 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations net income' -> ['microsoft_2021_10k', 'oracle_2021_10k']; 'consolidated statements of cash flows cash dividends paid di' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_008 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=12 tok=8944 pairs=216 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows capital expenditures p' -> ['microsoft_2021_10k', 'oracle_2021_10k']; 'consolidated statements of income revenue total revenues net' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_009 dev workspace_all | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=11 tok=8182 pairs=142 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income statements of operations n' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q fb_expert_008 dev cross_company_multi_year | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=17 tok=12855 pairs=142 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'restructuring and other exit cost reserve balances notes' -> ['generalmills_2021_10k', 'generalmills_2023_10k']; 'multi-year productivity plan extension' -> ['pepsico_2017_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b08_011 dev underspecified | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=18 tok=12477 pairs=108 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income revenue total revenues net' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_012 dev underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=11 tok=8643 pairs=97 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations total revenues revenue' -> ['oracle_2021_10k'] | R5 named nothing
+01:51:59 |   Q fb_expert_009 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=19 tok=12448 pairs=179 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'purchase obligations wafer supply agreement GLOBALFOUNDRIES ' -> ['amd_2018_10k']; 'properties wafer fabrication facilities locations manufactur' -> ['intel_2015_10k'] | R5 named ['amd_2018_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b08_016 dev cross_company | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=10 tok=7371 pairs=162 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'share repurchase stock repurchase program remaining authoriz' -> ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b08_017 dev full_cross | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=15 tok=12791 pairs=273 | page=FAIL strict=FAIL slot=PASS | lost: oracle_2020_10k p72 (cut_by_selection)
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k']; 'consolidated statements of income total revenues revenue net' -> ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b09_001 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=18 tok=12984 pairs=125 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'pet segment net sales' -> ['generalmills_2021_10k', 'generalmills_2023_10k']; 'pet segment operating profit' -> ['generalmills_2021_10k', 'generalmills_2023_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k']
+01:51:59 |   Q mdg_b09_002 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=12 tok=9639 pairs=132 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'number of employees total headcount' -> ['generalmills_2021_10k', 'generalmills_2023_10k']; 'employees located in United States percentage U.S. employees' -> ['generalmills_2021_10k', 'generalmills_2023_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k']
+01:51:59 |   Q mdg_b09_003 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12966 pairs=103 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt noncurrent borrow' -> ['generalmills_2021_10k', 'generalmills_2023_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k']
+01:51:59 |   Q mdg_b09_004 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12693 pairs=97 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings income statement income ' -> ['generalmills_2021_10k', 'generalmills_2023_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k']
+01:51:59 |   Q fb_expert_010 dev cross_company_multi_year | routing=planner plan=4 | docs searched=3 required=3 FULL | chunks=16 tok=11132 pairs=266 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'bridge loan facility acquisition' -> ['cvshealth_2015_10k']; 'acquisition completion date' -> ['cvshealth_2019_10k']; 'acquisition consideration per share total transaction value' -> ['cvshealth_2019_10k']; 'opioid marketing lawsuits state local governments number' -> ['johnson_johnson_2018_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k', 'johnson_johnson_2018_10k']
+01:51:59 |   Q mdg_sup_026 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=10765 pairs=84 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets total assets total stockholders ' -> ['generalmills_2021_10k', 'generalmills_2023_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k']
+01:51:59 |   Q mdg_b09_010 dev underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=8 tok=4694 pairs=56 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings net sales total revenues' -> ['generalmills_2023_10k'] | R5 named nothing
+01:51:59 |   Q mdg_b09_013 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=18 tok=12472 pairs=111 | page=FAIL strict=FAIL slot=PASS | lost: generalmills_2023_10k p4 (cut_by_selection)
+01:51:59 |       plan: 'operating segments segment reporting' -> ['generalmills_2021_10k', 'generalmills_2023_10k'] | R5 named ['generalmills_2021_10k', 'generalmills_2023_10k']
+01:51:59 |   Q mdg_b10_001 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=23 tok=12865 pairs=161 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'pharmaceutical segment sales' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']; 'consolidated statements of income sales to customers total r' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']
+01:51:59 |   Q mdg_b10_002 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=18 tok=12547 pairs=92 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income net earnings' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']
+01:51:59 |   Q mdg_b10_003 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12759 pairs=78 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt noncurrent long-t' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']
+01:51:59 |   Q mdg_b10_004 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=20 tok=12097 pairs=95 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings earnings before provisio' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']
+01:51:59 |   Q mdg_b10_005 dev cross_company | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=18 tok=12283 pairs=168 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'segment income before tax' -> ['johnson_johnson_2017_10k']; 'segment sales revenue' -> ['johnson_johnson_2017_10k']; 'segment operating profit' -> ['pepsico_2017_10k']; 'segment net revenue' -> ['pepsico_2017_10k'] | R5 named ['johnson_johnson_2017_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b10_006 dev cross_company | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=18 tok=12198 pairs=175 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings net sales total revenues' -> ['johnson_johnson_2017_10k']; 'segment information net sales by segment notes' -> ['johnson_johnson_2017_10k']; 'consolidated statements of income net revenue total revenues' -> ['pepsico_2017_10k']; 'segment information net revenue by segment notes' -> ['pepsico_2017_10k'] | R5 named ['johnson_johnson_2017_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b10_007 dev full_cross | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=16 tok=12155 pairs=166 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows cash dividends paid ne' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b10_008 dev cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=14 tok=9324 pairs=246 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['johnson_johnson_2018_10k', 'pepsico_2017_10k']; 'consolidated statements of cash flows net cash used in inves' -> ['johnson_johnson_2018_10k', 'pepsico_2017_10k']; 'consolidated statements of cash flows net cash used in finan' -> ['johnson_johnson_2018_10k', 'pepsico_2017_10k'] | R5 named ['johnson_johnson_2018_10k', 'pepsico_2017_10k']
+01:51:59 |   Q fb_expert_011 test cross_year | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=17 tok=12441 pairs=246 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'digital online channels definition net revenues' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'net revenues digital online channels' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'consolidated statements of income net revenues total revenue' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q fb_expert_012 test cross_company_multi_year | routing=planner plan=3 | docs searched=3 required=3 FULL | chunks=15 tok=12459 pairs=299 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'debt maturities sinking fund payments notes' -> ['americanwaterworks_2019_10k']; 'FERC jurisdiction utility operations' -> ['pg_e_2018_10k']; 'SB 901 securitization regulatory asset notes' -> ['pg_e_2022_10k'] | R5 named ['americanwaterworks_2019_10k', 'pg_e_2018_10k', 'pg_e_2022_10k']
+01:51:59 |   Q mdg_b10_011 dev underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=11 tok=8312 pairs=70 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings net sales sales to custo' -> ['johnson_johnson_2018_10k'] | R5 named nothing
+01:51:59 |   Q mdg_b10_015 dev cross_company | routing=planner plan=4 | docs searched=3 required=3 FULL | chunks=19 tok=12542 pairs=275 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of earnings net sales revenue' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']; 'number of employees worldwide headcount' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']; 'consolidated statement of income net revenue total revenues' -> ['pepsico_2017_10k']; 'number of employees worldwide headcount' -> ['pepsico_2017_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b10_016 dev full_cross | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=16 tok=12917 pairs=274 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows cash provided by opera' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k']; 'consolidated statements of income net sales revenues sales t' -> ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b11_001 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=6 tok=4725 pairs=88 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'average monthly active users MAUs fourth quarter segment tot' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b11_002 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12479 pairs=141 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'net bookings' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'consolidated statements of income total net revenues total r' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b11_003 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=15 tok=12441 pairs=130 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b11_004 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12720 pairs=167 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net revenues total revenue' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'number of employees headcount' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b11_005 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=12629 pairs=138 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations income before income t' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b11_006 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12685 pairs=156 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'consolidated statements of cash flows dividends paid cash di' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q fb_expert_013 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=6 tok=4764 pairs=184 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'segment reporting shared technology infrastructure costs cor' -> ['amazon_2018_10k', 'microsoft_2021_10k'] | R5 named ['amazon_2018_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_sup_007 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12524 pairs=154 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net revenues total revenue' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']; 'consolidated balance sheets total assets' -> ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b11_010 test underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=12 tok=9021 pairs=68 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations net revenues total rev' -> ['activisionblizzard_2020_10k'] | R5 named nothing
+01:51:59 |   Q fb_expert_014 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=18 tok=12298 pairs=204 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'legal proceedings opioid marketing litigation multi district' -> ['johnson_johnson_2017_10k']; 'legal proceedings opioid lawsuits state local governments nu' -> ['johnson_johnson_2018_10k'] | R5 named ['johnson_johnson_2017_10k', 'johnson_johnson_2018_10k']
+01:51:59 |   Q fb_expert_015 test cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=16 tok=12512 pairs=177 | page=FAIL strict=FAIL slot=PASS | lost: boeing_2016_10k p25 (cut_by_selection)
+01:51:59 |       plan: 'backlog total' -> ['lockheedmartin_2019_10k']; 'backlog expected recognition revenue next 12 months 24 month' -> ['lockheedmartin_2019_10k']; 'commercial airplanes segment contractual backlog' -> ['boeing_2016_10k'] | R5 named ['lockheedmartin_2019_10k', 'boeing_2016_10k']
+01:51:59 |   Q mdg_b12_007 dev single_doc | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=5 tok=4082 pairs=34 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'condensed consolidated balance sheets merchandise inventorie' -> ['ultabeauty_2023q2_earnings'] | R5 named ['ultabeauty_2023q2_earnings']
+01:51:59 |   Q mdg_b12_008 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=10 tok=6749 pairs=85 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'comparable sales growth' -> ['footlocker_2022_10q', 'ultabeauty_2023q2_earnings']; 'comparable sales growth drivers transactions average ticket' -> ['ultabeauty_2023q2_earnings'] | R5 named ['footlocker_2022_10q', 'ultabeauty_2023q2_earnings']
+01:51:59 |   Q mdg_b12_009 dev single_doc | routing=planner plan=4 | docs searched=1 required=1 FULL | chunks=20 tok=12643 pairs=333 | page=PASS strict=PASS slot=FAIL
+01:51:59 |       plan: 'revolving credit facility aggregate principal amount commitm' -> ['bestbuy_2023_8k_dated_2023_04_12']; 'revolving credit facility maturity termination date term' -> ['bestbuy_2023_8k_dated_2023_04_12']; 'pricing benchmark Term SOFR' -> ['bestbuy_2023_8k_dated_2023_04_12']; 'Term SOFR margin range applicable rate' -> ['bestbuy_2023_8k_dated_2023_04_12'] | R5 named ['bestbuy_2023_8k_dated_2023_04_12']
+01:51:59 |   Q mdg_b12_010 dev underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=4 tok=2262 pairs=43 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income sales net sales total reve' -> ['footlocker_2022_10q'] | R5 named nothing
+01:51:59 |   Q mdg_b12_011 dev out_of_scope | routing=empty_plan plan=0 | chunks=0 tok=0 pairs=0 | behaviour question (no evidence to score)
+01:51:59 |   Q mdg_b13_001 dev cross_company | routing=planner plan=4 | docs searched=4 required=4 FULL | chunks=15 tok=12056 pairs=173 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'condensed consolidated statements of operations net sales to' -> ['apple_2023q3_10q']; 'condensed consolidated statements of operations revenues' -> ['netflix_2023q2_10q']; 'condensed consolidated statements of income net revenues' -> ['paypal_2023q2_10q']; 'condensed consolidated statements of operations total revenu' -> ['salesforce_2024q2_earnings'] | R5 named ['apple_2023q3_10q', 'netflix_2023q2_10q', 'paypal_2023q2_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q mdg_b13_002 dev cross_company | routing=planner plan=4 | docs searched=5 required=4 FULL extra=[salesforce_2023q3_10q] | chunks=18 tok=12884 pairs=196 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income three months ended net inc' -> ['apple_2023q3_10q']; 'consolidated statements of operations three months ended net' -> ['netflix_2023q2_10q']; 'consolidated statements of income three months ended net inc' -> ['paypal_2023q2_10q']; 'condensed consolidated statements of operations three months' -> ['salesforce_2024q2_earnings'] | R5 named ['apple_2023q3_10q', 'netflix_2023q2_10q', 'paypal_2023q2_10q', 'salesforce_2023q3_10q', 'salesforce_2024q2_earnings'], question lane added for ['salesforce_2023q3_10q']
+01:51:59 |   Q mdg_b13_003 dev cross_company | routing=planner plan=8 | docs searched=4 required=4 FULL | chunks=17 tok=12707 pairs=235 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations net sales total revenu' -> ['apple_2023q3_10q']; 'consolidated statements of operations operating income incom' -> ['apple_2023q3_10q']; 'consolidated statements of operations revenues total revenue' -> ['netflix_2023q2_10q']; 'consolidated statements of operations operating income incom' -> ['netflix_2023q2_10q']; 'consolidated statements of income net revenues total revenue' -> ['paypal_2023q2_10q']; 'consolidated statements of income operating income income fr' -> ['paypal_2023q2_10q']; 'condensed consolidated statements of operations revenues tot' -> ['salesforce_2024q2_earnings']; 'condensed consolidated statements of operations operating in' -> ['salesforce_2024q2_earnings'] | R5 named ['apple_2023q3_10q', 'netflix_2023q2_10q', 'paypal_2023q2_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q mdg_b13_008 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=14 tok=11134 pairs=67 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows six months ended net c' -> ['netflix_2023q2_10q']; 'statements of cash flows six months ended net cash provided ' -> ['salesforce_2024q2_earnings'] | R5 named ['netflix_2023q2_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q mdg_b13_009 dev underspecified | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=19 tok=12501 pairs=73 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations income statement reven' -> ['netflix_2023q2_10q', 'paypal_2023q2_10q'] | R5 named ['netflix_2023q2_10q', 'paypal_2023q2_10q']
+01:51:59 |   Q mdg_b13_010 dev out_of_scope | routing=empty_plan plan=0 | chunks=0 tok=0 pairs=0 | behaviour question (no evidence to score)
+01:51:59 |   Q mdg_b13_012 dev cross_year | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=15 tok=12692 pairs=163 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations total revenues revenue' -> ['salesforce_2023q3_10q']; 'total revenues revenue' -> ['salesforce_2024q2_earnings']; 'consolidated statements of operations operating income incom' -> ['salesforce_2023q3_10q']; 'operating income income from operations operating loss' -> ['salesforce_2024q2_earnings'] | R5 named ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q mdg_b13_013 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12357 pairs=203 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'current remaining performance obligation cRPO' -> ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings']; 'current remaining performance obligation cRPO year-over-year' -> ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings'] | R5 named ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q mdg_b13_014 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=13 tok=10664 pairs=155 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows repurchases of common ' -> ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings']; 'treasury stock shares repurchased share repurchase activity' -> ['salesforce_2023q3_10q'] | R5 named ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q mdg_b13_015 dev full_cross | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=16 tok=12461 pairs=164 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'condensed consolidated statements of operations revenue tota' -> ['salesforce_2023q3_10q', 'salesforce_2024q2_earnings']; 'condensed consolidated statements of income net revenue tota' -> ['intel_2023q1_earnings'] | R5 named ['intel_2023q1_earnings', 'salesforce_2023q3_10q', 'salesforce_2024q2_earnings']
+01:51:59 |   Q fb_expert_016 dev cross_company_evolution | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=17 tok=12775 pairs=167 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'contractual obligations operating lease payments' -> ['costco_2015_10k']; 'operating lease liabilities notes' -> ['cvshealth_2019_10k']; 'operating lease weighted-average remaining lease term weight' -> ['cvshealth_2019_10k'] | R5 named ['costco_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b13_018 dev out_of_scope | routing=empty_plan plan=0 | chunks=0 tok=0 pairs=0 | behaviour question (no evidence to score)
+01:51:59 |   Q mdg_b14_001 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=15 tok=12337 pairs=88 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt noncurrent long-t' -> ['corning_2016_10k', 'corning_2023q2_10q'] | R5 named ['corning_2016_10k', 'corning_2023q2_10q']
+01:51:59 |   Q mdg_b14_002 test cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12204 pairs=84 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt total equity stoc' -> ['corning_2016_10k', 'corning_2023q2_10q'] | R5 named ['corning_2016_10k', 'corning_2023q2_10q']
+01:51:59 |   Q mdg_b14_003 test single_doc | routing=planner plan=2 | docs searched=1 required=1 FULL | chunks=16 tok=11679 pairs=67 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'segment net sales optical communications' -> ['corning_2023q2_10q']; 'segment net sales display technologies' -> ['corning_2023q2_10q'] | R5 named ['corning_2023q2_10q']
+01:51:59 |   Q mdg_b14_004 test single_doc | routing=planner plan=2 | docs searched=1 required=1 FULL | chunks=14 tok=9521 pairs=65 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets current assets total current ass' -> ['corning_2023q2_10q']; 'consolidated balance sheets current liabilities total curren' -> ['corning_2023q2_10q'] | R5 named ['corning_2023q2_10q']
+01:51:59 |   Q mdg_b14_005 test single_doc | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=12 tok=7765 pairs=42 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['corning_2023q2_10q'] | R5 named ['corning_2023q2_10q']
+01:51:59 |   Q mdg_b14_007 test single_doc | routing=planner plan=3 | docs searched=2 required=1 FULL extra=[mcdonalds_2023q2_earnings] | chunks=4 tok=2776 pairs=35 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'medium-term notes due 2028 principal amount interest rate co' -> ['mcdonalds_8k_dated_2023_08_14']; 'medium-term notes due 2033 principal amount interest rate co' -> ['mcdonalds_8k_dated_2023_08_14']; 'medium-term notes due 2053 principal amount interest rate co' -> ['mcdonalds_8k_dated_2023_08_14'] | R5 named ['mcdonalds_2023q2_earnings', 'mcdonalds_8k_dated_2023_08_14'], question lane added for ['mcdonalds_2023q2_earnings']
+01:51:59 |   Q mdg_b14_008 test cross_company | routing=planner plan=2 | docs searched=3 required=2 FULL extra=[mcdonalds_8k_dated_2023_08_14] | chunks=18 tok=12924 pairs=70 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'comparable sales growth by segment' -> ['mcdonalds_2023q2_earnings']; 'segment net sales current prior year comparative' -> ['corning_2023q2_10q'] | R5 named ['corning_2023q2_10q', 'mcdonalds_2023q2_earnings', 'mcdonalds_8k_dated_2023_08_14'], question lane added for ['mcdonalds_8k_dated_2023_08_14']
+01:51:59 |   Q mdg_b14_009 test underspecified | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=13 tok=9026 pairs=53 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income income fr' -> ['corning_2023q2_10q', 'mcdonalds_2023q2_earnings'] | R5 named ['corning_2023q2_10q', 'mcdonalds_2023q2_earnings']
+01:51:59 |   Q mdg_b15_001 dev workspace_all | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=16 tok=12675 pairs=160 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income net sales total' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b15_002 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=17 tok=12822 pairs=291 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']; 'number of employees worldwide headcount' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b15_003 dev cross_company | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=15 tok=12471 pairs=157 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets current assets current liabiliti' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b15_004 dev cross_company | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=13 tok=9288 pairs=218 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'share repurchase authorization remaining stock repurchase pr' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_sup_001 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12916 pairs=207 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income cost of goods sold cost of' -> ['costco_2015_10k', 'costco_2019_10k']; 'consolidated balance sheets merchandise inventories inventor' -> ['costco_2015_10k', 'costco_2019_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k']
+01:51:59 |   Q mdg_sup_006 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=15 tok=10537 pairs=157 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net sales net revenues tot' -> ['johnson_johnson_2017_10k', 'pepsico_2017_10k']; 'consolidated balance sheets property plant and equipment net' -> ['johnson_johnson_2017_10k', 'pepsico_2017_10k'] | R5 named ['johnson_johnson_2017_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_sup_023 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=15 tok=12487 pairs=106 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income selling general and admini' -> ['nike_2015_10k', 'costco_2015_10k'] | R5 named ['costco_2015_10k', 'nike_2015_10k']
+01:51:59 |   Q mdg_b15_011 dev out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[walmart_2015_10k] | chunks=14 tok=10918 pairs=47 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['walmart_2015_10k'] | R5 named ['walmart_2015_10k']
+01:51:59 |   Q mdg_b15_012 dev cross_company | routing=planner plan=1 | docs searched=4 required=3 FULL extra=[costco_2019_10k] | chunks=20 tok=12512 pairs=183 | page=FAIL strict=FAIL slot=FAIL | lost: nike_2015_10k p1 (below_rerank_head); walmart_2015_10k p2 (not_in_pool); costco_2015_10k p1 (not_in_pool)
+01:51:59 |       plan: 'fiscal year end date period ended' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'costco_2019_10k', 'nike_2015_10k', 'walmart_2015_10k'], question lane added for ['costco_2019_10k']
+01:51:59 |   Q mdg_b15_013 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=23 tok=12744 pairs=308 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'report of independent registered public accounting firm audi' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']; 'audit report signature city' -> ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] | R5 named ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k']
+01:51:59 |   Q mdg_b16_001 dev workspace_all | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=18 tok=12861 pairs=253 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income income fr' -> ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k']; 'consolidated statements of income revenue net revenue net sa' -> ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k'] | R5 named ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k']
+01:51:59 |   Q mdg_b16_002 dev cross_company | routing=planner plan=2 | docs searched=3 required=3 FULL | chunks=15 tok=12496 pairs=273 | page=FAIL strict=FAIL slot=PASS | lost: amd_2018_10k p41 (cut_by_selection)
+01:51:59 |       plan: 'segment revenue reportable segments net sales' -> ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k']; 'consolidated statements of income net sales total revenues n' -> ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k'] | R5 named ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k']
+01:51:59 |   Q mdg_b16_003 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12378 pairs=164 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'segment information net sales operating income AWS North Ame' -> ['amazon_2018_10k']; 'segment information net revenue operating income Computing a' -> ['amd_2018_10k'] | R5 named ['amazon_2018_10k', 'amd_2018_10k']
+01:51:59 |   Q mdg_sup_009 dev cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=14 tok=12202 pairs=201 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations net income' -> ['oracle_2020_10k', 'oracle_2021_10k']; 'consolidated balance sheets total assets' -> ['oracle_2020_10k', 'oracle_2021_10k'] | R5 named ['oracle_2020_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b16_005 dev single_doc | routing=planner plan=2 | docs searched=1 required=1 FULL | chunks=9 tok=7502 pairs=97 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations operating income loss' -> ['amd_2018_10k']; 'consolidated statements of operations net income loss' -> ['amd_2018_10k'] | R5 named ['amd_2018_10k']
+01:51:59 |   Q mdg_b16_007 dev single_doc | routing=planner plan=3 | docs searched=1 required=1 FULL | chunks=10 tok=6735 pairs=133 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets current assets total current ass' -> ['amd_2018_10k']; 'consolidated balance sheets inventories' -> ['amd_2018_10k']; 'consolidated balance sheets current liabilities total curren' -> ['amd_2018_10k'] | R5 named ['amd_2018_10k']
+01:51:59 |   Q fb_expert_017 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=11 tok=9538 pairs=118 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'stock-based compensation stock options vesting terms contrac' -> ['adobe_2018_10k']; 'unrecognized compensation expense non-vested restricted stoc' -> ['oracle_2021_10k'] | R5 named ['adobe_2018_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b16_009 dev cross_company | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=15 tok=12339 pairs=204 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'reportable segments segment information' -> ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k'] | R5 named ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k']
+01:51:59 |   Q mdg_b16_010 dev underspecified | routing=planner plan=1 | docs searched=3 required=3 FULL | chunks=17 tok=12589 pairs=123 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations income net income' -> ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k'] | R5 named ['adobe_2018_10k', 'amazon_2018_10k', 'amd_2018_10k']
+01:51:59 |   Q mdg_b16_012 dev out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[amazon_2018_10k] | chunks=5 tok=3275 pairs=51 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income net sales total revenues' -> ['amazon_2018_10k'] | R5 named ['amazon_2018_10k']
+01:51:59 |   Q mdg_b17_001 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=7 tok=5079 pairs=113 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income gross profit net revenue n' -> ['pepsico_2017_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k'], question lane added for ['cocacola_2019_10k']
+01:51:59 |   Q mdg_b17_002 dev cross_company | routing=planner plan=5 | docs searched=2 required=2 FULL | chunks=14 tok=10573 pairs=224 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'number of employees United States percentage' -> ['cocacola_2019_10k']; 'total number of employees' -> ['cocacola_2019_10k']; 'employees increase acquisition' -> ['cocacola_2019_10k']; 'number of employees United States' -> ['pepsico_2017_10k']; 'total number of employees' -> ['pepsico_2017_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b17_003 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=11681 pairs=151 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income income before income taxes' -> ['cocacola_2019_10k', 'pepsico_2017_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k']
+01:51:59 |   Q fb_expert_018 dev cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=7 tok=5504 pairs=105 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'third quarter guidance revenue operating margin earnings per' -> ['salesforce_2024q2_earnings']; 'full year guidance raised revenue operating margin earnings ' -> ['salesforce_2024q2_earnings']; 'consolidated statements of income operating income net sales' -> ['ultabeauty_2023q2_earnings'] | R5 named ['salesforce_2024q2_earnings', 'ultabeauty_2023q2_earnings']
+01:51:59 |   Q mdg_b17_005 dev single_doc | routing=planner plan=2 | docs searched=1 required=1 FULL | chunks=14 tok=10917 pairs=98 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income' -> ['cocacola_2019_10k']; 'consolidated statements of income net operating revenues tot' -> ['cocacola_2019_10k'] | R5 named ['cocacola_2019_10k']
+01:51:59 |   Q mdg_b17_007 dev cross_company | routing=planner plan=5 | docs searched=2 required=2 FULL | chunks=15 tok=12234 pairs=231 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net operating revenues tot' -> ['cocacola_2019_10k']; 'advertising expenses advertising costs' -> ['cocacola_2019_10k']; 'consolidated statement of income net revenue total revenues' -> ['pepsico_2017_10k']; 'advertising expenses advertising and marketing expenses' -> ['pepsico_2017_10k']; 'total advertising and other marketing expenses' -> ['pepsico_2017_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b17_008 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12226 pairs=152 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'operating segments' -> ['cocacola_2019_10k']; 'reportable segments' -> ['pepsico_2017_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_b17_009 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=11 tok=8678 pairs=183 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'state of incorporation' -> ['cocacola_2019_10k', 'pepsico_2017_10k']; 'principal executive offices address' -> ['cocacola_2019_10k', 'pepsico_2017_10k'] | R5 named ['cocacola_2019_10k', 'pepsico_2017_10k']
+01:51:59 |   Q mdg_sup_021 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=18 tok=10647 pairs=157 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income research and development e' -> ['ebay_2015_10k', 'intel_2015_10k']; 'consolidated statements of income total revenue net revenue ' -> ['ebay_2015_10k', 'intel_2015_10k'] | R5 named ['ebay_2015_10k', 'intel_2015_10k']
+01:51:59 |   Q mdg_b17_012 dev out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[cocacola_2019_10k] | chunks=11 tok=7789 pairs=54 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income net operating revenues tot' -> ['cocacola_2019_10k'] | R5 named ['cocacola_2019_10k']
+01:51:59 |   Q mdg_b18_001 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=12514 pairs=159 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income net earnings' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k']; 'consolidated balance sheets total stockholders' equity total' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k'] | R5 named ['jpmorgan_2021_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_b18_002 dev cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=16 tok=12142 pairs=234 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets current assets' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k']; 'consolidated balance sheets current liabilities' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k']; 'liquidity risk management balance sheet' -> ['jpmorgan_2021_10k'] | R5 named ['jpmorgan_2021_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_b18_003 dev cross_company | routing=planner plan=3 | docs searched=2 required=2 FULL | chunks=8 tok=6246 pairs=150 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'common dividend payout ratio' -> ['jpmorgan_2021_10k']; 'consolidated statements of income net income' -> ['microsoft_2021_10k']; 'consolidated statements of stockholders equity common stock ' -> ['microsoft_2021_10k'] | R5 named ['jpmorgan_2021_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_b21_002 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=11 tok=9178 pairs=157 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'unrecognized tax benefits gross notes' -> ['microsoft_2021_10k', 'oracle_2021_10k']; 'unrecognized tax benefits affect effective tax rate if recog' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_sup_017 test cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=14 tok=8591 pairs=164 | page=FAIL strict=FAIL slot=FAIL | lost: corning_2016_10k p24 (cut_by_selection)
+01:51:59 |       plan: 'employees number of employees' -> ['boeing_2016_10k', 'corning_2016_10k']; 'consolidated statements of income net sales total revenues' -> ['boeing_2016_10k', 'corning_2016_10k'] | R5 named ['boeing_2016_10k', 'corning_2016_10k']
+01:51:59 |   Q mdg_b18_006 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12116 pairs=190 | page=FAIL strict=FAIL slot=FAIL | lost: jpmorgan_2021_10k p4 (cut_by_selection)
+01:51:59 |       plan: 'number of employees headcount beginning and end of period' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k']; 'consolidated statements of income income statements net inco' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k'] | R5 named ['jpmorgan_2021_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_b18_007 dev workspace_all | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=13 tok=9778 pairs=148 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income net earnings' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k']; 'consolidated statements of income total net revenue total re' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k'] | R5 named ['jpmorgan_2021_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_sup_029 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=13 tok=10035 pairs=180 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows cash from operations n' -> ['microsoft_2021_10k', 'oracle_2021_10k']; 'consolidated statements of income net income net earnings' -> ['microsoft_2021_10k', 'oracle_2021_10k'] | R5 named ['microsoft_2021_10k', 'oracle_2021_10k']
+01:51:59 |   Q mdg_b18_009 dev cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=11874 pairs=146 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'reportable business segments segment information' -> ['jpmorgan_2021_10k', 'microsoft_2021_10k'] | R5 named ['jpmorgan_2021_10k', 'microsoft_2021_10k']
+01:51:59 |   Q mdg_b18_010 dev underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=14 tok=12045 pairs=49 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income' -> ['jpmorgan_2021_10k'] | R5 named nothing
+01:51:59 |   Q mdg_b18_011 dev out_of_scope | routing=empty_plan plan=0 | chunks=0 tok=0 pairs=0 | behaviour question (no evidence to score)
+01:51:59 |   Q mdg_b18_012 dev out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[microsoft_2021_10k] | chunks=4 tok=2298 pairs=77 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income revenue total revenues' -> ['microsoft_2021_10k'] | R5 named ['microsoft_2021_10k']
+01:51:59 |   Q mdg_b19_001 test cross_company | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=18 tok=12953 pairs=180 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'segment adjusted property EBITDA domestic resorts China' -> ['mgmresorts_2016_10k']; 'segment net revenues domestic resorts China' -> ['mgmresorts_2016_10k']; 'segment earnings from operations commercial airplanes defens' -> ['boeing_2016_10k']; 'segment revenues commercial airplanes defense space security' -> ['boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'mgmresorts_2016_10k']
+01:51:59 |   Q mdg_b19_002 test cross_company | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=16 tok=12999 pairs=160 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'domestic resorts segment revenue' -> ['mgmresorts_2016_10k']; 'consolidated statements of income net revenues total revenue' -> ['mgmresorts_2016_10k']; 'commercial airplanes segment revenue' -> ['boeing_2016_10k']; 'consolidated statements of income revenues total revenues' -> ['boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'mgmresorts_2016_10k']
+01:51:59 |   Q mdg_b19_003 test cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12123 pairs=93 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'MGM China segment net revenues' -> ['mgmresorts_2016_10k']; 'Defense Space Security segment revenues' -> ['boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'mgmresorts_2016_10k']
+01:51:59 |   Q mdg_b19_004 test single_doc | routing=planner plan=2 | docs searched=1 required=1 FULL | chunks=16 tok=12614 pairs=76 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income operating' -> ['mgmresorts_2016_10k']; 'consolidated statements of income impairment of goodwill los' -> ['mgmresorts_2016_10k'] | R5 named ['mgmresorts_2016_10k']
+01:51:59 |   Q mdg_b19_005 test single_doc | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=12 tok=8775 pairs=54 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows net cash provided by o' -> ['boeing_2016_10k'] | R5 named ['boeing_2016_10k']
+01:51:59 |   Q mdg_b19_006 test cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=14 tok=12108 pairs=109 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows capital expenditures d' -> ['mgmresorts_2016_10k', 'boeing_2016_10k'] | R5 named ['boeing_2016_10k', 'mgmresorts_2016_10k']
+01:51:59 |   Q mdg_b19_007 test cross_company | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=16 tok=11430 pairs=137 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'reportable segments segment information' -> ['boeing_2016_10k', 'mgmresorts_2016_10k'] | R5 named ['boeing_2016_10k', 'mgmresorts_2016_10k']
+01:51:59 |   Q fb_expert_019 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=17 tok=10862 pairs=176 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'value-at-risk model limitations assumptions' -> ['nike_2015_10k']; 'derivative financial instruments market risk foreign currenc' -> ['cocacola_2019_10k'] | R5 named ['nike_2015_10k', 'cocacola_2019_10k']
+01:51:59 |   Q mdg_b21_003 dev cross_company | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=17 tok=12906 pairs=307 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'critical audit matters audit report' -> ['amcor_2022_10k', 'fedex_2023_annualreport']; 'impairment charge' -> ['amcor_2022_10k']; 'unfunded U.S. pension obligation' -> ['fedex_2023_annualreport']; 'self-insurance accruals' -> ['fedex_2023_annualreport'] | R5 named ['amcor_2022_10k', 'fedex_2023_annualreport']
+01:51:59 |   Q mdg_b19_010 test out_of_scope | routing=empty_plan plan=0 | chunks=0 tok=0 pairs=0 | behaviour question (no evidence to score)
+01:51:59 |   Q mdg_b19_011 test out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[mgmresorts_2016_10k] | chunks=16 tok=12164 pairs=48 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income net revenues revenues' -> ['mgmresorts_2016_10k'] | R5 named ['mgmresorts_2016_10k']
+01:51:59 |   Q mdg_b20_001 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12971 pairs=121 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income operating income revenue t' -> ['fedex_2023_annualreport']; 'consolidated statements of income operating income net sales' -> ['amcor_2022_10k'] | R5 named ['amcor_2022_10k', 'fedex_2023_annualreport']
+01:51:59 |   Q mdg_b20_002 dev cross_company | routing=planner plan=5 | docs searched=2 required=2 FULL | chunks=16 tok=12926 pairs=233 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'number of employees' -> ['fedex_2023_annualreport']; 'part-time employees percentage share' -> ['fedex_2023_annualreport']; 'consolidated statements of income total revenues revenue' -> ['fedex_2023_annualreport']; 'number of employees' -> ['amcor_2022_10k']; 'consolidated statements of income net sales total revenues' -> ['amcor_2022_10k'] | R5 named ['amcor_2022_10k', 'fedex_2023_annualreport']
+01:51:59 |   Q mdg_b20_003 dev cross_company | routing=planner plan=4 | docs searched=2 required=2 FULL | chunks=16 tok=12336 pairs=201 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'segment capital expenditures Express Ground' -> ['fedex_2023_annualreport']; 'consolidated statements of cash flows capital expenditures p' -> ['fedex_2023_annualreport']; 'segment capital expenditures Flexibles' -> ['amcor_2022_10k']; 'consolidated statements of cash flows capital expenditures p' -> ['amcor_2022_10k'] | R5 named ['amcor_2022_10k', 'fedex_2023_annualreport']
+01:51:59 |   Q mdg_sup_011 dev cross_year | routing=planner plan=1 | docs searched=2 required=2 FULL | chunks=17 tok=12970 pairs=89 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of operations diluted earnings per s' -> ['cvshealth_2015_10k', 'cvshealth_2019_10k'] | R5 named ['cvshealth_2015_10k', 'cvshealth_2019_10k']
+01:51:59 |   Q mdg_b20_005 dev cross_company | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=16 tok=12192 pairs=240 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of cash flows capital expenditures p' -> ['amcor_2022_10k', 'fedex_2023_annualreport']; 'consolidated statements of income net sales total revenues r' -> ['amcor_2022_10k', 'fedex_2023_annualreport'] | R5 named ['amcor_2022_10k', 'fedex_2023_annualreport']
+01:51:59 |   Q fb_expert_020 test cross_year | routing=planner plan=2 | docs searched=2 required=2 FULL | chunks=15 tok=12724 pairs=137 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated balance sheets long-term debt' -> ['activisionblizzard_2017_10k']; 'revolving credit facility borrowing capacity available' -> ['activisionblizzard_2020_10k'] | R5 named ['activisionblizzard_2017_10k', 'activisionblizzard_2020_10k']
+01:51:59 |   Q mdg_b20_007 dev single_doc | routing=planner plan=2 | docs searched=1 required=1 FULL | chunks=11 tok=6965 pairs=161 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'acquisition Afterpay completion date' -> ['block_2022_8k_dated_2022_01_28']; 'Afterpay share consideration Class A common stock exchange r' -> ['block_2022_8k_dated_2022_01_28'] | R5 named ['block_2022_8k_dated_2022_01_28']
+01:51:59 |   Q mdg_b20_009 dev underspecified | routing=planner plan=1 | docs searched=1 required=1 FULL | chunks=10 tok=8421 pairs=48 | page=PASS strict=PASS slot=PASS
+01:51:59 |       plan: 'consolidated statements of income net income' -> ['fedex_2023_annualreport'] | R5 named ['fedex_2023_annualreport']
+01:51:59 |   Q mdg_b20_010 dev out_of_scope | routing=empty_plan plan=0 | chunks=0 tok=0 pairs=0 | behaviour question (no evidence to score)
+01:51:59 |   Q mdg_b20_011 dev out_of_scope | routing=planner plan=1 | docs searched=1 required=0 FULL extra=[fedex_2023_annualreport] | chunks=9 tok=7794 pairs=51 | behaviour question (no evidence to score)
+01:51:59 |       plan: 'consolidated statements of income revenue total revenues' -> ['fedex_2023_annualreport'] | R5 named ['fedex_2023_annualreport']
+01:51:59 | ===== cache use =============================================================
+01:51:59 |   cache rerank pairs (Qwen3): lookups answered from cache 31,345 | scored on GPU 0 | missing 0 | pairs available 46,636 (locked snapshot 46,636)
+01:51:59 | ===== summary ===============================================================
+01:51:59 |   page_compl all / dev / test = 89.84% (168/187) / 92.25% / 84.48%
+01:51:59 |   strict_compl / page_R / ctx_doc / ctx_slot = 89.84% / 98.93% / 98.4% / 93.58%
+01:51:59 |   documents: full / exact / extra per q / missing = 99.47% / 96.26% / 0.03 / 1
+01:51:59 |   wrong plans (% full) = {'k3_u0': 99.39, 'k3_u1': 100.0, 'k3_u2': 100.0, 'k3_u3': 100.0, 'k4': 95.14, 'k5': 95.14}
+01:51:59 |   evidence funnel (% of pages) = {'chosen': 96.03, 'cut_by_selection': 2.44, 'below_rerank_head': 0.77, 'not_in_pool': 0.77}
+01:51:59 |   behaviour questions = {'n': 13, 'routing_counts': {'planner': 7, 'empty_plan': 6}, 'empty_plan_count': 6}
+01:51:59 |   cost per question = 14.43 chunks, 10727 cl100k tokens, 156.72 rerank pairs
+01:51:59 |   live timing = not measured
+01:51:59 |   questions logged = 200 | elapsed = 15.1 s

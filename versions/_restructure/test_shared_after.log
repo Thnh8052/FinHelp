@@ -1,0 +1,20 @@
+[v_test] ===== RUN v_test ============================================================
+[v_test] mode = replay (cache only: 0 GPU, 0 API)
+[v_test] started = 2026-12-02T14:11:57+07:00
+[v_test] code commit = 1f353f4
+[v_test] log file = C:\Users\ThanhDz\AppData\Local\Temp\tmplgt0ihq8\run.log
+[v_test] ===== configuration =========================================================
+[v_test]   rel = 0.2
+[v_test] ===== inputs ================================================================
+[v_test]   plans: C:\Users\ThanhDz\AppData\Local\Temp\tmplgt0ihq8\plans.jsonl  (0.00 MB, sha256 494e42f837e7bac8, 2 lines)
+[v_test]   chunk_method: st1024
+[v_test]   cache rerank pairs: lookups answered from cache 1 | scored on GPU 0 | missing 1 | pairs available 0 (locked snapshot 0)
+[v_test] ===== summary ===============================================================
+[v_test]   page_compl = 1/1
+[v_test]   questions logged = 1 | elapsed = 0.1 s
+2026-12-02 14:12:09,584 | INFO     | datn_finance:280 - Planned search, 5 searches, 2 documents: 3 chunks (ceiling 60 / 13000 tokens) in 0.15s
+ALL _shared + runner smoke + st1024 parity self-checks PASSED
+
+real	0m42.885s
+user	0m0.015s
+sys	0m0.015s

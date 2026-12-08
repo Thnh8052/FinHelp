@@ -1,0 +1,107 @@
+{
+  "version_id": "v4_winrank10_chandra",
+  "method": "st1024_chandra",
+  "summary": {
+    "questions": 200,
+    "scored": 187,
+    "behavior_no_evidence": 13,
+    "all": {
+      "n": 187,
+      "page_compl_pct": 89.3,
+      "page_compl_cnt": "167/187",
+      "strict_compl_pct": 89.3,
+      "page_R_pct": 98.93,
+      "full_doc_hit_pct": 99.47,
+      "ctx_doc_pct": 98.4,
+      "ctx_slot_pct": 93.58
+    },
+    "dev": {
+      "n": 129,
+      "page_compl_pct": 91.47,
+      "page_compl_cnt": "118/129",
+      "strict_compl_pct": 91.47,
+      "page_R_pct": 99.22,
+      "full_doc_hit_pct": 100.0,
+      "ctx_doc_pct": 98.45,
+      "ctx_slot_pct": 95.35
+    },
+    "test": {
+      "n": 58,
+      "page_compl_pct": 84.48,
+      "page_compl_cnt": "49/58",
+      "strict_compl_pct": 84.48,
+      "page_R_pct": 98.28,
+      "full_doc_hit_pct": 98.28,
+      "ctx_doc_pct": 98.28,
+      "ctx_slot_pct": 89.66
+    },
+    "loss_stage_pct": {
+      "chosen": 95.77,
+      "cut_by_selection": 2.69,
+      "below_rerank_head": 0.77,
+      "not_in_pool": 0.77
+    },
+    "loss_stage_counts": {
+      "chosen": 747,
+      "cut_by_selection": 21,
+      "not_in_pool": 6,
+      "below_rerank_head": 6
+    },
+    "by_structure": {
+      "cross_company": {
+        "n": 78,
+        "page_compl_pct": 85.9
+      },
+      "cross_company_evolution": {
+        "n": 2,
+        "page_compl_pct": 100.0
+      },
+      "cross_company_multi_year": {
+        "n": 4,
+        "page_compl_pct": 75.0
+      },
+      "cross_year": {
+        "n": 60,
+        "page_compl_pct": 90.0
+      },
+      "full_cross": {
+        "n": 9,
+        "page_compl_pct": 88.89
+      },
+      "single_doc": {
+        "n": 12,
+        "page_compl_pct": 100.0
+      },
+      "underspecified": {
+        "n": 16,
+        "page_compl_pct": 93.75
+      },
+      "workspace_all": {
+        "n": 6,
+        "page_compl_pct": 100.0
+      }
+    },
+    "behavior_summary": {
+      "n": 13,
+      "routing_counts": {
+        "planner": 7,
+        "empty_plan": 6
+      },
+      "empty_plan_count": 6
+    },
+    "budget": {
+      "mean_chunks": 14.57,
+      "mean_ctx_cl100k": 10813,
+      "asked_pairs_mean": 134.0,
+      "asked_tokens_mean": 85092
+    }
+  },
+  "live_timing": {
+    "sample_n": 30,
+    "mean_s": 10.672,
+    "median_s": 10.145,
+    "p90_s": 16.249,
+    "mean_pairs": 162.53,
+    "cache_parity_max_abs_delta": 0.007778
+  }
+}
