@@ -166,16 +166,12 @@ async def test_chat_completion_turns_thinking_off_only_when_asked(monkeypatch):
     payloads = []
 
     class Client:
-        def __init__(self, timeout):
+        is_closed = False
+
+        def __init__(self, **kw):
             pass
 
-        async def __aenter__(self):
-            return self
-
-        async def __aexit__(self, *exc):
-            return False
-
-        async def post(self, url, headers=None, json=None):
+        async def post(self, url, headers=None, json=None, timeout=None):
             payloads.append(json)
             return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]})
 

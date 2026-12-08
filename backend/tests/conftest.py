@@ -25,3 +25,11 @@ def _fresh_rate_limits():
     from app.shared.rate_limit import limiter
 
     limiter.reset()
+
+
+@pytest.fixture(autouse=True)
+def _fresh_llm_clients():
+    """The language-model HTTP client is kept per event loop (llm_client._client): a test that fakes httpx.AsyncClient must not meet the client of an earlier test."""
+    from app.modules.generation import llm_client
+
+    llm_client._clients.clear()

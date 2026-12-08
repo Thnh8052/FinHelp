@@ -2,7 +2,7 @@ import os
 # PyTorch CUDA Allocator: chong phan manh VRAM va tu dong nha cache tren Windows
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:128,garbage_collection_threshold:0.8")
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -80,6 +80,10 @@ class Settings(BaseSettings):
     # (LLMTruncatedError) that the answer shows as a sorry for the system's limit, never as "not found".
     LLM_MIN_MAX_TOKENS: int = 24000
     LLM_MAX_TOKENS_CEILING: int = 32000
+    # Per-request limits of the kept-alive client (the read timeout is the call's own `timeout`): setting up the connection, sending the body, waiting for a free connection.
+    LLM_CONNECT_TIMEOUT: float = 5.0
+    LLM_WRITE_TIMEOUT: float = 10.0
+    LLM_POOL_TIMEOUT: float = 5.0
 
     # Email Service (SendGrid)
     SENDGRID_API_KEY: Optional[str] = Field(default=None, repr=False)
@@ -260,6 +264,11 @@ class Settings(BaseSettings):
     # "v5" (the default since 19/11, owner): v4.1's three fixes, rules for interim periods, amounts dated after the period end, report names and
     # statuses; measured equal to v4 on 64 questions with tidier tables (docs/VERSION_4/PROMPT_V5_DRAFT_2026-11-19.md section 5). v4 stays selectable.
     GENERATION_PROMPT: str = "v5"
+    # How the answer is written (VT-12, 08/12): "tool" (the default since 08/12, owner) = thinking off, SYSTEM_V5_NT and the `calculate` tool
+    # (generation/calculator.py); "think" = the model thinks first. Checked on 370 questions: 329 right against 332 with thinking (Gold v2 180/181,
+    # FinanceBench 130/132 graded blind, Vietnamese 19/19), answer-call p95 6.3-7.0 s against 13.4-20.0 s, cheaper on every set. Set "think" to go
+    # back; a per-question choice (a question classifier) can later pass the mode to generate_answer instead.
+    ANSWER_MODE: Literal["think", "tool"] = "tool"
     # The answer is checked before it is shown (generation/answer_check/policy.py): advice, leaked instructions, internal names, foul language.
     OUTPUT_POLICY_ENABLED: bool = True
     # The guard (query_router/guard.py): one short language-model call per message, beside the search, gives the message one label; a message

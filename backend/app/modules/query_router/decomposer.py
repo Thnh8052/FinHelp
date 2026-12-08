@@ -42,6 +42,7 @@ async def decompose_query(question: str) -> Tuple[str, List[str]]:
             [{"role": "system", "content": SYSTEM}, {"role": "user", "content": (PROMPT_VI if vi else PROMPT).format(q=question)}],
             max_tokens=400,
             json_mode=True,
+            thinking=False,  # VT-03 07/12: same compl@6, median 2.07 -> 1.13 s
             purpose="decompose",
         )
         parsed = json.loads(raw)

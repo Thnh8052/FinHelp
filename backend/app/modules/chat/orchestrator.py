@@ -372,6 +372,7 @@ class RAGWorkflowOrchestrator:
                 "chunk_ids": [c.get("chunk_id") for c in retrieved],  # what was sent: "search deeper" leaves these out (DG-06)
                 "degraded": found.degraded,
                 "prompt": settings.GENERATION_PROMPT,
+                "answer_mode": settings.ANSWER_MODE,  # "think" or "tool" (VT-12): which way the answer was written
                 "decision": {"action": decision.action, "assumption": decision.assumption, "flags": decision.flags, "unlisted_companies": unlisted},
                 "notes": list(notes),  # what the answer prompt was told for this question (prompt review 19/11)
                 "review": checked["trace"],

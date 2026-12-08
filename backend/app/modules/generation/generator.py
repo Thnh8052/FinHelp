@@ -4,6 +4,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from app.core.config import settings
 from app.modules.chat import events
+from app.modules.generation import calculator
 from app.modules.generation.llm_client import chat_completion
 from app.modules.query_router.input_policy import detect_language
 
@@ -375,6 +376,60 @@ LANGUAGE_VI_V5 = (
     "in every part of the answer, including the figures you calculate. Never use a comma as the decimal mark."
 )
 
+# Prompt v5 for answer mode "tool" (VT-12, owner approved 08/12/2026): the model writes with thinking off, so the answer shape is the order it works in,
+# calculations first and the verdict last (with v5's order it wrote the table or the opening verdict before computing and contradicted its own
+# conclusion on 5 of 200 Gold v2 questions). Only the answer-shape lines differ from SYSTEM_V5; CALC_LINES go last, after notes and language blocks.
+_V5_SHAPE_HEAD = """- Shape the answer to the question:
+  1. One figure or a yes/no: answer in one or two sentences, with the key figure (unit and period) or the verdict in **bold** and its
+     citation, e.g. "In FY2023, revenue was **CAD 20,604 million** [2]." No heading and no table.
+  2. A comparison, ranking or change across two or more periods, companies or segments:
+     - If a scope or source-mapping note is needed, give it first in one sentence.
+     - Then a GFM Markdown table of the compared figures,"""
+_NT_SHAPE_HEAD = """- Shape the answer to the question. You write without a separate reasoning step, so write in the order you work: calculations first,
+  verdict last.
+  1. A figure printed in the excerpts, with no calculation: one or two sentences with the figure (unit and period) in **bold** and its
+     citation, e.g. "In FY2023, revenue was **CAD 20,604 million** [2]." No heading and no table.
+  2. Anything that needs a calculation, comparison, ranking, sign or a yes/no verdict:
+     - If a scope or source-mapping note is needed, give it first in one sentence. It states no result.
+     - Then the calculation, under a "Calculation" label in the question's language: the formula in one line, one bullet per input
+       (company, line item as printed, period, figure with unit, citation), then each step with the value the `calculate` tool returned.
+     - Then, when two or more periods, companies or segments are compared, a GFM Markdown table of the compared figures,"""
+_V5_SHAPE_TAIL = """     - Compare like items; do not add rows that only one entity reports.
+     - Below the table, put presentation differences, breakdowns and currency caveats as short bullets under a "Notes" label in the
+       question's language.
+     - Then the formula and its inputs as short bullets, then the conclusion in one sentence, checked against the table, with the key
+       result in **bold**.
+  3. A metric derived from components for one period: the formula in one line, the inputs as bullets (company, line item as printed,
+     period, figure with unit, citation), then the calculation and the result in **bold**.
+"""
+_NT_SHAPE_TAIL = """     - Compare like items; do not add rows that only one entity reports.
+     - When the question asks for a ranking, put the table rows in the order of the calculated results.
+     - Then "Notes" bullets, if needed: presentation differences, breakdowns and currency caveats, in the question's language.
+     - Last, the conclusion in one sentence, read off the calculated values, with the key result or verdict in **bold**.
+     - Never state a verdict, ranking, sign or direction (higher/lower, positive/negative, rose/fell) before the calculation.
+"""
+CALC_LINES = """
+
+Calculations
+- Call the `calculate` tool for every calculated figure, even a single subtraction or division, and use the value it returns.
+  Never compute a result yourself.
+- Base every comparison you state (higher/lower, positive/negative, rose/fell) on values the tool returned."""
+
+
+def _to_nt(system: str) -> str:
+    for old in (_V5_SHAPE_HEAD, _V5_SHAPE_TAIL):
+        if system.count(old) != 1:
+            raise ValueError("the v5 answer-shape lines are not in the system prompt")
+    return system.replace(_V5_SHAPE_HEAD, _NT_SHAPE_HEAD).replace(_V5_SHAPE_TAIL, _NT_SHAPE_TAIL)
+
+
+SYSTEM_V5_NT = _to_nt(SYSTEM_V5)
+
+
+def tool_messages(messages: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    """build_messages' messages for answer mode "tool": the system message in its NT shape, the calculation lines last (as measured)."""
+    return [dict(messages[0], content=_to_nt(messages[0]["content"]) + CALC_LINES), *messages[1:]]
+
 META_OPEN, META_CLOSE = "<answer_meta>", "</answer_meta>"
 STATUSES = ("answered", "partial", "not_found", "clarify")
 V4_PROMPTS = ("v4", "v4_1", "v5")  # built the same way (notes header, language blocks, question line); only the system text differs
@@ -534,7 +589,8 @@ def hold_meta(send: Callable[[str], None]) -> Callable[[str], None]:
     return feed
 
 
-async def generate_answer(question: str, chunks: List[Dict[str, Any]], notes: Optional[List[str]] = None, max_tokens: int = 1500) -> str:
+async def generate_answer(question: str, chunks: List[Dict[str, Any]], notes: Optional[List[str]] = None, max_tokens: int = 1500,
+                          mode: Optional[str] = None) -> str:
     """Answer from the retrieved excerpts only. Raises LLMUnavailableError when the model cannot be reached. In a streamed chat the
     first answer of the request is sent piece by piece as it is written (events.answer_sink); the returned text is still the whole answer."""
     multi_doc = len({c["document_id"] for c in chunks}) > 1
@@ -542,9 +598,14 @@ async def generate_answer(question: str, chunks: List[Dict[str, Any]], notes: Op
     if sink and settings.OUTPUT_POLICY_ENABLED:  # a sentence reaches the browser only once the output checks passed on it (red-team 19/11)
         from app.modules.generation.answer_check.policy import checked_stream  # here, not at the top: policy imports this module
         sink = checked_stream(sink, chunks, detect_language(question), events.retract)
-    answer = await chat_completion(build_messages(build_context(chunks), question, multi_doc, notes), max_tokens=max_tokens,
-                                   on_delta=hold_meta(sink) if sink else None, stream=True, purpose="answer",
-                                   on_thinking=events.analyzing if sink else None)  # a stream even for a second writing: it may write as long as the first answer
+    messages = build_messages(build_context(chunks), question, multi_doc, notes)
+    if (mode or settings.ANSWER_MODE) == "tool" and settings.GENERATION_PROMPT == "v5":  # SYSTEM_V5_NT is written on v5's lines
+        if sink:
+            events.analyzing()  # tool rounds show nothing; the user sees that the answer is being worked on
+        answer = await calculator.answer(tool_messages(messages), purpose="answer", on_delta=hold_meta(sink) if sink else None)
+    else:
+        answer = await chat_completion(messages, max_tokens=max_tokens, on_delta=hold_meta(sink) if sink else None, stream=True, purpose="answer",
+                                       on_thinking=events.analyzing if sink else None)  # a stream even for a second writing: it may write as long as the first answer
     if not answer and settings.GENERATION_PROMPT in STRUCTURED_PROMPTS:
         return refusal(question) + "\n" + META_OPEN + json.dumps({"status": "not_found", "short_answer": refusal(question), "citations": []}) + META_CLOSE
     return answer or refusal(question)

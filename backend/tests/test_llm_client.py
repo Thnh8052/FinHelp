@@ -12,13 +12,9 @@ class FakeClient:
     def __init__(self, replies, seen):
         self.replies, self.seen = list(replies), seen
 
-    async def __aenter__(self):
-        return self
+    is_closed = False  # the kept-alive client (llm_client._client) is not used as a context manager any more
 
-    async def __aexit__(self, *exc):
-        return False
-
-    async def post(self, url, headers=None, json=None):
+    async def post(self, url, headers=None, json=None, timeout=None):
         self.seen.append(json["max_tokens"])
         finish, content = self.replies.pop(0)
         return httpx.Response(200, json={"choices": [{"finish_reason": finish, "message": {"content": content}}]})
@@ -27,7 +23,7 @@ class FakeClient:
 def patch(monkeypatch, replies):
     seen = []
     monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "k")
-    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda timeout: FakeClient(replies, seen))
+    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda **kw: FakeClient(replies, seen))
     return seen
 
 
@@ -84,7 +80,7 @@ class SizedClient(FakeClient):
         super().__init__([], seen)
         self.needs = needs
 
-    async def post(self, url, headers=None, json=None):
+    async def post(self, url, headers=None, json=None, timeout=None):
         self.seen.append(json["max_tokens"])
         cut = json["max_tokens"] < self.needs
         return httpx.Response(200, json={"choices": [{"finish_reason": "length" if cut else "stop", "message": {"content": "" if cut else "the answer"}}]})
@@ -93,7 +89,7 @@ class SizedClient(FakeClient):
 def sized(monkeypatch, needs):
     seen = []
     monkeypatch.setattr(settings, "DEEPSEEK_API_KEY", "k")
-    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda timeout: SizedClient(needs, seen))
+    monkeypatch.setattr(llm_client.httpx, "AsyncClient", lambda **kw: SizedClient(needs, seen))
     return seen
 
 

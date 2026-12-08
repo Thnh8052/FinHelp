@@ -31,6 +31,23 @@ def pct(values, q):
     return f"{np.percentile(values, q):.2f}" if values else "-"
 
 
+def dash(value):
+    return "-" if value is None else value
+
+
+def call_table(rows):
+    """The per-call table lines: one row per purpose; '-' where no stored call had the value (older records lack the newer fields)."""
+    lines = ["| call | n | not ok | seconds p50 / p90 / p95 / max | first piece p50 / p95 s | first event p50 / p95 s | first thinking p50 / p95 s | retried | cut | "
+             "prompt tokens (mean) | completion tokens (mean) | reasoning tokens (mean) | cache hit ratio |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['purpose']} | {r['n']} | {r['failed']} | {r['seconds_p50']} / {r['seconds_p90']} / {r['seconds_p95']} / {r['seconds_max']} | "
+                     f"{dash(r['first_piece_p50'])} / {dash(r['first_piece_p95'])} | {dash(r['first_event_p50'])} / {dash(r['first_event_p95'])} | "
+                     f"{dash(r['first_thinking_p50'])} / {dash(r['first_thinking_p95'])} | {r['retried']} | {r['cut']} | {r['prompt_tokens_mean']} | "
+                     f"{r['completion_tokens_mean']} | {r['reasoning_tokens_mean']} | {dash(r['cache_hit_ratio'])} |")
+    return lines
+
+
 async def main(last: int):
     await MongoManager.connect_to_database()
     if MongoManager.db is None:
@@ -53,10 +70,7 @@ async def main(last: int):
         print(f"| {route} | {len(group)} | {pct(first, 50)} / {pct(first, 95)} | {pct(total, 50)} / {pct(total, 95)} |")
     rows = calls_by_purpose(traces)
     if rows:  # answers stored since 20/11/2026 list each call (trace_info.llm_calls)
-        print("\n| call | n | not ok | seconds p50 / p90 / max | first piece p50 s | prompt tokens (mean) | completion tokens (mean) |\n|---|---|---|---|---|---|---|")
-        for r in rows:
-            print(f"| {r['purpose']} | {r['n']} | {r['failed']} | {r['seconds_p50']} / {r['seconds_p90']} / {r['seconds_max']} | {r['first_piece_p50'] if r['first_piece_p50'] is not None else '-'} | "
-                  f"{r['prompt_tokens_mean']} | {r['completion_tokens_mean']} |")
+        print("\n" + "\n".join(call_table(rows)))
     calls = [t.get("llm", {}).get("calls", 0) for t in traces]
     toks = [t.get("llm", {}).get("prompt_tokens", 0) + t.get("llm", {}).get("completion_tokens", 0) for t in traces]
     print(f"\nLLM calls / question: mean {np.mean(calls):.2f}, p95 {pct(calls, 95)}, max {max(calls)}")
