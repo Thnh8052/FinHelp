@@ -32,7 +32,7 @@ def test_tool_messages_rewrite_the_system_message_and_add_the_calculation_lines_
     out = generator.tool_messages(messages)
     assert out[1] == messages[1] and messages[0]["content"].startswith("You are")  # the input is not changed
     assert "calculations first" in out[0]["content"] and "- a note" in out[0]["content"] and "LANGUAGE REQUIREMENT (VIETNAMESE)" in out[0]["content"]
-    assert out[0]["content"].endswith(generator.CALC_LINES)
+    assert out[0]["content"].endswith(generator.CALC_LINES + generator.CALC_LABEL_VI)  # a Vietnamese question: the label line goes last
 
 
 # ---------------------------------------------------------------- the tool
