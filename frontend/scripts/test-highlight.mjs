@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bandsFor, citedFigures, excerptUnits, figureLines, hasTextLayer, locateExcerpt, tokenize } from "../src/components/notebook/locateExcerpt.ts";
+import { bandsFor, chunkLines, citedFigures, excerptUnits, figureLines, hasTextLayer, locateExcerpt, tokenize } from "../src/components/notebook/locateExcerpt.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
@@ -77,6 +77,12 @@ check("figure lines: the whole row of the figure, in every place it is printed (
   assert.deepEqual(figureLines(items, ["340751"]), [0, 1, 2, 5, 6]);
   assert.deepEqual(figureLines(items, ["99999"]), []);
   assert.deepEqual(figureLines(items, ["340751"], 1), [0, 1, 2]);
+});
+
+check("light layer: the excerpt's lines only when no line of a stated figure is on the page", () => {
+  assert.deepEqual(chunkLines([0, 1, 2, 3, 4], [1, 2]), []); // the figure lines alone are marked
+  assert.deepEqual(chunkLines([0, 1, 2, 3, 4], []), [0, 1, 2, 3, 4]); // a narrative answer, or its numbers are not on the page: the excerpt as before
+  assert.deepEqual(chunkLines([], []), []);
 });
 
 // rotated pages (24/11): Infosys and Fed Z.1 pages carry /Rotate 90 and draw their text upwards, so a row of the drawn page is a column of the PDF space

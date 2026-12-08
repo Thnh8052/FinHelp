@@ -174,6 +174,11 @@ export function figureLines(items: PageItem[], figures: string[], perFigure = 3)
   return [...marked].sort((a, b) => a - b);
 }
 
+/** The excerpt's lines to mark lightly: none when a line of a stated figure is on the page (the figures alone are the evidence), else all of them. */
+export function chunkLines(located: number[], figures: number[]): number[] {
+  return figures.length ? [] : located;
+}
+
 // ---------------------------------------------------------------- where the items are on the drawn page
 
 const multiply = (m: number[], n: number[]): number[] => [
