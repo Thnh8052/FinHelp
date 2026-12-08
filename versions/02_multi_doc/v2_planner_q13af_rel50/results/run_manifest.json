@@ -1,0 +1,62 @@
+{
+  "version_id": "v2_planner_q13af_rel50",
+  "track": "multi_doc",
+  "mode": "replay",
+  "timestamp": "2026-12-04T01:48:15+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "version_id": "v2_planner_q13af_rel50",
+    "track": "multi_doc",
+    "title": "Planner Q13af + R5 (FB3) + Hybrid 0.7/0.3 + Qwen top-15 + rel50 (8k stored)",
+    "dataset": "gold_v2_200_company_split (heldout_50)",
+    "chunk_method": "st1024",
+    "embedding": "BAAI/bge-m3",
+    "planner": "DeepSeek PROMPT_SUBQ_V3 + R5 FB3 repair (question lane for missed named docs)",
+    "first_stage": "0.7 z(dense) + 0.3 z(BM25) top-20 per lane + global question lane top-15",
+    "reranker": "Qwen3-Reranker-0.6B pure order top-15 (no window reranking)",
+    "budget": "rel_threshold=0.5, max(10, 4*docs) chunks, 8,192 stored tokens",
+    "notes": "Pre-TK-49 production Q13af settings on Gold v2. Company matching (catalog_route.r5) is the code of main 6940a2f, as in v3/v4; the R5 repair is the simple question lane of that time."
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\data\\gold_review\\multidoc_gold_200_v2_company_split.jsonl",
+      "sha256": "01e22dc22d37c5f4964f1b6fd7897d2cd27baf3d8125f38d4ba05b53748d0038"
+    },
+    "catalog": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\outputs\\cache\\multi_doc_planner\\catalog_vlm3.jsonl",
+      "sha256": "9a2cd312e9646c4c8776e05243003b43712ebcb3e5786316ed0a3a9f2683a1bb"
+    },
+    "plans_snapshot": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_shared\\snapshots\\gold_v2_plans.json",
+      "sha256": "1b7e52917835a5d0fd906d3a18ad0edca50abb10118a8ac8fd328bc1fa6de53b"
+    },
+    "chunk_method": "st1024",
+    "emb_chunk_ids": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\outputs\\embedding\\audit_2026-11-25\\st1024\\heldout_50\\chunk_ids.json",
+      "sha256": "c53227c39a7d00826d74d5349d8e5d6b898d5525517605f12579dc5578aeb9af"
+    },
+    "qwen_snapshot": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_shared\\snapshots\\qwen_scores_gold_v2.jsonl",
+      "sha256": "a397614a34eaee626d180fac967bba1de358364253b3c7338f99b02ebde97e19"
+    }
+  },
+  "outputs": {
+    "metrics": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\02_multi_doc\\v2_planner_q13af_rel50\\results\\metrics.json"
+  },
+  "extra": {
+    "live_timing": null
+  }
+}

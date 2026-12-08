@@ -1,0 +1,28 @@
+==================== A. page numbering (evidence_page_num + 1 == page file?)
+  FB150 / Docling pp: {'best offset +1': 188, 'skipped(no doc or <6 tokens)': 1}   (offset +1 = page_num+1 is the file page)
+  FB150 / PyMuPDF: {'best offset +1': 188, 'skipped(no doc or <6 tokens)': 1}   (offset +1 = page_num+1 is the file page)
+  Gold v2 / Docling pp: {'best offset +1': 678, 'skipped(no doc or <6 tokens)': 96, 'best offset -1': 6}   (offset +1 = page_num+1 is the file page)
+==================== B. chunk store integrity
+  BL1 (PyMuPDF, 1024 chars): 47607 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 0 (0.0%), duplicate ids 0
+  BL2 (PyMuPDF, 256 tok): 38082 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 11544 (30.3%), duplicate ids 0
+  L1 (Docling raw, 256 tok): 41307 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 11408 (27.6%), duplicate ids 0
+  L2/L3 (Docling raw, sliding 1024/128): 11783 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 10524 (89.3%), duplicate ids 0
+  st1024 eval_84: 16157 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 0 (0.0%), duplicate ids 0
+  st1024_chandra eval_84: 16201 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 0 (0.0%), duplicate ids 0
+  st1024 heldout_50: 10048 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 0 (0.0%), duplicate ids 0
+  st1024_chandra heldout_50: 10053 chunks, no page_tok 0, page_tok/source_pages mismatch 0, multi-page 0 (0.0%), duplicate ids 0
+==================== C. FB150 completeness@6 under four page rules
+  BL1 paper baseline     strict  48.7 | any page  48.7 | page+text  33.3 | text only  36.0 | strict misses although page+text present: 0 | my strict != stored compl6: 0
+  BL2 256 tok            strict  46.0 | any page  50.7 | page+text  22.0 | text only  25.3 | strict misses although page+text present: 0 | my strict != stored compl6: 0
+  L3 sliding 1024/128    strict  49.3 | any page  60.7 | page+text  46.7 | text only  54.7 | strict misses although page+text present: 4 | my strict != stored compl6: 0
+  v2 R0 st1024           strict  50.7 | any page  50.7 | page+text  49.3 | text only  54.7 | strict misses although page+text present: 0 | my strict != stored compl6: 0
+  v2 R3f                 strict  87.3 | any page  87.3 | page+text  86.7 | text only  92.0 | strict misses although page+text present: 0 | my strict != stored compl6: 0
+  v3 R3f (final)         strict  86.7 | any page  86.7 | page+text  86.0 | text only  91.3 | strict misses although page+text present: 0 | my strict != stored compl6: 0
+==================== D. Gold v2 page completeness recomputed independently
+  v0a dense: mine 32/187, differs from stored on 0 questions, chosen ids not in store 0
+  v3: mine 168/187, differs from stored on 0 questions, chosen ids not in store 0
+  v4: mine 169/187, differs from stored on 0 questions, chosen ids not in store 0
+==================== E. gold data facts
+  FB150 evidence items without text: 0 | questions with 2+ evidence pages: 35 | evidence items with <6 distinctive tokens: 1
+  Gold v2 evidence items: 780 | primary: 641 | <6 distinctive tokens (page-only check): 96
+  Gold v2 questions whose primary evidence doc is not in required_docs: 0

@@ -1,0 +1,79 @@
+run_all_verify | 2026-12-02T12:52:42 | commit 1f353f4 | python 3.13.7
+every runner re-runs in --mode replay (cache only: 0 GPU, 0 API); every metric measured before must come back identical (ignored, wall-clock only: ['live_score_sec', 'live_timing', 'newly_scored_pairs'])
+
+[REPLAY] 01_single_doc/v0_paper_baselines
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v0_paper_baselines\run.py --mode replay
+  exit 0 after 26.0 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v0_paper_baselines\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  BL1_fb_lc1024: strict R@6 62.0%, compl@6 48.67%
+  BL2_cp_tok256: strict R@6 54.0%, compl@6 46.0%
+
+[REPLAY] 01_single_doc/v1_docling_sliding
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v1_docling_sliding\run.py --mode replay
+  exit 0 after 32.8 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v1_docling_sliding\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  L1_docraw_tok256_bgebase: strict R@6 57.33%, compl@6 47.33%
+  L2_docraw_s1024_bgebase: strict R@6 49.33%, compl@6 38.67%
+  L1b_docraw_tok256_bgem3: strict R@6 54.67%, compl@6 43.33%
+  L3_docraw_s1024_bgem3: strict R@6 58.0%, compl@6 49.33%
+
+[REPLAY] 01_single_doc/v2_st1024_rerank_subq
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v2_st1024_rerank_subq\run.py --mode replay
+  exit 0 after 76.1 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v2_st1024_rerank_subq\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  R0: strict R@6 62.0%, compl@6 50.67%
+  R1: strict R@6 80.0%, compl@6 74.0%
+  R1f: strict R@6 74.0%, compl@6 63.33%
+  R2: strict R@6 86.0%, compl@6 73.33%
+  R3: strict R@6 90.0%, compl@6 86.67%
+  R3f: strict R@6 92.0%, compl@6 87.33%
+
+[REPLAY] 01_single_doc/v3_chandra_final
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v3_chandra_final\run.py --mode replay
+  exit 0 after 88.2 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v3_chandra_final\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  R0: strict R@6 61.33%, compl@6 50.0%
+  R1: strict R@6 79.33%, compl@6 73.33%
+  R1f: strict R@6 73.33%, compl@6 62.67%
+  R2: strict R@6 85.33%, compl@6 72.67%
+  R3: strict R@6 90.0%, compl@6 86.67%
+  R3f: strict R@6 91.33%, compl@6 86.67%
+
+[REPLAY] 02_multi_doc/v0_shared_no_planner
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v0_shared_no_planner\run.py --mode replay
+  exit 0 after 47.8 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v0_shared_no_planner\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  v0a_dense: page_compl 17.11% (32/187)
+  v0b_dense_qwen: page_compl 33.16% (62/187)
+
+[REPLAY] 02_multi_doc/v1_planner_baseline
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v1_planner_baseline\run.py --mode replay
+  exit 0 after 32.7 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v1_planner_baseline\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  page_compl 40.64% (76/187), ctx_slot 58.82%
+
+[REPLAY] 02_multi_doc/v2_planner_q13af_rel50
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v2_planner_q13af_rel50\run.py --mode replay
+  exit 0 after 35.1 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v2_planner_q13af_rel50\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  page_compl 74.33% (139/187), ctx_slot 85.56%
+
+[REPLAY] 02_multi_doc/v3_tk49_prod
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v3_tk49_prod\run.py --mode replay
+  exit 0 after 35.7 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v3_tk49_prod\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  page_compl 89.84% (168/187), ctx_slot 93.58%
+
+[REPLAY] 02_multi_doc/v4_winrank10_chandra
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v4_winrank10_chandra\run.py --mode replay
+  exit 0 after 53.6 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v4_winrank10_chandra\results\run.log
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  page_compl 90.37% (169/187), ctx_slot 94.12%
+
+[REPLAY] 03_probabilistic_audit/stability_3runs
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\03_probabilistic_audit\stability_3runs.py --mode replay
+  exit 0 after 109.7 s
+  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+
+[REPLAY] 02_multi_doc/steps (one-factor steps + leave-one-out)
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\steps\run_steps.py --mode replay

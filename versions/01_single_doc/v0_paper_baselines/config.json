@@ -1,0 +1,10 @@
+{
+  "version_id": "single_v0_paper_baselines",
+  "description": "Paper baselines on 84 eval_84 PDFs & 150 FinanceBench questions: BL1 (Islam et al. 2023: PyMuPDF + Recursive 1024 chars / overlap 30 per page + bge-base-en-v1.5) and BL2 (Jimeno Yepes et al. 2024: PyMuPDF + fixed 256 cl100k tokens / 0 overlap whole doc + bge-base-en-v1.5).",
+  "parser": "PyMuPDF (fitz, rebuilt fresh from 84 PDFs)",
+  "embedder": "BAAI/bge-base-en-v1.5 (local CUDA/CPU, no query prefix)",
+  "variants": {
+    "BL1_fb_lc1024": {"chunk_size_chars": 1024, "overlap_chars": 30, "per_page": true, "paper_k": 4},
+    "BL2_cp_tok256": {"chunk_size_cl100k": 256, "overlap_tokens": 0, "per_page": false, "paper_k": 10}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "version_id": "e2e_pymupdf_structure",
+  "track": "end_to_end",
+  "mode": "live",
+  "timestamp": "2026-12-04T03:29:12+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "run": "pymupdf_structure",
+    "model": "deepseek-flash",
+    "prompt": "v5",
+    "max_tokens": 1200,
+    "min_max_tokens": 24000,
+    "output_checks": true,
+    "prices_per_m": [
+      0.006,
+      0.3,
+      1.2
+    ],
+    "questions": [
+      "financebench_id_00499",
+      "financebench_id_03882",
+      "financebench_id_01148",
+      "financebench_id_01981",
+      "financebench_id_01275",
+      "financebench_id_01488",
+      "financebench_id_02119",
+      "financebench_id_01482",
+      "financebench_id_02419",
+      "financebench_id_02024"
+    ]
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\data\\gold_v1\\financebench_150\\financebench_open_source.jsonl",
+      "sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877"
+    },
+    "markdown chunks": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\outputs\\chunking_audit\\st1024_chandra\\chunks_eval_84.jsonl",
+      "sha256": "20536c70fdc5157b11f4f26b9314fa6a1007d68306693e14ea127ae6900da467"
+    },
+    "pymupdf pages": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\01_single_doc\\v0_paper_baselines\\work\\parsed_pymupdf"
+  },
+  "outputs": {
+    "answers": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\04_end_to_end\\pymupdf_structure\\results\\answers.jsonl"
+  },
+  "extra": {
+    "questions": 10,
+    "answered": 10,
+    "errors": 0,
+    "not_run": 0,
+    "missing": 0,
+    "cost_usd_new": 0.0238,
+    "cost_usd_total": 0.0238,
+    "blocked": 0,
+    "not_found": 0
+  }
+}

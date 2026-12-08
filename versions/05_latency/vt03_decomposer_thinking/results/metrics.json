@@ -1,0 +1,64 @@
+{
+  "on": {
+    "strict": {
+      "strict_R@1": 50.0,
+      "strict_R@4": 86.0,
+      "strict_R@6": 92.0,
+      "strict_R@10": 95.33,
+      "strict_R@20": 96.0,
+      "compl@6": 86.67,
+      "compl@6_multi": 74.29,
+      "compl@6_page_text": 86.0,
+      "MRR@10": 0.6559,
+      "nDCG@6": 0.7012,
+      "docHit@6": 100.0
+    },
+    "paper": {
+      "std_R@1": 50.0,
+      "std_R@4": 86.0,
+      "std_R@6": 92.0,
+      "std_R@10": 95.33,
+      "std_MRR": 0.6579,
+      "std_MRR@10": 0.6564,
+      "std_R@4096tok": 88.0
+    },
+    "rerank": {
+      "pool": 20,
+      "rerank_pairs_per_q": 19.39,
+      "rerank_tokens_per_q": 16811.5,
+      "newly_scored_pairs": 74,
+      "live_score_sec": 5.85
+    }
+  },
+  "off": {
+    "strict": {
+      "strict_R@1": 49.33,
+      "strict_R@4": 86.67,
+      "strict_R@6": 91.33,
+      "strict_R@10": 95.33,
+      "strict_R@20": 96.0,
+      "compl@6": 86.67,
+      "compl@6_multi": 68.57,
+      "compl@6_page_text": 86.0,
+      "MRR@10": 0.6575,
+      "nDCG@6": 0.6989,
+      "docHit@6": 100.0
+    },
+    "paper": {
+      "std_R@1": 49.33,
+      "std_R@4": 87.33,
+      "std_R@6": 92.0,
+      "std_R@10": 95.33,
+      "std_MRR": 0.6596,
+      "std_MRR@10": 0.6582,
+      "std_R@4096tok": 89.33
+    },
+    "rerank": {
+      "pool": 20,
+      "rerank_pairs_per_q": 19.39,
+      "rerank_tokens_per_q": 16909.6,
+      "newly_scored_pairs": 58,
+      "live_score_sec": 5.14
+    }
+  }
+}

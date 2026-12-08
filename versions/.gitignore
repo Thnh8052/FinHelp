@@ -1,0 +1,9 @@
+# Large binary chunk embeddings and raw PyMuPDF page dumps stay local (rebuildable by CPU/GPU)
+*.npy
+*.pkl
+!_shared/snapshots/*.pkl
+parsed_pymupdf/
+__pycache__/
+*.pyc
+.pytest_cache/
+live_*/

@@ -1,0 +1,183 @@
+{
+  "questions_scored": 187,
+  "evidence_chunks_by_status": {
+    "chosen": 497,
+    "cut_rel": 39,
+    "below_rerank_head": 10,
+    "cut_token_budget": 17,
+    "cut_question_keep": 2
+  },
+  "evidence_chunks_by_qwen_bucket": {
+    "≥ 0,9": {
+      "chosen": 340,
+      "cut_token_budget": 3
+    },
+    "< 0,2": {
+      "cut_rel": 39,
+      "chosen": 8,
+      "cut_token_budget": 1
+    },
+    "0,7–0,9": {
+      "chosen": 91,
+      "cut_token_budget": 7
+    },
+    "0,2–0,5": {
+      "chosen": 28,
+      "cut_question_keep": 2,
+      "cut_token_budget": 4
+    },
+    "chưa chấm": {
+      "below_rerank_head": 10
+    },
+    "0,5–0,7": {
+      "cut_token_budget": 2,
+      "chosen": 30
+    }
+  },
+  "all_required_doc_chunks_by_qwen_bucket": {
+    "≥ 0,9": {
+      "chosen": 1145,
+      "cut_token_budget": 99,
+      "cut_question_keep": 4
+    },
+    "0,7–0,9": {
+      "chosen": 616,
+      "cut_token_budget": 166,
+      "cut_question_keep": 17
+    },
+    "0,5–0,7": {
+      "chosen": 305,
+      "cut_token_budget": 152,
+      "cut_question_keep": 12
+    },
+    "0,2–0,5": {
+      "chosen": 545,
+      "cut_token_budget": 398,
+      "cut_question_keep": 31
+    },
+    "< 0,2": {
+      "cut_rel": 7252,
+      "chosen": 177,
+      "cut_token_budget": 86,
+      "cut_question_keep": 14
+    },
+    "chưa chấm": {
+      "below_rerank_head": 2968
+    }
+  },
+  "rel_ratio_of_evidence_cut_by_rel": {
+    "0.0": 30,
+    "0.1": 9
+  },
+  "by_required_docs": {
+    "1": {
+      "questions": 22,
+      "pass": 22,
+      "docs": 22,
+      "chunks_bucket": {
+        "≥ 0,9": 96,
+        "0,7–0,9": 63,
+        "0,5–0,7": 31,
+        "0,2–0,5": 58,
+        "< 0,2": 388,
+        "chưa chấm": 125
+      },
+      "status": {
+        "chosen": 236,
+        "cut_token_budget": 10,
+        "cut_rel": 375,
+        "below_rerank_head": 125,
+        "cut_question_keep": 15
+      },
+      "evidence_status": {
+        "chosen": 24,
+        "cut_rel": 3
+      },
+      "tokens_used": 180394,
+      "tokens_cap": 286000
+    },
+    "2": {
+      "questions": 126,
+      "pass": 115,
+      "docs": 252,
+      "chunks_bucket": {
+        "≥ 0,9": 858,
+        "0,7–0,9": 533,
+        "0,5–0,7": 319,
+        "0,2–0,5": 648,
+        "< 0,2": 4797,
+        "chưa chấm": 1934
+      },
+      "status": {
+        "chosen": 1927,
+        "cut_rel": 4630,
+        "below_rerank_head": 1934,
+        "cut_token_budget": 545,
+        "cut_question_keep": 53
+      },
+      "evidence_status": {
+        "chosen": 329,
+        "cut_rel": 21,
+        "cut_token_budget": 10,
+        "below_rerank_head": 3,
+        "cut_question_keep": 2
+      },
+      "tokens_used": 1424837,
+      "tokens_cap": 1638000
+    },
+    "3": {
+      "questions": 35,
+      "pass": 28,
+      "docs": 105,
+      "chunks_bucket": {
+        "0,7–0,9": 178,
+        "0,2–0,5": 245,
+        "< 0,2": 2092,
+        "chưa chấm": 816,
+        "≥ 0,9": 259,
+        "0,5–0,7": 103
+      },
+      "status": {
+        "chosen": 559,
+        "cut_rel": 2002,
+        "below_rerank_head": 816,
+        "cut_token_budget": 306,
+        "cut_question_keep": 10
+      },
+      "evidence_status": {
+        "chosen": 127,
+        "below_rerank_head": 7,
+        "cut_rel": 12,
+        "cut_token_budget": 4
+      },
+      "tokens_used": 419922,
+      "tokens_cap": 455000
+    },
+    "4": {
+      "questions": 4,
+      "pass": 4,
+      "docs": 16,
+      "chunks_bucket": {
+        "≥ 0,9": 35,
+        "0,7–0,9": 25,
+        "0,5–0,7": 16,
+        "0,2–0,5": 23,
+        "< 0,2": 252,
+        "chưa chấm": 93
+      },
+      "status": {
+        "chosen": 66,
+        "cut_token_budget": 40,
+        "cut_rel": 245,
+        "below_rerank_head": 93
+      },
+      "evidence_status": {
+        "chosen": 17,
+        "cut_token_budget": 3,
+        "cut_rel": 3
+      },
+      "tokens_used": 50400,
+      "tokens_cap": 52000
+    }
+  }
+}

@@ -1,0 +1,21 @@
+08:23:41 | ===== END-TO-END production_multi_doc | mode live ===========================
+08:23:41 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+08:23:41 | unlisted-company check: 8 questions need it | cached 8 | asked now 0 (0.00000 USD)
+08:24:07 | questions 20 | answered already 16 | to ask now 4 | spending cap 0.04 USD
+08:24:12 |   Q mdg_b20_005 | excerpts 16 pages [52, 85, 49, 83, 29, 68, 105, 114, 28, 114, 54, 37, 34, 36, 56, 31] | in 45,535 out 776 (thinking 0) | 4.61 s | 0.00902 USD | answered / accepted | 'FedEx FY2023 is more capital-intensive: capex/revenue of 6.8% (6,174/90,155 USD million) v'
+08:24:12 |   Q mdg_b19_011 | excerpts 16 pages [120, 32, 118, 70, 116, 122, 38, 312, 38, 71, 111, 45, 70, 37, 39, 39] | in 45,954 out 580 (thinking 0) | 4.7 s | 0.00888 USD | partial / accepted | 'MGM Resorts FY2016 net revenues were USD 9,455,123 thousand; Caesars Entertainment is not '
+08:24:13 |   Q mdg_b18_002 | excerpts 16 pages [57, 59, 58, 99, 48, 39, 164, 65, 68, 45, 49, 96, 302, 259, 82, 229] | in 45,221 out 913 (thinking 0) | 5.03 s | 0.00913 USD | partial / accepted | 'Microsoft has positive FY2021 working capital of 95,749 USD million (184,406 − 88,657); JP'
+08:24:13 |   Q mdg_sup_021 | excerpts 18 pages [41, 63, 59, 42, 16, 40, 48, 74, 60, 77, 123, 33, 117, 60, 32, 64, 32, 33] | in 54,583 out 811 (thinking 0) | 5.36 s | 0.00817 USD | answered / accepted | "Intel FY2015 R&D intensity was 21.9% (12,128/55,355) vs eBay's product development intensi"
+08:24:13 | ===== summary ===============================================================
+08:24:13 |   questions = 20
+08:24:13 |   answered = 20
+08:24:13 |   fixed_replies = 0
+08:24:13 |   unlisted_check_usd = 0.001925
+08:24:13 |   errors = 0
+08:24:13 |   not_run = 0
+08:24:13 |   missing = 0
+08:24:13 |   cost_usd_new = 0.035193
+08:24:13 |   cost_usd_total = 0.177077
+08:24:13 |   blocked = 0
+08:24:13 |   not_found = 0
+08:24:13 |   questions logged = 4 | elapsed = 32.2 s

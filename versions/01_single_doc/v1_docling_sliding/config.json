@@ -1,0 +1,11 @@
+{
+  "version_id": "single_v1_docling_sliding",
+  "description": "2x2 factorial ablation on Docling raw (84 eval_84 PDFs): {fixed 256 cl100k, sliding 1024/128} x {bge-base-en-v1.5 (512 tok), BGE-M3 (8192 tok)} -> L1, L1b, L2 (512-tok truncation diagnostic), L3.",
+  "parser": "Docling raw (experiments/outputs/parsing/1_docling_raw/eval_84, 84 docs)",
+  "variants": {
+    "L1_docraw_tok256_bgebase": {"chunking": "fixed 256 cl100k", "embedder": "BAAI/bge-base-en-v1.5"},
+    "L1b_docraw_tok256_bgem3": {"chunking": "fixed 256 cl100k", "embedder": "BAAI/bge-m3"},
+    "L2_docraw_s1024_bgebase": {"chunking": "sliding 1024/128 bge-m3 tok", "embedder": "BAAI/bge-base-en-v1.5 (truncated at 512 tok)"},
+    "L3_docraw_s1024_bgem3": {"chunking": "sliding 1024/128 bge-m3 tok", "embedder": "BAAI/bge-m3"}
+  }
+}

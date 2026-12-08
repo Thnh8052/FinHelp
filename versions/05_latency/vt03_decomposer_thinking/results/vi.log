@@ -1,0 +1,2 @@
+on: n 20 | sec median 2.21 p90 2.89 max 3.15 | completion mean 301 reasoning mean 234 | no sub-queries 0 | usd 0.0084 | status {'ok': 20}
+off: n 20 | sec median 1.17 p90 1.44 max 1.67 | completion mean 71 reasoning mean 0 | no sub-queries 0 | usd 0.0028 | status {'ok': 20}

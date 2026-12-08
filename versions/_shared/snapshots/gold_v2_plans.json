@@ -1,0 +1,5727 @@
+{
+ "meta": {
+  "backend_git_commit": "9bab31e",
+  "model": "deepseek-flash",
+  "prompt_sha256": "f836c3e89ba80f4a8e83037447f7a207fabe0f32c9df301df274bf4805f625fa",
+  "created_at": "2026-11-30T16:01:00+07:00",
+  "updated_at": "2026-11-30T16:05:01+07:00",
+  "total_usd_peak": 0.2023
+ },
+ "plans": {
+  "mdg_b01_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income",
+     "docs": [
+      "costco_2015_10k",
+      "walmart_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "costco_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 213,
+    "total_tokens": 1596,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1383,
+    "calls": 1,
+    "reasoning_tokens": 153
+   },
+   "usd_peak": 0.00067,
+   "sec": 2.42
+  },
+  "mdg_b01_006": {
+   "plan": [
+    {
+     "query": "report of independent registered public accounting firm auditor name",
+     "docs": [
+      "costco_2015_10k",
+      "walmart_2015_10k"
+     ]
+    },
+    {
+     "query": "report of independent registered public accounting firm office city location",
+     "docs": [
+      "costco_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1384,
+    "completion_tokens": 292,
+    "total_tokens": 1676,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1384,
+    "calls": 1,
+    "reasoning_tokens": 239
+   },
+   "usd_peak": 0.000766,
+   "sec": 3.17
+  },
+  "mdg_b01_001": {
+   "plan": [
+    {
+     "query": "annual membership fee U.S. Canada members",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "member renewal rate U.S. Canada",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "member renewal rate worldwide",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1391,
+    "completion_tokens": 335,
+    "total_tokens": 1726,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1391,
+    "calls": 1,
+    "reasoning_tokens": 256
+   },
+   "usd_peak": 0.000819,
+   "sec": 4.17
+  },
+  "mdg_b01_007": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows capital expenditures purchases of property and equipment payments for property plant and equipment",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 382,
+    "total_tokens": 1770,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1388,
+    "calls": 1,
+    "reasoning_tokens": 339
+   },
+   "usd_peak": 0.000875,
+   "sec": 3.41
+  },
+  "mdg_b01_002": {
+   "plan": [
+    {
+     "query": "total paid members",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income membership fees membership fee revenue",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1390,
+    "completion_tokens": 357,
+    "total_tokens": 1747,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1390,
+    "calls": 1,
+    "reasoning_tokens": 309
+   },
+   "usd_peak": 0.000845,
+   "sec": 4.7
+  },
+  "fb_expert_001": {
+   "plan": [
+    {
+     "query": "operating leases weighted-average discount rate notes",
+     "docs": [
+      "cocacola_2019_10k",
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "operating leases weighted-average remaining lease term notes",
+     "docs": [
+      "cocacola_2019_10k",
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "operating lease liabilities total notes",
+     "docs": [
+      "cocacola_2019_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1346,
+    "completion_tokens": 411,
+    "total_tokens": 1757,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1346,
+    "calls": 1,
+    "reasoning_tokens": 340
+   },
+   "usd_peak": 0.000897,
+   "sec": 4.38
+  },
+  "mdg_b01_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1379,
+    "completion_tokens": 246,
+    "total_tokens": 1625,
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 227,
+    "calls": 1,
+    "reasoning_tokens": 213
+   },
+   "usd_peak": 0.00037,
+   "sec": 2.76
+  },
+  "mdg_b01_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income cost of goods sold cost of sales",
+     "docs": [
+      "costco_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1377,
+    "completion_tokens": 129,
+    "total_tokens": 1506,
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 225,
+    "calls": 1,
+    "reasoning_tokens": 78
+   },
+   "usd_peak": 0.000229,
+   "sec": 2.79
+  },
+  "mdg_b01_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "costco_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1343,
+    "completion_tokens": 132,
+    "total_tokens": 1475,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1343,
+    "calls": 1,
+    "reasoning_tokens": 105
+   },
+   "usd_peak": 0.000561,
+   "sec": 2.67
+  },
+  "mdg_b01_014": {
+   "plan": [
+    {
+     "query": "number of warehouses operated United States locations",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "Sam's Club retail units United States unit counts",
+     "docs": [
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1437,
+    "completion_tokens": 290,
+    "total_tokens": 1727,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1437,
+    "calls": 1,
+    "reasoning_tokens": 243
+   },
+   "usd_peak": 0.000779,
+   "sec": 2.38
+  },
+  "mdg_b02_002": {
+   "plan": [
+    {
+     "query": "consolidated statements of income income from operations operating income",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1368,
+    "completion_tokens": 179,
+    "total_tokens": 1547,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1368,
+    "calls": 1,
+    "reasoning_tokens": 148
+   },
+   "usd_peak": 0.000625,
+   "sec": 3.07
+  },
+  "mdg_b01_013": {
+   "plan": [
+    {
+     "query": "total warehouse locations",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "international warehouse locations outside United States",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "total retail units",
+     "docs": [
+      "walmart_2015_10k"
+     ]
+    },
+    {
+     "query": "international retail units",
+     "docs": [
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1353,
+    "completion_tokens": 592,
+    "total_tokens": 1945,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1353,
+    "calls": 1,
+    "reasoning_tokens": 521
+   },
+   "usd_peak": 0.001116,
+   "sec": 4.7
+  },
+  "mdg_b02_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net revenues total revenues",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "number of employees year-end headcount",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1297,
+    "completion_tokens": 428,
+    "total_tokens": 1725,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1297,
+    "calls": 1,
+    "reasoning_tokens": 371
+   },
+   "usd_peak": 0.000903,
+   "sec": 3.25
+  },
+  "mdg_b02_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net revenues total revenues net revenue",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows purchases of property and equipment additions to property plant and equipment capital expenditures",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1278,
+    "completion_tokens": 495,
+    "total_tokens": 1773,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1278,
+    "calls": 1,
+    "reasoning_tokens": 429
+   },
+   "usd_peak": 0.000977,
+   "sec": 3.81
+  },
+  "mdg_b02_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income revenue total revenues net revenues",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1332,
+    "completion_tokens": 265,
+    "total_tokens": 1597,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1332,
+    "calls": 1,
+    "reasoning_tokens": 228
+   },
+   "usd_peak": 0.000718,
+   "sec": 2.04
+  },
+  "mdg_b02_008": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities cash from operations",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows net cash provided by investing activities cash used in investing activities",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows net cash provided by financing activities cash used in financing activities",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1356,
+    "completion_tokens": 360,
+    "total_tokens": 1716,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1356,
+    "calls": 1,
+    "reasoning_tokens": 260
+   },
+   "usd_peak": 0.000839,
+   "sec": 3.77
+  },
+  "mdg_b02_007": {
+   "plan": [
+    {
+     "query": "gross unrecognized tax benefits beginning balance ending balance notes",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1374,
+    "completion_tokens": 675,
+    "total_tokens": 2049,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1374,
+    "calls": 1,
+    "reasoning_tokens": 644
+   },
+   "usd_peak": 0.001222,
+   "sec": 5.12
+  },
+  "mdg_b02_004": {
+   "plan": [
+    {
+     "query": "active buyers Marketplace StubHub",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1416,
+    "completion_tokens": 662,
+    "total_tokens": 2078,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1416,
+    "calls": 1,
+    "reasoning_tokens": 636
+   },
+   "usd_peak": 0.001219,
+   "sec": 7.28
+  },
+  "mdg_b02_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net revenues total revenues net revenue",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income income from continuing operations net of tax",
+     "docs": [
+      "ebay_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1323,
+    "completion_tokens": 583,
+    "total_tokens": 1906,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1323,
+    "calls": 1,
+    "reasoning_tokens": 505
+   },
+   "usd_peak": 0.001097,
+   "sec": 4.36
+  },
+  "mdg_b02_012": {
+   "plan": [
+    {
+     "query": "consolidated statements of income revenue net sales total revenues",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 216,
+    "total_tokens": 1599,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1383,
+    "calls": 1,
+    "reasoning_tokens": 185
+   },
+   "usd_peak": 0.000674,
+   "sec": 2.23
+  },
+  "mdg_b02_017": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income income from operations",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net revenue net revenues total revenue",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1297,
+    "completion_tokens": 316,
+    "total_tokens": 1613,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1297,
+    "calls": 1,
+    "reasoning_tokens": 253
+   },
+   "usd_peak": 0.000768,
+   "sec": 2.66
+  },
+  "mdg_b02_018": {
+   "plan": [
+    {
+     "query": "common stock repurchases share repurchase program",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "remaining authorization share repurchase program",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1422,
+    "completion_tokens": 333,
+    "total_tokens": 1755,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1422,
+    "calls": 1,
+    "reasoning_tokens": 268
+   },
+   "usd_peak": 0.000826,
+   "sec": 2.61
+  },
+  "mdg_b03_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 121,
+    "total_tokens": 1502,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1381,
+    "calls": 1,
+    "reasoning_tokens": 93
+   },
+   "usd_peak": 0.000559,
+   "sec": 1.58
+  },
+  "mdg_b02_016": {
+   "plan": [
+    {
+     "query": "reportable segments segment information",
+     "docs": [
+      "ebay_2015_10k",
+      "ebay_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1339,
+    "completion_tokens": 470,
+    "total_tokens": 1809,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1339,
+    "calls": 1,
+    "reasoning_tokens": 441
+   },
+   "usd_peak": 0.000966,
+   "sec": 3.97
+  },
+  "mdg_b03_002": {
+   "plan": [
+    {
+     "query": "retail pharmacy locations store count",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "pharmacy benefit management PBM plan members membership",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1389,
+    "completion_tokens": 275,
+    "total_tokens": 1664,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1389,
+    "calls": 1,
+    "reasoning_tokens": 218
+   },
+   "usd_peak": 0.000747,
+   "sec": 3.53
+  },
+  "mdg_b03_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income operating profit total revenues net sales",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1312,
+    "completion_tokens": 232,
+    "total_tokens": 1544,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1312,
+    "calls": 1,
+    "reasoning_tokens": 198
+   },
+   "usd_peak": 0.000672,
+   "sec": 2.26
+  },
+  "mdg_b03_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income interest expense",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income total revenues net revenues",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1315,
+    "completion_tokens": 216,
+    "total_tokens": 1531,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1315,
+    "calls": 1,
+    "reasoning_tokens": 164
+   },
+   "usd_peak": 0.000654,
+   "sec": 2.11
+  },
+  "mdg_b04_002": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings net sales revenues",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "number of employees headcount workforce",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1415,
+    "completion_tokens": 214,
+    "total_tokens": 1629,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1415,
+    "calls": 1,
+    "reasoning_tokens": 165
+   },
+   "usd_peak": 0.000681,
+   "sec": 2.06
+  },
+  "mdg_b04_001": {
+   "plan": [
+    {
+     "query": "total backlog",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1363,
+    "completion_tokens": 237,
+    "total_tokens": 1600,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1363,
+    "calls": 1,
+    "reasoning_tokens": 215
+   },
+   "usd_peak": 0.000693,
+   "sec": 3.03
+  },
+  "mdg_b04_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt long-term debt net",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1403,
+    "completion_tokens": 182,
+    "total_tokens": 1585,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1403,
+    "calls": 1,
+    "reasoning_tokens": 150
+   },
+   "usd_peak": 0.000639,
+   "sec": 2.02
+  },
+  "mdg_b03_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income income before income taxes income tax expense provision",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1341,
+    "completion_tokens": 1004,
+    "total_tokens": 2345,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1341,
+    "calls": 1,
+    "reasoning_tokens": 970
+   },
+   "usd_peak": 0.001607,
+   "sec": 7.68
+  },
+  "mdg_b03_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income net earnings",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows dividends paid cash dividends paid dividends on common stock",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1397,
+    "completion_tokens": 668,
+    "total_tokens": 2065,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1397,
+    "calls": 1,
+    "reasoning_tokens": 608
+   },
+   "usd_peak": 0.001221,
+   "sec": 7.83
+  },
+  "mdg_b04_007": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets current assets total current assets",
+     "docs": [
+      "boeing_2016_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets current liabilities total current liabilities",
+     "docs": [
+      "boeing_2016_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1379,
+    "completion_tokens": 245,
+    "total_tokens": 1624,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1379,
+    "calls": 1,
+    "reasoning_tokens": 183
+   },
+   "usd_peak": 0.000708,
+   "sec": 1.68
+  },
+  "mdg_b03_016": {
+   "plan": [
+    {
+     "query": "reportable segments segment information",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1369,
+    "completion_tokens": 704,
+    "total_tokens": 2073,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1369,
+    "calls": 1,
+    "reasoning_tokens": 679
+   },
+   "usd_peak": 0.001255,
+   "sec": 8.48
+  },
+  "fb_expert_002": {
+   "plan": [
+    {
+     "query": "income taxes notes provisional tax charge Tax Cuts and Jobs Act",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "income taxes notes undistributed foreign earnings charge transition tax",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "income taxes notes provisional net tax expense Tax Cuts and Jobs Act",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "income taxes notes mandatory transition tax",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "income taxes notes provisional transition tax Tax Cuts and Jobs Act",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "income taxes notes accumulated foreign earnings transition tax",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1363,
+    "completion_tokens": 2624,
+    "total_tokens": 3987,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1363,
+    "calls": 1,
+    "reasoning_tokens": 2491
+   },
+   "usd_peak": 0.003558,
+   "sec": 15.01
+  },
+  "mdg_b04_005": {
+   "plan": [
+    {
+     "query": "U.S. Government sales percentage of total net sales revenue",
+     "docs": [
+      "boeing_2016_10k",
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of earnings operations net sales revenues total revenues",
+     "docs": [
+      "boeing_2016_10k",
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1455,
+    "completion_tokens": 565,
+    "total_tokens": 2020,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1455,
+    "calls": 1,
+    "reasoning_tokens": 502
+   },
+   "usd_peak": 0.001115,
+   "sec": 4.35
+  },
+  "mdg_b04_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows repurchases of common stock treasury stock",
+     "docs": [
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of equity common stock repurchased shares treasury shares",
+     "docs": [
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1428,
+    "completion_tokens": 536,
+    "total_tokens": 1964,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1428,
+    "calls": 1,
+    "reasoning_tokens": 465
+   },
+   "usd_peak": 0.001072,
+   "sec": 4.26
+  },
+  "mdg_b04_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "segment information net sales aeronautics",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "F-35 program sales percentage total net sales aeronautics net sales",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1434,
+    "completion_tokens": 1004,
+    "total_tokens": 2438,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1434,
+    "calls": 1,
+    "reasoning_tokens": 913
+   },
+   "usd_peak": 0.001635,
+   "sec": 6.48
+  },
+  "fb_expert_003": {
+   "plan": [
+    {
+     "query": "Camp fire claims charge",
+     "docs": [
+      "pg_e_2018_10k"
+     ]
+    },
+    {
+     "query": "SB 901 securitization regulatory asset amount determined",
+     "docs": [
+      "pg_e_2022_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income asset impairment expense",
+     "docs": [
+      "aes_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1351,
+    "completion_tokens": 343,
+    "total_tokens": 1694,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1351,
+    "calls": 1,
+    "reasoning_tokens": 280
+   },
+   "usd_peak": 0.000817,
+   "sec": 2.42
+  },
+  "mdg_b04_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings net sales total revenues",
+     "docs": [
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1415,
+    "completion_tokens": 205,
+    "total_tokens": 1620,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1415,
+    "calls": 1,
+    "reasoning_tokens": 178
+   },
+   "usd_peak": 0.00067,
+   "sec": 2.24
+  },
+  "mdg_b04_015": {
+   "plan": [
+    {
+     "query": "business segments reportable segments segment names",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1325,
+    "completion_tokens": 290,
+    "total_tokens": 1615,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1325,
+    "calls": 1,
+    "reasoning_tokens": 263
+   },
+   "usd_peak": 0.000745,
+   "sec": 2.65
+  },
+  "mdg_b04_017": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities cash flows from operating activities",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales total revenues revenue",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1352,
+    "completion_tokens": 252,
+    "total_tokens": 1604,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1352,
+    "calls": 1,
+    "reasoning_tokens": 183
+   },
+   "usd_peak": 0.000708,
+   "sec": 1.94
+  },
+  "mdg_b04_016": {
+   "plan": [
+    {
+     "query": "consolidated statements of income revenues net sales total revenues",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows capital expenditures purchases of property plant and equipment",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1399,
+    "completion_tokens": 278,
+    "total_tokens": 1677,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1399,
+    "calls": 1,
+    "reasoning_tokens": 212
+   },
+   "usd_peak": 0.000753,
+   "sec": 3.08
+  },
+  "mdg_b04_008": {
+   "plan": [
+    {
+     "query": "total backlog",
+     "docs": [
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "Defense Space Security total backlog",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "contractual backlog unobligated backlog",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1458,
+    "completion_tokens": 592,
+    "total_tokens": 2050,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1458,
+    "calls": 1,
+    "reasoning_tokens": 538
+   },
+   "usd_peak": 0.001148,
+   "sec": 6.36
+  },
+  "mdg_b05_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1429,
+    "completion_tokens": 135,
+    "total_tokens": 1564,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1429,
+    "calls": 1,
+    "reasoning_tokens": 107
+   },
+   "usd_peak": 0.000591,
+   "sec": 1.97
+  },
+  "mdg_sup_013": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income interest expense",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 216,
+    "total_tokens": 1588,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1372,
+    "calls": 1,
+    "reasoning_tokens": 186
+   },
+   "usd_peak": 0.000671,
+   "sec": 2.56
+  },
+  "mdg_b05_004": {
+   "plan": [
+    {
+     "query": "total capital investment capital expenditures",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    },
+    {
+     "query": "regulated businesses capital investment capital expenditures",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1426,
+    "completion_tokens": 393,
+    "total_tokens": 1819,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1426,
+    "calls": 1,
+    "reasoning_tokens": 340
+   },
+   "usd_peak": 0.000899,
+   "sec": 3.31
+  },
+  "mdg_b05_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating revenues total revenues",
+     "docs": [
+      "americanwaterworks_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1371,
+    "completion_tokens": 120,
+    "total_tokens": 1491,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1371,
+    "calls": 1,
+    "reasoning_tokens": 90
+   },
+   "usd_peak": 0.000555,
+   "sec": 1.71
+  },
+  "mdg_sup_020": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets cash and cash equivalents total current liabilities",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 572,
+    "total_tokens": 1953,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1381,
+    "calls": 1,
+    "reasoning_tokens": 540
+   },
+   "usd_peak": 0.001101,
+   "sec": 5.97
+  },
+  "mdg_b06_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income total revenues operating revenues",
+     "docs": [
+      "pg_e_2018_10k",
+      "pg_e_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1369,
+    "completion_tokens": 125,
+    "total_tokens": 1494,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1369,
+    "calls": 1,
+    "reasoning_tokens": 91
+   },
+   "usd_peak": 0.000561,
+   "sec": 2.18
+  },
+  "mdg_b05_014": {
+   "plan": [
+    {
+     "query": "population served people served customers served",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    },
+    {
+     "query": "geographies served service areas service territories states",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1346,
+    "completion_tokens": 279,
+    "total_tokens": 1625,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1346,
+    "calls": 1,
+    "reasoning_tokens": 231
+   },
+   "usd_peak": 0.000739,
+   "sec": 3.34
+  },
+  "mdg_b06_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income interest expense total revenues operating revenues",
+     "docs": [
+      "pg_e_2018_10k",
+      "pg_e_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1389,
+    "completion_tokens": 286,
+    "total_tokens": 1675,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1389,
+    "calls": 1,
+    "reasoning_tokens": 254
+   },
+   "usd_peak": 0.00076,
+   "sec": 2.25
+  },
+  "mdg_b05_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of income diluted earnings per share basic earnings per share",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of equity dividends declared per common share cash dividends per share",
+     "docs": [
+      "americanwaterworks_2018_10k",
+      "americanwaterworks_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1429,
+    "completion_tokens": 836,
+    "total_tokens": 2265,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1429,
+    "calls": 1,
+    "reasoning_tokens": 773
+   },
+   "usd_peak": 0.001432,
+   "sec": 5.84
+  },
+  "fb_expert_004": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt",
+     "docs": [
+      "activisionblizzard_2017_10k"
+     ]
+    },
+    {
+     "query": "long-term debt principal payments maturities notes",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "net FAS/CAS pension benefit expected",
+     "docs": [
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1362,
+    "completion_tokens": 513,
+    "total_tokens": 1875,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1362,
+    "calls": 1,
+    "reasoning_tokens": 451
+   },
+   "usd_peak": 0.001024,
+   "sec": 5.53
+  },
+  "mdg_sup_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net revenues net revenue total revenues",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets accounts receivable net",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1286,
+    "completion_tokens": 430,
+    "total_tokens": 1716,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1286,
+    "calls": 1,
+    "reasoning_tokens": 376
+   },
+   "usd_peak": 0.000902,
+   "sec": 3.45
+  },
+  "mdg_b07_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities cash flows from operating activities",
+     "docs": [
+      "aes_2017_10k",
+      "aes_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows dividends paid cash dividends paid",
+     "docs": [
+      "aes_2017_10k",
+      "aes_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1393,
+    "completion_tokens": 250,
+    "total_tokens": 1643,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1393,
+    "calls": 1,
+    "reasoning_tokens": 186
+   },
+   "usd_peak": 0.000718,
+   "sec": 2.08
+  },
+  "fb_expert_005": {
+   "plan": [
+    {
+     "query": "revenue recognition remaining performance obligations total amount",
+     "docs": [
+      "amazon_2018_10k",
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "remaining performance obligations expected recognition timing weighted-average remaining life",
+     "docs": [
+      "amazon_2018_10k",
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1312,
+    "completion_tokens": 402,
+    "total_tokens": 1714,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1312,
+    "calls": 1,
+    "reasoning_tokens": 344
+   },
+   "usd_peak": 0.000876,
+   "sec": 4.93
+  },
+  "mdg_b06_011": {
+   "plan": [
+    {
+     "query": "chapter 11 bankruptcy filing date",
+     "docs": [
+      "pg_e_2018_10k"
+     ]
+    },
+    {
+     "query": "chapter 11 emergence date reorganization",
+     "docs": [
+      "pg_e_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 569,
+    "total_tokens": 1950,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1381,
+    "calls": 1,
+    "reasoning_tokens": 529
+   },
+   "usd_peak": 0.001097,
+   "sec": 4.78
+  },
+  "mdg_b04_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net earnings net income",
+     "docs": [
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows cash dividends paid dividends paid",
+     "docs": [
+      "lockheedmartin_2019_10k",
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1421,
+    "completion_tokens": 1719,
+    "total_tokens": 3140,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1421,
+    "calls": 1,
+    "reasoning_tokens": 1663
+   },
+   "usd_peak": 0.002489,
+   "sec": 18.32
+  },
+  "fb_expert_006": {
+   "plan": [
+    {
+     "query": "pension benefits weighted-average discount rate benefit obligations prior year",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "pension benefits U.S. plans weighted-average discount rate benefit obligations prior year",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "pension benefits international plans weighted-average discount rate benefit obligations prior year",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "defined benefit pension obligations weighted-average discount rate assumptions prior year",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1329,
+    "completion_tokens": 650,
+    "total_tokens": 1979,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1329,
+    "calls": 1,
+    "reasoning_tokens": 550
+   },
+   "usd_peak": 0.001179,
+   "sec": 7.11
+  },
+  "mdg_b07_008": {
+   "plan": [
+    {
+     "query": "consolidated statements of income revenue total revenues",
+     "docs": [
+      "aes_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1404,
+    "completion_tokens": 161,
+    "total_tokens": 1565,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1404,
+    "calls": 1,
+    "reasoning_tokens": 135
+   },
+   "usd_peak": 0.000614,
+   "sec": 2.76
+  },
+  "mdg_b07_006": {
+   "plan": [
+    {
+     "query": "generation portfolio MW owned and/or operated",
+     "docs": [
+      "aes_2017_10k",
+      "aes_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1431,
+    "completion_tokens": 235,
+    "total_tokens": 1666,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1431,
+    "calls": 1,
+    "reasoning_tokens": 203
+   },
+   "usd_peak": 0.000711,
+   "sec": 3.9
+  },
+  "mdg_b07_012": {
+   "plan": [
+    {
+     "query": "reportable segments segment reporting",
+     "docs": [
+      "aes_2017_10k",
+      "aes_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1357,
+    "completion_tokens": 198,
+    "total_tokens": 1555,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1357,
+    "calls": 1,
+    "reasoning_tokens": 173
+   },
+   "usd_peak": 0.000645,
+   "sec": 2.01
+  },
+  "mdg_b21_001": {
+   "plan": [
+    {
+     "query": "unrecognized tax benefits gross notes",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "unrecognized tax benefits effective tax rate if recognized notes",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "IRS agreement settlement unrecognized tax benefits reduction notes",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1472,
+    "completion_tokens": 972,
+    "total_tokens": 2444,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1472,
+    "calls": 1,
+    "reasoning_tokens": 897
+   },
+   "usd_peak": 0.001608,
+   "sec": 9.2
+  },
+  "fb_expert_007": {
+   "plan": [
+    {
+     "query": "pension obligations net periodic pension cost sensitivity discount rate 25 basis points notes",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "pension obligations discount rate assumptions notes",
+     "docs": [
+      "lockheedmartin_2015_10k",
+      "lockheedmartin_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1324,
+    "completion_tokens": 923,
+    "total_tokens": 2247,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1324,
+    "calls": 1,
+    "reasoning_tokens": 870
+   },
+   "usd_peak": 0.001505,
+   "sec": 6.46
+  },
+  "mdg_b08_002": {
+   "plan": [
+    {
+     "query": "revenues by geographic region Americas EMEA Asia Pacific",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations total revenues",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1296,
+    "completion_tokens": 454,
+    "total_tokens": 1750,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1296,
+    "calls": 1,
+    "reasoning_tokens": 394
+   },
+   "usd_peak": 0.000934,
+   "sec": 4.2
+  },
+  "mdg_b08_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income revenues total revenues net revenues",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 475,
+    "total_tokens": 1870,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1395,
+    "calls": 1,
+    "reasoning_tokens": 439
+   },
+   "usd_peak": 0.000989,
+   "sec": 3.66
+  },
+  "mdg_b08_006": {
+   "plan": [
+    {
+     "query": "total employees workforce",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "research and development employees",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "sales and marketing employees",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1285,
+    "completion_tokens": 275,
+    "total_tokens": 1560,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1285,
+    "calls": 1,
+    "reasoning_tokens": 216
+   },
+   "usd_peak": 0.000715,
+   "sec": 2.52
+  },
+  "mdg_b08_007": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations net income",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows cash dividends paid dividends paid",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1401,
+    "completion_tokens": 285,
+    "total_tokens": 1686,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1401,
+    "calls": 1,
+    "reasoning_tokens": 223
+   },
+   "usd_peak": 0.000762,
+   "sec": 2.59
+  },
+  "mdg_b08_003": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations cloud services and license support revenues",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "cloud services and license support applications revenues",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "cloud services and license support infrastructure revenues",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1358,
+    "completion_tokens": 1017,
+    "total_tokens": 2375,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1358,
+    "calls": 1,
+    "reasoning_tokens": 931
+   },
+   "usd_peak": 0.001628,
+   "sec": 7.37
+  },
+  "mdg_b08_005": {
+   "plan": [
+    {
+     "query": "full-time employees United States international total workforce",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1325,
+    "completion_tokens": 832,
+    "total_tokens": 2157,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1325,
+    "calls": 1,
+    "reasoning_tokens": 800
+   },
+   "usd_peak": 0.001396,
+   "sec": 6.42
+  },
+  "mdg_b08_008": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows capital expenditures purchases of property and equipment additions to property and equipment",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income revenue total revenues net sales",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1351,
+    "completion_tokens": 376,
+    "total_tokens": 1727,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1351,
+    "calls": 1,
+    "reasoning_tokens": 312
+   },
+   "usd_peak": 0.000856,
+   "sec": 3.95
+  },
+  "mdg_b08_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows payments for repurchases of common stock treasury stock",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of stockholders equity repurchases of common stock shares treasury stock",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1379,
+    "completion_tokens": 1482,
+    "total_tokens": 2861,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1379,
+    "calls": 1,
+    "reasoning_tokens": 1407
+   },
+   "usd_peak": 0.002192,
+   "sec": 9.34
+  },
+  "mdg_b08_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income revenue total revenues net sales",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1302,
+    "completion_tokens": 188,
+    "total_tokens": 1490,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1302,
+    "calls": 1,
+    "reasoning_tokens": 153
+   },
+   "usd_peak": 0.000616,
+   "sec": 2.05
+  },
+  "mdg_b08_012": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations total revenues revenues",
+     "docs": [
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1302,
+    "completion_tokens": 134,
+    "total_tokens": 1436,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1302,
+    "calls": 1,
+    "reasoning_tokens": 108
+   },
+   "usd_peak": 0.000551,
+   "sec": 2.06
+  },
+  "fb_expert_008": {
+   "plan": [
+    {
+     "query": "restructuring and other exit cost reserve balances notes",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    },
+    {
+     "query": "multi-year productivity plan extension",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1321,
+    "completion_tokens": 621,
+    "total_tokens": 1942,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1321,
+    "calls": 1,
+    "reasoning_tokens": 569
+   },
+   "usd_peak": 0.001141,
+   "sec": 4.65
+  },
+  "mdg_b08_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of income statements of operations net income net earnings revenues total revenues net sales",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1310,
+    "completion_tokens": 663,
+    "total_tokens": 1973,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1310,
+    "calls": 1,
+    "reasoning_tokens": 621
+   },
+   "usd_peak": 0.001189,
+   "sec": 5.22
+  },
+  "fb_expert_009": {
+   "plan": [
+    {
+     "query": "purchase obligations wafer supply agreement GLOBALFOUNDRIES notes",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    },
+    {
+     "query": "properties wafer fabrication facilities locations manufacturing",
+     "docs": [
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1263,
+    "completion_tokens": 433,
+    "total_tokens": 1696,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1263,
+    "calls": 1,
+    "reasoning_tokens": 386
+   },
+   "usd_peak": 0.000898,
+   "sec": 3.33
+  },
+  "mdg_b08_017": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities cash from operations",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income total revenues revenue net sales",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1331,
+    "completion_tokens": 347,
+    "total_tokens": 1678,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1331,
+    "calls": 1,
+    "reasoning_tokens": 270
+   },
+   "usd_peak": 0.000816,
+   "sec": 3.57
+  },
+  "mdg_b09_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt noncurrent borrowings",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1327,
+    "completion_tokens": 159,
+    "total_tokens": 1486,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1327,
+    "calls": 1,
+    "reasoning_tokens": 127
+   },
+   "usd_peak": 0.000589,
+   "sec": 2.38
+  },
+  "mdg_b09_002": {
+   "plan": [
+    {
+     "query": "number of employees total headcount",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    },
+    {
+     "query": "employees located in United States percentage U.S. employees",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1304,
+    "completion_tokens": 226,
+    "total_tokens": 1530,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1304,
+    "calls": 1,
+    "reasoning_tokens": 176
+   },
+   "usd_peak": 0.000662,
+   "sec": 3.08
+  },
+  "mdg_b09_001": {
+   "plan": [
+    {
+     "query": "pet segment net sales",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    },
+    {
+     "query": "pet segment operating profit",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1319,
+    "completion_tokens": 472,
+    "total_tokens": 1791,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1319,
+    "calls": 1,
+    "reasoning_tokens": 422
+   },
+   "usd_peak": 0.000962,
+   "sec": 5.76
+  },
+  "mdg_b09_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings net sales total revenues",
+     "docs": [
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1250,
+    "completion_tokens": 238,
+    "total_tokens": 1488,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1250,
+    "calls": 1,
+    "reasoning_tokens": 211
+   },
+   "usd_peak": 0.000661,
+   "sec": 2.45
+  },
+  "mdg_sup_026": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets total assets total stockholders equity shareholders equity",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1321,
+    "completion_tokens": 265,
+    "total_tokens": 1586,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1321,
+    "calls": 1,
+    "reasoning_tokens": 229
+   },
+   "usd_peak": 0.000714,
+   "sec": 3.41
+  },
+  "mdg_b09_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings income statement income before income taxes pretax income provision for income taxes income tax expense",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1340,
+    "completion_tokens": 734,
+    "total_tokens": 2074,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1340,
+    "calls": 1,
+    "reasoning_tokens": 692
+   },
+   "usd_peak": 0.001283,
+   "sec": 5.61
+  },
+  "mdg_b10_002": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income net earnings",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1380,
+    "completion_tokens": 134,
+    "total_tokens": 1514,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1380,
+    "calls": 1,
+    "reasoning_tokens": 104
+   },
+   "usd_peak": 0.000575,
+   "sec": 1.92
+  },
+  "mdg_b10_001": {
+   "plan": [
+    {
+     "query": "pharmaceutical segment sales",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income sales to customers total revenues",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1365,
+    "completion_tokens": 326,
+    "total_tokens": 1691,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1365,
+    "calls": 1,
+    "reasoning_tokens": 277
+   },
+   "usd_peak": 0.000801,
+   "sec": 2.9
+  },
+  "mdg_b10_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt noncurrent long-term borrowings",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1309,
+    "completion_tokens": 199,
+    "total_tokens": 1508,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1309,
+    "calls": 1,
+    "reasoning_tokens": 165
+   },
+   "usd_peak": 0.000632,
+   "sec": 2.83
+  },
+  "mdg_b09_013": {
+   "plan": [
+    {
+     "query": "operating segments segment reporting",
+     "docs": [
+      "generalmills_2021_10k",
+      "generalmills_2023_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1349,
+    "completion_tokens": 817,
+    "total_tokens": 2166,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1349,
+    "calls": 1,
+    "reasoning_tokens": 788
+   },
+   "usd_peak": 0.001385,
+   "sec": 6.13
+  },
+  "mdg_b10_005": {
+   "plan": [
+    {
+     "query": "segment income before tax",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "segment sales revenue",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "segment operating profit",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "segment net revenue",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1327,
+    "completion_tokens": 430,
+    "total_tokens": 1757,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1327,
+    "calls": 1,
+    "reasoning_tokens": 367
+   },
+   "usd_peak": 0.000914,
+   "sec": 3.43
+  },
+  "mdg_b10_007": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows cash dividends paid net cash provided by operating activities",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k",
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1387,
+    "completion_tokens": 331,
+    "total_tokens": 1718,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1387,
+    "calls": 1,
+    "reasoning_tokens": 292
+   },
+   "usd_peak": 0.000813,
+   "sec": 2.42
+  },
+  "mdg_b10_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings earnings before provision for taxes on income provision for taxes on income income before income taxes income tax expense",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1334,
+    "completion_tokens": 775,
+    "total_tokens": 2109,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1334,
+    "calls": 1,
+    "reasoning_tokens": 730
+   },
+   "usd_peak": 0.00133,
+   "sec": 6.16
+  },
+  "fb_expert_011": {
+   "plan": [
+    {
+     "query": "digital online channels definition net revenues",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "net revenues digital online channels",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net revenues total revenues",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1321,
+    "completion_tokens": 327,
+    "total_tokens": 1648,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1321,
+    "calls": 1,
+    "reasoning_tokens": 258
+   },
+   "usd_peak": 0.000789,
+   "sec": 2.85
+  },
+  "mdg_b10_008": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities cash flows from operating activities",
+     "docs": [
+      "johnson_johnson_2018_10k",
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows net cash used in investing activities cash flows from investing activities",
+     "docs": [
+      "johnson_johnson_2018_10k",
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows net cash used in financing activities cash flows from financing activities",
+     "docs": [
+      "johnson_johnson_2018_10k",
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1352,
+    "completion_tokens": 436,
+    "total_tokens": 1788,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1352,
+    "calls": 1,
+    "reasoning_tokens": 334
+   },
+   "usd_peak": 0.000929,
+   "sec": 4.61
+  },
+  "mdg_b10_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings net sales total revenues",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "segment information net sales by segment notes",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net revenue total revenues",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "segment information net revenue by segment notes",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1363,
+    "completion_tokens": 630,
+    "total_tokens": 1993,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1363,
+    "calls": 1,
+    "reasoning_tokens": 546
+   },
+   "usd_peak": 0.001165,
+   "sec": 7.39
+  },
+  "fb_expert_012": {
+   "plan": [
+    {
+     "query": "debt maturities sinking fund payments notes",
+     "docs": [
+      "americanwaterworks_2019_10k"
+     ]
+    },
+    {
+     "query": "FERC jurisdiction utility operations",
+     "docs": [
+      "pg_e_2018_10k"
+     ]
+    },
+    {
+     "query": "SB 901 securitization regulatory asset notes",
+     "docs": [
+      "pg_e_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1344,
+    "completion_tokens": 379,
+    "total_tokens": 1723,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1344,
+    "calls": 1,
+    "reasoning_tokens": 317
+   },
+   "usd_peak": 0.000858,
+   "sec": 2.74
+  },
+  "fb_expert_010": {
+   "plan": [
+    {
+     "query": "bridge loan facility acquisition",
+     "docs": [
+      "cvshealth_2015_10k"
+     ]
+    },
+    {
+     "query": "acquisition completion date",
+     "docs": [
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "acquisition consideration per share total transaction value",
+     "docs": [
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "opioid marketing lawsuits state local governments number",
+     "docs": [
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1341,
+    "completion_tokens": 1381,
+    "total_tokens": 2722,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1341,
+    "calls": 1,
+    "reasoning_tokens": 1307
+   },
+   "usd_peak": 0.002059,
+   "sec": 14.62
+  },
+  "mdg_b08_016": {
+   "plan": [
+    {
+     "query": "share repurchase stock repurchase program remaining authorization available amount notes",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1343,
+    "completion_tokens": 2085,
+    "total_tokens": 3428,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1343,
+    "calls": 1,
+    "reasoning_tokens": 2050
+   },
+   "usd_peak": 0.002905,
+   "sec": 20.16
+  },
+  "mdg_b11_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 150,
+    "total_tokens": 1531,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1381,
+    "calls": 1,
+    "reasoning_tokens": 122
+   },
+   "usd_peak": 0.000594,
+   "sec": 1.84
+  },
+  "mdg_b10_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings net sales sales to customers total revenues",
+     "docs": [
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1321,
+    "completion_tokens": 254,
+    "total_tokens": 1575,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1321,
+    "calls": 1,
+    "reasoning_tokens": 221
+   },
+   "usd_peak": 0.000701,
+   "sec": 3.41
+  },
+  "mdg_b10_016": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows cash provided by operating activities",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k",
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales revenues sales to customers",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k",
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1341,
+    "completion_tokens": 364,
+    "total_tokens": 1705,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1341,
+    "calls": 1,
+    "reasoning_tokens": 300
+   },
+   "usd_peak": 0.000839,
+   "sec": 3.4
+  },
+  "mdg_b10_015": {
+   "plan": [
+    {
+     "query": "consolidated statements of earnings net sales revenue",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    },
+    {
+     "query": "number of employees worldwide headcount",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "johnson_johnson_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated statement of income net revenue total revenues",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "number of employees worldwide headcount",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1355,
+    "completion_tokens": 361,
+    "total_tokens": 1716,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1355,
+    "calls": 1,
+    "reasoning_tokens": 260
+   },
+   "usd_peak": 0.00084,
+   "sec": 3.79
+  },
+  "mdg_b11_002": {
+   "plan": [
+    {
+     "query": "net bookings",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income total net revenues total revenues",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1349,
+    "completion_tokens": 447,
+    "total_tokens": 1796,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1349,
+    "calls": 1,
+    "reasoning_tokens": 400
+   },
+   "usd_peak": 0.000941,
+   "sec": 3.21
+  },
+  "mdg_b11_001": {
+   "plan": [
+    {
+     "query": "average monthly active users MAUs fourth quarter segment total",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1400,
+    "completion_tokens": 370,
+    "total_tokens": 1770,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1400,
+    "calls": 1,
+    "reasoning_tokens": 340
+   },
+   "usd_peak": 0.000864,
+   "sec": 3.76
+  },
+  "mdg_b11_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows dividends paid cash dividends paid",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1424,
+    "completion_tokens": 181,
+    "total_tokens": 1605,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1424,
+    "calls": 1,
+    "reasoning_tokens": 127
+   },
+   "usd_peak": 0.000644,
+   "sec": 2.3
+  },
+  "mdg_b11_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net revenues total revenues",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "number of employees headcount",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1382,
+    "completion_tokens": 404,
+    "total_tokens": 1786,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1382,
+    "calls": 1,
+    "reasoning_tokens": 347
+   },
+   "usd_peak": 0.000899,
+   "sec": 3.24
+  },
+  "mdg_b11_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations net revenues total revenues",
+     "docs": [
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1431,
+    "completion_tokens": 163,
+    "total_tokens": 1594,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1431,
+    "calls": 1,
+    "reasoning_tokens": 136
+   },
+   "usd_peak": 0.000625,
+   "sec": 2.29
+  },
+  "mdg_sup_007": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net revenues total revenues net sales",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets total assets",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1409,
+    "completion_tokens": 195,
+    "total_tokens": 1604,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1409,
+    "calls": 1,
+    "reasoning_tokens": 142
+   },
+   "usd_peak": 0.000657,
+   "sec": 2.66
+  },
+  "fb_expert_013": {
+   "plan": [
+    {
+     "query": "segment reporting shared technology infrastructure costs corporate-level costs allocation operating segments",
+     "docs": [
+      "amazon_2018_10k",
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1299,
+    "completion_tokens": 314,
+    "total_tokens": 1613,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 275,
+    "calls": 1,
+    "reasoning_tokens": 282
+   },
+   "usd_peak": 0.000465,
+   "sec": 3.3
+  },
+  "mdg_b11_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations income before income taxes provision for income taxes income tax expense",
+     "docs": [
+      "activisionblizzard_2017_10k",
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1408,
+    "completion_tokens": 576,
+    "total_tokens": 1984,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1408,
+    "calls": 1,
+    "reasoning_tokens": 535
+   },
+   "usd_peak": 0.001114,
+   "sec": 4.66
+  },
+  "mdg_b12_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of income sales net sales total revenues",
+     "docs": [
+      "footlocker_2022_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1322,
+    "completion_tokens": 107,
+    "total_tokens": 1429,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1322,
+    "calls": 1,
+    "reasoning_tokens": 76
+   },
+   "usd_peak": 0.000525,
+   "sec": 1.58
+  },
+  "mdg_b12_007": {
+   "plan": [
+    {
+     "query": "condensed consolidated balance sheets merchandise inventories",
+     "docs": [
+      "ultabeauty_2023q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1317,
+    "completion_tokens": 219,
+    "total_tokens": 1536,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1317,
+    "calls": 1,
+    "reasoning_tokens": 195
+   },
+   "usd_peak": 0.000658,
+   "sec": 3.2
+  },
+  "fb_expert_014": {
+   "plan": [
+    {
+     "query": "legal proceedings opioid marketing litigation multi district litigation",
+     "docs": [
+      "johnson_johnson_2017_10k"
+     ]
+    },
+    {
+     "query": "legal proceedings opioid lawsuits state local governments number named",
+     "docs": [
+      "johnson_johnson_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1287,
+    "completion_tokens": 264,
+    "total_tokens": 1551,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1287,
+    "calls": 1,
+    "reasoning_tokens": 219
+   },
+   "usd_peak": 0.000703,
+   "sec": 3.74
+  },
+  "mdg_b12_008": {
+   "plan": [
+    {
+     "query": "comparable sales growth",
+     "docs": [
+      "footlocker_2022_10q",
+      "ultabeauty_2023q2_earnings"
+     ]
+    },
+    {
+     "query": "comparable sales growth drivers transactions average ticket",
+     "docs": [
+      "ultabeauty_2023q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1375,
+    "completion_tokens": 477,
+    "total_tokens": 1852,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1375,
+    "calls": 1,
+    "reasoning_tokens": 434
+   },
+   "usd_peak": 0.000985,
+   "sec": 3.48
+  },
+  "mdg_b12_009": {
+   "plan": [
+    {
+     "query": "revolving credit facility aggregate principal amount commitments",
+     "docs": [
+      "bestbuy_2023_8k_dated_2023_04_12"
+     ]
+    },
+    {
+     "query": "revolving credit facility maturity termination date term",
+     "docs": [
+      "bestbuy_2023_8k_dated_2023_04_12"
+     ]
+    },
+    {
+     "query": "pricing benchmark Term SOFR",
+     "docs": [
+      "bestbuy_2023_8k_dated_2023_04_12"
+     ]
+    },
+    {
+     "query": "Term SOFR margin range applicable rate",
+     "docs": [
+      "bestbuy_2023_8k_dated_2023_04_12"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1241,
+    "completion_tokens": 332,
+    "total_tokens": 1573,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1241,
+    "calls": 1,
+    "reasoning_tokens": 253
+   },
+   "usd_peak": 0.000771,
+   "sec": 3.87
+  },
+  "fb_expert_015": {
+   "plan": [
+    {
+     "query": "backlog total",
+     "docs": [
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "backlog expected recognition revenue next 12 months 24 months",
+     "docs": [
+      "lockheedmartin_2019_10k"
+     ]
+    },
+    {
+     "query": "commercial airplanes segment contractual backlog",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1321,
+    "completion_tokens": 784,
+    "total_tokens": 2105,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1321,
+    "calls": 1,
+    "reasoning_tokens": 724
+   },
+   "usd_peak": 0.001337,
+   "sec": 5.71
+  },
+  "mdg_b12_011": {
+   "plan": [],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1391,
+    "completion_tokens": 189,
+    "total_tokens": 1580,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1391,
+    "calls": 1,
+    "reasoning_tokens": 183
+   },
+   "usd_peak": 0.000644,
+   "sec": 2.91
+  },
+  "mdg_b13_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations income statement revenues total revenues net revenues",
+     "docs": [
+      "netflix_2023q2_10q",
+      "paypal_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1333,
+    "completion_tokens": 151,
+    "total_tokens": 1484,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1333,
+    "calls": 1,
+    "reasoning_tokens": 118
+   },
+   "usd_peak": 0.000581,
+   "sec": 2.2
+  },
+  "mdg_b13_010": {
+   "plan": [],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1279,
+    "completion_tokens": 200,
+    "total_tokens": 1479,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1279,
+    "calls": 1,
+    "reasoning_tokens": 194
+   },
+   "usd_peak": 0.000624,
+   "sec": 2.2
+  },
+  "mdg_b13_003": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations net sales total revenues",
+     "docs": [
+      "apple_2023q3_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations operating income income from operations",
+     "docs": [
+      "apple_2023q3_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations revenues total revenues",
+     "docs": [
+      "netflix_2023q2_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations operating income income from operations",
+     "docs": [
+      "netflix_2023q2_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net revenues total revenues",
+     "docs": [
+      "paypal_2023q2_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of income operating income income from operations",
+     "docs": [
+      "paypal_2023q2_10q"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of operations revenues total revenues",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of operations operating income loss income from operations",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1400,
+    "completion_tokens": 947,
+    "total_tokens": 2347,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1400,
+    "calls": 1,
+    "reasoning_tokens": 770
+   },
+   "usd_peak": 0.001556,
+   "sec": 8.72
+  },
+  "mdg_b13_002": {
+   "plan": [
+    {
+     "query": "consolidated statements of income three months ended net income net sales total revenues",
+     "docs": [
+      "apple_2023q3_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations three months ended net income revenues",
+     "docs": [
+      "netflix_2023q2_10q"
+     ]
+    },
+    {
+     "query": "consolidated statements of income three months ended net income net revenues total revenues",
+     "docs": [
+      "paypal_2023q2_10q"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of operations three months ended net income revenue total revenues",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1399,
+    "completion_tokens": 1427,
+    "total_tokens": 2826,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1399,
+    "calls": 1,
+    "reasoning_tokens": 1321
+   },
+   "usd_peak": 0.002132,
+   "sec": 9.21
+  },
+  "mdg_b13_013": {
+   "plan": [
+    {
+     "query": "current remaining performance obligation cRPO",
+     "docs": [
+      "salesforce_2023q3_10q",
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "current remaining performance obligation cRPO year-over-year growth",
+     "docs": [
+      "salesforce_2023q3_10q",
+      "salesforce_2024q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1367,
+    "completion_tokens": 765,
+    "total_tokens": 2132,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1367,
+    "calls": 1,
+    "reasoning_tokens": 705
+   },
+   "usd_peak": 0.001328,
+   "sec": 7.18
+  },
+  "mdg_b13_008": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows six months ended net cash provided by operating activities purchases of property and equipment",
+     "docs": [
+      "netflix_2023q2_10q"
+     ]
+    },
+    {
+     "query": "statements of cash flows six months ended net cash provided by operating activities purchases of property and equipment capital expenditures",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1359,
+    "completion_tokens": 1957,
+    "total_tokens": 3316,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1359,
+    "calls": 1,
+    "reasoning_tokens": 1887
+   },
+   "usd_peak": 0.002756,
+   "sec": 12.1
+  },
+  "mdg_b13_001": {
+   "plan": [
+    {
+     "query": "condensed consolidated statements of operations net sales total revenues",
+     "docs": [
+      "apple_2023q3_10q"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of operations revenues",
+     "docs": [
+      "netflix_2023q2_10q"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of income net revenues",
+     "docs": [
+      "paypal_2023q2_10q"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of operations total revenues",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1407,
+    "completion_tokens": 1278,
+    "total_tokens": 2685,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1407,
+    "calls": 1,
+    "reasoning_tokens": 1195
+   },
+   "usd_peak": 0.001956,
+   "sec": 14.53
+  },
+  "mdg_b13_015": {
+   "plan": [
+    {
+     "query": "condensed consolidated statements of operations revenue total revenues net revenues",
+     "docs": [
+      "salesforce_2023q3_10q",
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "condensed consolidated statements of income net revenue total net revenue revenues",
+     "docs": [
+      "intel_2023q1_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1351,
+    "completion_tokens": 861,
+    "total_tokens": 2212,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1351,
+    "calls": 1,
+    "reasoning_tokens": 807
+   },
+   "usd_peak": 0.001438,
+   "sec": 5.69
+  },
+  "mdg_b13_018": {
+   "plan": [],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1376,
+    "completion_tokens": 278,
+    "total_tokens": 1654,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1376,
+    "calls": 1,
+    "reasoning_tokens": 272
+   },
+   "usd_peak": 0.000746,
+   "sec": 2.13
+  },
+  "fb_expert_016": {
+   "plan": [
+    {
+     "query": "contractual obligations operating lease payments",
+     "docs": [
+      "costco_2015_10k"
+     ]
+    },
+    {
+     "query": "operating lease liabilities notes",
+     "docs": [
+      "cvshealth_2019_10k"
+     ]
+    },
+    {
+     "query": "operating lease weighted-average remaining lease term weighted-average discount rate notes",
+     "docs": [
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1333,
+    "completion_tokens": 555,
+    "total_tokens": 1888,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1333,
+    "calls": 1,
+    "reasoning_tokens": 492
+   },
+   "usd_peak": 0.001066,
+   "sec": 4.07
+  },
+  "mdg_b14_001": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt noncurrent long-term borrowings",
+     "docs": [
+      "corning_2016_10k",
+      "corning_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1434,
+    "completion_tokens": 168,
+    "total_tokens": 1602,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1434,
+    "calls": 1,
+    "reasoning_tokens": 134
+   },
+   "usd_peak": 0.000632,
+   "sec": 1.87
+  },
+  "mdg_b14_004": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets current assets total current assets",
+     "docs": [
+      "corning_2023q2_10q"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets current liabilities total current liabilities",
+     "docs": [
+      "corning_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1371,
+    "completion_tokens": 278,
+    "total_tokens": 1649,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1371,
+    "calls": 1,
+    "reasoning_tokens": 230
+   },
+   "usd_peak": 0.000745,
+   "sec": 3.15
+  },
+  "mdg_b14_003": {
+   "plan": [
+    {
+     "query": "segment net sales optical communications",
+     "docs": [
+      "corning_2023q2_10q"
+     ]
+    },
+    {
+     "query": "segment net sales display technologies",
+     "docs": [
+      "corning_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1421,
+    "completion_tokens": 475,
+    "total_tokens": 1896,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1421,
+    "calls": 1,
+    "reasoning_tokens": 437
+   },
+   "usd_peak": 0.000996,
+   "sec": 3.95
+  },
+  "mdg_b14_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities purchases of property plant and equipment capital expenditures",
+     "docs": [
+      "corning_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1431,
+    "completion_tokens": 472,
+    "total_tokens": 1903,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1431,
+    "calls": 1,
+    "reasoning_tokens": 431
+   },
+   "usd_peak": 0.000996,
+   "sec": 3.41
+  },
+  "mdg_b13_012": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations total revenues revenues",
+     "docs": [
+      "salesforce_2023q3_10q"
+     ]
+    },
+    {
+     "query": "total revenues revenue",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations operating income income from operations operating loss",
+     "docs": [
+      "salesforce_2023q3_10q"
+     ]
+    },
+    {
+     "query": "operating income income from operations operating loss",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1399,
+    "completion_tokens": 2681,
+    "total_tokens": 4080,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1399,
+    "calls": 1,
+    "reasoning_tokens": 2598
+   },
+   "usd_peak": 0.003637,
+   "sec": 16.97
+  },
+  "mdg_b14_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income income from operations",
+     "docs": [
+      "corning_2023q2_10q",
+      "mcdonalds_2023q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1332,
+    "completion_tokens": 415,
+    "total_tokens": 1747,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1332,
+    "calls": 1,
+    "reasoning_tokens": 384
+   },
+   "usd_peak": 0.000898,
+   "sec": 3.3
+  },
+  "mdg_b14_002": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt total equity stockholders' equity shareholders' equity",
+     "docs": [
+      "corning_2016_10k",
+      "corning_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1411,
+    "completion_tokens": 833,
+    "total_tokens": 2244,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1411,
+    "calls": 1,
+    "reasoning_tokens": 797
+   },
+   "usd_peak": 0.001423,
+   "sec": 8.17
+  },
+  "mdg_b13_014": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows repurchases of common stock treasury stock share repurchases",
+     "docs": [
+      "salesforce_2023q3_10q",
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "treasury stock shares repurchased share repurchase activity",
+     "docs": [
+      "salesforce_2023q3_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1380,
+    "completion_tokens": 2295,
+    "total_tokens": 3675,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1380,
+    "calls": 1,
+    "reasoning_tokens": 2234
+   },
+   "usd_peak": 0.003168,
+   "sec": 14.42
+  },
+  "mdg_b14_008": {
+   "plan": [
+    {
+     "query": "comparable sales growth by segment",
+     "docs": [
+      "mcdonalds_2023q2_earnings"
+     ]
+    },
+    {
+     "query": "segment net sales current prior year comparative",
+     "docs": [
+      "corning_2023q2_10q"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1432,
+    "completion_tokens": 579,
+    "total_tokens": 2011,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1432,
+    "calls": 1,
+    "reasoning_tokens": 538
+   },
+   "usd_peak": 0.001124,
+   "sec": 4.29
+  },
+  "mdg_b15_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income net sales total revenues",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1322,
+    "completion_tokens": 735,
+    "total_tokens": 2057,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1322,
+    "calls": 1,
+    "reasoning_tokens": 700
+   },
+   "usd_peak": 0.001279,
+   "sec": 5.39
+  },
+  "mdg_b15_002": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    },
+    {
+     "query": "number of employees worldwide headcount",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1374,
+    "completion_tokens": 393,
+    "total_tokens": 1767,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1374,
+    "calls": 1,
+    "reasoning_tokens": 337
+   },
+   "usd_peak": 0.000884,
+   "sec": 4.94
+  },
+  "mdg_sup_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income cost of goods sold cost of sales",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets merchandise inventories inventories",
+     "docs": [
+      "costco_2015_10k",
+      "costco_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1320,
+    "completion_tokens": 402,
+    "total_tokens": 1722,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1320,
+    "calls": 1,
+    "reasoning_tokens": 347
+   },
+   "usd_peak": 0.000878,
+   "sec": 4.47
+  },
+  "mdg_b15_004": {
+   "plan": [
+    {
+     "query": "share repurchase authorization remaining stock repurchase program",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1314,
+    "completion_tokens": 513,
+    "total_tokens": 1827,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1314,
+    "calls": 1,
+    "reasoning_tokens": 481
+   },
+   "usd_peak": 0.00101,
+   "sec": 4.85
+  },
+  "mdg_b15_003": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets current assets current liabilities",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1326,
+    "completion_tokens": 418,
+    "total_tokens": 1744,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1326,
+    "calls": 1,
+    "reasoning_tokens": 386
+   },
+   "usd_peak": 0.000899,
+   "sec": 5.33
+  },
+  "mdg_b14_007": {
+   "plan": [
+    {
+     "query": "medium-term notes due 2028 principal amount interest rate coupon",
+     "docs": [
+      "mcdonalds_8k_dated_2023_08_14"
+     ]
+    },
+    {
+     "query": "medium-term notes due 2033 principal amount interest rate coupon",
+     "docs": [
+      "mcdonalds_8k_dated_2023_08_14"
+     ]
+    },
+    {
+     "query": "medium-term notes due 2053 principal amount interest rate coupon",
+     "docs": [
+      "mcdonalds_8k_dated_2023_08_14"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1375,
+    "completion_tokens": 1036,
+    "total_tokens": 2411,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1375,
+    "calls": 1,
+    "reasoning_tokens": 961
+   },
+   "usd_peak": 0.001656,
+   "sec": 10.21
+  },
+  "mdg_b15_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1299,
+    "completion_tokens": 152,
+    "total_tokens": 1451,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1299,
+    "calls": 1,
+    "reasoning_tokens": 125
+   },
+   "usd_peak": 0.000572,
+   "sec": 1.71
+  },
+  "mdg_sup_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales net revenues total revenues",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets property plant and equipment net",
+     "docs": [
+      "johnson_johnson_2017_10k",
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1384,
+    "completion_tokens": 612,
+    "total_tokens": 1996,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1384,
+    "calls": 1,
+    "reasoning_tokens": 548
+   },
+   "usd_peak": 0.00115,
+   "sec": 4.39
+  },
+  "mdg_b15_013": {
+   "plan": [
+    {
+     "query": "report of independent registered public accounting firm auditor name",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    },
+    {
+     "query": "audit report signature city",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1358,
+    "completion_tokens": 278,
+    "total_tokens": 1636,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1358,
+    "calls": 1,
+    "reasoning_tokens": 224
+   },
+   "usd_peak": 0.000741,
+   "sec": 2.84
+  },
+  "mdg_b15_012": {
+   "plan": [
+    {
+     "query": "fiscal year end date period ended",
+     "docs": [
+      "costco_2015_10k",
+      "nike_2015_10k",
+      "walmart_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1355,
+    "completion_tokens": 315,
+    "total_tokens": 1670,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1355,
+    "calls": 1,
+    "reasoning_tokens": 280
+   },
+   "usd_peak": 0.000784,
+   "sec": 3.34
+  },
+  "mdg_b16_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income income from operations operating loss",
+     "docs": [
+      "adobe_2018_10k",
+      "amazon_2018_10k",
+      "amd_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income revenue net revenue net sales total revenues",
+     "docs": [
+      "adobe_2018_10k",
+      "amazon_2018_10k",
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1266,
+    "completion_tokens": 352,
+    "total_tokens": 1618,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1266,
+    "calls": 1,
+    "reasoning_tokens": 276
+   },
+   "usd_peak": 0.000802,
+   "sec": 2.88
+  },
+  "mdg_sup_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations net income",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets total assets",
+     "docs": [
+      "oracle_2020_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1361,
+    "completion_tokens": 234,
+    "total_tokens": 1595,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1361,
+    "calls": 1,
+    "reasoning_tokens": 185
+   },
+   "usd_peak": 0.000689,
+   "sec": 2.02
+  },
+  "mdg_b16_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations operating income loss",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of operations net income loss",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1324,
+    "completion_tokens": 304,
+    "total_tokens": 1628,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1324,
+    "calls": 1,
+    "reasoning_tokens": 252
+   },
+   "usd_peak": 0.000762,
+   "sec": 2.51
+  },
+  "mdg_sup_023": {
+   "plan": [
+    {
+     "query": "consolidated statements of income selling general and administrative expenses total selling and administrative expenses revenues net sales total revenue",
+     "docs": [
+      "nike_2015_10k",
+      "costco_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1332,
+    "completion_tokens": 899,
+    "total_tokens": 2231,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1332,
+    "calls": 1,
+    "reasoning_tokens": 858
+   },
+   "usd_peak": 0.001478,
+   "sec": 6.46
+  },
+  "mdg_b16_003": {
+   "plan": [
+    {
+     "query": "segment information net sales operating income AWS North America",
+     "docs": [
+      "amazon_2018_10k"
+     ]
+    },
+    {
+     "query": "segment information net revenue operating income Computing and Graphics Enterprise Embedded Semi-Custom",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1338,
+    "completion_tokens": 439,
+    "total_tokens": 1777,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1338,
+    "calls": 1,
+    "reasoning_tokens": 382
+   },
+   "usd_peak": 0.000928,
+   "sec": 4.12
+  },
+  "mdg_b16_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations income net income",
+     "docs": [
+      "adobe_2018_10k",
+      "amazon_2018_10k",
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1366,
+    "completion_tokens": 155,
+    "total_tokens": 1521,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1366,
+    "calls": 1,
+    "reasoning_tokens": 118
+   },
+   "usd_peak": 0.000596,
+   "sec": 1.82
+  },
+  "mdg_b16_002": {
+   "plan": [
+    {
+     "query": "segment revenue reportable segments net sales",
+     "docs": [
+      "adobe_2018_10k",
+      "amazon_2018_10k",
+      "amd_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales total revenues net revenue",
+     "docs": [
+      "adobe_2018_10k",
+      "amazon_2018_10k",
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1359,
+    "completion_tokens": 529,
+    "total_tokens": 1888,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1359,
+    "calls": 1,
+    "reasoning_tokens": 470
+   },
+   "usd_peak": 0.001043,
+   "sec": 6.61
+  },
+  "mdg_b16_009": {
+   "plan": [
+    {
+     "query": "reportable segments segment information",
+     "docs": [
+      "adobe_2018_10k",
+      "amazon_2018_10k",
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1287,
+    "completion_tokens": 195,
+    "total_tokens": 1482,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1287,
+    "calls": 1,
+    "reasoning_tokens": 162
+   },
+   "usd_peak": 0.00062,
+   "sec": 2.48
+  },
+  "mdg_b16_012": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "amazon_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1363,
+    "completion_tokens": 124,
+    "total_tokens": 1487,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1363,
+    "calls": 1,
+    "reasoning_tokens": 94
+   },
+   "usd_peak": 0.000558,
+   "sec": 1.6
+  },
+  "fb_expert_017": {
+   "plan": [
+    {
+     "query": "stock-based compensation stock options vesting terms contractual expiration",
+     "docs": [
+      "adobe_2018_10k"
+     ]
+    },
+    {
+     "query": "unrecognized compensation expense non-vested restricted stock awards RSUs remaining vesting period",
+     "docs": [
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1316,
+    "completion_tokens": 352,
+    "total_tokens": 1668,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1316,
+    "calls": 1,
+    "reasoning_tokens": 295
+   },
+   "usd_peak": 0.000817,
+   "sec": 3.85
+  },
+  "mdg_b16_007": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets current assets total current assets",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets inventories",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets current liabilities total current liabilities",
+     "docs": [
+      "amd_2018_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1356,
+    "completion_tokens": 727,
+    "total_tokens": 2083,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1356,
+    "calls": 1,
+    "reasoning_tokens": 662
+   },
+   "usd_peak": 0.001279,
+   "sec": 5.2
+  },
+  "mdg_b17_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net operating revenues total revenues net sales",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1357,
+    "completion_tokens": 350,
+    "total_tokens": 1707,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1357,
+    "calls": 1,
+    "reasoning_tokens": 301
+   },
+   "usd_peak": 0.000827,
+   "sec": 2.89
+  },
+  "mdg_b17_008": {
+   "plan": [
+    {
+     "query": "operating segments",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "reportable segments",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1362,
+    "completion_tokens": 225,
+    "total_tokens": 1587,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1362,
+    "calls": 1,
+    "reasoning_tokens": 191
+   },
+   "usd_peak": 0.000679,
+   "sec": 2.89
+  },
+  "mdg_b17_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income gross profit net revenue net sales total revenues",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1314,
+    "completion_tokens": 953,
+    "total_tokens": 2267,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1314,
+    "calls": 1,
+    "reasoning_tokens": 922
+   },
+   "usd_peak": 0.001538,
+   "sec": 7.35
+  },
+  "mdg_b17_003": {
+   "plan": [
+    {
+     "query": "consolidated statements of income income before income taxes provision for income taxes income tax expense",
+     "docs": [
+      "cocacola_2019_10k",
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1328,
+    "completion_tokens": 683,
+    "total_tokens": 2011,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1328,
+    "calls": 1,
+    "reasoning_tokens": 646
+   },
+   "usd_peak": 0.001218,
+   "sec": 7.51
+  },
+  "fb_expert_018": {
+   "plan": [
+    {
+     "query": "third quarter guidance revenue operating margin earnings per share",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "full year guidance raised revenue operating margin earnings per share",
+     "docs": [
+      "salesforce_2024q2_earnings"
+     ]
+    },
+    {
+     "query": "consolidated statements of income operating income net sales revenue",
+     "docs": [
+      "ultabeauty_2023q2_earnings"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1291,
+    "completion_tokens": 1225,
+    "total_tokens": 2516,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1291,
+    "calls": 1,
+    "reasoning_tokens": 1156
+   },
+   "usd_peak": 0.001857,
+   "sec": 7.98
+  },
+  "mdg_b17_012": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net operating revenues total revenues net sales",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1326,
+    "completion_tokens": 155,
+    "total_tokens": 1481,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1326,
+    "calls": 1,
+    "reasoning_tokens": 125
+   },
+   "usd_peak": 0.000584,
+   "sec": 2.28
+  },
+  "mdg_b17_002": {
+   "plan": [
+    {
+     "query": "number of employees United States percentage",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "total number of employees",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "employees increase acquisition",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "number of employees United States",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "total number of employees",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1311,
+    "completion_tokens": 1440,
+    "total_tokens": 2751,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1311,
+    "calls": 1,
+    "reasoning_tokens": 1357
+   },
+   "usd_peak": 0.002121,
+   "sec": 10.42
+  },
+  "mdg_sup_021": {
+   "plan": [
+    {
+     "query": "consolidated statements of income research and development expense product development expense",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income total revenue net revenue net revenues",
+     "docs": [
+      "ebay_2015_10k",
+      "intel_2015_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1320,
+    "completion_tokens": 237,
+    "total_tokens": 1557,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1320,
+    "calls": 1,
+    "reasoning_tokens": 170
+   },
+   "usd_peak": 0.00068,
+   "sec": 4.1
+  },
+  "mdg_b17_009": {
+   "plan": [
+    {
+     "query": "state of incorporation",
+     "docs": [
+      "cocacola_2019_10k",
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "principal executive offices address",
+     "docs": [
+      "cocacola_2019_10k",
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1320,
+    "completion_tokens": 393,
+    "total_tokens": 1713,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1320,
+    "calls": 1,
+    "reasoning_tokens": 352
+   },
+   "usd_peak": 0.000868,
+   "sec": 5.07
+  },
+  "mdg_b18_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income net earnings",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets total stockholders' equity total shareholders' equity",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1366,
+    "completion_tokens": 288,
+    "total_tokens": 1654,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1366,
+    "calls": 1,
+    "reasoning_tokens": 231
+   },
+   "usd_peak": 0.000755,
+   "sec": 4.28
+  },
+  "mdg_sup_017": {
+   "plan": [
+    {
+     "query": "employees number of employees",
+     "docs": [
+      "boeing_2016_10k",
+      "corning_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "boeing_2016_10k",
+      "corning_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1354,
+    "completion_tokens": 280,
+    "total_tokens": 1634,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1354,
+    "calls": 1,
+    "reasoning_tokens": 232
+   },
+   "usd_peak": 0.000742,
+   "sec": 2.66
+  },
+  "mdg_b17_007": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net operating revenues total revenues",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "advertising expenses advertising costs",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    },
+    {
+     "query": "consolidated statement of income net revenue total revenues",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "advertising expenses advertising and marketing expenses",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    },
+    {
+     "query": "total advertising and other marketing expenses",
+     "docs": [
+      "pepsico_2017_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1364,
+    "completion_tokens": 2303,
+    "total_tokens": 3667,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1364,
+    "calls": 1,
+    "reasoning_tokens": 2203
+   },
+   "usd_peak": 0.003173,
+   "sec": 13.57
+  },
+  "mdg_b21_002": {
+   "plan": [
+    {
+     "query": "unrecognized tax benefits gross notes",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "unrecognized tax benefits affect effective tax rate if recognized notes",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1350,
+    "completion_tokens": 313,
+    "total_tokens": 1663,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1350,
+    "calls": 1,
+    "reasoning_tokens": 260
+   },
+   "usd_peak": 0.000781,
+   "sec": 3.38
+  },
+  "mdg_b18_002": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets current assets",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated balance sheets current liabilities",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    },
+    {
+     "query": "liquidity risk management balance sheet",
+     "docs": [
+      "jpmorgan_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1329,
+    "completion_tokens": 669,
+    "total_tokens": 1998,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1329,
+    "calls": 1,
+    "reasoning_tokens": 603
+   },
+   "usd_peak": 0.001201,
+   "sec": 5.4
+  },
+  "mdg_b18_010": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income",
+     "docs": [
+      "jpmorgan_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1265,
+    "completion_tokens": 185,
+    "total_tokens": 1450,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1265,
+    "calls": 1,
+    "reasoning_tokens": 160
+   },
+   "usd_peak": 0.000602,
+   "sec": 2.12
+  },
+  "mdg_b18_009": {
+   "plan": [
+    {
+     "query": "reportable business segments segment information",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1316,
+    "completion_tokens": 227,
+    "total_tokens": 1543,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1316,
+    "calls": 1,
+    "reasoning_tokens": 197
+   },
+   "usd_peak": 0.000667,
+   "sec": 2.94
+  },
+  "mdg_b18_003": {
+   "plan": [
+    {
+     "query": "common dividend payout ratio",
+     "docs": [
+      "jpmorgan_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net income",
+     "docs": [
+      "microsoft_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of stockholders equity common stock cash dividends declared",
+     "docs": [
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 1244,
+    "total_tokens": 2632,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1388,
+    "calls": 1,
+    "reasoning_tokens": 1181
+   },
+   "usd_peak": 0.001909,
+   "sec": 8.21
+  },
+  "mdg_b18_007": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income net earnings",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income total net revenue total revenues net sales",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1339,
+    "completion_tokens": 428,
+    "total_tokens": 1767,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1339,
+    "calls": 1,
+    "reasoning_tokens": 371
+   },
+   "usd_peak": 0.000915,
+   "sec": 4.72
+  },
+  "mdg_b18_006": {
+   "plan": [
+    {
+     "query": "number of employees headcount beginning and end of period",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income income statements net income",
+     "docs": [
+      "jpmorgan_2021_10k",
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1367,
+    "completion_tokens": 992,
+    "total_tokens": 2359,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1367,
+    "calls": 1,
+    "reasoning_tokens": 938
+   },
+   "usd_peak": 0.0016,
+   "sec": 6.63
+  },
+  "mdg_b18_011": {
+   "plan": [],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1258,
+    "completion_tokens": 113,
+    "total_tokens": 1371,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1258,
+    "calls": 1,
+    "reasoning_tokens": 107
+   },
+   "usd_peak": 0.000513,
+   "sec": 2.09
+  },
+  "mdg_b18_012": {
+   "plan": [
+    {
+     "query": "consolidated statements of income revenue total revenues",
+     "docs": [
+      "microsoft_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1303,
+    "completion_tokens": 223,
+    "total_tokens": 1526,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1303,
+    "calls": 1,
+    "reasoning_tokens": 197
+   },
+   "usd_peak": 0.000659,
+   "sec": 3.03
+  },
+  "mdg_sup_029": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows cash from operations net cash provided by operating activities operating cash flow",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net income net earnings",
+     "docs": [
+      "microsoft_2021_10k",
+      "oracle_2021_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1309,
+    "completion_tokens": 1274,
+    "total_tokens": 2583,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1309,
+    "calls": 1,
+    "reasoning_tokens": 1211
+   },
+   "usd_peak": 0.001921,
+   "sec": 8.3
+  },
+  "mdg_b19_002": {
+   "plan": [
+    {
+     "query": "domestic resorts segment revenue",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net revenues total revenues",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    },
+    {
+     "query": "commercial airplanes segment revenue",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income revenues total revenues",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1407,
+    "completion_tokens": 330,
+    "total_tokens": 1737,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1407,
+    "calls": 1,
+    "reasoning_tokens": 239
+   },
+   "usd_peak": 0.000818,
+   "sec": 4.57
+  },
+  "mdg_b19_003": {
+   "plan": [
+    {
+     "query": "MGM China segment net revenues",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    },
+    {
+     "query": "Defense Space Security segment revenues",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1371,
+    "completion_tokens": 402,
+    "total_tokens": 1773,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1371,
+    "calls": 1,
+    "reasoning_tokens": 362
+   },
+   "usd_peak": 0.000894,
+   "sec": 5.06
+  },
+  "mdg_b19_006": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows capital expenditures depreciation and amortization",
+     "docs": [
+      "mgmresorts_2016_10k",
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1444,
+    "completion_tokens": 354,
+    "total_tokens": 1798,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1444,
+    "calls": 1,
+    "reasoning_tokens": 317
+   },
+   "usd_peak": 0.000858,
+   "sec": 3.07
+  },
+  "mdg_b19_007": {
+   "plan": [
+    {
+     "query": "reportable segments segment information",
+     "docs": [
+      "boeing_2016_10k",
+      "mgmresorts_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1403,
+    "completion_tokens": 210,
+    "total_tokens": 1613,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1403,
+    "calls": 1,
+    "reasoning_tokens": 185
+   },
+   "usd_peak": 0.000673,
+   "sec": 2.64
+  },
+  "mdg_b19_001": {
+   "plan": [
+    {
+     "query": "segment adjusted property EBITDA domestic resorts China",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    },
+    {
+     "query": "segment net revenues domestic resorts China",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    },
+    {
+     "query": "segment earnings from operations commercial airplanes defense space security",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    },
+    {
+     "query": "segment revenues commercial airplanes defense space security",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1392,
+    "completion_tokens": 851,
+    "total_tokens": 2243,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1392,
+    "calls": 1,
+    "reasoning_tokens": 772
+   },
+   "usd_peak": 0.001439,
+   "sec": 8.12
+  },
+  "mdg_b19_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows net cash provided by operating activities cash flows from operating activities capital expenditures payments for property plant and equipment",
+     "docs": [
+      "boeing_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 543,
+    "total_tokens": 1915,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1372,
+    "calls": 1,
+    "reasoning_tokens": 500
+   },
+   "usd_peak": 0.001063,
+   "sec": 6.38
+  },
+  "mdg_b19_010": {
+   "plan": [],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1419,
+    "completion_tokens": 108,
+    "total_tokens": 1527,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1419,
+    "calls": 1,
+    "reasoning_tokens": 102
+   },
+   "usd_peak": 0.000555,
+   "sec": 1.34
+  },
+  "fb_expert_019": {
+   "plan": [
+    {
+     "query": "value-at-risk model limitations assumptions",
+     "docs": [
+      "nike_2015_10k"
+     ]
+    },
+    {
+     "query": "derivative financial instruments market risk foreign currency interest rate commodity hedging",
+     "docs": [
+      "cocacola_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1317,
+    "completion_tokens": 285,
+    "total_tokens": 1602,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1317,
+    "calls": 1,
+    "reasoning_tokens": 233
+   },
+   "usd_peak": 0.000737,
+   "sec": 3.46
+  },
+  "mdg_b19_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net revenues revenues",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1386,
+    "completion_tokens": 172,
+    "total_tokens": 1558,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1386,
+    "calls": 1,
+    "reasoning_tokens": 143
+   },
+   "usd_peak": 0.000622,
+   "sec": 1.82
+  },
+  "mdg_b19_004": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income operating profit",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income impairment of goodwill loss on impairment impairment charges",
+     "docs": [
+      "mgmresorts_2016_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 1066,
+    "total_tokens": 2438,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1372,
+    "calls": 1,
+    "reasoning_tokens": 1014
+   },
+   "usd_peak": 0.001691,
+   "sec": 10.2
+  },
+  "mdg_b20_001": {
+   "plan": [
+    {
+     "query": "consolidated statements of income operating income revenue total revenues",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "consolidated statements of income operating income net sales",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1354,
+    "completion_tokens": 316,
+    "total_tokens": 1670,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1354,
+    "calls": 1,
+    "reasoning_tokens": 267
+   },
+   "usd_peak": 0.000785,
+   "sec": 2.98
+  },
+  "mdg_b21_003": {
+   "plan": [
+    {
+     "query": "critical audit matters audit report",
+     "docs": [
+      "amcor_2022_10k",
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "impairment charge",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    },
+    {
+     "query": "unfunded U.S. pension obligation",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "self-insurance accruals",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 589,
+    "total_tokens": 1961,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1372,
+    "calls": 1,
+    "reasoning_tokens": 514
+   },
+   "usd_peak": 0.001118,
+   "sec": 4.65
+  },
+  "mdg_sup_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of operations diluted earnings per share continuing operations",
+     "docs": [
+      "cvshealth_2015_10k",
+      "cvshealth_2019_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1323,
+    "completion_tokens": 250,
+    "total_tokens": 1573,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1323,
+    "calls": 1,
+    "reasoning_tokens": 218
+   },
+   "usd_peak": 0.000697,
+   "sec": 2.27
+  },
+  "mdg_b20_009": {
+   "plan": [
+    {
+     "query": "consolidated statements of income net income",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1315,
+    "completion_tokens": 71,
+    "total_tokens": 1386,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1315,
+    "calls": 1,
+    "reasoning_tokens": 43
+   },
+   "usd_peak": 0.00048,
+   "sec": 1.22
+  },
+  "fb_expert_020": {
+   "plan": [
+    {
+     "query": "consolidated balance sheets long-term debt",
+     "docs": [
+      "activisionblizzard_2017_10k"
+     ]
+    },
+    {
+     "query": "revolving credit facility borrowing capacity available",
+     "docs": [
+      "activisionblizzard_2020_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1310,
+    "completion_tokens": 262,
+    "total_tokens": 1572,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1310,
+    "calls": 1,
+    "reasoning_tokens": 219
+   },
+   "usd_peak": 0.000707,
+   "sec": 2.3
+  },
+  "mdg_b20_003": {
+   "plan": [
+    {
+     "query": "segment capital expenditures Express Ground",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows capital expenditures purchases of property and equipment",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "segment capital expenditures Flexibles",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of cash flows capital expenditures purchases of property plant and equipment",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1323,
+    "completion_tokens": 751,
+    "total_tokens": 2074,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1323,
+    "calls": 1,
+    "reasoning_tokens": 662
+   },
+   "usd_peak": 0.001298,
+   "sec": 5.28
+  },
+  "mdg_b20_010": {
+   "plan": [],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 98,
+    "total_tokens": 1470,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1372,
+    "calls": 1,
+    "reasoning_tokens": 92
+   },
+   "usd_peak": 0.000529,
+   "sec": 1.2
+  },
+  "mdg_b20_007": {
+   "plan": [
+    {
+     "query": "acquisition Afterpay completion date",
+     "docs": [
+      "block_2022_8k_dated_2022_01_28"
+     ]
+    },
+    {
+     "query": "Afterpay share consideration Class A common stock exchange ratio shares per share",
+     "docs": [
+      "block_2022_8k_dated_2022_01_28"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1316,
+    "completion_tokens": 193,
+    "total_tokens": 1509,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1316,
+    "calls": 1,
+    "reasoning_tokens": 146
+   },
+   "usd_peak": 0.000626,
+   "sec": 3.06
+  },
+  "mdg_b20_002": {
+   "plan": [
+    {
+     "query": "number of employees",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "part-time employees percentage share",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "consolidated statements of income total revenues revenue",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "number of employees",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales total revenues",
+     "docs": [
+      "amcor_2022_10k"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1358,
+    "completion_tokens": 608,
+    "total_tokens": 1966,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1358,
+    "calls": 1,
+    "reasoning_tokens": 502
+   },
+   "usd_peak": 0.001137,
+   "sec": 6.25
+  },
+  "mdg_b20_011": {
+   "plan": [
+    {
+     "query": "consolidated statements of income revenue total revenues",
+     "docs": [
+      "fedex_2023_annualreport"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1250,
+    "completion_tokens": 199,
+    "total_tokens": 1449,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1250,
+    "calls": 1,
+    "reasoning_tokens": 173
+   },
+   "usd_peak": 0.000614,
+   "sec": 2.32
+  },
+  "mdg_b20_005": {
+   "plan": [
+    {
+     "query": "consolidated statements of cash flows capital expenditures purchases of property and equipment",
+     "docs": [
+      "amcor_2022_10k",
+      "fedex_2023_annualreport"
+     ]
+    },
+    {
+     "query": "consolidated statements of income net sales total revenues revenue",
+     "docs": [
+      "amcor_2022_10k",
+      "fedex_2023_annualreport"
+     ]
+    }
+   ],
+   "calls": 1,
+   "usage": {
+    "prompt_tokens": 1316,
+    "completion_tokens": 805,
+    "total_tokens": 2121,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1316,
+    "calls": 1,
+    "reasoning_tokens": 746
+   },
+   "usd_peak": 0.001361,
+   "sec": 9.32
+  }
+ },
+ "failed": {}
+}

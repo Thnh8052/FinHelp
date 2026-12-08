@@ -1,0 +1,34 @@
+  1/30 financebench_id_02608 on 8.1s off 2.18s tool 2.29s | tool rounds 1 calls 1
+  2/30 financebench_id_02981 on 5.38s off 2.12s tool 2.37s | tool rounds 1 calls 1
+  3/30 financebench_id_03029 on 1.0s off 1.31s tool 0.87s | tool rounds 0 calls 0
+  4/30 financebench_id_03031 on 2.17s off 1.19s tool 1.74s | tool rounds 1 calls 1
+  5/30 financebench_id_03069 on 3.28s off 1.24s tool 1.94s | tool rounds 1 calls 1
+  6/30 financebench_id_03282 on 1.62s off 0.86s tool 1.19s | tool rounds 0 calls 0
+  7/30 financebench_id_03471 on 2.52s off 1.08s tool 1.75s | tool rounds 1 calls 1
+  8/30 financebench_id_03473 on 5.22s off 1.8s tool 2.71s | tool rounds 1 calls 2
+  9/30 financebench_id_03531 on 0.77s off 0.85s tool 0.92s | tool rounds 0 calls 0
+  10/30 financebench_id_03620 on 2.47s off 1.39s tool 2.75s | tool rounds 1 calls 1
+  11/30 financebench_id_03718 on 3.65s off 1.85s tool 1.96s | tool rounds 1 calls 1
+  12/30 financebench_id_03838 on 3.18s off 2.29s tool 2.36s | tool rounds 1 calls 1
+  13/30 financebench_id_03849 on 11.02s off 2.01s tool 3.82s | tool rounds 2 calls 4
+  14/30 financebench_id_03856 on 1.81s off 0.93s tool 1.82s | tool rounds 1 calls 1
+  15/30 financebench_id_03882 on 1.53s off 1.16s tool 1.21s | tool rounds 0 calls 0
+  16/30 financebench_id_04080 on 2.39s off 1.27s tool 1.89s | tool rounds 1 calls 1
+  17/30 financebench_id_04171 on 1.69s off 0.86s tool 0.98s | tool rounds 0 calls 0
+  18/30 financebench_id_04209 on 0.74s off 0.75s tool 0.84s | tool rounds 0 calls 0
+  19/30 financebench_id_04254 on 2.2s off 1.67s tool 2.14s | tool rounds 1 calls 1
+  20/30 financebench_id_04302 on 5.6s off 1.81s tool 3.56s | tool rounds 2 calls 4
+  21/30 financebench_id_04412 on 2.34s off 1.35s tool 2.17s | tool rounds 1 calls 1
+  22/30 financebench_id_04417 on 0.93s off 0.72s tool 1.14s | tool rounds 0 calls 0
+  23/30 financebench_id_04458 on 10.06s off 1.6s tool 2.36s | tool rounds 1 calls 1
+  24/30 financebench_id_04481 on 2.67s off 1.67s tool 2.26s | tool rounds 1 calls 2
+  25/30 financebench_id_00005 on 2.88s off 2.15s tool 2.12s | tool rounds 0 calls 0
+  26/30 financebench_id_00070 on 5.32s off 2.48s tool 3.58s | tool rounds 1 calls 2
+  27/30 financebench_id_00080 on 3.81s off 2.45s tool 2.94s | tool rounds 1 calls 1
+  28/30 financebench_id_00222 on 6.41s off 2.14s tool 3.48s | tool rounds 1 calls 1
+  29/30 financebench_id_00288 on 3.19s off 1.69s tool 1.82s | tool rounds 0 calls 0
+  30/30 financebench_id_00438 on 8.46s off 2.91s tool 3.62s | tool rounds 1 calls 3
+on: n 30 | sec median 2.77 p90 8.10 max 11.02 | completion mean 887 | usd 0.0733
+off: n 30 | sec median 1.64 p90 2.29 max 2.91 | completion mean 302 | usd 0.0521
+tool: n 30 | sec median 2.13 p90 3.56 max 3.82 | completion mean 350 | usd 0.0561
+tool rounds per question: {0: 9, 1: 19, 2: 2} | expressions that failed: 0

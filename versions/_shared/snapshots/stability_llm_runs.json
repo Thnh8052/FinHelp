@@ -1,0 +1,2856 @@
+{
+ "meta": {
+  "seed": 20261130,
+  "n_each": 30,
+  "backend_git_commit": "9bab31e",
+  "model": "deepseek-flash",
+  "fb150_sample_ids": [
+   "financebench_id_00302",
+   "financebench_id_00382",
+   "financebench_id_00407",
+   "financebench_id_00438",
+   "financebench_id_00521",
+   "financebench_id_00566",
+   "financebench_id_00585",
+   "financebench_id_00684",
+   "financebench_id_00720",
+   "financebench_id_00724",
+   "financebench_id_00822",
+   "financebench_id_00859",
+   "financebench_id_01077",
+   "financebench_id_01091",
+   "financebench_id_01319",
+   "financebench_id_01328",
+   "financebench_id_01351",
+   "financebench_id_01474",
+   "financebench_id_01491",
+   "financebench_id_01928",
+   "financebench_id_02981",
+   "financebench_id_03069",
+   "financebench_id_03471",
+   "financebench_id_03849",
+   "financebench_id_04080",
+   "financebench_id_04103",
+   "financebench_id_04854",
+   "financebench_id_06272",
+   "financebench_id_06741",
+   "financebench_id_10420"
+  ],
+  "gold_v2_test_sample_ids": [
+   "fb_expert_007",
+   "fb_expert_012",
+   "fb_expert_020",
+   "mdg_b04_002",
+   "mdg_b04_003",
+   "mdg_b04_004",
+   "mdg_b04_005",
+   "mdg_b04_008",
+   "mdg_b04_009",
+   "mdg_b04_011",
+   "mdg_b04_017",
+   "mdg_b05_006",
+   "mdg_b06_001",
+   "mdg_b06_011",
+   "mdg_b07_005",
+   "mdg_b11_001",
+   "mdg_b11_003",
+   "mdg_b11_005",
+   "mdg_b11_006",
+   "mdg_b11_010",
+   "mdg_b14_002",
+   "mdg_b14_003",
+   "mdg_b14_004",
+   "mdg_b14_008",
+   "mdg_b14_009",
+   "mdg_b19_003",
+   "mdg_b19_005",
+   "mdg_b19_007",
+   "mdg_b21_001",
+   "mdg_sup_017"
+  ],
+  "created_at": "2026-11-30T16:01:00+07:00",
+  "updated_at": "2026-11-30T16:06:35+07:00",
+  "total_usd_peak": 0.0631
+ },
+ "fb150_runs": {
+  "run_2": {
+   "financebench_id_00302": {
+    "search_query": "Did Pfizer grow its PPNE between FY20 and FY21?",
+    "queries": [
+     "property, plant and equipment, net balance sheet",
+     "property, plant and equipment gross accumulated depreciation",
+     "purchases of property and equipment capital expenditures"
+    ],
+    "usage": {
+     "prompt_tokens": 272,
+     "completion_tokens": 215,
+     "total_tokens": 487,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 144,
+     "calls": 1,
+     "reasoning_tokens": 173
+    },
+    "usd_peak": 0.000302,
+    "sec": 3.13
+   },
+   "financebench_id_00521": {
+    "search_query": "What are major acquisitions that Ulta Beauty has done in FY2023 and FY2022?",
+    "queries": [
+     "acquisitions business combinations purchase price allocation",
+     "acquisition of businesses net of cash acquired investing activities",
+     "major acquisitions business combination note"
+    ],
+    "usage": {
+     "prompt_tokens": 278,
+     "completion_tokens": 235,
+     "total_tokens": 513,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 150,
+     "calls": 1,
+     "reasoning_tokens": 193
+    },
+    "usd_peak": 0.000328,
+    "sec": 2.48
+   },
+   "financebench_id_00407": {
+    "search_query": "Which type of debt received the largest investment among the short term investments for MGM in H1 FY2023?",
+    "queries": [
+     "short-term investments composition debt securities fair value amortized cost",
+     "debt securities available-for-sale corporate bonds commercial paper certificates of deposit U.S. government securities",
+     "short-term investments asset-backed securities mortgage-backed securities fair value hierarchy types of debt"
+    ],
+    "usage": {
+     "prompt_tokens": 282,
+     "completion_tokens": 318,
+     "total_tokens": 600,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 154,
+     "calls": 1,
+     "reasoning_tokens": 263
+    },
+    "usd_peak": 0.000429,
+    "sec": 3.29
+   },
+   "financebench_id_00382": {
+    "search_query": "Which region had the Highest EBITDAR Contribution for MGM during FY2022?",
+    "queries": [
+     "Adjusted EBITDAR by reportable segment Las Vegas Strip Regional Operations MGM China",
+     "segment EBITDAR contribution table by region",
+     "EBITDAR by geographic region domestic international"
+    ],
+    "usage": {
+     "prompt_tokens": 276,
+     "completion_tokens": 279,
+     "total_tokens": 555,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 148,
+     "calls": 1,
+     "reasoning_tokens": 224
+    },
+    "usd_peak": 0.00038,
+    "sec": 3.74
+   },
+   "financebench_id_00566": {
+    "search_query": "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?",
+    "queries": [
+     "current portion of long-term debt and short-term borrowings balance sheet",
+     "long-term debt net of current portion balance sheet",
+     "total debt including finance leases and commercial paper"
+    ],
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 225,
+     "total_tokens": 504,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 151,
+     "calls": 1,
+     "reasoning_tokens": 172
+    },
+    "usd_peak": 0.000316,
+    "sec": 3.35
+   },
+   "financebench_id_00438": {
+    "search_query": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+    "queries": [
+     "consolidated statements of income revenue operating income cost of revenue gross profit operating expenses",
+     "operating margin operating income as a percentage of revenue prior period comparison",
+     "management discussion and analysis results of operations revenue operating expenses operating margin drivers"
+    ],
+    "usage": {
+     "prompt_tokens": 294,
+     "completion_tokens": 309,
+     "total_tokens": 603,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 166,
+     "calls": 1,
+     "reasoning_tokens": 244
+    },
+    "usd_peak": 0.000421,
+    "sec": 4.69
+   },
+   "financebench_id_00585": {
+    "search_query": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+    "queries": [
+     "effective tax rate reconciliation statutory tax rate",
+     "income tax expense benefit provision current deferred",
+     "loss before income taxes pretax income"
+    ],
+    "usage": {
+     "prompt_tokens": 276,
+     "completion_tokens": 267,
+     "total_tokens": 543,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 148,
+     "calls": 1,
+     "reasoning_tokens": 227
+    },
+    "usd_peak": 0.000366,
+    "sec": 2.55
+   },
+   "financebench_id_00684": {
+    "search_query": "Does AMCOR have an improving gross margin profile as of FY2023? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+    "queries": [
+     "consolidated statements of income net sales revenue cost of sales cost of goods sold gross profit",
+     "gross margin percentage gross profit margin change improvement drivers",
+     "management discussion gross margin raw material costs pass-through pricing packaging"
+    ],
+    "usage": {
+     "prompt_tokens": 295,
+     "completion_tokens": 255,
+     "total_tokens": 550,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 167,
+     "calls": 1,
+     "reasoning_tokens": 197
+    },
+    "usd_peak": 0.000357,
+    "sec": 2.87
+   },
+   "financebench_id_00822": {
+    "search_query": "Were there any board member nominees who had substantially more votes against joining than the other nominees?",
+    "queries": [
+     "director nominees votes for votes against election of directors",
+     "annual meeting voting results board member nominees votes withheld against",
+     "proxy voting results election of directors majority vote"
+    ],
+    "usage": {
+     "prompt_tokens": 277,
+     "completion_tokens": 159,
+     "total_tokens": 436,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 149,
+     "calls": 1,
+     "reasoning_tokens": 107
+    },
+    "usd_peak": 0.000236,
+    "sec": 2.77
+   },
+   "financebench_id_00724": {
+    "search_query": "For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?",
+    "queries": [
+     "geographic region revenues percentage change second quarter compared to prior year",
+     "revenues by geography table United States international developed markets emerging markets",
+     "percentage decrease in revenue by geographic area quarter over quarter"
+    ],
+    "usage": {
+     "prompt_tokens": 283,
+     "completion_tokens": 282,
+     "total_tokens": 565,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 155,
+     "calls": 1,
+     "reasoning_tokens": 226
+    },
+    "usd_peak": 0.000386,
+    "sec": 3.82
+   },
+   "financebench_id_01077": {
+    "search_query": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+    "queries": [
+     "acquisitions business combinations purchase price consideration",
+     "acquisitions completed during fiscal years disclosure",
+     "notes to consolidated financial statements acquisitions"
+    ],
+    "usage": {
+     "prompt_tokens": 281,
+     "completion_tokens": 203,
+     "total_tokens": 484,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 153,
+     "calls": 1,
+     "reasoning_tokens": 160
+    },
+    "usd_peak": 0.00029,
+    "sec": 2.28
+   },
+   "financebench_id_00859": {
+    "search_query": "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, which one had the highest notional value in FY 2021?",
+    "queries": [
+     "derivative instruments notional amounts foreign currency exchange contracts interest rate swaps",
+     "notional value outstanding derivatives designated as hedging instruments cash flow hedges fair value hedges",
+     "foreign exchange forward contracts cross-currency swaps interest rate swaps notional amount"
+    ],
+    "usage": {
+     "prompt_tokens": 297,
+     "completion_tokens": 142,
+     "total_tokens": 439,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 169,
+     "calls": 1,
+     "reasoning_tokens": 75
+    },
+    "usd_peak": 0.000222,
+    "sec": 2.78
+   },
+   "financebench_id_01091": {
+    "search_query": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+    "queries": [
+     "legal proceedings litigation claims investigations ongoing matters",
+     "commitments and contingencies note legal matters lawsuits",
+     "risk factors regulatory investigations legal proceedings"
+    ],
+    "usage": {
+     "prompt_tokens": 273,
+     "completion_tokens": 158,
+     "total_tokens": 431,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 145,
+     "calls": 1,
+     "reasoning_tokens": 119
+    },
+    "usd_peak": 0.000234,
+    "sec": 2.11
+   },
+   "financebench_id_01319": {
+    "search_query": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "queries": [
+     "consolidated statements of operations income statement restructuring costs charges",
+     "income statement operating expenses line items restructuring",
+     "restructuring charges direct costs included in income from operations"
+    ],
+    "usage": {
+     "prompt_tokens": 291,
+     "completion_tokens": 137,
+     "total_tokens": 428,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 163,
+     "calls": 1,
+     "reasoning_tokens": 97
+    },
+    "usd_peak": 0.000214,
+    "sec": 1.95
+   },
+   "financebench_id_00720": {
+    "search_query": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "queries": [
+     "gross margin definition revenue less cost of goods sold cost of sales; not applicable to financial services banks card issuers",
+     "consolidated statements of income revenues net of interest expense interest income interest expense provisions for credit losses non-interest expenses total expenses",
+     "management discussion results of operations revenue drivers card member spending net interest income non-interest revenue"
+    ],
+    "usage": {
+     "prompt_tokens": 296,
+     "completion_tokens": 658,
+     "total_tokens": 954,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 168,
+     "calls": 1,
+     "reasoning_tokens": 567
+    },
+    "usd_peak": 0.000841,
+    "sec": 5.89
+   },
+   "financebench_id_01491": {
+    "search_query": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+    "queries": [
+     "Kenvue separation cash proceeds received",
+     "Consumer Health business separation divestiture cash proceeds",
+     "proceeds from sale of business / divestitures cash flow statement"
+    ],
+    "usage": {
+     "prompt_tokens": 295,
+     "completion_tokens": 344,
+     "total_tokens": 639,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 167,
+     "calls": 1,
+     "reasoning_tokens": 292
+    },
+    "usd_peak": 0.000464,
+    "sec": 2.55
+   },
+   "financebench_id_01474": {
+    "search_query": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+    "queries": [
+     "raised full year guidance reasons",
+     "increased full-year outlook guidance drivers",
+     "quarterly results organic revenue growth pricing foreign exchange"
+    ],
+    "usage": {
+     "prompt_tokens": 281,
+     "completion_tokens": 218,
+     "total_tokens": 499,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 153,
+     "calls": 1,
+     "reasoning_tokens": 178
+    },
+    "usd_peak": 0.000308,
+    "sec": 2.98
+   },
+   "financebench_id_01351": {
+    "search_query": "How much has the effective tax rate of American Express changed between FY2021 and FY2022?",
+    "queries": [
+     "effective tax rate income tax expense divided by income before income taxes",
+     "provision for income taxes income tax expense",
+     "income before income taxes pretax income"
+    ],
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 221,
+     "total_tokens": 500,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 151,
+     "calls": 1,
+     "reasoning_tokens": 172
+    },
+    "usd_peak": 0.000311,
+    "sec": 3.4
+   },
+   "financebench_id_01328": {
+    "search_query": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "queries": [
+     "consolidated statement of income restructuring charges line item",
+     "income statement restructuring costs",
+     "restructuring charges note restructuring costs"
+    ],
+    "usage": {
+     "prompt_tokens": 292,
+     "completion_tokens": 211,
+     "total_tokens": 503,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 164,
+     "calls": 1,
+     "reasoning_tokens": 179
+    },
+    "usd_peak": 0.000303,
+    "sec": 3.79
+   },
+   "financebench_id_01928": {
+    "search_query": "What Was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+    "queries": [
+     "Adjusted EBITDA reconciliation net income interest expense income tax depreciation amortization adjustments non-GAAP",
+     "EBITDA net income (loss) attributable to Amcor plus interest expense income tax expense depreciation and amortization",
+     "non-GAAP financial measures reconciliation adjusted EBITDA earnings before interest taxes depreciation amortization"
+    ],
+    "usage": {
+     "prompt_tokens": 275,
+     "completion_tokens": 334,
+     "total_tokens": 609,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 147,
+     "calls": 1,
+     "reasoning_tokens": 254
+    },
+    "usd_peak": 0.000446,
+    "sec": 2.59
+   },
+   "financebench_id_03849": {
+    "search_query": "What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+    "queries": [
+     "capital expenditures purchases of property and equipment additions to property and equipment statement of cash flows",
+     "revenues net revenues total revenues statement of income",
+     "capex as a percentage of revenue capital expenditures divided by revenue"
+    ],
+    "usage": {
+     "prompt_tokens": 317,
+     "completion_tokens": 105,
+     "total_tokens": 422,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 189,
+     "calls": 1,
+     "reasoning_tokens": 56
+    },
+    "usd_peak": 0.000183,
+    "sec": 2.25
+   },
+   "financebench_id_03471": {
+    "search_query": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+    "queries": [
+     "statement of financial position total current assets current assets",
+     "statement of financial position total current liabilities current liabilities",
+     "consolidated balance sheets current assets and current liabilities"
+    ],
+    "usage": {
+     "prompt_tokens": 308,
+     "completion_tokens": 196,
+     "total_tokens": 504,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 180,
+     "calls": 1,
+     "reasoning_tokens": 156
+    },
+    "usd_peak": 0.00029,
+    "sec": 2.88
+   },
+   "financebench_id_04080": {
+    "search_query": "When primarily referencing the income statement and the statement of financial position, what is the FY2021 inventory turnover ratio for Nike? Inventory turnover ratio is defined as: (FY2021 COGS) / (average inventory between FY2020 and FY2021). Round your answer to two decimal places.",
+    "queries": [
+     "cost of goods sold cost of sales cost of revenue income statement",
+     "inventories inventory net current assets statement of financial position balance sheet",
+     "average inventory between prior year and current year inventories"
+    ],
+    "usage": {
+     "prompt_tokens": 319,
+     "completion_tokens": 199,
+     "total_tokens": 518,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 191,
+     "calls": 1,
+     "reasoning_tokens": 139
+    },
+    "usd_peak": 0.000297,
+    "sec": 2.85
+   },
+   "financebench_id_02981": {
+    "search_query": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+    "queries": [
+     "consolidated statements of operations net sales revenue operating income income from operations",
+     "income statement sales revenue operating profit operating income line items",
+     "operating income divided by net sales operating margin calculation"
+    ],
+    "usage": {
+     "prompt_tokens": 307,
+     "completion_tokens": 413,
+     "total_tokens": 720,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 179,
+     "calls": 1,
+     "reasoning_tokens": 358
+    },
+    "usd_peak": 0.00055,
+    "sec": 5.13
+   },
+   "financebench_id_04103": {
+    "search_query": "What is the FY2019 cash conversion cycle (CCC) for General Mills? CCC is defined as: DIO + DSO - DPO. DIO is defined as: 365 * (average inventory between FY2018 and FY2019) / (FY2019 COGS). DSO is defined as: 365 * (average accounts receivable between FY2018 and FY2019) / (FY2019 Revenue). DPO is defined as: 365 * (average accounts payable between FY2018 and FY2019) / (FY2019 COGS + change in inventory between FY2018 and FY2019). Round your answer to two decimal places. Address the question by using the line items and information shown within the income statement and the balance sheet.",
+    "queries": [
+     "consolidated statements of earnings net sales revenue cost of goods sold",
+     "consolidated balance sheets inventories accounts receivable accounts payable current assets current liabilities",
+     "inventory accounts receivable accounts payable beginning and ending balances"
+    ],
+    "usage": {
+     "prompt_tokens": 417,
+     "completion_tokens": 298,
+     "total_tokens": 715,
+     "prompt_cache_hit_tokens": 256,
+     "prompt_cache_miss_tokens": 161,
+     "calls": 1,
+     "reasoning_tokens": 238
+    },
+    "usd_peak": 0.000407,
+    "sec": 3.43
+   },
+   "financebench_id_03069": {
+    "search_query": "Answer the following question as if you are an equity research analyst and have lost internet connection so you do not have access to financial metric providers. According to the details clearly outlined within the P&L statement and the statement of cash flows, what is the FY2015 depreciation and amortization (D&A from cash flow statement) % margin for AMD?",
+    "queries": [
+     "consolidated statements of operations net revenue total revenue net sales",
+     "consolidated statements of cash flows depreciation and amortization",
+     "cash flows from operating activities depreciation amortization"
+    ],
+    "usage": {
+     "prompt_tokens": 329,
+     "completion_tokens": 436,
+     "total_tokens": 765,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 201,
+     "calls": 1,
+     "reasoning_tokens": 383
+    },
+    "usd_peak": 0.000584,
+    "sec": 5.01
+   },
+   "financebench_id_06272": {
+    "search_query": "What is Coca Cola's FY2022 dividend payout ratio (using total cash dividends paid and net income attributable to shareholders)? Round answer to two decimal places. Answer the question asked by assuming you only have access to information clearly displayed in the cash flow statement and the income statement.",
+    "queries": [
+     "cash dividends paid dividends paid to shareholders common stock dividends",
+     "payments of dividends dividends paid financing activities",
+     "net income attributable to shareholders net income attributable to company"
+    ],
+    "usage": {
+     "prompt_tokens": 315,
+     "completion_tokens": 124,
+     "total_tokens": 439,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 187,
+     "calls": 1,
+     "reasoning_tokens": 75
+    },
+    "usd_peak": 0.000206,
+    "sec": 2.55
+   },
+   "financebench_id_06741": {
+    "search_query": "What is the FY2018 - FY2020 3 year average unadjusted EBITDA % margin for Walmart? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization from the cash flow statement. Answer in units of percents and round to one decimal place. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the cash flow statement.",
+    "queries": [
+     "consolidated statements of income operating income revenue net sales",
+     "consolidated statements of cash flows depreciation and amortization",
+     "depreciation and amortization expense from cash flow statement"
+    ],
+    "usage": {
+     "prompt_tokens": 337,
+     "completion_tokens": 223,
+     "total_tokens": 560,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 209,
+     "calls": 1,
+     "reasoning_tokens": 167
+    },
+    "usd_peak": 0.000331,
+    "sec": 2.36
+   },
+   "financebench_id_04854": {
+    "search_query": "According to the information provided in the statement of cash flows, what is the FY2020 free cash flow (FCF) for General Mills? FCF here is defined as: (cash from operations - capex). Answer in USD millions.",
+    "queries": [
+     "net cash provided by operating activities cash flows from operating activities",
+     "purchases of property and equipment capital expenditures additions to property plant and equipment",
+     "statement of cash flows free cash flow reconciliation operating cash flow less capital expenditures"
+    ],
+    "usage": {
+     "prompt_tokens": 308,
+     "completion_tokens": 181,
+     "total_tokens": 489,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 180,
+     "calls": 1,
+     "reasoning_tokens": 131
+    },
+    "usd_peak": 0.000272,
+    "sec": 3.31
+   },
+   "financebench_id_10420": {
+    "search_query": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+    "queries": [
+     "consolidated statement of income net income attributable to AES",
+     "consolidated statement of financial position total assets current and prior year",
+     "total assets comparative balance sheet beginning and end of year"
+    ],
+    "usage": {
+     "prompt_tokens": 324,
+     "completion_tokens": 293,
+     "total_tokens": 617,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 196,
+     "calls": 1,
+     "reasoning_tokens": 249
+    },
+    "usd_peak": 0.000411,
+    "sec": 3.28
+   }
+  },
+  "run_3": {
+   "financebench_id_00382": {
+    "search_query": "Which region had the Highest EBITDAR Contribution for MGM during FY2022?",
+    "queries": [
+     "EBITDAR contribution by region",
+     "adjusted EBITDAR by segment table",
+     "segment EBITDAR Las Vegas Macau regional operations"
+    ],
+    "usage": {
+     "prompt_tokens": 276,
+     "completion_tokens": 144,
+     "total_tokens": 420,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 148,
+     "calls": 1,
+     "reasoning_tokens": 100
+    },
+    "usd_peak": 0.000218,
+    "sec": 2.69
+   },
+   "financebench_id_00521": {
+    "search_query": "What are major acquisitions that Ulta Beauty has done in FY2023 and FY2022?",
+    "queries": [
+     "acquisitions business combinations purchase consideration acquired businesses",
+     "cash paid for acquisitions goodwill intangible assets acquisition note",
+     "notes to financial statements business acquisitions"
+    ],
+    "usage": {
+     "prompt_tokens": 278,
+     "completion_tokens": 209,
+     "total_tokens": 487,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 150,
+     "calls": 1,
+     "reasoning_tokens": 169
+    },
+    "usd_peak": 0.000297,
+    "sec": 2.59
+   },
+   "financebench_id_00566": {
+    "search_query": "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?",
+    "queries": [
+     "short-term borrowings current portion of long-term debt long-term debt total debt balance sheet",
+     "commercial paper notes payable current maturities of long-term debt long-term debt due within one year",
+     "total liabilities debt increase decrease comparative balance sheet"
+    ],
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 304,
+     "total_tokens": 583,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 151,
+     "calls": 1,
+     "reasoning_tokens": 239
+    },
+    "usd_peak": 0.000411,
+    "sec": 2.78
+   },
+   "financebench_id_00438": {
+    "search_query": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+    "queries": [
+     "consolidated statements of income revenue cost of revenue gross profit operating expenses operating income",
+     "results of operations revenue cost of revenue operating expenses operating income operating margin",
+     "non-GAAP operating income reconciliation operating margin stock-based compensation amortization"
+    ],
+    "usage": {
+     "prompt_tokens": 294,
+     "completion_tokens": 271,
+     "total_tokens": 565,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 166,
+     "calls": 1,
+     "reasoning_tokens": 209
+    },
+    "usd_peak": 0.000376,
+    "sec": 3.62
+   },
+   "financebench_id_00407": {
+    "search_query": "Which type of debt received the largest investment among the short term investments for MGM in H1 FY2023?",
+    "queries": [
+     "short term investments debt securities types fair value breakdown",
+     "investment securities available-for-sale corporate bonds government securities commercial paper certificates of deposit asset-backed securities",
+     "short-term investments by type of debt amortized cost fair value"
+    ],
+    "usage": {
+     "prompt_tokens": 282,
+     "completion_tokens": 298,
+     "total_tokens": 580,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 154,
+     "calls": 1,
+     "reasoning_tokens": 232
+    },
+    "usd_peak": 0.000405,
+    "sec": 4.29
+   },
+   "financebench_id_00302": {
+    "search_query": "Did Pfizer grow its PPNE between FY20 and FY21?",
+    "queries": [
+     "\"property, plant and equipment, net\" balance sheet",
+     "\"property, plant and equipment\" gross \"accumulated depreciation\"",
+     "\"purchases of property, plant and equipment\" \"capital expenditures\" cash flow"
+    ],
+    "usage": {
+     "prompt_tokens": 272,
+     "completion_tokens": 364,
+     "total_tokens": 636,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 144,
+     "calls": 1,
+     "reasoning_tokens": 299
+    },
+    "usd_peak": 0.000481,
+    "sec": 5.33
+   },
+   "financebench_id_00585": {
+    "search_query": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+    "queries": [
+     "effective tax rate reconciliation statutory tax rate",
+     "income tax expense benefit and income before income taxes",
+     "components of income tax provision current deferred"
+    ],
+    "usage": {
+     "prompt_tokens": 276,
+     "completion_tokens": 210,
+     "total_tokens": 486,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 148,
+     "calls": 1,
+     "reasoning_tokens": 166
+    },
+    "usd_peak": 0.000297,
+    "sec": 2.85
+   },
+   "financebench_id_00822": {
+    "search_query": "Were there any board member nominees who had substantially more votes against joining than the other nominees?",
+    "queries": [
+     "director nominees votes for votes against withheld abstentions election results",
+     "election of directors annual meeting voting results board nominees",
+     "board member nominees substantially more votes against than other nominees"
+    ],
+    "usage": {
+     "prompt_tokens": 277,
+     "completion_tokens": 153,
+     "total_tokens": 430,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 149,
+     "calls": 1,
+     "reasoning_tokens": 99
+    },
+    "usd_peak": 0.000229,
+    "sec": 2.12
+   },
+   "financebench_id_00724": {
+    "search_query": "For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?",
+    "queries": [
+     "revenues by geographic region percentage change second quarter versus prior year",
+     "geographic revenue breakdown United States international developed markets emerging markets",
+     "year-over-year change in revenues by geography percentage basis"
+    ],
+    "usage": {
+     "prompt_tokens": 283,
+     "completion_tokens": 256,
+     "total_tokens": 539,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 155,
+     "calls": 1,
+     "reasoning_tokens": 200
+    },
+    "usd_peak": 0.000354,
+    "sec": 3.16
+   },
+   "financebench_id_00720": {
+    "search_query": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "queries": [
+     "gross margin definition gross profit revenue cost of revenue cost of goods sold",
+     "consolidated statements of income total revenues net of interest expense interest expense provisions for credit losses cardmember rewards cardmember services marketing salaries and employee benefits",
+     "management discussion and analysis revenue growth drivers cardmember spending net interest income cardmember rewards and services expenses"
+    ],
+    "usage": {
+     "prompt_tokens": 296,
+     "completion_tokens": 363,
+     "total_tokens": 659,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 168,
+     "calls": 1,
+     "reasoning_tokens": 277
+    },
+    "usd_peak": 0.000487,
+    "sec": 3.91
+   },
+   "financebench_id_00684": {
+    "search_query": "Does AMCOR have an improving gross margin profile as of FY2023? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+    "queries": [
+     "consolidated statements of income net sales revenue cost of goods sold cost of sales gross profit",
+     "gross profit margin gross profit as a percentage of net sales",
+     "management discussion gross margin drivers raw material costs resin pass-through cost of sales"
+    ],
+    "usage": {
+     "prompt_tokens": 295,
+     "completion_tokens": 442,
+     "total_tokens": 737,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 167,
+     "calls": 1,
+     "reasoning_tokens": 374
+    },
+    "usd_peak": 0.000581,
+    "sec": 5.19
+   },
+   "financebench_id_00859": {
+    "search_query": "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, which one had the highest notional value in FY 2021?",
+    "queries": [
+     "derivative instruments notional amounts foreign exchange contracts interest rate swaps",
+     "notional value outstanding derivative financial instruments table",
+     "foreign currency exchange rate risk interest rate risk derivatives cash flow hedges fair value hedges"
+    ],
+    "usage": {
+     "prompt_tokens": 297,
+     "completion_tokens": 316,
+     "total_tokens": 613,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 169,
+     "calls": 1,
+     "reasoning_tokens": 256
+    },
+    "usd_peak": 0.000431,
+    "sec": 3.51
+   },
+   "financebench_id_01091": {
+    "search_query": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+    "queries": [
+     "material legal proceedings litigation claims",
+     "contingencies and commitments legal matters",
+     "ongoing regulatory investigations settlements"
+    ],
+    "usage": {
+     "prompt_tokens": 273,
+     "completion_tokens": 171,
+     "total_tokens": 444,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 145,
+     "calls": 1,
+     "reasoning_tokens": 134
+    },
+    "usd_peak": 0.000249,
+    "sec": 2.41
+   },
+   "financebench_id_01077": {
+    "search_query": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+    "queries": [
+     "acquisitions business combinations completed purchase consideration acquired",
+     "cash paid for acquisitions investing activities",
+     "goodwill and intangible assets acquired in business combinations"
+    ],
+    "usage": {
+     "prompt_tokens": 281,
+     "completion_tokens": 222,
+     "total_tokens": 503,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 153,
+     "calls": 1,
+     "reasoning_tokens": 182
+    },
+    "usd_peak": 0.000313,
+    "sec": 3.74
+   },
+   "financebench_id_01319": {
+    "search_query": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "queries": [
+     "restructuring costs income statement",
+     "restructuring charges consolidated statements of operations",
+     "operating expenses restructuring and other charges"
+    ],
+    "usage": {
+     "prompt_tokens": 291,
+     "completion_tokens": 151,
+     "total_tokens": 442,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 163,
+     "calls": 1,
+     "reasoning_tokens": 114
+    },
+    "usd_peak": 0.000231,
+    "sec": 2.28
+   },
+   "financebench_id_01328": {
+    "search_query": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "queries": [
+     "consolidated statement of income restructuring costs",
+     "income statement restructuring charges line item",
+     "restructuring costs productivity initiatives charges"
+    ],
+    "usage": {
+     "prompt_tokens": 292,
+     "completion_tokens": 259,
+     "total_tokens": 551,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 164,
+     "calls": 1,
+     "reasoning_tokens": 229
+    },
+    "usd_peak": 0.000361,
+    "sec": 2.18
+   },
+   "financebench_id_01491": {
+    "search_query": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+    "queries": [
+     "cash proceeds from separation of Kenvue Consumer Health business segment",
+     "Kenvue separation proceeds received August 30 2023",
+     "Consumer Health segment separation cash proceeds investing activities"
+    ],
+    "usage": {
+     "prompt_tokens": 295,
+     "completion_tokens": 137,
+     "total_tokens": 432,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 167,
+     "calls": 1,
+     "reasoning_tokens": 82
+    },
+    "usd_peak": 0.000215,
+    "sec": 2.39
+   },
+   "financebench_id_01351": {
+    "search_query": "How much has the effective tax rate of American Express changed between FY2021 and FY2022?",
+    "queries": [
+     "effective tax rate reconciliation income tax expense benefit pretax income",
+     "income tax provision benefit and income before income taxes",
+     "effective tax rate percentage statutory rate reconciliation"
+    ],
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 201,
+     "total_tokens": 480,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 151,
+     "calls": 1,
+     "reasoning_tokens": 153
+    },
+    "usd_peak": 0.000287,
+    "sec": 3.22
+   },
+   "financebench_id_01928": {
+    "search_query": "What Was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+    "queries": [
+     "Adjusted non-GAAP EBITDA reconciliation",
+     "EBITDA net income interest taxes depreciation amortization adjustments",
+     "non-GAAP financial measures adjusted EBITDA"
+    ],
+    "usage": {
+     "prompt_tokens": 275,
+     "completion_tokens": 175,
+     "total_tokens": 450,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 147,
+     "calls": 1,
+     "reasoning_tokens": 129
+    },
+    "usd_peak": 0.000255,
+    "sec": 2.67
+   },
+   "financebench_id_02981": {
+    "search_query": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+    "queries": [
+     "consolidated statements of income net sales operating income",
+     "income statement net sales revenue operating income",
+     "operating income margin operating income divided by net sales"
+    ],
+    "usage": {
+     "prompt_tokens": 307,
+     "completion_tokens": 278,
+     "total_tokens": 585,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 179,
+     "calls": 1,
+     "reasoning_tokens": 234
+    },
+    "usd_peak": 0.000388,
+    "sec": 2.76
+   },
+   "financebench_id_01474": {
+    "search_query": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+    "queries": [
+     "raised full year guidance reasons outlook",
+     "full year guidance increase organic revenue growth core constant currency EPS",
+     "guidance raised pricing volume foreign exchange commodity costs"
+    ],
+    "usage": {
+     "prompt_tokens": 281,
+     "completion_tokens": 433,
+     "total_tokens": 714,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 153,
+     "calls": 1,
+     "reasoning_tokens": 387
+    },
+    "usd_peak": 0.000566,
+    "sec": 3.63
+   },
+   "financebench_id_03069": {
+    "search_query": "Answer the following question as if you are an equity research analyst and have lost internet connection so you do not have access to financial metric providers. According to the details clearly outlined within the P&L statement and the statement of cash flows, what is the FY2015 depreciation and amortization (D&A from cash flow statement) % margin for AMD?",
+    "queries": [
+     "consolidated statements of operations net revenue total net revenue",
+     "consolidated statements of cash flows depreciation and amortization",
+     "cash flows from operating activities depreciation and amortization"
+    ],
+    "usage": {
+     "prompt_tokens": 329,
+     "completion_tokens": 308,
+     "total_tokens": 637,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 201,
+     "calls": 1,
+     "reasoning_tokens": 267
+    },
+    "usd_peak": 0.000431,
+    "sec": 3.57
+   },
+   "financebench_id_03849": {
+    "search_query": "What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+    "queries": [
+     "purchases of property and equipment / capital expenditures in cash flows from investing activities",
+     "additions to property and equipment / capital expenditures cash flow statement",
+     "net revenues / total revenues / revenues income statement"
+    ],
+    "usage": {
+     "prompt_tokens": 317,
+     "completion_tokens": 177,
+     "total_tokens": 494,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 189,
+     "calls": 1,
+     "reasoning_tokens": 130
+    },
+    "usd_peak": 0.00027,
+    "sec": 2.08
+   },
+   "financebench_id_03471": {
+    "search_query": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+    "queries": [
+     "statement of financial position total current assets current assets line items",
+     "statement of financial position total current liabilities current liabilities line items",
+     "consolidated balance sheet current assets and current liabilities totals"
+    ],
+    "usage": {
+     "prompt_tokens": 308,
+     "completion_tokens": 190,
+     "total_tokens": 498,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 180,
+     "calls": 1,
+     "reasoning_tokens": 147
+    },
+    "usd_peak": 0.000283,
+    "sec": 2.52
+   },
+   "financebench_id_04080": {
+    "search_query": "When primarily referencing the income statement and the statement of financial position, what is the FY2021 inventory turnover ratio for Nike? Inventory turnover ratio is defined as: (FY2021 COGS) / (average inventory between FY2020 and FY2021). Round your answer to two decimal places.",
+    "queries": [
+     "cost of sales / cost of goods sold / cost of revenues income statement",
+     "inventories current assets statement of financial position",
+     "inventory balance sheet beginning and end of period"
+    ],
+    "usage": {
+     "prompt_tokens": 319,
+     "completion_tokens": 167,
+     "total_tokens": 486,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 191,
+     "calls": 1,
+     "reasoning_tokens": 112
+    },
+    "usd_peak": 0.000258,
+    "sec": 2.23
+   },
+   "financebench_id_04854": {
+    "search_query": "According to the information provided in the statement of cash flows, what is the FY2020 free cash flow (FCF) for General Mills? FCF here is defined as: (cash from operations - capex). Answer in USD millions.",
+    "queries": [
+     "consolidated statements of cash flows net cash provided by operating activities",
+     "purchases of property and equipment capital expenditures cash flows from investing activities",
+     "additions to property plant and equipment capital spending cash flow statement"
+    ],
+    "usage": {
+     "prompt_tokens": 308,
+     "completion_tokens": 206,
+     "total_tokens": 514,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 180,
+     "calls": 1,
+     "reasoning_tokens": 157
+    },
+    "usd_peak": 0.000302,
+    "sec": 2.12
+   },
+   "financebench_id_06272": {
+    "search_query": "What is Coca Cola's FY2022 dividend payout ratio (using total cash dividends paid and net income attributable to shareholders)? Round answer to two decimal places. Answer the question asked by assuming you only have access to information clearly displayed in the cash flow statement and the income statement.",
+    "queries": [
+     "cash dividends paid / dividends paid to shareholders in the cash flow statement financing activities",
+     "net income attributable to shareholders / net income attributable to parent company in the income statement",
+     "net income attributable to noncontrolling interests and consolidated net income in the income statement"
+    ],
+    "usage": {
+     "prompt_tokens": 315,
+     "completion_tokens": 184,
+     "total_tokens": 499,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 187,
+     "calls": 1,
+     "reasoning_tokens": 109
+    },
+    "usd_peak": 0.000278,
+    "sec": 2.05
+   },
+   "financebench_id_10420": {
+    "search_query": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+    "queries": [
+     "consolidated statement of income net income net earnings attributable to common stockholders",
+     "consolidated balance sheets total assets current year prior year",
+     "total assets beginning of year end of year average total assets"
+    ],
+    "usage": {
+     "prompt_tokens": 324,
+     "completion_tokens": 181,
+     "total_tokens": 505,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 196,
+     "calls": 1,
+     "reasoning_tokens": 128
+    },
+    "usd_peak": 0.000277,
+    "sec": 1.96
+   },
+   "financebench_id_04103": {
+    "search_query": "What is the FY2019 cash conversion cycle (CCC) for General Mills? CCC is defined as: DIO + DSO - DPO. DIO is defined as: 365 * (average inventory between FY2018 and FY2019) / (FY2019 COGS). DSO is defined as: 365 * (average accounts receivable between FY2018 and FY2019) / (FY2019 Revenue). DPO is defined as: 365 * (average accounts payable between FY2018 and FY2019) / (FY2019 COGS + change in inventory between FY2018 and FY2019). Round your answer to two decimal places. Address the question by using the line items and information shown within the income statement and the balance sheet.",
+    "queries": [
+     "consolidated statements of earnings net sales revenue cost of goods sold cost of sales",
+     "consolidated balance sheets inventories accounts receivable accounts payable current assets current liabilities",
+     "inventory balances beginning of year end of year change in inventories"
+    ],
+    "usage": {
+     "prompt_tokens": 417,
+     "completion_tokens": 327,
+     "total_tokens": 744,
+     "prompt_cache_hit_tokens": 256,
+     "prompt_cache_miss_tokens": 161,
+     "calls": 1,
+     "reasoning_tokens": 261
+    },
+    "usd_peak": 0.000442,
+    "sec": 4.47
+   },
+   "financebench_id_06741": {
+    "search_query": "What is the FY2018 - FY2020 3 year average unadjusted EBITDA % margin for Walmart? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization from the cash flow statement. Answer in units of percents and round to one decimal place. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the cash flow statement.",
+    "queries": [
+     "consolidated statements of income net sales revenue operating income",
+     "consolidated statements of cash flows depreciation and amortization",
+     "net sales operating income depreciation and amortization comparative fiscal years"
+    ],
+    "usage": {
+     "prompt_tokens": 337,
+     "completion_tokens": 394,
+     "total_tokens": 731,
+     "prompt_cache_hit_tokens": 128,
+     "prompt_cache_miss_tokens": 209,
+     "calls": 1,
+     "reasoning_tokens": 335
+    },
+    "usd_peak": 0.000536,
+    "sec": 3.31
+   }
+  }
+ },
+ "gold_v2_runs": {
+  "run_2": {
+   "mdg_b04_003": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1403,
+     "completion_tokens": 144,
+     "total_tokens": 1547,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 251,
+     "calls": 1,
+     "reasoning_tokens": 116
+    },
+    "usd_peak": 0.000255,
+    "sec": 2.59
+   },
+   "mdg_b04_002": {
+    "plan": [
+     {
+      "query": "number of employees headcount",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of earnings net sales total revenues",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1415,
+     "completion_tokens": 328,
+     "total_tokens": 1743,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 135,
+     "calls": 1,
+     "reasoning_tokens": 279
+    },
+    "usd_peak": 0.000442,
+    "sec": 3.11
+   },
+   "fb_expert_020": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt long-term debt net",
+      "docs": [
+       "activisionblizzard_2017_10k"
+      ]
+     },
+     {
+      "query": "revolving credit facility borrowing capacity available availability notes",
+      "docs": [
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1310,
+     "completion_tokens": 332,
+     "total_tokens": 1642,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 158,
+     "calls": 1,
+     "reasoning_tokens": 283
+    },
+    "usd_peak": 0.000453,
+    "sec": 3.5
+   },
+   "fb_expert_012": {
+    "plan": [
+     {
+      "query": "debt maturities sinking fund payments notes",
+      "docs": [
+       "americanwaterworks_2019_10k"
+      ]
+     },
+     {
+      "query": "FERC jurisdiction utility operations",
+      "docs": [
+       "pg_e_2018_10k"
+      ]
+     },
+     {
+      "query": "SB 901 securitization regulatory asset",
+      "docs": [
+       "pg_e_2022_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1344,
+     "completion_tokens": 577,
+     "total_tokens": 1921,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 192,
+     "calls": 1,
+     "reasoning_tokens": 516
+    },
+    "usd_peak": 0.000757,
+    "sec": 4.52
+   },
+   "fb_expert_007": {
+    "plan": [
+     {
+      "query": "pension obligations discount rate sensitivity 25 basis points projected benefit obligation net periodic pension cost notes",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "pension obligations discount rate projected benefit obligation notes",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1324,
+     "completion_tokens": 546,
+     "total_tokens": 1870,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 172,
+     "calls": 1,
+     "reasoning_tokens": 488
+    },
+    "usd_peak": 0.000714,
+    "sec": 6.57
+   },
+   "mdg_b04_011": {
+    "plan": [
+     {
+      "query": "consolidated statements of earnings net sales total revenues",
+      "docs": [
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1415,
+     "completion_tokens": 171,
+     "total_tokens": 1586,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 135,
+     "calls": 1,
+     "reasoning_tokens": 144
+    },
+    "usd_peak": 0.000253,
+    "sec": 2.25
+   },
+   "mdg_b04_008": {
+    "plan": [
+     {
+      "query": "total backlog",
+      "docs": [
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "Defense Space Security total backlog",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "total backlog contractual unobligated",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1458,
+     "completion_tokens": 468,
+     "total_tokens": 1926,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 178,
+     "calls": 1,
+     "reasoning_tokens": 415
+    },
+    "usd_peak": 0.000623,
+    "sec": 3.66
+   },
+   "mdg_b04_004": {
+    "plan": [
+     {
+      "query": "consolidated statements of earnings net sales total revenues",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "Aeronautics segment net sales",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "F-35 program net sales F-35 sales",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1434,
+     "completion_tokens": 578,
+     "total_tokens": 2012,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 154,
+     "calls": 1,
+     "reasoning_tokens": 504
+    },
+    "usd_peak": 0.000747,
+    "sec": 6.81
+   },
+   "mdg_b04_017": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows net cash provided by operating activities cash flows from operating activities",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k",
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of income net sales total revenues revenues",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k",
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1352,
+     "completion_tokens": 237,
+     "total_tokens": 1589,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 200,
+     "calls": 1,
+     "reasoning_tokens": 168
+    },
+    "usd_peak": 0.000351,
+    "sec": 3.63
+   },
+   "mdg_b06_001": {
+    "plan": [
+     {
+      "query": "consolidated statements of income total revenues operating revenues",
+      "docs": [
+       "pg_e_2018_10k",
+       "pg_e_2022_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1369,
+     "completion_tokens": 132,
+     "total_tokens": 1501,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 217,
+     "calls": 1,
+     "reasoning_tokens": 102
+    },
+    "usd_peak": 0.00023,
+    "sec": 2.99
+   },
+   "mdg_b07_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows dividends paid net cash provided by operating activities",
+      "docs": [
+       "aes_2017_10k",
+       "aes_2021_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1393,
+     "completion_tokens": 186,
+     "total_tokens": 1579,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 241,
+     "calls": 1,
+     "reasoning_tokens": 151
+    },
+    "usd_peak": 0.000302,
+    "sec": 2.53
+   },
+   "mdg_b06_011": {
+    "plan": [
+     {
+      "query": "Chapter 11 voluntary petitions bankruptcy filing date",
+      "docs": [
+       "pg_e_2022_10k"
+      ]
+     },
+     {
+      "query": "Emergence Date definition reorganization",
+      "docs": [
+       "pg_e_2022_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1381,
+     "completion_tokens": 800,
+     "total_tokens": 2181,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 229,
+     "calls": 1,
+     "reasoning_tokens": 753
+    },
+    "usd_peak": 0.001036,
+    "sec": 5.91
+   },
+   "mdg_b11_001": {
+    "plan": [
+     {
+      "query": "fourth quarter average monthly active users segments total",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1400,
+     "completion_tokens": 590,
+     "total_tokens": 1990,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 248,
+     "calls": 1,
+     "reasoning_tokens": 557
+    },
+    "usd_peak": 0.000789,
+    "sec": 3.92
+   },
+   "mdg_b11_003": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt non-current",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1381,
+     "completion_tokens": 179,
+     "total_tokens": 1560,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 229,
+     "calls": 1,
+     "reasoning_tokens": 145
+    },
+    "usd_peak": 0.00029,
+    "sec": 2.31
+   },
+   "mdg_b04_009": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net income net earnings",
+      "docs": [
+       "boeing_2016_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of cash flows cash dividends paid dividends paid",
+      "docs": [
+       "boeing_2016_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1421,
+     "completion_tokens": 1926,
+     "total_tokens": 3347,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 141,
+     "calls": 1,
+     "reasoning_tokens": 1870
+    },
+    "usd_peak": 0.002361,
+    "sec": 12.43
+   },
+   "mdg_b04_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of earnings net sales",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of operations total revenues revenues",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "U.S. Government revenue percentage sales contracts concentration",
+      "docs": [
+       "boeing_2016_10k",
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1455,
+     "completion_tokens": 1265,
+     "total_tokens": 2720,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 175,
+     "calls": 1,
+     "reasoning_tokens": 1191
+    },
+    "usd_peak": 0.001578,
+    "sec": 13.34
+   },
+   "mdg_b11_010": {
+    "plan": [
+     {
+      "query": "consolidated statements of operations net revenues total revenues",
+      "docs": [
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1431,
+     "completion_tokens": 165,
+     "total_tokens": 1596,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 151,
+     "calls": 1,
+     "reasoning_tokens": 138
+    },
+    "usd_peak": 0.000251,
+    "sec": 2.11
+   },
+   "mdg_b11_006": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows dividends paid payments of dividends",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of income net income net earnings",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1424,
+     "completion_tokens": 363,
+     "total_tokens": 1787,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 144,
+     "calls": 1,
+     "reasoning_tokens": 307
+    },
+    "usd_peak": 0.000486,
+    "sec": 4.09
+   },
+   "mdg_b05_006": {
+    "plan": [
+     {
+      "query": "consolidated statements of income diluted earnings per share basic earnings per share",
+      "docs": [
+       "americanwaterworks_2018_10k",
+       "americanwaterworks_2019_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of equity dividends declared per common share dividends per share",
+      "docs": [
+       "americanwaterworks_2018_10k",
+       "americanwaterworks_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1429,
+     "completion_tokens": 909,
+     "total_tokens": 2338,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 149,
+     "calls": 1,
+     "reasoning_tokens": 847
+    },
+    "usd_peak": 0.001143,
+    "sec": 11.61
+   },
+   "mdg_b11_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of income income before income taxes income tax expense provision benefit",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1408,
+     "completion_tokens": 435,
+     "total_tokens": 1843,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 256,
+     "calls": 1,
+     "reasoning_tokens": 396
+    },
+    "usd_peak": 0.000606,
+    "sec": 5.41
+   },
+   "mdg_b14_002": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt total stockholders equity shareholders equity",
+      "docs": [
+       "corning_2016_10k",
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1411,
+     "completion_tokens": 284,
+     "total_tokens": 1695,
+     "prompt_cache_hit_tokens": 1277,
+     "prompt_cache_miss_tokens": 134,
+     "calls": 1,
+     "reasoning_tokens": 251
+    },
+    "usd_peak": 0.000389,
+    "sec": 2.97
+   },
+   "mdg_b14_004": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets current assets current liabilities",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1371,
+     "completion_tokens": 387,
+     "total_tokens": 1758,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 219,
+     "calls": 1,
+     "reasoning_tokens": 358
+    },
+    "usd_peak": 0.000537,
+    "sec": 2.78
+   },
+   "mdg_b14_003": {
+    "plan": [
+     {
+      "query": "segment net sales optical communications display technologies",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1421,
+     "completion_tokens": 610,
+     "total_tokens": 2031,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 141,
+     "calls": 1,
+     "reasoning_tokens": 586
+    },
+    "usd_peak": 0.000782,
+    "sec": 4.65
+   },
+   "mdg_b14_009": {
+    "plan": [
+     {
+      "query": "consolidated statements of income operating income",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     },
+     {
+      "query": "operating income",
+      "docs": [
+       "mcdonalds_2023q2_earnings"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1332,
+     "completion_tokens": 378,
+     "total_tokens": 1710,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 180,
+     "calls": 1,
+     "reasoning_tokens": 339
+    },
+    "usd_peak": 0.000515,
+    "sec": 2.99
+   },
+   "mdg_b19_003": {
+    "plan": [
+     {
+      "query": "China segment net revenues",
+      "docs": [
+       "mgmresorts_2016_10k"
+      ]
+     },
+     {
+      "query": "Defense Space & Security segment revenues",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1371,
+     "completion_tokens": 368,
+     "total_tokens": 1739,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 219,
+     "calls": 1,
+     "reasoning_tokens": 329
+    },
+    "usd_peak": 0.000514,
+    "sec": 3.14
+   },
+   "mdg_b19_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows net cash provided by operating activities cash from operations",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of cash flows capital expenditures payments for property plant and equipment",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1372,
+     "completion_tokens": 417,
+     "total_tokens": 1789,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 220,
+     "calls": 1,
+     "reasoning_tokens": 358
+    },
+    "usd_peak": 0.000573,
+    "sec": 4.11
+   },
+   "mdg_sup_017": {
+    "plan": [
+     {
+      "query": "consolidated statements of income revenues net sales total revenues",
+      "docs": [
+       "boeing_2016_10k",
+       "corning_2016_10k"
+      ]
+     },
+     {
+      "query": "number of employees employees worldwide",
+      "docs": [
+       "boeing_2016_10k",
+       "corning_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1354,
+     "completion_tokens": 220,
+     "total_tokens": 1574,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 202,
+     "calls": 1,
+     "reasoning_tokens": 170
+    },
+    "usd_peak": 0.000332,
+    "sec": 2.38
+   },
+   "mdg_b19_007": {
+    "plan": [
+     {
+      "query": "reportable segments segment information",
+      "docs": [
+       "boeing_2016_10k",
+       "mgmresorts_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1403,
+     "completion_tokens": 334,
+     "total_tokens": 1737,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 251,
+     "calls": 1,
+     "reasoning_tokens": 309
+    },
+    "usd_peak": 0.000483,
+    "sec": 4.17
+   },
+   "mdg_b14_008": {
+    "plan": [
+     {
+      "query": "segment comparable sales growth",
+      "docs": [
+       "mcdonalds_2023q2_earnings"
+      ]
+     },
+     {
+      "query": "segment net sales optical communications display technologies specialty materials environmental technologies",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1432,
+     "completion_tokens": 676,
+     "total_tokens": 2108,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 152,
+     "calls": 1,
+     "reasoning_tokens": 633
+    },
+    "usd_peak": 0.000864,
+    "sec": 7.48
+   },
+   "mdg_b21_001": {
+    "plan": [
+     {
+      "query": "unrecognized tax benefits gross notes",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "unrecognized tax benefits affect effective tax rate if recognized notes",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "IRS agreement unrecognized tax benefits reduction notes",
+      "docs": [
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1472,
+     "completion_tokens": 858,
+     "total_tokens": 2330,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 192,
+     "calls": 1,
+     "reasoning_tokens": 786
+    },
+    "usd_peak": 0.001095,
+    "sec": 6.27
+   }
+  },
+  "run_3": {
+   "mdg_b04_003": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt total long-term debt",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1403,
+     "completion_tokens": 147,
+     "total_tokens": 1550,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 251,
+     "calls": 1,
+     "reasoning_tokens": 111
+    },
+    "usd_peak": 0.000259,
+    "sec": 2.07
+   },
+   "fb_expert_020": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt",
+      "docs": [
+       "activisionblizzard_2017_10k"
+      ]
+     },
+     {
+      "query": "revolving credit facility borrowing capacity available",
+      "docs": [
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1310,
+     "completion_tokens": 239,
+     "total_tokens": 1549,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 158,
+     "calls": 1,
+     "reasoning_tokens": 196
+    },
+    "usd_peak": 0.000341,
+    "sec": 3.82
+   },
+   "mdg_b04_002": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net sales total revenues",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "number of employees headcount",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1415,
+     "completion_tokens": 347,
+     "total_tokens": 1762,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 135,
+     "calls": 1,
+     "reasoning_tokens": 298
+    },
+    "usd_peak": 0.000465,
+    "sec": 3.87
+   },
+   "mdg_b04_008": {
+    "plan": [
+     {
+      "query": "total backlog",
+      "docs": [
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "defense space security total backlog",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "total backlog contractual unobligated",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1458,
+     "completion_tokens": 353,
+     "total_tokens": 1811,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 178,
+     "calls": 1,
+     "reasoning_tokens": 291
+    },
+    "usd_peak": 0.000485,
+    "sec": 2.88
+   },
+   "fb_expert_007": {
+    "plan": [
+     {
+      "query": "pension benefit obligation discount rate sensitivity 25 basis points notes",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "net periodic pension cost discount rate sensitivity 25 basis points notes",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "pension obligations discount rate weighted-average notes",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1324,
+     "completion_tokens": 583,
+     "total_tokens": 1907,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 172,
+     "calls": 1,
+     "reasoning_tokens": 509
+    },
+    "usd_peak": 0.000758,
+    "sec": 7.87
+   },
+   "mdg_b04_017": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows net cash provided by operating activities cash from operations",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k",
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of income net sales total revenues revenue",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k",
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1352,
+     "completion_tokens": 367,
+     "total_tokens": 1719,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 200,
+     "calls": 1,
+     "reasoning_tokens": 290
+    },
+    "usd_peak": 0.000507,
+    "sec": 2.93
+   },
+   "mdg_b04_011": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net sales total revenues total revenue",
+      "docs": [
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1415,
+     "completion_tokens": 303,
+     "total_tokens": 1718,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 135,
+     "calls": 1,
+     "reasoning_tokens": 274
+    },
+    "usd_peak": 0.000412,
+    "sec": 4.26
+   },
+   "fb_expert_012": {
+    "plan": [
+     {
+      "query": "long-term debt maturities sinking fund payments notes",
+      "docs": [
+       "americanwaterworks_2019_10k"
+      ]
+     },
+     {
+      "query": "FERC jurisdiction utility operations",
+      "docs": [
+       "pg_e_2018_10k"
+      ]
+     },
+     {
+      "query": "SB 901 securitization regulatory asset notes",
+      "docs": [
+       "pg_e_2022_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1344,
+     "completion_tokens": 1100,
+     "total_tokens": 2444,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 192,
+     "calls": 1,
+     "reasoning_tokens": 1037
+    },
+    "usd_peak": 0.001385,
+    "sec": 11.65
+   },
+   "mdg_b04_004": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net sales total revenues",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "Aeronautics segment net sales",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "F-35 program net sales",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "F-35 program percentage share total net sales Aeronautics segment net sales",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1434,
+     "completion_tokens": 1738,
+     "total_tokens": 3172,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 154,
+     "calls": 1,
+     "reasoning_tokens": 1640
+    },
+    "usd_peak": 0.002139,
+    "sec": 10.9
+   },
+   "mdg_b06_001": {
+    "plan": [
+     {
+      "query": "consolidated statements of income total operating revenues revenues",
+      "docs": [
+       "pg_e_2018_10k",
+       "pg_e_2022_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1369,
+     "completion_tokens": 162,
+     "total_tokens": 1531,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 217,
+     "calls": 1,
+     "reasoning_tokens": 128
+    },
+    "usd_peak": 0.000266,
+    "sec": 1.94
+   },
+   "mdg_b04_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of earnings operations net sales total revenues",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k",
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "U.S. Government sales percentage total net sales revenues customer concentration",
+      "docs": [
+       "lockheedmartin_2015_10k",
+       "lockheedmartin_2019_10k",
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1455,
+     "completion_tokens": 1035,
+     "total_tokens": 2490,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 175,
+     "calls": 1,
+     "reasoning_tokens": 972
+    },
+    "usd_peak": 0.001302,
+    "sec": 10.79
+   },
+   "mdg_b11_003": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1381,
+     "completion_tokens": 129,
+     "total_tokens": 1510,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 229,
+     "calls": 1,
+     "reasoning_tokens": 97
+    },
+    "usd_peak": 0.00023,
+    "sec": 1.35
+   },
+   "mdg_b04_009": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net earnings net income",
+      "docs": [
+       "boeing_2016_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of cash flows cash dividends paid dividends paid",
+      "docs": [
+       "boeing_2016_10k",
+       "lockheedmartin_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1421,
+     "completion_tokens": 1626,
+     "total_tokens": 3047,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 141,
+     "calls": 1,
+     "reasoning_tokens": 1570
+    },
+    "usd_peak": 0.002001,
+    "sec": 11.4
+   },
+   "mdg_b07_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows net cash provided by operating activities net cash from operating activities dividends paid cash dividends paid",
+      "docs": [
+       "aes_2017_10k",
+       "aes_2021_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1393,
+     "completion_tokens": 311,
+     "total_tokens": 1704,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 241,
+     "calls": 1,
+     "reasoning_tokens": 264
+    },
+    "usd_peak": 0.000452,
+    "sec": 3.85
+   },
+   "mdg_b05_006": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net income",
+      "docs": [
+       "americanwaterworks_2018_10k",
+       "americanwaterworks_2019_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of cash flows dividends paid",
+      "docs": [
+       "americanwaterworks_2018_10k",
+       "americanwaterworks_2019_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1429,
+     "completion_tokens": 637,
+     "total_tokens": 2066,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 149,
+     "calls": 1,
+     "reasoning_tokens": 586
+    },
+    "usd_peak": 0.000817,
+    "sec": 7.12
+   },
+   "mdg_b11_006": {
+    "plan": [
+     {
+      "query": "consolidated statements of income net income net earnings",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of cash flows dividends paid cash dividends paid",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1424,
+     "completion_tokens": 190,
+     "total_tokens": 1614,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 144,
+     "calls": 1,
+     "reasoning_tokens": 134
+    },
+    "usd_peak": 0.000279,
+    "sec": 1.82
+   },
+   "mdg_b11_001": {
+    "plan": [
+     {
+      "query": "fourth quarter average monthly active users MAUs Activision segment",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "fourth quarter average monthly active users MAUs Blizzard segment",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "fourth quarter average monthly active users MAUs King segment",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "fourth quarter average monthly active users MAUs total",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1400,
+     "completion_tokens": 722,
+     "total_tokens": 2122,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 248,
+     "calls": 1,
+     "reasoning_tokens": 615
+    },
+    "usd_peak": 0.000948,
+    "sec": 4.71
+   },
+   "mdg_b11_010": {
+    "plan": [
+     {
+      "query": "consolidated statements of operations net revenues total revenues",
+      "docs": [
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1431,
+     "completion_tokens": 160,
+     "total_tokens": 1591,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 151,
+     "calls": 1,
+     "reasoning_tokens": 133
+    },
+    "usd_peak": 0.000245,
+    "sec": 2.36
+   },
+   "mdg_b11_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of income income before income taxes income tax expense provision for income taxes",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1408,
+     "completion_tokens": 477,
+     "total_tokens": 1885,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 256,
+     "calls": 1,
+     "reasoning_tokens": 440
+    },
+    "usd_peak": 0.000656,
+    "sec": 4.17
+   },
+   "mdg_b14_002": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets long-term debt long-term borrowings noncurrent debt",
+      "docs": [
+       "corning_2016_10k",
+       "corning_2023q2_10q"
+      ]
+     },
+     {
+      "query": "consolidated balance sheets total shareholders' equity stockholders' equity total equity",
+      "docs": [
+       "corning_2016_10k",
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1411,
+     "completion_tokens": 374,
+     "total_tokens": 1785,
+     "prompt_cache_hit_tokens": 1277,
+     "prompt_cache_miss_tokens": 134,
+     "calls": 1,
+     "reasoning_tokens": 303
+    },
+    "usd_peak": 0.000497,
+    "sec": 2.8
+   },
+   "mdg_b06_011": {
+    "plan": [
+     {
+      "query": "chapter 11 bankruptcy filing date voluntary petitions",
+      "docs": [
+       "pg_e_2018_10k"
+      ]
+     },
+     {
+      "query": "defined Emergence Date chapter 11 reorganization",
+      "docs": [
+       "pg_e_2022_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1381,
+     "completion_tokens": 1421,
+     "total_tokens": 2802,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 229,
+     "calls": 1,
+     "reasoning_tokens": 1377
+    },
+    "usd_peak": 0.001781,
+    "sec": 9.04
+   },
+   "mdg_b14_008": {
+    "plan": [
+     {
+      "query": "comparable sales growth by segment segment results",
+      "docs": [
+       "mcdonalds_2023q2_earnings"
+      ]
+     },
+     {
+      "query": "reportable segments net sales",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1432,
+     "completion_tokens": 373,
+     "total_tokens": 1805,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 152,
+     "calls": 1,
+     "reasoning_tokens": 332
+    },
+    "usd_peak": 0.000501,
+    "sec": 3.22
+   },
+   "mdg_b14_004": {
+    "plan": [
+     {
+      "query": "consolidated balance sheets current assets current liabilities",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1371,
+     "completion_tokens": 431,
+     "total_tokens": 1802,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 219,
+     "calls": 1,
+     "reasoning_tokens": 405
+    },
+    "usd_peak": 0.00059,
+    "sec": 4.41
+   },
+   "mdg_b14_009": {
+    "plan": [
+     {
+      "query": "operating income",
+      "docs": [
+       "corning_2023q2_10q",
+       "mcdonalds_2023q2_earnings"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1332,
+     "completion_tokens": 390,
+     "total_tokens": 1722,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 180,
+     "calls": 1,
+     "reasoning_tokens": 363
+    },
+    "usd_peak": 0.000529,
+    "sec": 3.24
+   },
+   "mdg_b14_003": {
+    "plan": [
+     {
+      "query": "segment information net sales optical communications display technologies",
+      "docs": [
+       "corning_2023q2_10q"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1421,
+     "completion_tokens": 427,
+     "total_tokens": 1848,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 141,
+     "calls": 1,
+     "reasoning_tokens": 402
+    },
+    "usd_peak": 0.000562,
+    "sec": 5.39
+   },
+   "mdg_b19_005": {
+    "plan": [
+     {
+      "query": "consolidated statements of cash flows net cash provided by operating activities cash flow from operations",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of cash flows capital expenditures payments for property plant and equipment",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1372,
+     "completion_tokens": 414,
+     "total_tokens": 1786,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 220,
+     "calls": 1,
+     "reasoning_tokens": 354
+    },
+    "usd_peak": 0.00057,
+    "sec": 3.13
+   },
+   "mdg_b19_007": {
+    "plan": [
+     {
+      "query": "reportable segments segment information",
+      "docs": [
+       "boeing_2016_10k",
+       "mgmresorts_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1403,
+     "completion_tokens": 183,
+     "total_tokens": 1586,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 251,
+     "calls": 1,
+     "reasoning_tokens": 158
+    },
+    "usd_peak": 0.000302,
+    "sec": 2.04
+   },
+   "mdg_sup_017": {
+    "plan": [
+     {
+      "query": "number of employees",
+      "docs": [
+       "boeing_2016_10k",
+       "corning_2016_10k"
+      ]
+     },
+     {
+      "query": "consolidated statements of income revenues net sales total revenues",
+      "docs": [
+       "boeing_2016_10k",
+       "corning_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1354,
+     "completion_tokens": 280,
+     "total_tokens": 1634,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 202,
+     "calls": 1,
+     "reasoning_tokens": 232
+    },
+    "usd_peak": 0.000404,
+    "sec": 2.64
+   },
+   "mdg_b19_003": {
+    "plan": [
+     {
+      "query": "China segment net revenues revenues",
+      "docs": [
+       "mgmresorts_2016_10k"
+      ]
+     },
+     {
+      "query": "Defense Space Security segment revenues",
+      "docs": [
+       "boeing_2016_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1371,
+     "completion_tokens": 670,
+     "total_tokens": 2041,
+     "prompt_cache_hit_tokens": 1152,
+     "prompt_cache_miss_tokens": 219,
+     "calls": 1,
+     "reasoning_tokens": 631
+    },
+    "usd_peak": 0.000877,
+    "sec": 6.79
+   },
+   "mdg_b21_001": {
+    "plan": [
+     {
+      "query": "unrecognized tax benefits gross ending balance notes",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "unrecognized tax benefits affect effective tax rate if recognized notes",
+      "docs": [
+       "activisionblizzard_2017_10k",
+       "activisionblizzard_2020_10k"
+      ]
+     },
+     {
+      "query": "IRS agreement settlement unrecognized tax benefits reduction notes",
+      "docs": [
+       "activisionblizzard_2020_10k"
+      ]
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1472,
+     "completion_tokens": 1242,
+     "total_tokens": 2714,
+     "prompt_cache_hit_tokens": 1280,
+     "prompt_cache_miss_tokens": 192,
+     "calls": 1,
+     "reasoning_tokens": 1167
+    },
+    "usd_peak": 0.001556,
+    "sec": 8.05
+   }
+  }
+ }
+}

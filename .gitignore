@@ -20,7 +20,9 @@ example/
 .claude/
 evidence_previews/
 new_chunking_experiments/
-versions/
+# versions/: kết quả đo được đưa lên; PDF, kho đoạn và vector trung gian thì không
+/versions/_data/
+/versions/**/work/
 # Các file cụ thể (Specific files)
 run.md
 version_control.md

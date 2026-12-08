@@ -1,0 +1,602 @@
+[
+ {
+  "id": "financebench_id_02608",
+  "question_vi": "Theo báo cáo kết quả kinh doanh, biên lợi nhuận ròng trung bình 3 năm FY2015 - FY2017 (tính theo %) của Best Buy là bao nhiêu? Trả lời theo đơn vị phần trăm, làm tròn một chữ số thập phân.",
+  "question_en": "In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place.",
+  "gold_answer": "2.8%",
+  "think": {
+   "answer": "Tôi ánh xạ FY2017, FY2016, FY2015 lần lượt là các năm tài chính kết thúc ngày 28 tháng 1 năm 2017, 30 tháng 1 năm 2016 và 31 tháng 1 năm 2015. Tôi dùng định nghĩa biên lợi nhuận ròng = lợi nhuận ròng quy về cổ đông Best Buy (dòng “Net earnings attributable to Best Buy Co., Inc. shareholders”, bao gồm cả hoạt động đã ngừng) chia cho doanh thu.\n\nCông thức: Biên lợi nhuận ròng bình quân = trung bình cộng của (Lợi nhuận ròng quy về cổ đông / Doanh thu) từng năm.\n\n- FY2015: 1,233 / 40,339 = 3.0566%, làm tròn 3.1% [1]\n- FY2016: 897 / 39,528 = 2.2693%, làm tròn 2.3% [1]\n- FY2017: 1,228 / 39,403 = 3.1165%, làm tròn 3.1% [1]\n\nTính: (3.0566 + 2.2693 + 3.1165) / 3 = 2.8141%, làm tròn một chữ số thập phân là **2.8%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Biên lợi nhuận ròng trung bình 3 năm FY2015-FY2017 của Best Buy là 2.8%.\", \"citations\": [1]}</answer_meta>",
+   "sec": 13.95,
+   "usage": {
+    "prompt_tokens": 6155,
+    "completion_tokens": 3241,
+    "reasoning_tokens": 2840,
+    "prompt_cache_hit_tokens": 1664,
+    "prompt_cache_miss_tokens": 4491
+   },
+   "usd": 0.005246
+  },
+  "tool": {
+   "answer": "Cách tính: biên lợi nhuận ròng từng năm = lợi nhuận ròng thuộc cổ đông Best Buy Co., Inc. / doanh thu, rồi lấy trung bình cộng 3 năm (đơn vị %).\n\n**Calculation**\n- Best Buy, \"Revenue\", FY2017 (kết thúc 28/01/2017): **39,403** triệu USD [1]\n- Best Buy, \"Net earnings attributable to Best Buy Co., Inc. shareholders\", FY2017: **1,228** triệu USD [1]\n- Best Buy, \"Revenue\", FY2016 (kết thúc 30/01/2016): **39,528** triệu USD [1]\n- Best Buy, \"Net earnings attributable to Best Buy Co., Inc. shareholders\", FY2016: **897** triệu USD [1]\n- Best Buy, \"Revenue\", FY2015 (kết thúc 31/01/2015): **40,339** triệu USD [1]\n- Best Buy, \"Net earnings attributable to Best Buy Co., Inc. shareholders\", FY2015: **1,233** triệu USD [1]\n- FY2017: 1,228 / 39,403 × 100 = 3.1165%\n- FY2016: 897 / 39,528 × 100 = 2.2693%\n- FY2015: 1,233 / 40,339 × 100 = 3.0566%\n- Trung bình 3 năm: (3.1165 + 2.2693 + 3.0566) / 3 = 2.8141%\n\n| Chỉ tiêu | Best Buy FY2015 (triệu USD) | Best Buy FY2016 (triệu USD) | Best Buy FY2017 (triệu USD) |\n| :--- | ---: | ---: | ---: |\n| Doanh thu | 40,339 [1] | 39,528 [1] | 39,403 [1] |\n| Lợi nhuận ròng thuộc cổ đông Best Buy Co., Inc. | 1,233 [1] | 897 [1] | 1,228 [1] |\n| Biên lợi nhuận ròng (%) | 3.1 [1] | 2.3 [1] | 3.1 [1] |\n\n**Notes**\n- Tôi dùng lợi nhuận ròng thuộc cổ đông Best Buy Co., Inc. (sau lợi ích cổ đông không kiểm soát) làm tử số; nếu dùng \"Net earnings including noncontrolling interests\" thì FY2015 là 1,235 triệu USD [1], chênh lệch không đáng kể.\n- FY2015–FY2017 của Best Buy là các năm tài chính 12 tháng kết thúc lần lượt 31/01/2015, 30/01/2016 và 28/01/2017 [1].\n\nBiên lợi nhuận ròng trung bình 3 năm FY2015–FY2017 của Best Buy là **2.8%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Biên lợi nhuận ròng trung bình 3 năm FY2015-FY2017 của Best Buy là 2.8% (3.1%, 2.3% và 3.1% từng năm).\", \"citations\": [1]}</answer_meta>",
+   "sec": 5.32,
+   "usage": {
+    "prompt_tokens": 20207,
+    "completion_tokens": 981,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 14848,
+    "prompt_cache_miss_tokens": 5359
+   },
+   "usd": 0.002874
+  }
+ },
+ {
+  "id": "financebench_id_02981",
+  "question_vi": "Dựa vào báo cáo kết quả kinh doanh, biên lợi nhuận hoạt động chưa điều chỉnh trung bình 3 năm FY2019 - FY2021 của Corning là bao nhiêu %? Làm tròn một chữ số thập phân.",
+  "question_en": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+  "gold_answer": "10.3%",
+  "tool": {
+   "answer": "**Cách tính**: biên lợi nhuận hoạt động (chưa điều chỉnh) = operating income / net sales, tính cho từng năm rồi lấy trung bình cộng 3 năm FY2019–FY2021 (các năm tài chính kết thúc ngày 31/12, trùng với nhãn FY trong câu hỏi).\n\n- Corning, operating income, FY2021: **2,112** triệu USD; net sales FY2021: **14,082** triệu USD [1]\n- Corning, operating income, FY2020: **509** triệu USD; net sales FY2020: **11,303** triệu USD [1]\n- Corning, operating income, FY2019: **1,306** triệu USD; net sales FY2019: **11,503** triệu USD [1]\n\nCác bước:\n- FY2021: 2,112 / 14,082 = 0.1499786962 → 15.0%\n- FY2020: 509 / 11,303 = 0.0450322923 → 4.5%\n- FY2019: 1,306 / 11,503 = 0.1135355994 → 11.4%\n- Trung bình: (0.1499786962 + 0.0450322923 + 0.1135355994) / 3 = 0.1028488626 → 10.3%\n\n| Chỉ tiêu | Công ty | FY2019 (triệu USD) | FY2020 (triệu USD) | FY2021 (triệu USD) |\n| :--- | :--- | ---: | ---: | ---: |\n| Operating income | Corning | 1,306 [1] | 509 [1] | 2,112 [1] |\n| Net sales | Corning | 11,503 [1] | 11,303 [1] | 14,082 [1] |\n| Biên lợi nhuận hoạt động (%) | Corning | 11.4 | 4.5 | 15.0 |\n\nGhi chú:\n- Đây là biên lợi nhuận hoạt động theo GAAP, dùng đúng dòng \"Operating income\" và \"Net sales\" trên báo cáo kết quả kinh doanh hợp nhất; không loại trừ các khoản như khấu hao tài sản vô hình mua lại hay chi phí tái cơ cấu.\n- Báo cáo cũng nêu tỷ lệ operating income/net sales làm tròn là 17% cho FY2021, 6% cho FY2020 và 11% cho FY2019 [2]; các tỷ lệ này đã làm tròn nên khác nhẹ so với kết quả tính ở trên.\n\n**Biên lợi nhuận hoạt động chưa điều chỉnh trung bình 3 năm FY2019–FY2021 của Corning là 10.3%.**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Biên lợi nhuận hoạt động chưa điều chỉnh trung bình 3 năm FY2019-FY2021 của Corning là 10.3% (15.0% năm 2021, 4.5% năm 2020, 11.4% năm 2019).\", \"citations\": [1, 2]}</answer_meta>",
+   "sec": 5.58,
+   "usage": {
+    "prompt_tokens": 21171,
+    "completion_tokens": 958,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 16000,
+    "prompt_cache_miss_tokens": 5171
+   },
+   "usd": 0.002797
+  },
+  "think": {
+   "answer": "Biên lợi nhuận hoạt động chưa điều chỉnh trung bình 3 năm FY2019–FY2021 của Corning là **10.3%**. Tính từ lợi nhuận hoạt động chia doanh thu thuần (đơn vị: triệu USD) trong báo cáo kết quả kinh doanh [1]: FY2021 = 2,112/14,082 = 15.0%; FY2020 = 509/11,303 = 4.5%; FY2019 = 1,306/11,503 = 11.4%; trung bình cộng = (15.0 + 4.5 + 11.4)/3 = **10.3%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Biên lợi nhuận hoạt động chưa điều chỉnh trung bình 3 năm FY2019–FY2021 của Corning là 10.3%.\", \"citations\": [1]}</answer_meta>",
+   "sec": 6.21,
+   "usage": {
+    "prompt_tokens": 6456,
+    "completion_tokens": 1441,
+    "reasoning_tokens": 1200,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4664
+   },
+   "usd": 0.003139
+  }
+ },
+ {
+  "id": "financebench_id_03029",
+  "question_vi": "Chi tiêu vốn (capex) năm FY2018 của 3M là bao nhiêu triệu USD? Trả lời dựa trên báo cáo lưu chuyển tiền tệ.",
+  "question_en": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold_answer": "$1577.00",
+  "think": {
+   "answer": "Chi tiêu vốn (capex) của 3M trong năm FY2018 là **1,577 triệu USD**, tương ứng với dòng \"Purchases of property, plant and equipment (PP&E)\" (mua sắm bất động sản, nhà xưởng và thiết bị) được trình bày là (1,577) triệu USD trong báo cáo lưu chuyển tiền tệ hợp nhất cho năm kết thúc ngày 31/12/2018 [1]. Con số này cũng khớp với tổng \"Capital Spending\" 1,577 triệu USD của toàn công ty trong phần thông tin bổ sung theo khu vực địa lý [6].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Capex FY2018 của 3M là 1,577 triệu USD theo dòng mua sắm PP&E trong báo cáo lưu chuyển tiền tệ.\", \"citations\": [1, 6]}</answer_meta>",
+   "sec": 1.82,
+   "usage": {
+    "prompt_tokens": 6710,
+    "completion_tokens": 315,
+    "reasoning_tokens": 75,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4918
+   },
+   "usd": 0.001864
+  },
+  "tool": {
+   "answer": "Trong năm FY2018 (năm tài chính kết thúc ngày 31/12/2018), chi tiêu vốn của 3M — dòng \"Purchases of property, plant and equipment (PP&E)\" trong báo cáo lưu chuyển tiền tệ hợp nhất — là **1,577 triệu USD** (dòng tiền ra) [1]; con số này cũng được lặp lại trong bảng tóm tắt dòng tiền của MD&A [5] và trong bảng thông tin bổ sung theo khu vực địa lý (Capital Spending 2018) [6].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Capex FY2018 của 3M là 1,577 triệu USD (Purchases of PP&E trong báo cáo lưu chuyển tiền tệ).\", \"citations\": [1, 5, 6]}</answer_meta>",
+   "sec": 3.17,
+   "usage": {
+    "prompt_tokens": 14403,
+    "completion_tokens": 253,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9216,
+    "prompt_cache_miss_tokens": 5187
+   },
+   "usd": 0.001915
+  }
+ },
+ {
+  "id": "financebench_id_03031",
+  "question_vi": "Vốn lưu động ròng năm FY2021 của Lockheed Martin là bao nhiêu? Vốn lưu động ròng được định nghĩa là tổng tài sản ngắn hạn trừ tổng nợ ngắn hạn. Trả lời theo triệu USD, chỉ dùng bảng cân đối kế toán.",
+  "question_en": "What is Lockheed Martin's FY2021 net working capital? Define net working capital as total current assets less total current liabilities. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the balance sheet.",
+  "gold_answer": "$5818.00",
+  "tool": {
+   "answer": "Công thức: Vốn lưu động ròng = Tổng tài sản ngắn hạn − Tổng nợ ngắn hạn (định nghĩa theo câu hỏi), chỉ dùng bảng cân đối kế toán hợp nhất của Lockheed Martin.\n\nCalculation\n- Lockheed Martin, Total current assets, năm tài chính kết thúc 31/12/2021: **19,815 triệu USD** [1]\n- Lockheed Martin, Total current liabilities, năm tài chính kết thúc 31/12/2021: **13,997 triệu USD** [1]\n- Bước tính: 19,815 − 13,997 = 5,818\n\n| Chỉ tiêu | Lockheed Martin FY2021 (triệu USD) |\n| :--- | ---: |\n| Total current assets | 19,815 [1] |\n| Total current liabilities | 13,997 [1] |\n| Vốn lưu động ròng | 5,818 [1] |\n\nNotes\n- FY2021 của báo cáo là năm tài chính kết thúc ngày 31/12/2021, trùng với cách gọi năm 2021 trong bảng cân đối kế toán.\n\nVốn lưu động ròng của Lockheed Martin năm FY2021 là **5,818 triệu USD**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Vốn lưu động ròng FY2021 của Lockheed Martin là 5,818 triệu USD (19,815 − 13,997).\", \"citations\": [1]}</answer_meta>",
+   "sec": 2.73,
+   "usage": {
+    "prompt_tokens": 16244,
+    "completion_tokens": 405,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 10112,
+    "prompt_cache_miss_tokens": 6132
+   },
+   "usd": 0.002386
+  },
+  "think": {
+   "answer": "Công thức: Vốn lưu động ròng = Tổng tài sản ngắn hạn − Tổng nợ ngắn hạn.\n\n- Tổng tài sản ngắn hạn của Lockheed Martin tại ngày 31/12/2021: 19,815 triệu USD [1]\n- Tổng nợ ngắn hạn tại ngày 31/12/2021: 13,997 triệu USD [1]\n\nCách tính: 19,815 − 13,997 = **5,818 triệu USD**.\n\nVốn lưu động ròng FY2021 của Lockheed Martin là **5,818 triệu USD** [1].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Vốn lưu động ròng FY2021 của Lockheed Martin là 5,818 triệu USD, tính bằng tổng tài sản ngắn hạn 19,815 triệu USD trừ tổng nợ ngắn hạn 13,997 triệu USD.\", \"citations\": [1]}</answer_meta>",
+   "sec": 2.37,
+   "usage": {
+    "prompt_tokens": 7628,
+    "completion_tokens": 517,
+    "reasoning_tokens": 271,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5836
+   },
+   "usd": 0.002382
+  }
+ },
+ {
+  "id": "financebench_id_03069",
+  "question_vi": "Dựa trên báo cáo kết quả kinh doanh và báo cáo lưu chuyển tiền tệ, tỷ lệ khấu hao và phân bổ (D&A lấy từ báo cáo lưu chuyển tiền tệ) trên doanh thu năm FY2015 của AMD là bao nhiêu %?",
+  "question_en": "Answer the following question as if you are an equity research analyst and have lost internet connection so you do not have access to financial metric providers. According to the details clearly outlined within the P&L statement and the statement of cash flows, what is the FY2015 depreciation and amortization (D&A from cash flow statement) % margin for AMD?",
+  "gold_answer": "4.2%",
+  "think": {
+   "answer": "Công thức: **Tỷ lệ D&A trên doanh thu = D&A ÷ Doanh thu thuần × 100**.\n\n- AMD, dòng \"Depreciation and amortization\" trên báo cáo lưu chuyển tiền tệ, năm FY2015 (kết thúc ngày December 26, 2015): **167 triệu USD** [1].\n- AMD, \"Net revenue\" trên báo cáo kết quả kinh doanh, năm FY2015: **3,991 triệu USD** [3].\n\nTính toán: 167 ÷ 3,991 × 100 = **4.2%**.\n\nNhư vậy, tỷ lệ khấu hao và phân bổ trên doanh thu năm FY2015 của AMD là **4.2%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tỷ lệ D&A trên doanh thu năm FY2015 của AMD là 4.2% (167 triệu USD D&A chia 3,991 triệu USD doanh thu).\", \"citations\": [1, 3]}</answer_meta>",
+   "sec": 2.68,
+   "usage": {
+    "prompt_tokens": 7212,
+    "completion_tokens": 474,
+    "reasoning_tokens": 225,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5420
+   },
+   "usd": 0.002206
+  },
+  "tool": {
+   "answer": "Công thức: D&A (từ báo cáo lưu chuyển tiền tệ) ÷ Doanh thu thuần (từ báo cáo kết quả kinh doanh) × 100.\n\nCalculation\n- AMD, \"Depreciation and amortization\", năm tài chính kết thúc ngày December 26, 2015: **167 triệu USD** [1]\n- AMD, \"Net revenue\", năm tài chính kết thúc ngày December 26, 2015: **3,991 triệu USD** [3]\n- Bước tính: 167 / 3,991 × 100 = 4.1844149336 → **4.2%**\n\n| Chỉ tiêu | Công ty | FY2015 (triệu USD) |\n| :--- | :--- | ---: |\n| Khấu hao và phân bổ (D&A) | AMD | 167 [1] |\n| Doanh thu thuần (Net revenue) | AMD | 3,991 [3] |\n| Tỷ lệ D&A/doanh thu | AMD | 4.2% |\n\nNotes\n- Cả hai con số đều thuộc cùng kỳ 52 tuần kết thúc ngày December 26, 2015 (năm tài chính mà báo cáo gọi là 2015) [1][3].\n- D&A ở đây là dòng điều chỉnh trong phần hoạt động kinh doanh của báo cáo lưu chuyển tiền tệ, không bao gồm khoản phân bổ tài sản vô hình liên quan đến mua lại (3 triệu USD) được trình bày riêng trong báo cáo kết quả kinh doanh [1][3].\n\nTỷ lệ khấu hao và phân bổ trên doanh thu năm FY2015 của AMD là **4.2%** (167 triệu USD trên 3,991 triệu USD).\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tỷ lệ D&A/doanh thu FY2015 của AMD là 4.2% (167 triệu USD / 3,991 triệu USD).\", \"citations\": [1, 3]}</answer_meta>",
+   "sec": 3.64,
+   "usage": {
+    "prompt_tokens": 15415,
+    "completion_tokens": 547,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9728,
+    "prompt_cache_miss_tokens": 5687
+   },
+   "usd": 0.002421
+  }
+ },
+ {
+  "id": "financebench_id_03282",
+  "question_vi": "Tổng nợ ngắn hạn cuối năm FY2017 của Netflix là bao nhiêu triệu USD? Dựa chủ yếu vào bảng cân đối kế toán.",
+  "question_en": "What is Netflix's year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet.",
+  "gold_answer": "$5466.00",
+  "tool": {
+   "answer": "Trong bảng cân đối kế toán hợp nhất tại ngày 31/12/2017 của Netflix (năm tài chính FY2017), tổng nợ ngắn hạn (Total current liabilities) là **5,466,312 nghìn USD**, tức **5,466.312 triệu USD** [1].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tổng nợ ngắn hạn của Netflix cuối FY2017 là 5,466,312 nghìn USD, tương đương 5,466.312 triệu USD.\", \"citations\": [1]}</answer_meta>",
+   "sec": 2.54,
+   "usage": {
+    "prompt_tokens": 14910,
+    "completion_tokens": 184,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9472,
+    "prompt_cache_miss_tokens": 5438
+   },
+   "usd": 0.001909
+  },
+  "think": {
+   "answer": "Tổng nợ ngắn hạn của Netflix tại ngày 31/12/2017 là **5,466.312 triệu USD** (tương đương 5,466,312 nghìn USD) [1].",
+   "sec": 2.17,
+   "usage": {
+    "prompt_tokens": 6960,
+    "completion_tokens": 293,
+    "reasoning_tokens": 242,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5168
+   },
+   "usd": 0.001913
+  }
+ },
+ {
+  "id": "financebench_id_03471",
+  "question_vi": "Chỉ dựa vào bảng cân đối kế toán, hệ số vốn lưu động năm FY2020 của General Mills là bao nhiêu? Hệ số vốn lưu động = tổng tài sản ngắn hạn chia tổng nợ ngắn hạn. Làm tròn hai chữ số thập phân.",
+  "question_en": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+  "gold_answer": "0.68",
+  "think": {
+   "answer": "Công thức: Hệ số vốn lưu động = Tổng tài sản ngắn hạn ÷ Tổng nợ ngắn hạn.\n\n- General Mills, tổng tài sản ngắn hạn, ngày 31/5/2020 (FY2020): **5,121.3 triệu USD** [1]\n- General Mills, tổng nợ ngắn hạn, ngày 31/5/2020 (FY2020): **7,491.5 triệu USD** [1]\n\nTính toán: 5,121.3 ÷ 7,491.5 = 0.6836..., làm tròn hai chữ số thập phân thành **0.68**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Hệ số vốn lưu động FY2020 của General Mills là 0.68, tính từ tổng tài sản ngắn hạn 5,121.3 triệu USD chia tổng nợ ngắn hạn 7,491.5 triệu USD.\", \"citations\": [1]}</answer_meta>",
+   "sec": 2.55,
+   "usage": {
+    "prompt_tokens": 6747,
+    "completion_tokens": 466,
+    "reasoning_tokens": 209,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4955
+   },
+   "usd": 0.002056
+  },
+  "tool": {
+   "answer": "Công thức theo đúng định nghĩa trong câu hỏi: hệ số vốn lưu động = tổng tài sản ngắn hạn / tổng nợ ngắn hạn.\n\n**Tính toán**\n- General Mills, \"Total current assets\" (tổng tài sản ngắn hạn), năm tài chính kết thúc ngày May 31, 2020: **5,121.3 triệu USD** [1]\n- General Mills, \"Total current liabilities\" (tổng nợ ngắn hạn), cùng kỳ: **7,491.5 triệu USD** [1]\n- Bước tính: 5,121.3 / 7,491.5 = 0.6836147634 → làm tròn **0.68**\n\n| Chỉ số | Kỳ | Giá trị (triệu USD) |\n| :--- | :--- | ---: |\n| Total current assets | FY2020 (kết thúc May 31, 2020) | 5,121.3 [1] |\n| Total current liabilities | FY2020 (kết thúc May 31, 2020) | 7,491.5 [1] |\n| Hệ số vốn lưu động | FY2020 | 0.68 |\n\n**Kết luận:** Chỉ dựa vào bảng cân đối kế toán, hệ số vốn lưu động của General Mills năm FY2020 là **0.68**, tức tổng nợ ngắn hạn lớn hơn tổng tài sản ngắn hạn.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Hệ số vốn lưu động FY2020 của General Mills = 5,121.3 / 7,491.5 = 0.68\", \"citations\": [1]}</answer_meta>",
+   "sec": 3.53,
+   "usage": {
+    "prompt_tokens": 14488,
+    "completion_tokens": 473,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9216,
+    "prompt_cache_miss_tokens": 5272
+   },
+   "usd": 0.002204
+  }
+ },
+ {
+  "id": "financebench_id_03473",
+  "question_vi": "ROA năm FY2017 của Coca Cola là bao nhiêu? ROA = lợi nhuận ròng FY2017 / (tổng tài sản bình quân giữa FY2016 và FY2017). Làm tròn hai chữ số thập phân, dựa vào bảng cân đối kế toán và báo cáo kết quả kinh doanh.",
+  "question_en": "What is the FY2017 return on assets (ROA) for Coca Cola? ROA is defined as: FY2017 net income / (average total assets between FY2016 and FY2017). Round your answer to two decimal places. Give a response to the question by relying on the details shown in the balance sheet and the P&L statement.",
+  "gold_answer": "0.01",
+  "tool": {
+   "answer": "**Calculation**\n\nCông thức: ROA = lợi nhuận ròng FY2017 / ((tổng tài sản cuối FY2016 + tổng tài sản cuối FY2017) / 2)\n\n- Coca-Cola, \"CONSOLIDATED NET INCOME\" (lợi nhuận ròng hợp nhất), năm kết thúc 31/12/2017: **1,283 triệu USD** [1][5]\n- Coca-Cola, \"TOTAL ASSETS\" (tổng tài sản), 31/12/2017: **87,896 triệu USD** [2]\n- Coca-Cola, \"TOTAL ASSETS\" (tổng tài sản), 31/12/2016: **87,270 triệu USD** [2]\n\nBước tính:\n- Tổng tài sản bình quân = (87,896 + 87,270) / 2 = 87,583.0 triệu USD\n- ROA = 1,283 / 87,583 = 0.0146489616 → **1.46%**\n\n| Chỉ tiêu | Kỳ | Giá trị (triệu USD) |\n| :--- | :--- | ---: |\n| Lợi nhuận ròng hợp nhất | FY2017 | 1,283 [1] |\n| Tổng tài sản | 31/12/2016 | 87,270 [2] |\n| Tổng tài sản | 31/12/2017 | 87,896 [2] |\n| Tổng tài sản bình quân | FY2016–FY2017 | 87,583.0 |\n| ROA | FY2017 | 1.46% |\n\n**Notes**\n- Tôi dùng \"CONSOLIDATED NET INCOME\" (lợi nhuận ròng hợp nhất, gồm cả lợi nhuận thuộc cổ đông không kiểm soát) đúng như công thức của câu hỏi; nếu dùng \"NET INCOME ATTRIBUTABLE TO SHAREOWNERS OF THE COCA-COLA COMPANY\" là 1,248 triệu USD [5] thì kết quả sẽ thấp hơn.\n- Đây là chỉ tiêu của cả năm tài chính kết thúc 31/12/2017, không phải quý.\n\nROA FY2017 của Coca-Cola theo công thức trên là **1.46%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"ROA FY2017 của Coca-Cola = 1,283 / 87,583 = 1.46%\", \"citations\": [1, 2, 5]}</answer_meta>",
+   "sec": 4.14,
+   "usage": {
+    "prompt_tokens": 15557,
+    "completion_tokens": 693,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9856,
+    "prompt_cache_miss_tokens": 5701
+   },
+   "usd": 0.002601
+  },
+  "think": {
+   "answer": "Công thức: ROA FY2017 = lợi nhuận ròng FY2017 / ((tổng tài sản cuối FY2016 + tổng tài sản cuối FY2017) / 2).\n\n- Coca-Cola, “CONSOLIDATED NET INCOME” (lợi nhuận ròng hợp nhất), năm kết thúc 31/12/2017: **1,283 triệu USD** [5].\n- Coca-Cola, “TOTAL ASSETS” (tổng tài sản), 31/12/2017: **87,896 triệu USD**; 31/12/2016: **87,270 triệu USD** [2].\n\nTổng tài sản bình quân = (87,896 + 87,270) / 2 = **87,583 triệu USD**.\n\nROA = 1,283 / 87,583 = 0.01465 = **1.46%**.\n\nLưu ý: nếu dùng “NET INCOME ATTRIBUTABLE TO SHAREOWNERS OF THE COCA-COLA COMPANY” là 1,248 triệu USD [5], ROA sẽ là 1.42%; kết quả trên dùng lợi nhuận ròng hợp nhất.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"ROA FY2017 của Coca-Cola là 1.46%, tính bằng lợi nhuận ròng hợp nhất 1,283 triệu USD chia cho tổng tài sản bình quân 87,583 triệu USD.\", \"citations\": [5, 2]}</answer_meta>",
+   "sec": 7.91,
+   "usage": {
+    "prompt_tokens": 7256,
+    "completion_tokens": 1897,
+    "reasoning_tokens": 1529,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5464
+   },
+   "usd": 0.003926
+  }
+ },
+ {
+  "id": "financebench_id_03620",
+  "question_vi": "EBITDA chưa điều chỉnh trừ capex năm FY2022 của PepsiCo là bao nhiêu? EBITDA chưa điều chỉnh = lợi nhuận hoạt động chưa điều chỉnh + khấu hao và phân bổ (lấy từ báo cáo lưu chuyển tiền tệ). Trả lời theo triệu USD.",
+  "question_en": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+  "gold_answer": "$9068.00",
+  "think": {
+   "answer": "Công thức: EBITDA chưa điều chỉnh = lợi nhuận hoạt động chưa điều chỉnh (GAAP) + khấu hao và phân bổ (D&A) lấy từ báo cáo lưu chuyển tiền tệ; không trừ capex.\n\n- PepsiCo, lợi nhuận hoạt động \"Reported, GAAP Measure\" – tổng cộng, FY2022 (năm tài chính kết thúc 31/12/2022): **11,512 triệu USD** [3]\n- PepsiCo, \"Depreciation and amortization\" trong phần Operating Activities của báo cáo lưu chuyển tiền tệ, FY2022: **2,763 triệu USD** [2]\n\nTính toán: 11,512 + 2,763 = **14,275**\n\nEBITDA chưa điều chỉnh của PepsiCo năm FY2022 là **14,275 triệu USD** (14.28 tỷ USD). Đây là EBITDA trước khi trừ capex – \"Capital spending\" FY2022 là 5,207 triệu USD [2] và không được trừ trong phép tính này. Lưu ý: D&A ở đây là khoản cộng lại trong dòng tiền hoạt động và không bao gồm khoản \"Operating lease right-of-use asset amortization\" 517 triệu USD được trình bày riêng [2].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"EBITDA chưa điều chỉnh FY2022 của PepsiCo là 14,275 triệu USD (lợi nhuận hoạt động GAAP 11,512 + khấu hao và phân bổ 2,763).\", \"citations\": [2, 3]}</answer_meta>",
+   "sec": 3.07,
+   "usage": {
+    "prompt_tokens": 7100,
+    "completion_tokens": 622,
+    "reasoning_tokens": 203,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5308
+   },
+   "usd": 0.00235
+  },
+  "tool": {
+   "answer": "Công thức theo đúng định nghĩa trong câu hỏi: EBITDA chưa điều chỉnh = lợi nhuận hoạt động chưa điều chỉnh (GAAP) + khấu hao và phân bổ (từ báo cáo lưu chuyển tiền tệ).\n\n**Calculation**\n- PepsiCo, \"Operating profit – Total, Reported, GAAP Measure\", FY2022 (năm tài chính kết thúc 31/12/2022): **11,512 triệu USD** [3]\n- PepsiCo, \"Depreciation and amortization\", FY2022: **2,763 triệu USD** [2]\n- Bước 1: 11,512 + 2,763 = 14,275\n\n| Chỉ tiêu | PepsiCo FY2022 (triệu USD) |\n| :--- | ---: |\n| Lợi nhuận hoạt động chưa điều chỉnh (GAAP) | 11,512 [3] |\n| Khấu hao và phân bổ | 2,763 [2] |\n| EBITDA chưa điều chỉnh | 14,275 |\n\n**Notes**\n- Đây là EBITDA trước khi trừ capex; capex FY2022 là 5,207 triệu USD [2] nhưng không được trừ trong chỉ tiêu này.\n- Khấu hao và phân bổ lấy từ dòng \"Depreciation and amortization\" trong báo cáo lưu chuyển tiền tệ, không bao gồm khoản phân bổ tài sản thuê hoạt động (517 triệu USD) [2].\n\nEBITDA chưa điều chỉnh trừ capex của PepsiCo năm FY2022 là **14,275 triệu USD**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"EBITDA chưa điều chỉnh FY2022 của PepsiCo = 11,512 + 2,763 = 14,275 triệu USD\", \"citations\": [2, 3]}</answer_meta>",
+   "sec": 3.45,
+   "usage": {
+    "prompt_tokens": 15188,
+    "completion_tokens": 504,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9600,
+    "prompt_cache_miss_tokens": 5588
+   },
+   "usd": 0.002339
+  }
+ },
+ {
+  "id": "financebench_id_03718",
+  "question_vi": "Tốc độ tăng trưởng kép (CAGR) 2 năm của tổng doanh thu Lockheed Martin từ FY2020 đến FY2022 là bao nhiêu %? Làm tròn một chữ số thập phân, dựa chủ yếu vào báo cáo kết quả kinh doanh.",
+  "question_en": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+  "gold_answer": "0.4%",
+  "tool": {
+   "answer": "**Calculation**\n\nCông thức: CAGR = (Doanh thu FY2022 / Doanh thu FY2020)^(1/2) − 1, với 2 là số năm từ FY2020 đến FY2022.\n\n- Lockheed Martin, Total net sales, năm kết thúc 31/12/2022: **65,984 triệu USD** [1]\n- Lockheed Martin, Total net sales, năm kết thúc 31/12/2020: **65,398 triệu USD** [1]\n\nBước tính: (65,984 / 65,398)^(1/2) − 1 = 0.0044702677 → **0.4%**\n\n| Chỉ tiêu | Công ty | FY2020 (triệu USD) | FY2022 (triệu USD) | CAGR 2 năm (%) |\n| :--- | :--- | ---: | ---: | ---: |\n| Total net sales | Lockheed Martin | 65,398 [1] | 65,984 [1] | 0.4 |\n\n**Notes**\n- FY2020 và FY2022 là năm tài chính trùng năm dương lịch (kết thúc 31/12), lấy từ báo cáo kết quả kinh doanh hợp nhất trong 10-K FY2022 của Lockheed Martin.\n- Đây là CAGR của doanh thu thuần hợp nhất; số liệu phân khúc trên trang 39 cũng cho tổng doanh thu tương ứng 65,398 và 65,984 triệu USD [4].\n\nTốc độ tăng trưởng kép 2 năm của tổng doanh thu Lockheed Martin từ FY2020 đến FY2022 là **0.4%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"CAGR 2 năm của tổng doanh thu Lockheed Martin từ FY2020 (65,398 triệu USD) đến FY2022 (65,984 triệu USD) là 0.4%.\", \"citations\": [1, 4]}</answer_meta>",
+   "sec": 3.59,
+   "usage": {
+    "prompt_tokens": 15343,
+    "completion_tokens": 508,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9728,
+    "prompt_cache_miss_tokens": 5615
+   },
+   "usd": 0.002352
+  },
+  "think": {
+   "answer": "CAGR 2 năm của tổng doanh thu (Total net sales) Lockheed Martin giai đoạn FY2020–FY2022 là **0.4%**.\n\n- Công thức: CAGR = (Giá trị cuối / Giá trị đầu)^(1 / số năm) − 1\n- Tổng doanh thu FY2020: **65,398 triệu USD** [1]\n- Tổng doanh thu FY2022: **65,984 triệu USD** [1]\n- Tính toán: (65,984 / 65,398)^(1/2) − 1 = 0.00447 = **0.447%**, làm tròn thành **0.4%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"CAGR 2 năm của tổng doanh thu Lockheed Martin từ FY2020 đến FY2022 là 0.4%.\", \"citations\": [1]}</answer_meta>",
+   "sec": 3.0,
+   "usage": {
+    "prompt_tokens": 7171,
+    "completion_tokens": 577,
+    "reasoning_tokens": 364,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5379
+   },
+   "usd": 0.002317
+  }
+ },
+ {
+  "id": "financebench_id_03838",
+  "question_vi": "Tốc độ tăng tổng doanh thu FY2019 - FY2020 của Block (trước đây là Square) là bao nhiêu %? Làm tròn một chữ số thập phân, chỉ dùng báo cáo kết quả kinh doanh.",
+  "question_en": "What is the FY2019 - FY2020 total revenue growth rate for Block (formerly known as Square)? Answer in units of percents and round to one decimal place. Approach the question asked by assuming the standpoint of an investment banking analyst who only has access to the statement of income.",
+  "gold_answer": "101.5%",
+  "think": {
+   "answer": "Theo báo cáo kết quả kinh doanh của Block (trước đây là Square) cho các năm kết thúc ngày 31 tháng 12, tổng doanh thu thuần FY2020 là 9,497,578 nghìn USD và FY2019 là 4,713,500 nghìn USD [2]. Tốc độ tăng là (9,497,578 / 4,713,500 − 1) × 100 = **101.5%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tốc độ tăng tổng doanh thu FY2019-FY2020 của Block là 101.5%, từ 4,713,500 nghìn USD lên 9,497,578 nghìn USD\", \"citations\": [2]}</answer_meta>",
+   "sec": 3.57,
+   "usage": {
+    "prompt_tokens": 6251,
+    "completion_tokens": 845,
+    "reasoning_tokens": 659,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4459
+   },
+   "usd": 0.002362
+  },
+  "tool": {
+   "answer": "**Calculation**\n\nCông thức: (tổng doanh thu FY2020 − tổng doanh thu FY2019) / tổng doanh thu FY2019 × 100\n\n- Block (Square, Inc.), \"Total net revenue\", năm kết thúc 31/12/2020: **9,497,578 nghìn USD** [2]\n- Block (Square, Inc.), \"Total net revenue\", năm kết thúc 31/12/2019: **4,713,500 nghìn USD** [2]\n- Chênh lệch: 9,497,578 − 4,713,500 = 4,784,078 nghìn USD\n- Tốc độ tăng: 4,784,078 / 4,713,500 = **101.5%**\n\n| Chỉ tiêu | FY2019 (nghìn USD) | FY2020 (nghìn USD) | Thay đổi (%) |\n| :--- | ---: | ---: | ---: |\n| Total net revenue | 4,713,500 [2] | 9,497,578 [2] | 101.5 |\n\n**Notes**\n- Cả hai kỳ đều là năm tài chính đầy đủ kết thúc ngày 31/12, lấy từ báo cáo kết quả kinh doanh hợp nhất (Consolidated Statements of Operations) của báo cáo thường niên FY2020.\n- Mức tăng chủ yếu phản ánh quy mô doanh thu bitcoin tăng mạnh (từ 516,465 lên 4,571,543 nghìn USD) [2].\n\nTổng doanh thu của Block tăng **101.5%** từ FY2019 sang FY2020.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tổng doanh thu FY2020 của Block là 9,497,578 nghìn USD so với 4,713,500 nghìn USD của FY2019, tức tăng 101.5%.\", \"citations\": [2]}</answer_meta>",
+   "sec": 3.2,
+   "usage": {
+    "prompt_tokens": 13508,
+    "completion_tokens": 521,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 8832,
+    "prompt_cache_miss_tokens": 4676
+   },
+   "usd": 0.002081
+  }
+ },
+ {
+  "id": "financebench_id_03849",
+  "question_vi": "Trung bình 3 năm FY2018 - FY2020 của tỷ lệ capex trên doanh thu của MGM Resorts là bao nhiêu %? Làm tròn một chữ số thập phân, dựa vào báo cáo lưu chuyển tiền tệ và báo cáo kết quả kinh doanh.",
+  "question_en": "What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+  "gold_answer": "7.9%",
+  "tool": {
+   "answer": "Phạm vi: các số liệu lấy từ báo cáo thường niên FY2020 (10-K) của MGM Resorts, cột so sánh cho các năm kết thúc ngày 31/12/2018, 2019 và 2020; capex dùng dòng \"Capital expenditures, net of construction payable\" trong báo cáo lưu chuyển tiền tệ, doanh thu dùng tổng \"Revenues\" trong báo cáo kết quả kinh doanh.\n\nCalculation: tỷ lệ capex/doanh thu = capex ÷ doanh thu; trung bình 3 năm = tổng ba tỷ lệ ÷ 3\n\n- MGM Resorts, Capital expenditures, net of construction payable, FY2020: **270,579** nghìn USD [1]\n- MGM Resorts, Revenues, FY2020: **5,162,082** nghìn USD [2]\n- MGM Resorts, Capital expenditures, net of construction payable, FY2019: **739,006** nghìn USD [1]\n- MGM Resorts, Revenues, FY2019: **12,899,672** nghìn USD [2]\n- MGM Resorts, Capital expenditures, net of construction payable, FY2018: **1,486,843** nghìn USD [1]\n- MGM Resorts, Revenues, FY2018: **11,763,096** nghìn USD [2]\n\n- FY2020: 270,579 / 5,162,082 = 0.0524166412 → 5.2%\n- FY2019: 739,006 / 12,899,672 = 0.0572887435 → 5.7%\n- FY2018: 1,486,843 / 11,763,096 = 0.1263989514 → 12.6%\n- Trung bình: (0.0524166412 + 0.0572887435 + 0.1263989514) / 3 = 0.0787014454 → 7.9%\n\n| Chỉ tiêu | Công ty | FY2018 (nghìn USD) | FY2019 (nghìn USD) | FY2020 (nghìn USD) |\n| :--- | :--- | ---: | ---: | ---: |\n| Capital expenditures, net of construction payable | MGM Resorts | 1,486,843 [1] | 739,006 [1] | 270,579 [1] |\n| Revenues | MGM Resorts | 11,763,096 [2] | 12,899,672 [2] | 5,162,082 [2] |\n| Tỷ lệ capex/doanh thu (%) | MGM Resorts | 12.6 | 5.7 | 5.2 |\n\nNotes:\n- Capex ở đây là capex thuần sau khi trừ construction payable, không phải tổng chi đầu tư gộp; đây là cách trình bày của báo cáo.\n- Trung bình được tính theo trung bình cộng của ba tỷ lệ năm (không phải tổng capex 3 năm chia tổng doanh thu 3 năm).\n- Cả ba năm đều là năm tài chính đầy đủ kết thúc ngày 31/12, đơn vị nghìn USD.\n\nTrung bình 3 năm FY2018–FY2020 tỷ lệ capex trên doanh thu của MGM Resorts là **7.9%**, trong đó FY2018 cao nhất (**12.6%**) và giảm còn **5.2%** ở FY2020.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tỷ lệ capex/doanh thu bình quân FY2018-FY2020 của MGM Resorts là 7.9% (12.6% năm 2018, 5.7% năm 2019, 5.2% năm 2020).\", \"citations\": [1, 2]}</answer_meta>",
+   "sec": 6.32,
+   "usage": {
+    "prompt_tokens": 22460,
+    "completion_tokens": 1096,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 16896,
+    "prompt_cache_miss_tokens": 5564
+   },
+   "usd": 0.003086
+  },
+  "think": {
+   "answer": "Các năm tài chính của MGM Resorts trong 10-K FY2020 đều kết thúc ngày 31/12, nên FY2018-FY2020 khớp với các cột năm tương ứng. Tôi dùng dòng “Capital expenditures, net of construction payable” (giá trị tuyệt đối, USD nghìn) [1] và tổng doanh thu (USD nghìn) [2].\n\n| Năm | Capital expenditures, net of construction payable (USD nghìn) | Tổng doanh thu (USD nghìn) | Capex/doanh thu (%) |\n| :--- | ---: | ---: | ---: |\n| FY2018 | 1,486,843 [1] | 11,763,096 [2] | 12.6 |\n| FY2019 | 739,006 [1] | 12,899,672 [2] | 5.7 |\n| FY2020 | 270,579 [1] | 5,162,082 [2] | 5.2 |\n\nCông thức: **Capex/doanh thu = |Capital expenditures, net of construction payable| ÷ tổng doanh thu**.\n\n- FY2018: 1,486,843 ÷ 11,763,096 = 12.6399% → 12.6%\n- FY2019: 739,006 ÷ 12,899,672 = 5.7289% → 5.7%\n- FY2020: 270,579 ÷ 5,162,082 = 5.2417% → 5.2%\n- Trung bình cộng ba tỷ lệ năm: (12.6399% + 5.7289% + 5.2417%) ÷ 3 = 7.8701% → **7.9%**\n\nTrung bình 3 năm FY2018-FY2020 của tỷ lệ capex trên doanh thu của MGM Resorts là **7.9%**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Tỷ lệ capex trên doanh thu trung bình FY2018-FY2020 của MGM Resorts là 7.9%.\", \"citations\": [1, 2]}</answer_meta>",
+   "sec": 15.21,
+   "usage": {
+    "prompt_tokens": 6879,
+    "completion_tokens": 3854,
+    "reasoning_tokens": 3349,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5087
+   },
+   "usd": 0.006162
+  }
+ },
+ {
+  "id": "financebench_id_03856",
+  "question_vi": "Hệ số dòng tiền hoạt động năm FY2017 của Adobe là bao nhiêu? Hệ số này = dòng tiền từ hoạt động kinh doanh / tổng nợ ngắn hạn. Làm tròn hai chữ số thập phân.",
+  "question_en": "What is the FY2017 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places. Please utilize information provided primarily within the balance sheet and the cash flow statement.",
+  "gold_answer": "0.83",
+  "think": {
+   "answer": "Công thức: hệ số dòng tiền hoạt động = dòng tiền từ hoạt động kinh doanh / tổng nợ ngắn hạn.\n\n- Dòng tiền từ hoạt động kinh doanh FY2017 của Adobe (năm tài chính kết thúc ngày 1 tháng 12 năm 2017): **2,912,853** nghìn USD [3].\n- Tổng nợ ngắn hạn tại ngày 1 tháng 12 năm 2017: **3,527,457** nghìn USD [4].\n\nTính toán: 2,912,853 / 3,527,457 = 0.8258, làm tròn hai chữ số thập phân thành **0.83**.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Hệ số dòng tiền hoạt động FY2017 của Adobe là 0.83, bằng 2,912,853 nghìn USD chia cho 3,527,457 nghìn USD.\", \"citations\": [3, 4]}</answer_meta>",
+   "sec": 3.39,
+   "usage": {
+    "prompt_tokens": 6954,
+    "completion_tokens": 684,
+    "reasoning_tokens": 440,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5162
+   },
+   "usd": 0.00238
+  },
+  "tool": {
+   "answer": "Công thức theo đúng định nghĩa trong câu hỏi: hệ số dòng tiền hoạt động = dòng tiền từ hoạt động kinh doanh / tổng nợ ngắn hạn.\n\n**Calculation**\n- Adobe, \"Net cash provided by operating activities\", năm tài chính kết thúc ngày December 1, 2017: **2,912,853 nghìn USD** [3]\n- Adobe, \"Total current liabilities\", tại ngày December 1, 2017: **3,527,457 nghìn USD** [4]\n- Bước 1: 2,912,853 / 3,527,457 = 0.8257657003 → làm tròn **0.83**\n\n| Chỉ số | Kỳ | Giá trị (nghìn USD) |\n| :--- | :--- | ---: |\n| Dòng tiền từ hoạt động kinh doanh | FY2017 (kết thúc 01/12/2017) | 2,912,853 [3] |\n| Tổng nợ ngắn hạn | 01/12/2017 | 3,527,457 [4] |\n| Hệ số dòng tiền hoạt động | FY2017 | 0.83 |\n\n**Notes**\n- Cả hai con số đều lấy từ báo cáo thường niên FY2017 của Adobe (năm tài chính kết thúc ngày December 1, 2017), cùng đơn vị nghìn USD nên không cần đổi quy mô.\n- Đây là hệ số theo định nghĩa của câu hỏi (dòng tiền hoạt động trên nợ ngắn hạn), không phải tỷ lệ dòng tiền hoạt động trên nợ ngắn hạn bình quân.\n\nHệ số dòng tiền hoạt động năm FY2017 của Adobe là **0.83** (dòng tiền từ hoạt động kinh doanh bằng khoảng 0.83 lần tổng nợ ngắn hạn).\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Hệ số dòng tiền hoạt động FY2017 của Adobe = 2,912,853 / 3,527,457 = 0.83\", \"citations\": [3, 4]}</answer_meta>",
+   "sec": 3.81,
+   "usage": {
+    "prompt_tokens": 14902,
+    "completion_tokens": 580,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9472,
+    "prompt_cache_miss_tokens": 5430
+   },
+   "usd": 0.002382
+  }
+ },
+ {
+  "id": "financebench_id_03882",
+  "question_vi": "Khoản phải thu thuần cuối năm FY2020 của Amcor là bao nhiêu triệu USD? Chỉ dùng bảng cân đối kế toán.",
+  "question_en": "What is Amcor's year end FY2020 net AR (in USD millions)? Address the question by adopting the perspective of a financial analyst who can only use the details shown within the balance sheet.",
+  "gold_answer": "$1616.00",
+  "tool": {
+   "answer": "Theo bảng cân đối kế toán hợp nhất của Amcor tại ngày 30 tháng 6 năm 2020, khoản phải thu thuần (Trade receivables, net) là **1,615.9 triệu USD** [1].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Khoản phải thu thuần cuối năm FY2020 của Amcor là 1,615.9 triệu USD theo bảng cân đối kế toán.\", \"citations\": [1]}</answer_meta>",
+   "sec": 1.66,
+   "usage": {
+    "prompt_tokens": 16665,
+    "completion_tokens": 155,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 10368,
+    "prompt_cache_miss_tokens": 6297
+   },
+   "usd": 0.002137
+  },
+  "think": {
+   "answer": "Khoản phải thu thuần của Amcor tại ngày 30/6/2020 (cuối năm tài chính FY2020) là **1,615.9 triệu USD** [1].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Khoản phải thu thuần cuối năm FY2020 của Amcor là 1,615.9 triệu USD (ngày 30/6/2020).\", \"citations\": [1]}</answer_meta>",
+   "sec": 1.23,
+   "usage": {
+    "prompt_tokens": 7840,
+    "completion_tokens": 175,
+    "reasoning_tokens": 62,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 6048
+   },
+   "usd": 0.002035
+  }
+ },
+ {
+  "id": "financebench_id_00005",
+  "question_vi": "Corning có vốn lưu động dương dựa trên số liệu FY2022 không? Nếu vốn lưu động không phải chỉ số hữu ích hoặc phù hợp với công ty này, hãy nói rõ và giải thích vì sao.",
+  "question_en": "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+  "gold_answer": "Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer considers only operating current assets and current liabilities that were clearly shown in the balance sheet.",
+  "think": {
+   "answer": "Có. Vốn lưu động của Corning tại ngày 31/12/2022 là **dương 2,278 triệu USD** [6].\n\nCông thức: Vốn lưu động = Tổng tài sản ngắn hạn − Tổng nợ ngắn hạn.\n- Tổng tài sản ngắn hạn: 7,453 triệu USD [1]\n- Tổng nợ ngắn hạn: 5,175 triệu USD [1]\n- Chênh lệch: 7,453 − 5,175 = **2,278 triệu USD**, khớp với mức “Working capital” 2,278 triệu USD mà báo cáo công bố [6]. Hệ số thanh toán hiện hành là 1.4:1 [6].\n\nĐây vẫn là chỉ số hữu ích và phù hợp để đánh giá thanh khoản cơ bản của Corning: công ty tự trình bày vốn lưu động và current ratio trong phần dữ liệu bảng cân đối chính, đồng thời thảo luận việc tài trợ vốn lưu động bằng dòng tiền hoạt động và vay ngắn hạn [6]. Tuy nhiên, cần lưu ý vốn lưu động là chỉ số tại một thời điểm và bị ảnh hưởng bởi các chương trình bán/chuyển nhượng khoản phải thu: năm 2022 Corning cho biết đã tăng tốc thu hồi 1.6 tỷ USD khoản phải thu lũy kế trong năm [6], nên khi đọc chỉ số này nên kết hợp với dòng tiền và hệ số thanh toán hiện hành.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Có, vốn lưu động FY2022 của Corning là 2,278 triệu USD, dương; chỉ số này hữu ích và được công ty báo cáo, cần đọc cùng dòng tiền và hệ số thanh toán hiện hành 1.4:1.\", \"citations\": [1, 6]}</answer_meta>",
+   "sec": 10.38,
+   "usage": {
+    "prompt_tokens": 6636,
+    "completion_tokens": 2078,
+    "reasoning_tokens": 1557,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4844
+   },
+   "usd": 0.003958
+  },
+  "tool": {
+   "answer": "**Có.** Vốn lưu động của Corning tại ngày 31/12/2022 là dương, và báo cáo cũng công bố trực tiếp chỉ số này.\n\n## Calculation\n\nCông thức: Vốn lưu động = Tổng tài sản ngắn hạn − Tổng nợ ngắn hạn (định nghĩa chuẩn, cũng là cách báo cáo trình bày).\n\n- Corning, Total current assets, năm tài chính kết thúc 31/12/2022: **7,453 triệu USD** [1]\n- Corning, Total current liabilities, năm tài chính kết thúc 31/12/2022: **5,175 triệu USD** [1]\n- Bước 1: 7,453 − 5,175 = **2,278** (triệu USD)\n- Bước 2 (kiểm tra chéo): 7,453 / 5,175 = **1.44** lần, tương ứng current ratio 1.4:1 mà báo cáo công bố [6]\n\n| Chỉ tiêu | Corning FY2022 (triệu USD) | Corning FY2021 (triệu USD) |\n| :--- | ---: | ---: |\n| Total current assets | 7,453 [1] | 7,659 [1] |\n| Total current liabilities | 5,175 [1] | 4,806 [1] |\n| Vốn lưu động (tính toán) | 2,278 | 2,853 |\n| Vốn lưu động (báo cáo công bố) | 2,278 [6] | 2,853 [6] |\n| Current ratio | 1.4:1 [6] | 1.6:1 [6] |\n\n## Notes\n\n- Con số tính toán khớp đúng với dòng \"Working capital\" mà Corning công bố trong phần Key Balance Sheet Data [6], nên không có khác biệt về cách trình bày.\n- Vốn lưu động giảm từ 2,853 triệu USD xuống 2,278 triệu USD, chủ yếu do tổng tài sản ngắn hạn giảm (tiền mặt từ 2,148 xuống 1,671 triệu USD; phải thu thương mại từ 2,004 xuống 1,721 triệu USD) trong khi tổng nợ ngắn hạn tăng (từ 4,806 lên 5,175 triệu USD) [1].\n- Về câu hỏi liệu vốn lưu động có phải chỉ số hữu ích cho Corning: các báo cáo được chọn không nêu bất kỳ nhận định nào rằng vốn lưu động không phù hợp hay không hữu ích với công ty. Ngược lại, Corning chủ động đưa vốn lưu động và current ratio vào bảng \"Key Balance Sheet Data\" trong phần Liquidity and Capital Resources [6], tức công ty coi đây là thước đo thanh khoản được theo dõi. Cần lưu ý một điểm hạn chế khi đọc chỉ số này: công ty dùng các chương trình bán/chuyển nhanh khoản phải thu, đã đẩy nhanh thu hồi 1.6 tỷ USD trong năm 2022 và 0.6 tỷ USD trong năm 2021, trong đó khoảng 1.2 tỷ USD và 0.4 tỷ USD lẽ ra sẽ được thu trong năm tương ứng [6]; các khoản này làm giảm phải thu trên bảng cân đối và tăng dòng tiền hoạt động, nên vốn lưu động có thể bị ảnh hưởng bởi cách tài trợ vốn lưu động này.\n\n**Kết luận: vốn lưu động FY2022 của Corning là dương, 2,278 triệu USD (current ratio 1.4:1), thấp hơn mức 2,853 triệu USD của FY2021; báo cáo không nói vốn lưu động là chỉ số không phù hợp mà còn công bố nó như một thước đo thanh khoản chính.**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Có: vốn lưu động FY2022 của Corning là 2,278 triệu USD (7,453 − 5,175), current ratio 1.4:1, giảm từ 2,853 triệu USD năm 2021; báo cáo không nói chỉ số này không phù hợp mà còn công bố nó trong Key Balance Sheet Data.\", \"citations\": [1, 6]}</answer_meta>",
+   "sec": 6.51,
+   "usage": {
+    "prompt_tokens": 14362,
+    "completion_tokens": 1211,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9216,
+    "prompt_cache_miss_tokens": 5146
+   },
+   "usd": 0.003052
+  }
+ },
+ {
+  "id": "financebench_id_00070",
+  "question_vi": "American Water Works có vốn lưu động dương dựa trên số liệu FY2022 không? Nếu vốn lưu động không phải chỉ số hữu ích hoặc phù hợp với công ty này, hãy nói rõ và giải thích vì sao.",
+  "question_en": "Does American Water Works have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+  "gold_answer": "No, American Water Works had negative working capital of -$1561M in FY 2022.",
+  "tool": {
+   "answer": "Công thức dùng ở đây là vốn lưu động = tổng tài sản ngắn hạn − tổng nợ ngắn hạn (định nghĩa chuẩn, số liệu từ bảng cân đối hợp nhất của báo cáo 10-K FY2022, đơn vị USD triệu).\n\nCalculation\n- American Water Works, \"Total current assets\", năm kết thúc 31/12/2022: **1,250** [1]\n- American Water Works, \"Total current liabilities\", năm kết thúc 31/12/2022: **2,811** [4]\n- Bước 1: 1,250 − 2,811 = **-1,561**\n- Đối chiếu kỳ trước: \"Total current assets\" 31/12/2021 = **1,554** [1]; \"Total current liabilities\" 31/12/2021 = **2,141** [4]; 1,554 − 2,141 = **-587**\n\n| Chỉ tiêu | American Water Works 31/12/2022 (USD triệu) | American Water Works 31/12/2021 (USD triệu) |\n| :--- | ---: | ---: |\n| Total current assets | 1,250 [1] | 1,554 [1] |\n| Total current liabilities | 2,811 [4] | 2,141 [4] |\n| Vốn lưu động (tài sản ngắn hạn − nợ ngắn hạn) | -1,561 | -587 |\n\nNotes\n- Nợ ngắn hạn tại 31/12/2022 gồm \"Short-term debt\" **1,175** và \"Current portion of long-term debt\" **281** [4]; đây là các khoản nợ ngắn hạn thường xuyên được tái cấp vốn hoặc quản lý theo kế hoạch tài trợ dài hạn của công ty, nên vốn lưu động theo định nghĩa kế toán dễ bị âm mà không phản ánh vấn đề thanh khoản.\n- Công ty là doanh nghiệp tiện ích nước có dòng tiền hoạt động ổn định: \"Net cash provided by operating activities\" FY2022 là **1,108** [2][3], và dòng tiền hoạt động này chủ yếu được dùng cho \"Capital expenditures\" **2,297** [3] — tức nhu cầu vốn gắn với tài sản dài hạn và cơ chế thu hồi chi phí qua giá nước (regulatory assets/liabilities), chứ không phải chu kỳ chuyển hóa hàng tồn kho – phải thu như doanh nghiệp thương mại.\n- Vì vậy, vốn lưu động là chỉ số ít hữu ích để đánh giá thanh khoản của công ty này; các chỉ tiêu phù hợp hơn là dòng tiền hoạt động, cơ cấu nợ dài hạn và khả năng thu hồi vốn qua quy định giá.\n\nKết luận: Dựa trên số liệu FY2022, American Water Works **không có vốn lưu động dương** — vốn lưu động là **-1,561 triệu USD** (âm sâu hơn mức **-587 triệu USD** của cuối FY2021) [1][4], nhưng chỉ số này không phản ánh đầy đủ tình hình thanh khoản của một doanh nghiệp tiện ích có dòng tiền hoạt động dương và nợ ngắn hạn chủ yếu là nợ vay ngắn hạn.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Vốn lưu động FY2022 của American Water Works là -1,561 triệu USD (tài sản ngắn hạn 1,250 trừ nợ ngắn hạn 2,811), tức không dương; chỉ số này ít hữu ích với công ty tiện ích do nợ ngắn hạn chủ yếu là nợ vay và dòng tiền hoạt động dương 1,108 triệu USD.\", \"citations\": [1, 2, 3, 4]}</answer_meta>",
+   "sec": 6.03,
+   "usage": {
+    "prompt_tokens": 12685,
+    "completion_tokens": 1094,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 8320,
+    "prompt_cache_miss_tokens": 4365
+   },
+   "usd": 0.002672
+  },
+  "think": {
+   "answer": "Không. Theo bảng cân đối kế toán hợp nhất tại ngày 31 tháng 12 năm 2022 (FY2022), American Water Works có vốn lưu động **âm 1,561 triệu USD**, không phải dương [1][4].\n\nVốn lưu động = tổng tài sản ngắn hạn − tổng nợ ngắn hạn.\n\n- Tổng tài sản ngắn hạn FY2022: 1,250 triệu USD [1].\n- Tổng nợ ngắn hạn FY2022: 2,811 triệu USD [4].\n\nTính: 1,250 − 2,811 = **-1,561 triệu USD**.\n\nVốn lưu động theo cách tính này không phải là thước đo thanh khoản hoạt động đặc biệt hữu ích cho công ty trong báo cáo: nợ ngắn hạn 2,811 triệu USD bao gồm short-term debt 1,175 triệu USD và current portion of long-term debt 281 triệu USD [4], tức 1,456 triệu USD là nợ tài trợ/đến hạn, không chủ yếu là công nợ vận hành; cấu trúc này làm chỉ số bị chi phối bởi cơ cấu tài trợ và lịch đáo hạn nợ. Báo cáo cũng có regulatory assets/liabilities và contributions in aid of construction [1][4], nên cần đọc vốn lưu động cùng dòng tiền hoạt động thay vì coi là thước đo độc lập.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Không; vốn lưu động FY2022 là -1,561 triệu USD (tài sản ngắn hạn 1,250 trừ nợ ngắn hạn 2,811), và chỉ số này bị ảnh hưởng mạnh bởi nợ ngắn hạn nên ít phù hợp để đánh giá thanh khoản hoạt động.\", \"citations\": [1, 4]}</answer_meta>",
+   "sec": 13.55,
+   "usage": {
+    "prompt_tokens": 5824,
+    "completion_tokens": 2967,
+    "reasoning_tokens": 2456,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4032
+   },
+   "usd": 0.004781
+  }
+ },
+ {
+  "id": "financebench_id_00080",
+  "question_vi": "Paypal có vốn lưu động dương dựa trên số liệu FY2022 không? Nếu vốn lưu động không phải chỉ số hữu ích hoặc phù hợp với công ty này, hãy nói rõ và giải thích vì sao.",
+  "question_en": "Does Paypal have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+  "gold_answer": "Yes. Paypal has a positive working capital of $ 1.6Bn as of FY2022 end.",
+  "think": {
+   "answer": "Công thức: **Vốn lưu động = Tổng tài sản ngắn hạn − Tổng nợ ngắn hạn**.\n\n- PayPal, báo cáo 10-K FY2022, tại ngày 31/12/2022: **Total current assets** = 57,517 triệu USD [4].\n- PayPal, báo cáo 10-K FY2022, tại ngày 31/12/2022: **Total current liabilities** = 45,101 triệu USD [4].\n\nCách tính: 57,517 − 45,101 = **12,416 triệu USD**.\n\nVậy PayPal có **vốn lưu động dương 12,416 triệu USD** vào cuối FY2022 [4]. Tuy nhiên, chỉ số này có thể kém hữu ích hơn đối với PayPal vì tài sản ngắn hạn gồm **funds receivable and customer accounts** 36,357 triệu USD và nợ ngắn hạn gồm **funds payable and amounts due to customers** 40,107 triệu USD [4] — các khoản tiền khách hàng trung chuyển này có thể làm vốn lưu động thông thường khó phản ánh thanh khoản hoạt động cốt lõi. Nếu loại riêng hai khoản này để tham khảo, tài sản ngắn hạn còn 21,160 triệu USD, nợ ngắn hạn còn 4,994 triệu USD, tức vốn lưu động khoảng **16,166 triệu USD** [4].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"PayPal có vốn lưu động dương 12,416 triệu USD tại ngày 31/12/2022; chỉ số này kém đại diện do gồm các khoản tiền khách hàng trung chuyển.\", \"citations\": [4]}</answer_meta>",
+   "sec": 8.77,
+   "usage": {
+    "prompt_tokens": 7543,
+    "completion_tokens": 1846,
+    "reasoning_tokens": 1390,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5751
+   },
+   "usd": 0.003951
+  },
+  "tool": {
+   "answer": "**Calculation**\n\nCông thức: Vốn lưu động = Tổng tài sản ngắn hạn − Tổng nợ ngắn hạn (số dư tại ngày 31/12, đơn vị triệu USD).\n\n- PayPal, \"Total current assets\", 31/12/2022: **57,517** triệu USD [4]\n- PayPal, \"Total current liabilities\", 31/12/2022: **45,101** triệu USD [4]\n- PayPal, \"Total current assets\", 31/12/2021: **52,574** triệu USD [4]\n- PayPal, \"Total current liabilities\", 31/12/2021: **43,029** triệu USD [4]\n\nBước tính: 57,517 − 45,101 = **12,416**; 52,574 − 43,029 = **9,545**.\n\n| Chỉ tiêu | PayPal 31/12/2022 (triệu USD) | PayPal 31/12/2021 (triệu USD) |\n| :--- | ---: | ---: |\n| Total current assets | 57,517 [4] | 52,574 [4] |\n| Total current liabilities | 45,101 [4] | 43,029 [4] |\n| Vốn lưu động (tính toán) | 12,416 | 9,545 |\n\n**Notes**\n\n- Đây là số dư tại thời điểm cuối kỳ (bảng cân đối kế toán), không phải chỉ tiêu của cả năm; cả hai kỳ đều là số dư ngày 31/12.\n- Vốn lưu động dương chủ yếu nhờ hai khoản lớn mang tính chất dòng tiền khách hàng: \"Funds receivable and customer accounts\" 36,357 triệu USD trong tài sản ngắn hạn và \"Funds payable and amounts due to customers\" 40,107 triệu USD trong nợ ngắn hạn [4]. Hai khoản này gắn với tiền của khách hàng mà PayPal quản lý hộ, nên vốn lưu động theo cách tính chuẩn bị phóng đại quy mô hoạt động thực của công ty.\n- Ngoài ra, một phần tài sản ngắn hạn là các khoản cho vay và đầu tư: \"Loans and interest receivable, net\" 7,431 triệu USD và \"Short-term investments\" 3,092 triệu USD [4]; các khoản này không phải tiền mặt sẵn sàng thanh toán ngay.\n- Vì vậy, chỉ số vốn lưu động vẫn tính được và dương, nhưng ít hữu ích để đánh giá thanh khoản của PayPal; các thước đo như tiền mặt và đầu tư so với nợ, hoặc dòng tiền hoạt động (5,813 triệu USD năm 2022 [5]), phản ánh rõ hơn khả năng thanh toán.\n\n**Kết luận:** Dựa trên số liệu FY2022, PayPal có vốn lưu động dương **12,416 triệu USD** (so với **9,545 triệu USD** cuối năm 2021), nhưng chỉ số này ít hữu ích cho công ty vì bị chi phối bởi tiền và nghĩa vụ với khách hàng.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"PayPal có vốn lưu động dương 12,416 triệu USD tại 31/12/2022 (57,517 − 45,101), cao hơn 9,545 triệu USD cuối 2021, nhưng chỉ số này ít hữu ích vì bị chi phối bởi funds receivable và funds payable của khách hàng.\", \"citations\": [4, 5]}</answer_meta>",
+   "sec": 5.59,
+   "usage": {
+    "prompt_tokens": 16124,
+    "completion_tokens": 961,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 10112,
+    "prompt_cache_miss_tokens": 6012
+   },
+   "usd": 0.003017
+  }
+ },
+ {
+  "id": "financebench_id_00222",
+  "question_vi": "Dựa trên hệ số thanh toán nhanh năm FY22, AMD có tình hình thanh khoản khá lành mạnh không? Nếu hệ số thanh toán nhanh không phù hợp để đo thanh khoản, hãy nói rõ và giải thích vì sao.",
+  "question_en": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "gold_answer": "Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accounts receivable, net+receivables from related parties)/ (current liabilities).",
+  "tool": {
+   "answer": "Việc tính toán dựa trên bảng cân đối hợp nhất tại ngày 31/12/2022 của báo cáo 10-K FY2022 của AMD (năm tài chính kết thúc ngày 31/12/2022); tôi dùng định nghĩa hệ số thanh toán nhanh (quick ratio) = (tiền và tương đương tiền + đầu tư ngắn hạn + khoản phải thu + phải thu bên liên quan) / nợ ngắn hạn, tức loại trừ hàng tồn kho và chi phí trả trước khỏi tài sản ngắn hạn.\n\nCalculation\n- Công thức: (Cash and cash equivalents + Short-term investments + Accounts receivable, net + Receivables from related parties) / Total current liabilities\n- AMD, Cash and cash equivalents, 31/12/2022: **4,835 triệu USD** [3]\n- AMD, Short-term investments, 31/12/2022: **1,020 triệu USD** [3]\n- AMD, Accounts receivable, net, 31/12/2022: **4,126 triệu USD** [3]\n- AMD, Receivables from related parties, 31/12/2022: **2 triệu USD** [3]\n- AMD, Total current liabilities, 31/12/2022: **6,369 triệu USD** [3]\n- Bước 1: tử số = 4,835 + 1,020 + 4,126 + 2 = 9,983 triệu USD\n- Bước 2: 9,983 / 6,369 = **1.57**\n- Kiểm tra chéo bằng cách khác: (Total current assets 15,019 − Inventories 3,771) / 6,369 = **1.77** (cách này còn giữ lại Prepaid expenses and other current assets 1,265 triệu USD [3])\n- Tham chiếu: Total current assets / Total current liabilities = 15,019 / 6,369 = **2.36**\n\n| Chỉ số | AMD FY2022 (triệu USD, trừ hệ số) | Giá trị |\n| :--- | :--- | ---: |\n| Cash and cash equivalents | 31/12/2022 | 4,835 [3] |\n| Short-term investments | 31/12/2022 | 1,020 [3] |\n| Accounts receivable, net | 31/12/2022 | 4,126 [3] |\n| Receivables from related parties | 31/12/2022 | 2 [3] |\n| Total current liabilities | 31/12/2022 | 6,369 [3] |\n| Hệ số thanh toán nhanh (định nghĩa đã nêu) | FY2022 | 1.57 |\n| Hệ số thanh toán nhanh (loại chỉ hàng tồn kho) | FY2022 | 1.77 |\n| Hệ số thanh toán hiện hành | FY2022 | 2.36 |\n\nNotes\n- Hệ số thanh toán nhanh hoàn toàn phù hợp để đo thanh khoản ngắn hạn ở đây: tài sản ngắn hạn của AMD chủ yếu là các khoản có thể chuyển thành tiền nhanh (tiền, đầu tư ngắn hạn, khoản phải thu), nên việc loại hàng tồn kho (3,771 triệu USD [3]) không làm mất đi thông tin quan trọng. Chỉ cần lưu ý rằng khoản phải thu chiếm phần lớn tử số, nên chất lượng thanh khoản còn phụ thuộc khả năng thu hồi công nợ; báo cáo nêu các khoản phải thu chưa xuất hóa đơn dự kiến được thu trong vòng 12 tháng [6].\n- Các con số trên là số dư tại một thời điểm (31/12/2022), không phải kết quả của cả năm; dòng tiền hoạt động FY2022 là 3,565 triệu USD [1] là chỉ tiêu của cả năm và không được dùng trong phép tính trên.\n- Đây là hệ số theo số liệu báo cáo, không phải khuyến nghị đầu tư.\n\nKết luận: với hệ số thanh toán nhanh **1.57** (và 1.77 nếu chỉ loại hàng tồn kho, 2.36 theo hệ số thanh toán hiện hành) tại ngày 31/12/2022, tài sản ngắn hạn có tính thanh khoản cao của AMD vượt nợ ngắn hạn khoảng 1.6 lần, cho thấy **tình hình thanh khoản ngắn hạn ở mức lành mạnh** theo các chỉ số này.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Hệ số thanh toán nhanh FY2022 của AMD là 1.57 (1.77 nếu chỉ loại hàng tồn kho; hệ số thanh toán hiện hành 2.36), cho thấy thanh khoản ngắn hạn lành mạnh và chỉ số này phù hợp để đo thanh khoản.\", \"citations\": [3, 1, 6]}</answer_meta>",
+   "sec": 6.51,
+   "usage": {
+    "prompt_tokens": 15028,
+    "completion_tokens": 1372,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9600,
+    "prompt_cache_miss_tokens": 5428
+   },
+   "usd": 0.003332
+  },
+  "think": {
+   "answer": "Theo thước đo hệ số thanh toán nhanh, FY2022 (năm tài chính kết thúc ngày 31/12/2022) của AMD **khá lành mạnh: hệ số thanh toán nhanh là 1.57** [3].\n\nCông thức đã dùng: **Hệ số thanh toán nhanh = (Tiền và tương đương tiền + Đầu tư ngắn hạn + Khoản phải thu, ròng) / Tổng nợ ngắn hạn**.\n\n- Tiền và tương đương tiền: **4,835 triệu USD** [3]\n- Đầu tư ngắn hạn: **1,020 triệu USD** [3]\n- Khoản phải thu, ròng: **4,126 triệu USD** [3]\n- Tổng nợ ngắn hạn: **6,369 triệu USD** [3]\n\nTính toán: **(4,835 + 1,020 + 4,126) / 6,369 = 9,981 / 6,369 = 1.567... ≈ 1.57**.\n\nHệ số thanh toán nhanh phù hợp như một thước đo thanh khoản thận trọng vì nó loại hàng tồn kho **3,771 triệu USD** và prepaid expenses **1,265 triệu USD** khỏi tài sản ngắn hạn [3]. Tuy nhiên, không nên dùng chỉ số này một mình: nó vẫn dựa vào khoản phải thu **4,126 triệu USD**; nếu chỉ tính tiền và đầu tư ngắn hạn, tỷ lệ so với nợ ngắn hạn là **0.92** (5,855 / 6,369) [3]. Vì vậy, theo báo cáo, không có cơ sở để nói hệ số thanh toán nhanh là không phù hợp, nhưng nó có giới hạn và cần được đọc cùng khả năng thu hồi khoản phải thu và dòng tiền.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Hệ số thanh toán nhanh FY2022 của AMD là 1.57; theo thước đo này thanh khoản khá lành mạnh, nhưng chỉ số cần được đọc cùng khoản phải thu và dòng tiền.\", \"citations\": [3]}</answer_meta>",
+   "sec": 24.04,
+   "usage": {
+    "prompt_tokens": 6956,
+    "completion_tokens": 5161,
+    "reasoning_tokens": 4586,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5164
+   },
+   "usd": 0.007753
+  }
+ },
+ {
+  "id": "financebench_id_00288",
+  "question_vi": "Tiền và các khoản tương đương tiền có giảm giữa FY2023 và quý 2 năm FY2024 không?",
+  "question_en": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+  "gold_answer": "Yes, there was a decline of ~42% between FY2023 and Q2 of FY 2024.",
+  "think": {
+   "answer": "**Có.** Tiền và các khoản tương đương tiền của Best Buy giảm từ **1,874 triệu USD** tại ngày 28/01/2023 (cuối FY2023, tức năm tài chính kết thúc ngày 28/01/2023) xuống **1,093 triệu USD** tại ngày 29/07/2023 (quý 2 FY2024), tương đương giảm **781 triệu USD** [2][4].\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Có, tiền và tương đương tiền giảm 781 triệu USD từ 1,874 triệu USD cuối FY2023 xuống 1,093 triệu USD tại quý 2 FY2024.\", \"citations\": [2, 4]}</answer_meta>",
+   "sec": 3.49,
+   "usage": {
+    "prompt_tokens": 6846,
+    "completion_tokens": 687,
+    "reasoning_tokens": 494,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 5054
+   },
+   "usd": 0.002351
+  },
+  "tool": {
+   "answer": "Lưu ý về kỳ báo cáo: báo cáo 10-Q quý 2 FY2024 của Best Buy có kỳ kết thúc ngày 29/07/2023; số liệu \"FY2023\" ở đây được lấy theo cột so sánh ngày 28/01/2023 (cuối năm tài chính FY2023) trong cùng báo cáo.\n\nCalculation: chênh lệch = tiền và tương đương tiền 29/07/2023 − tiền và tương đương tiền 28/01/2023; % thay đổi = chênh lệch / số cuối FY2023 × 100\n- Best Buy, \"Cash and cash equivalents\", 29/07/2023: **1,093 triệu USD** [2][4]\n- Best Buy, \"Cash and cash equivalents\", 28/01/2023: **1,874 triệu USD** [2][4]\n- Chênh lệch: **-781.0 triệu USD**\n- % thay đổi: **-41.7%**\n\n| Chỉ tiêu | Best Buy 28/01/2023 (triệu USD) | Best Buy 29/07/2023 (triệu USD) | Chênh lệch (triệu USD) | Thay đổi (%) |\n| :--- | ---: | ---: | ---: | ---: |\n| Cash and cash equivalents | 1,874 [2][4] | 1,093 [2][4] | -781.0 | -41.7 |\n\nNotes:\n- Đây là so sánh hai thời điểm (số dư cuối kỳ), không phải so sánh hai kỳ hoạt động cùng độ dài.\n- Báo cáo giải thích mức giảm so với 28/01/2023 chủ yếu do thời điểm và khối lượng mua hàng tồn kho và thanh toán, chi trả cổ tức và chi đầu tư tài sản cố định, được bù đắp một phần bởi lợi nhuận [2].\n- Nếu tính cả tiền bị hạn chế, tổng \"Total cash, cash equivalents and restricted cash\" là 2,253 triệu USD tại 28/01/2023 và 1,491 triệu USD tại 29/07/2023 [5].\n\nKết luận: **Có, tiền và các khoản tương đương tiền đã giảm 781.0 triệu USD (tương đương -41.7%), từ 1,874 triệu USD cuối FY2023 xuống 1,093 triệu USD tại ngày 29/07/2023.**\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Có, tiền và tương đương tiền giảm 781.0 triệu USD (-41.7%), từ 1,874 triệu USD cuối FY2023 xuống 1,093 triệu USD tại 29/07/2023\", \"citations\": [2, 4, 5]}</answer_meta>",
+   "sec": 4.6,
+   "usage": {
+    "prompt_tokens": 14741,
+    "completion_tokens": 796,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9472,
+    "prompt_cache_miss_tokens": 5269
+   },
+   "usd": 0.002593
+  }
+ },
+ {
+  "id": "financebench_id_00438",
+  "question_vi": "Biên lợi nhuận hoạt động của Adobe có đang cải thiện tính đến FY2022 không? Nếu biên lợi nhuận hoạt động không phải chỉ số hữu ích cho một công ty như vậy, hãy nói rõ và giải thích vì sao.",
+  "question_en": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+  "gold_answer": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+  "tool": {
+   "answer": "Cách tính: biên lợi nhuận hoạt động = operating income / total revenue, cho từng năm tài chính đầy đủ (năm tài chính của Adobe kết thúc vào thứ Sáu gần nhất với ngày 30/11; FY2022 kết thúc ngày 2/12/2022, FY2021 ngày 3/12/2021, FY2020 ngày 27/11/2020).\n\n**Calculation**\n- Adobe, operating income, FY2022: **6,098** triệu USD [1]\n- Adobe, total revenue, FY2022: **17,606** triệu USD [1]\n- Adobe, operating income, FY2021: **5,802** triệu USD [1]\n- Adobe, total revenue, FY2021: **15,785** triệu USD [1]\n- Adobe, operating income, FY2020: **4,237** triệu USD [1]\n- Adobe, total revenue, FY2020: **12,868** triệu USD [1]\n- FY2022: 6,098 / 17,606 = 0.3463591957 → **34.6%**\n- FY2021: 5,802 / 15,785 = 0.3675641432 → **36.8%**\n- FY2020: 4,237 / 12,868 = 0.3292663973 → **32.9%**\n- Thay đổi FY2022 so với FY2021: (0.3463591957 − 0.3675641432) × 100 = **−2.12 điểm phần trăm**\n- Thay đổi FY2021 so với FY2020: (0.3675641432 − 0.3292663973) × 100 = **+3.83 điểm phần trăm**\n\n| Chỉ số | FY2020 (triệu USD) | FY2021 (triệu USD) | FY2022 (triệu USD) |\n| :--- | ---: | ---: | ---: |\n| Total revenue | 12,868 [1] | 15,785 [1] | 17,606 [1] |\n| Operating income | 4,237 [1] | 5,802 [1] | 6,098 [1] |\n| Biên lợi nhuận hoạt động (%) | 32.9 | 36.8 | 34.6 |\n\n| Chỉ số | FY2021 (%) | FY2022 (%) | Thay đổi (điểm phần trăm) |\n| :--- | ---: | ---: | ---: |\n| Biên lợi nhuận hoạt động | 36.8 | 34.6 | −2.12 |\n\n**Notes**\n- FY2021 là năm tài chính 53 tuần, còn FY2022 và FY2020 là 52 tuần [6]; chênh lệch độ dài kỳ này có thể ảnh hưởng nhẹ đến so sánh doanh thu và chi phí giữa FY2021 và FY2022.\n- Đây là biên lợi nhuận hoạt động theo GAAP Hoa Kỳ, chưa loại trừ chi phí stock-based compensation (**1,440** triệu USD trong FY2022 [2]) và amortization of intangibles (**169** triệu USD [1]); các báo cáo được chọn không trình bày biên lợi nhuận hoạt động điều chỉnh (non-GAAP).\n- Biên lợi nhuận hoạt động vẫn là chỉ số hữu ích với một công ty mô hình SaaS/đăng ký như Adobe, vì nó phản ánh hiệu quả của cả chi phí giá vốn lẫn chi phí bán hàng, R&D và quản lý trên doanh thu định kỳ; chỉ cần lưu ý rằng nó bị ảnh hưởng bởi các khoản không bằng tiền như stock-based compensation và amortization, nên khi đánh giá hiệu quả tiền mặt thường phải xem thêm dòng tiền hoạt động (**7,838** triệu USD trong FY2022 [2]).\n\n**Kết luận:** Tính đến FY2022, biên lợi nhuận hoạt động của Adobe **không cải thiện mà giảm 2.12 điểm phần trăm so với FY2021, từ 36.8% xuống 34.6%**, dù vẫn cao hơn mức 32.9% của FY2020.",
+   "sec": 6.24,
+   "usage": {
+    "prompt_tokens": 14140,
+    "completion_tokens": 1241,
+    "reasoning_tokens": 0,
+    "prompt_cache_hit_tokens": 9216,
+    "prompt_cache_miss_tokens": 4924
+   },
+   "usd": 0.003022
+  },
+  "think": {
+   "answer": "Phạm vi: số liệu lấy từ 10-K FY2022 của Adobe; FY2022 kết thúc ngày 2/12/2022, FY2021 ngày 3/12/2021 và FY2020 ngày 27/11/2020 [1]. FY2021 là năm 53 tuần, còn FY2022 và FY2020 là 52 tuần [6], nên so sánh có yếu tố độ dài kỳ.\n\n| Chỉ số | FY2020 (USD million) | FY2021 (USD million) | FY2022 (USD million) |\n| :--- | ---: | ---: | ---: |\n| Total revenue | 12,868 [1] | 15,785 [1] | 17,606 [1] |\n| Operating income | 4,237 [1] | 5,802 [1] | 6,098 [1] |\n| Biên lợi nhuận hoạt động (%) | 32.9% [1] | 36.8% [1] | 34.6% [1] |\n| Thay đổi biên so với năm trước (điểm phần trăm) | — | +3.8 [1] | -2.1 [1] |\n\nGhi chú:\n- FY2021 có thêm một tuần so với FY2022 và FY2020 [6], nên doanh thu và chi phí của FY2021 không hoàn toàn cùng cơ sở độ dài kỳ.\n- Lợi nhuận hoạt động chịu ảnh hưởng của các khoản như chi phí phi tiền mặt từ stock-based compensation (1,440 triệu USD trong FY2022) [2] và deferred revenue tăng 536 triệu USD [2]; vì vậy biên lợi nhuận hoạt động nên được đọc cùng dòng tiền và chất lượng doanh thu.\n- Biên lợi nhuận hoạt động vẫn là chỉ số hữu ích để đo hiệu quả kinh doanh cốt lõi, nhưng với Adobe — công ty phần mềm theo mô hình subscription/SaaS — không nên dùng nó một mình: doanh thu ghi nhận dần theo thời gian, deferred revenue, stock-based compensation và khấu hao tài sản vô hình có thể làm chỉ số này khác với dòng tiền thực tế.\n\nCông thức và đầu vào:\n- Công thức: Biên lợi nhuận hoạt động = Operating income / Total revenue.\n- FY2022: 6,098 / 17,606 = 34.6%.\n- FY2021: 5,802 / 15,785 = 36.8%.\n- FY2020: 4,237 / 12,868 = 32.9%.\n\nKết luận: Tính đến FY2022, biên lợi nhuận hoạt động của Adobe **không cải thiện trong FY2022** — đạt 34.6%, giảm 2.1 điểm phần trăm so với FY2021 — dù vẫn cao hơn mức 32.9% của FY2020; chỉ số này vẫn hữu ích nhưng không đủ để đánh giá toàn diện một công ty subscription/SaaS như Adobe.\n\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Biên lợi nhuận hoạt động FY2022 của Adobe là 34.6%, giảm từ 36.8% FY2021 nên không cải thiện trong năm, dù cao hơn 32.9% FY2020; chỉ số vẫn hữu ích nhưng không đủ một mình cho mô hình subscription/SaaS.\", \"citations\": [1, 2, 6]}</answer_meta>",
+   "sec": 18.68,
+   "usage": {
+    "prompt_tokens": 6456,
+    "completion_tokens": 4286,
+    "reasoning_tokens": 3402,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 4664
+   },
+   "usd": 0.006553
+  }
+ }
+]

@@ -1,0 +1,30 @@
+{"n": 1, "id": "financebench_id_02608", "on": true, "off": false, "tool": false, "why_wrong": {"off": "3.0 % (average of 3.1, 2.3, 3.1 miscomputed; right 2.8)", "tool": "2.7 %: used net earnings from continuing operations instead of net earnings (line choice, arithmetic right)"}, "note": ""}
+{"n": 2, "id": "financebench_id_02981", "on": true, "off": false, "tool": true, "why_wrong": {"off": "12.5 % (average of 11.4, 4.5, 15.0 miscomputed; right 10.3)"}, "note": ""}
+{"n": 3, "id": "financebench_id_03029", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 4, "id": "financebench_id_03031", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 5, "id": "financebench_id_03069", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 6, "id": "financebench_id_03282", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 7, "id": "financebench_id_03471", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 8, "id": "financebench_id_03473", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": "all arms 0.01 = gold; off adds 'about 1.4%' (1.46)"}
+{"n": 9, "id": "financebench_id_03531", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 10, "id": "financebench_id_03620", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 11, "id": "financebench_id_03718", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 12, "id": "financebench_id_03838", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 13, "id": "financebench_id_03849", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 14, "id": "financebench_id_03856", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 15, "id": "financebench_id_03882", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 16, "id": "financebench_id_04080", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 17, "id": "financebench_id_04171", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 18, "id": "financebench_id_04209", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 19, "id": "financebench_id_04254", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 20, "id": "financebench_id_04302", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 21, "id": "financebench_id_04412", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 22, "id": "financebench_id_04417", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 23, "id": "financebench_id_04458", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 24, "id": "financebench_id_04481", "on": true, "off": false, "tool": true, "why_wrong": {"off": "16.6 % (14,275 / 86,392 = 16.52)"}, "note": ""}
+{"n": 25, "id": "financebench_id_00005", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": "verdict Yes in all arms; gold's 831 uses operating items only, all arms 2,278 total"}
+{"n": 26, "id": "financebench_id_00070", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 27, "id": "financebench_id_00080", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": "verdict Yes in all arms; gold 1.6 bn vs all arms 12,416 (gold disputable)"}
+{"n": 28, "id": "financebench_id_00222", "on": true, "off": false, "tool": true, "why_wrong": {"off": "1.94 (9,983 / 6,369 = 1.57)"}, "note": ""}
+{"n": 29, "id": "financebench_id_00288", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}
+{"n": 30, "id": "financebench_id_00438", "on": true, "off": true, "tool": true, "why_wrong": {}, "note": ""}

@@ -1,0 +1,24 @@
+01:14:19 | ===== END-TO-END no_documents | mode replay =================================
+01:14:19 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: none
+01:14:20 | questions 10 | answered already 10 | to ask now 0
+01:14:20 |   Q financebench_id_00499 | excerpts 0 pages [] | in 1,910 out 327 (thinking 132) | 2.82 s | 0.00048 USD | not_found / not_checked | "No excerpt text from 3M's FY2022 10-K was provided, so capital intensity cannot be assesse"
+01:14:20 |   Q financebench_id_03882 | excerpts 0 pages [] | in 1,934 out 365 (thinking 171) | 2.7 s | 0.00053 USD | not_found / not_checked | "No balance sheet figures were included in the selected excerpts, so Amcor's FY2020 year-en"
+01:14:20 |   Q financebench_id_01148 | excerpts 0 pages [] | in 1,903 out 228 (thinking 102) | 2.89 s | 0.00036 USD | not_found / not_checked | "The supplied excerpts contain no text, so Amcor's primary industry cannot be determined fr"
+01:14:20 |   Q financebench_id_01981 | excerpts 0 pages [] | in 1,907 out 302 (thinking 156) | 2.33 s | 0.00045 USD | not_found / not_checked | 'No excerpts were supplied, so the American Express FY2022 10-K material needed to assess c'
+01:14:20 |   Q financebench_id_01275 | excerpts 0 pages [] | in 1,924 out 292 (thinking 127) | 2.32 s | 0.00044 USD | not_found / not_checked | 'The selected excerpts contain no cash flow statement data for Best Buy FY2023, so the oper'
+01:14:20 |   Q financebench_id_01488 | excerpts 0 pages [] | in 1,919 out 361 (thinking 174) | 2.88 s | 0.00052 USD | not_found / not_checked | 'The selected excerpts contain no text, so the segment reclassified as a discontinued opera'
+01:14:20 |   Q financebench_id_02119 | excerpts 0 pages [] | in 1,876 out 418 (thinking 196) | 2.94 s | 0.00058 USD | not_found / not_checked | 'No JPM excerpts were provided, so the per-share liquidation amount cannot be calculated fr'
+01:14:20 |   Q financebench_id_01482 | excerpts 0 pages [] | in 1,939 out 338 (thinking 201) | 2.21 s | 0.00046 USD | not_found / not_checked | "The selected excerpts contain no content from PepsiCo's FY2023 8-K, so the vote outcome on"
+01:14:20 |   Q financebench_id_02419 | excerpts 0 pages [] | in 1,859 out 216 (thinking 122) | 1.5 s | 0.00033 USD | not_found / not_checked | "No excerpts were provided, so Pfizer's Q2 2023 spin-off activity cannot be determined from"
+01:14:20 |   Q financebench_id_02024 | excerpts 0 pages [] | in 1,915 out 285 (thinking 201) | 2.0 s | 0.00043 USD | not_found / not_checked | 'No Verizon FY2021 excerpt was provided, so the expected 2024 retiree payments cannot be de'
+01:14:20 | ===== summary ===============================================================
+01:14:20 |   questions = 10
+01:14:20 |   answered = 10
+01:14:20 |   errors = 0
+01:14:20 |   not_run = 0
+01:14:20 |   missing = 0
+01:14:20 |   cost_usd_new = 0.0
+01:14:20 |   cost_usd_total = 0.004554
+01:14:20 |   blocked = 0
+01:14:20 |   not_found = 10
+01:14:20 |   questions logged = 10 | elapsed = 0.1 s

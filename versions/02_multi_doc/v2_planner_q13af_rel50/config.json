@@ -1,0 +1,13 @@
+{
+  "version_id": "v2_planner_q13af_rel50",
+  "track": "multi_doc",
+  "title": "Planner Q13af + R5 (FB3) + Hybrid 0.7/0.3 + Qwen top-15 + rel50 (8k stored)",
+  "dataset": "gold_v2_200_company_split (heldout_50)",
+  "chunk_method": "st1024",
+  "embedding": "BAAI/bge-m3",
+  "planner": "DeepSeek PROMPT_SUBQ_V3 + R5 FB3 repair (question lane for missed named docs)",
+  "first_stage": "0.7 z(dense) + 0.3 z(BM25) top-20 per lane + global question lane top-15",
+  "reranker": "Qwen3-Reranker-0.6B pure order top-15 (no window reranking)",
+  "budget": "rel_threshold=0.5, max(10, 4*docs) chunks, 8,192 stored tokens",
+  "notes": "Pre-TK-49 production Q13af settings on Gold v2. Company matching (catalog_route.r5) is the code of main 6940a2f, as in v3/v4; the R5 repair is the simple question lane of that time."
+}

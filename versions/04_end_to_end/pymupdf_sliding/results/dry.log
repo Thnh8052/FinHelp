@@ -1,0 +1,8 @@
+03:28:28 | ===== END-TO-END pymupdf_sliding | mode dry =================================
+03:28:28 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: none
+03:28:31 | dry run: 150 questions, prompt tokens mean 8,040, estimated 0.5418 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\04_end_to_end\pymupdf_sliding\results\dry_run.md
+03:28:31 | ===== summary ===============================================================
+03:28:31 |   questions = 150
+03:28:31 |   estimated_usd = 0.54182
+03:28:31 |   prompt_tokens_mean = 8040.4
+03:28:31 |   questions logged = 0 | elapsed = 2.6 s

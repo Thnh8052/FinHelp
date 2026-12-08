@@ -1,0 +1,30 @@
+[e2e_production_multi_doc] ===== END-TO-END production_multi_doc | mode live ===========================
+[e2e_production_multi_doc] code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+[e2e_production_multi_doc] unlisted-company check: 60 questions need it | cached 60 | asked now 0 (0.00000 USD)
+[e2e_production_multi_doc] questions 200 | answered already 9 | to ask now 191 | spending cap 1.0 USD
+[e2e_production_multi_doc] ===== summary ===============================================================
+[e2e_production_multi_doc]   questions = 200
+[e2e_production_multi_doc]   answered = 194
+[e2e_production_multi_doc]   fixed_replies = 6
+[e2e_production_multi_doc]   unlisted_check_usd = 0.01877
+[e2e_production_multi_doc]   errors = 0
+[e2e_production_multi_doc]   not_run = 0
+[e2e_production_multi_doc]   missing = 0
+[e2e_production_multi_doc]   cost_usd_new = 0.736623
+[e2e_production_multi_doc]   cost_usd_total = 0.751537
+[e2e_production_multi_doc]   blocked = 1
+[e2e_production_multi_doc]   not_found = 1
+[e2e_production_multi_doc]   questions logged = 191 | elapsed = 356.9 s
+{
+  "questions": 200,
+  "answered": 194,
+  "fixed_replies": 6,
+  "unlisted_check_usd": 0.01877,
+  "errors": 0,
+  "not_run": 0,
+  "missing": 0,
+  "cost_usd_new": 0.736623,
+  "cost_usd_total": 0.751537,
+  "blocked": 1,
+  "not_found": 1
+}

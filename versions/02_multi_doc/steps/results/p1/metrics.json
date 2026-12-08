@@ -1,0 +1,182 @@
+{
+  "step": {
+    "id": "p1",
+    "base": "v0b",
+    "factor": "Tìm riêng trong từng báo cáo (câu hỏi gốc × mọi báo cáo, chưa có planner)",
+    "variant": "v1_planner_baseline",
+    "v1_lanes": "question_scope",
+    "chunks": "st1024",
+    "milestone": null,
+    "group": "chain"
+  },
+  "summary": {
+    "questions": 200,
+    "scored": 187,
+    "behavior_no_evidence": 13,
+    "all": {
+      "n": 187,
+      "page_compl_pct": 14.44,
+      "page_compl_cnt": "27/187",
+      "strict_compl_pct": 13.9,
+      "page_R_pct": 51.34,
+      "full_doc_hit_pct": 88.24,
+      "ctx_doc_pct": 29.95,
+      "ctx_slot_pct": 26.2
+    },
+    "dev": {
+      "n": 129,
+      "page_compl_pct": 15.5,
+      "page_compl_cnt": "20/129",
+      "strict_compl_pct": 14.73,
+      "page_R_pct": 52.71,
+      "full_doc_hit_pct": 89.92,
+      "ctx_doc_pct": 30.23,
+      "ctx_slot_pct": 27.13
+    },
+    "test": {
+      "n": 58,
+      "page_compl_pct": 12.07,
+      "page_compl_cnt": "7/58",
+      "strict_compl_pct": 12.07,
+      "page_R_pct": 48.28,
+      "full_doc_hit_pct": 84.48,
+      "ctx_doc_pct": 29.31,
+      "ctx_slot_pct": 24.14
+    },
+    "loss_stage_pct": {
+      "chosen": 32.44,
+      "cut_by_selection": 28.59,
+      "below_rerank_head": 18.85,
+      "not_in_pool": 20.13
+    },
+    "loss_stage_counts": {
+      "chosen": 253,
+      "cut_by_selection": 223,
+      "below_rerank_head": 147,
+      "not_in_pool": 157
+    },
+    "by_structure": {
+      "cross_company": {
+        "n": 78,
+        "page_compl_pct": 16.67
+      },
+      "cross_company_evolution": {
+        "n": 2,
+        "page_compl_pct": 50.0
+      },
+      "cross_company_multi_year": {
+        "n": 4,
+        "page_compl_pct": 0.0
+      },
+      "cross_year": {
+        "n": 60,
+        "page_compl_pct": 8.33
+      },
+      "full_cross": {
+        "n": 9,
+        "page_compl_pct": 0.0
+      },
+      "single_doc": {
+        "n": 12,
+        "page_compl_pct": 58.33
+      },
+      "underspecified": {
+        "n": 16,
+        "page_compl_pct": 6.25
+      },
+      "workspace_all": {
+        "n": 6,
+        "page_compl_pct": 0.0
+      }
+    },
+    "doc_routing": {
+      "all": {
+        "n": 187,
+        "full_pct": 100.0,
+        "exact_pct": 1.07,
+        "docs_mean": 6.18,
+        "extra_docs_mean": 4.06,
+        "missing_cnt": 0
+      },
+      "dev": {
+        "n": 129,
+        "full_pct": 100.0,
+        "exact_pct": 1.55,
+        "docs_mean": 5.62,
+        "extra_docs_mean": 3.44,
+        "missing_cnt": 0
+      },
+      "test": {
+        "n": 58,
+        "full_pct": 100.0,
+        "exact_pct": 0.0,
+        "docs_mean": 7.41,
+        "extra_docs_mean": 5.45,
+        "missing_cnt": 0
+      }
+    },
+    "behavior_summary": {
+      "n": 13,
+      "routing_counts": {
+        "planner_v1": 13
+      },
+      "empty_plan_count": 6
+    },
+    "budget": {
+      "mean_chunks": 6.0,
+      "mean_ctx_cl100k": 4692,
+      "asked_pairs_mean": 42.6,
+      "asked_tokens_mean": 38133
+    },
+    "robustness_wrong_plans": {
+      "k3_u0": {
+        "n": 165,
+        "full_pct": 100.0,
+        "exact_pct": 1.21,
+        "docs_mean": 6.21,
+        "extra_docs_mean": 3.95,
+        "missing_cnt": 0
+      },
+      "k3_u1": {
+        "n": 164,
+        "full_pct": 100.0,
+        "exact_pct": 1.22,
+        "docs_mean": 6.19,
+        "extra_docs_mean": 3.93,
+        "missing_cnt": 0
+      },
+      "k3_u2": {
+        "n": 39,
+        "full_pct": 100.0,
+        "exact_pct": 2.56,
+        "docs_mean": 5.74,
+        "extra_docs_mean": 2.64,
+        "missing_cnt": 0
+      },
+      "k3_u3": {
+        "n": 4,
+        "full_pct": 100.0,
+        "exact_pct": 0.0,
+        "docs_mean": 6.75,
+        "extra_docs_mean": 2.75,
+        "missing_cnt": 0
+      },
+      "k4": {
+        "n": 185,
+        "full_pct": 100.0,
+        "exact_pct": 0.0,
+        "docs_mean": 6.22,
+        "extra_docs_mean": 4.11,
+        "missing_cnt": 0
+      },
+      "k5": {
+        "n": 185,
+        "full_pct": 100.0,
+        "exact_pct": 0.0,
+        "docs_mean": 6.22,
+        "extra_docs_mean": 4.11,
+        "missing_cnt": 0
+      }
+    }
+  }
+}

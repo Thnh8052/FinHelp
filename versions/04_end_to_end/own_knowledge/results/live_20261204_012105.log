@@ -1,0 +1,24 @@
+01:21:05 | ===== END-TO-END own_knowledge | mode live ==================================
+01:21:05 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:21:05 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.02 USD
+01:21:07 |   Q financebench_id_01148 | excerpts 0 pages [] | in 192 out 134 (thinking 51) | 1.41 s | 0.00022 USD | answered / not_checked | 'Amcor primarily operates in the packaging industry, providing flexible and rigid consumer '
+01:21:08 |   Q financebench_id_00499 | excerpts 0 pages [] | in 199 out 368 (thinking 253) | 2.94 s | 0.00050 USD | answered / not_checked | 'No—3M’s FY2022 capex was roughly 5% of net sales, indicating a moderate rather than highly'
+01:21:10 |   Q financebench_id_01275 | excerpts 0 pages [] | in 213 out 461 (thinking 381) | 3.07 s | 0.00062 USD | answered / not_checked | 'Operating activities brought in the most cash (and were the only major positive cash flow '
+01:21:11 |   Q financebench_id_03882 | excerpts 0 pages [] | in 223 out 886 (thinking 774) | 5.45 s | 0.00113 USD | answered / not_checked | "Amcor's FY2020 net trade receivables were $1,788.7 million."
+01:21:16 |   Q financebench_id_01981 | excerpts 0 pages [] | in 196 out 1,047 (thinking 954) | 9.47 s | 0.00132 USD | answered / not_checked | 'Yes, American Express retained card members at high rates during 2022.'
+01:21:16 |   Q financebench_id_02119 | excerpts 0 pages [] | in 220 out 870 (thinking 694) | 5.38 s | 0.00111 USD | answered / not_checked | 'At Q1 2021 book value, JPM common shareholders would receive about $87 per share in a hypo'
+01:21:16 |   Q financebench_id_01488 | excerpts 0 pages [] | in 208 out 844 (thinking 725) | 8.06 s | 0.00108 USD | answered / not_checked | "Johnson & Johnson's Consumer Health segment, which became Kenvue, was treated as a discont"
+01:21:18 |   Q financebench_id_01482 | excerpts 0 pages [] | in 228 out 1,047 (thinking 927) | 6.61 s | 0.00132 USD | answered / not_checked | "The shareholder proposal for a congruency report on PepsiCo's net-zero emissions policies "
+01:21:19 |   Q financebench_id_02419 | excerpts 0 pages [] | in 201 out 509 (thinking 424) | 3.31 s | 0.00067 USD | answered / not_checked | 'No, Pfizer was not spinning off any large business segments as of Q2 2023.'
+01:21:19 |   Q financebench_id_02024 | excerpts 0 pages [] | in 204 out 332 (thinking 246) | 3.24 s | 0.00046 USD | not_found / not_checked | "I do not know Verizon's reported expected retiree benefit payments for 2024 from its FY202"
+01:21:19 | ===== summary ===============================================================
+01:21:19 |   questions = 10
+01:21:19 |   answered = 10
+01:21:19 |   errors = 0
+01:21:19 |   not_run = 0
+01:21:19 |   missing = 0
+01:21:19 |   cost_usd_new = 0.008423
+01:21:19 |   cost_usd_total = 0.008423
+01:21:19 |   blocked = 0
+01:21:19 |   not_found = 1
+01:21:19 |   questions logged = 10 | elapsed = 13.8 s

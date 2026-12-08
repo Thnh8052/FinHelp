@@ -1,0 +1,24 @@
+03:29:16 | ===== END-TO-END production_parser_sliding | mode live ======================
+03:29:16 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+03:29:16 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.05 USD
+03:29:20 |   Q financebench_id_01148 | excerpts 6 pages [56, 30, 5, 7, 29, 7] | in 7,496 out 248 (thinking 92) | 2.36 s | 0.00206 USD | answered / accepted | 'Amcor primarily operates in the packaging industry, producing flexible and rigid packaging'
+03:29:20 |   Q financebench_id_01981 | excerpts 6 pages [44, 50, 109, 127, 45, 29] | in 7,435 out 397 (thinking 206) | 2.44 s | 0.00222 USD | answered / accepted | 'Yes — Amex said Card Member retention remained high in 2022, with cards-in-force up 10% to'
+03:29:21 |   Q financebench_id_03882 | excerpts 6 pages [112, 50, 31, 49, 51, 94] | in 7,654 out 397 (thinking 301) | 3.82 s | 0.00228 USD | answered / accepted | 'Amcor FY2020 year-end trade receivables, net were USD 1,615.9 million.'
+03:29:22 |   Q financebench_id_01275 | excerpts 6 pages [29, 39, 28, 42, 43, 30] | in 7,307 out 165 (thinking 109) | 1.58 s | 0.00190 USD | answered / accepted | 'In FY2023 (fiscal year ended January 28, 2023), operating activities brought in the most c'
+03:29:23 |   Q financebench_id_01488 | excerpts 6 pages [13, 12, 23, 18, 4, 1] | in 7,456 out 213 (thinking 52) | 2.25 s | 0.00200 USD | answered / accepted | "J&J's Consumer Health business (Kenvue Inc.) is presented as a discontinued operation from"
+03:29:24 |   Q financebench_id_01482 | excerpts 3 pages [4, 3, 2] | in 4,417 out 325 (thinking 177) | 2.03 s | 0.00123 USD | answered / accepted | "The shareholder proposal for a congruency report on PepsiCo's net-zero emissions policies "
+03:29:25 |   Q financebench_id_02419 | excerpts 6 pages [41, 38, 58, 58, 18, 14] | in 7,382 out 317 (thinking 153) | 2.12 s | 0.00211 USD | answered / accepted | 'No'
+03:29:25 |   Q financebench_id_02024 | excerpts 6 pages [89, 94, 41, 18, 51, 95] | in 7,601 out 257 (thinking 101) | 1.78 s | 0.00210 USD | answered / accepted | 'Verizon expected 2024 retiree benefit payments of USD 1,097 million (pension) plus USD 862'
+03:29:26 |   Q financebench_id_00499 | excerpts 6 pages [48, 39, 52, 39, 50, 64] | in 7,234 out 1,610 (thinking 1,198) | 9.75 s | 0.00361 USD | answered / accepted | 'Yes, moderately: 3M FY2022 capex was 5.1% of net sales, capex was 31.3% of operating cash '
+03:29:27 |   Q financebench_id_02119 | excerpts 6 pages [82, 148, 3, 81, 39, 162] | in 7,448 out 983 (thinking 810) | 5.69 s | 0.00292 USD | answered / accepted | "At March 31, 2021, JPMorgan's common book value per share was $82.31, or $66.56 on a tangi"
+03:29:27 | ===== summary ===============================================================
+03:29:27 |   questions = 10
+03:29:27 |   answered = 10
+03:29:27 |   errors = 0
+03:29:27 |   not_run = 0
+03:29:27 |   missing = 0
+03:29:27 |   cost_usd_new = 0.022431
+03:29:27 |   cost_usd_total = 0.022431
+03:29:27 |   blocked = 0
+03:29:27 |   not_found = 0
+03:29:27 |   questions logged = 10 | elapsed = 11.1 s

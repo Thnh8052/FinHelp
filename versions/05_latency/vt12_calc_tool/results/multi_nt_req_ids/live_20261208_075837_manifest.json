@@ -1,0 +1,67 @@
+{
+  "version_id": "e2e_production_multi_doc",
+  "track": "end_to_end",
+  "mode": "live",
+  "timestamp": "2026-12-08T07:58:50+07:00",
+  "backend_git_commit": "1f353f4",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "run": "production_multi_doc",
+    "model": "deepseek-flash",
+    "prompt": "v5",
+    "max_tokens": 1200,
+    "min_max_tokens": 24000,
+    "output_checks": true,
+    "prices_per_m": [
+      0.006,
+      0.3,
+      1.2
+    ],
+    "questions": [
+      "mdg_b02_008",
+      "mdg_b15_012"
+    ]
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\data\\gold_review\\multidoc_gold_200_v2_company_split.jsonl",
+      "sha256": "01e22dc22d37c5f4964f1b6fd7897d2cd27baf3d8125f38d4ba05b53748d0038"
+    },
+    "catalog": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\_data\\outputs\\cache\\multi_doc_planner\\catalog_vlm3.jsonl",
+      "sha256": "9a2cd312e9646c4c8776e05243003b43712ebcb3e5786316ed0a3a9f2683a1bb"
+    },
+    "v4 chunks": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\02_multi_doc\\v4_winrank10_chandra\\results\\per_question.jsonl",
+      "sha256": "1562df6ef9b77c565ecd1ac3e8b2c7d79f63a7d14d628d4fbc8b8be4f1ebcbda"
+    }
+  },
+  "outputs": {
+    "answers": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\versions\\05_latency\\vt12_calc_tool\\results\\multi_nt_req_ids\\answers.jsonl"
+  },
+  "extra": {
+    "questions": 2,
+    "answered": 2,
+    "fixed_replies": 0,
+    "unlisted_check_usd": 0,
+    "errors": 0,
+    "not_run": 0,
+    "missing": 0,
+    "cost_usd_new": 0.009187,
+    "cost_usd_total": 0.009187,
+    "blocked": 0,
+    "not_found": 0
+  }
+}
