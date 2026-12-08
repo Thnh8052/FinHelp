@@ -80,9 +80,9 @@ async def test_a_call_with_tools_sends_them_unstreamed_and_returns_the_whole_mes
 
 
 # ---------------------------------------------------------------- the mode
-def test_the_answer_mode_is_think_unless_set():
+def test_the_answer_mode_is_tool_unless_set():
     from app.core.config import Settings
-    assert Settings.model_fields["ANSWER_MODE"].default == "think"
+    assert Settings.model_fields["ANSWER_MODE"].default == "tool"  # owner 08/12: tool mode on (VT-12 checks: 329 vs 332 of 370, p95 halved)
 
 
 async def test_generate_answer_in_tool_mode_sends_the_no_thinking_prompt_through_the_calculator(monkeypatch):
