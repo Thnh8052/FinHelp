@@ -134,7 +134,6 @@ async def chat_completion(
     reasoning_effort: Optional[str] = None,
     tools: Optional[List[Dict[str, Any]]] = None,
     tool_choice: Optional[str] = None,
-    stop: Optional[List[str]] = None,
 ) -> Union[str, Dict[str, Any]]:
     """What the call is for (`purpose`: guard, plan, answer...) and how long it took go into the request's llm_calls (REQUEST_CALLS).
     Call the DeepSeek chat-completions API (temperature 0) with timeout and exponential backoff.
@@ -149,7 +148,7 @@ async def chat_completion(
     generation (80 s is about 17,000 tokens) and a longer answer would time out, be asked again the same way, and fail. A stream sends bytes all along: the timeout
     only counts silence.
     `tools` (function calling, the answer's `calculate` tool): the call returns the whole message, {"content": str, "tool_calls": list}, streamed or not;
-    `tool_choice` ("required" on the first round of answer mode "tool") goes with it. `stop`: the API ends the reply before any of these strings."""
+    `tool_choice` ("required" on the first round of answer mode "tool") goes with it."""
     if reasoning_effort not in REASONING_EFFORTS:
         raise ValueError(f"reasoning_effort must be one of {REASONING_EFFORTS}, not {reasoning_effort!r}")
     if reasoning_effort == "none":
@@ -168,7 +167,7 @@ async def chat_completion(
     counts: Counter = Counter()
     token = _CALL.set(counts)
     try:
-        return await _complete(messages, max_tokens, json_mode, timeout, retries, on_delta, thinking, stream, note, on_thinking, sent_effort, tools, tool_choice, stop)
+        return await _complete(messages, max_tokens, json_mode, timeout, retries, on_delta, thinking, stream, note, on_thinking, sent_effort, tools, tool_choice)
     except asyncio.CancelledError:  # the guard gives up on a slow call
         note["status"] = "cancelled"
         raise
@@ -191,7 +190,7 @@ def _since(note: Dict, key: str, started: float) -> Optional[float]:
 async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: bool, timeout: float, retries: int, on_delta: Optional[Callable[[str], None]],
                     thinking: bool, stream: bool, note: Dict, on_thinking: Optional[Callable[[], None]] = None,
                     reasoning_effort: Optional[str] = None, tools: Optional[List[Dict[str, Any]]] = None,
-                    tool_choice: Optional[str] = None, stop: Optional[List[str]] = None) -> Union[str, Dict[str, Any]]:
+                    tool_choice: Optional[str] = None) -> Union[str, Dict[str, Any]]:
     if not settings.DEEPSEEK_API_KEY:
         raise LLMUnavailableError(Code.LLM_NOT_CONFIGURED)
 
@@ -207,8 +206,6 @@ async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: 
         payload["thinking"] = {"type": "disabled"}
     if reasoning_effort:
         payload["reasoning_effort"] = reasoning_effort
-    if stop:
-        payload["stop"] = stop
     if tools:
         payload["tools"] = tools
         if tool_choice:
