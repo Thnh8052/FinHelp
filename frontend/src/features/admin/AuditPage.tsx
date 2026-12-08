@@ -54,7 +54,9 @@ export const AnswerList: React.FC<{ answers: AdminAnswer[]; emptyTitle: string; 
             )}
             <span className="inline-flex items-center gap-1">
               <Quote size={12} aria-hidden />
-              {fill(a.citations, { n: item.citations })}
+              {item.excerpts != null && item.excerpts !== item.citations
+                ? fill(a.citationsOfExcerpts, { n: item.citations, m: item.excerpts })
+                : fill(a.citations, { n: item.citations })}
             </span>
             {item.model && <span className="text-dim">{item.model}</span>}
           </div>

@@ -242,3 +242,14 @@ async def test_the_queue_row_names_the_file_of_each_flagged_page():
     row = (await R.review_queue(db, days=14, now=NOW))["items"][0]
     assert row["flagged_pages"] == [{"document_id": "d1", "page": 50, "flags": ["may_be_misread"], "file_name": "FinStats.pdf"},
                                     {"document_id": "dx", "page": 3, "flags": ["read_from_image"], "file_name": None}]  # a deleted document keeps its id
+
+
+# ------------------------------------------------------------------ 08/12: "16 citations" for an answer that cites 2 sources
+async def test_an_answer_row_counts_the_excerpts_it_cites_apart_from_the_excerpts_sent():
+    cites_two = [_cite("d1", p, cited=p in (1, 2)) for p in range(1, 17)]
+    unknown = [_cite("d1", 1, cited=None), _cite("d1", 2, cited=None), {"citation_id": "old", "document_id": "d1", "page": 3}]  # older messages, multi-question
+    db = _db([_answer(1, user_rating=-1, citations=cites_two), _answer(2, user_rating=-1, citations=unknown), _answer(3, user_rating=-1)])
+    rows = {i["message_id"]: i for i in (await R.review_queue(db, days=14, now=NOW))["items"]}
+    assert (rows["m1"]["citations"], rows["m1"]["excerpts"]) == (2, 16)
+    assert (rows["m2"]["citations"], rows["m2"]["excerpts"]) == (3, 3)  # nothing says which are cited: all of them, as before
+    assert (rows["m3"]["citations"], rows["m3"]["excerpts"]) == (0, 0)

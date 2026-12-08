@@ -58,7 +58,8 @@ export interface AdminAnswer extends Owner {
   model: string | null;
   rating: number | null;
   rated_at: string | null; // when the user reported it
-  citations: number;
+  citations: number; // the excerpts the answer cites
+  excerpts: number; // every excerpt sent to the model
   created_at: string;
 }
 

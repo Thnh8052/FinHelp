@@ -643,6 +643,7 @@ export interface TranslationSchema {
       tokens: string;
       latency: string;
       citations: string;
+      citationsOfExcerpts: string;
       search: string;
       filterAll: string;
       filterFlagged: string;
