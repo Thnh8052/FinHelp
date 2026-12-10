@@ -4,7 +4,7 @@ import time
 import weakref
 from collections import Counter
 from contextvars import ContextVar
-from typing import Any, Callable, Dict, List, Optional, Tuple, Union
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple, TypeVar, Union
 
 import httpx
 
@@ -26,6 +26,7 @@ USAGE: Counter = Counter()
 REQUEST_USAGE: ContextVar = ContextVar("request_usage", default=None)
 # One record per call of the request being served (set by the orchestrator, None elsewhere; goes into its trace as llm_calls): what the call was for (`purpose`),
 # seconds with retries, seconds to the first piece of a streamed one, attempts, how it ended, tokens. REQUEST_USAGE keeps only the sum.
+T = TypeVar("T")
 REQUEST_CALLS: ContextVar = ContextVar("request_calls", default=None)
 _CALL: ContextVar = ContextVar("llm_call", default=None)  # the token counts of the call being made, to put in its record
 TOKEN_KEYS = ("prompt_tokens", "completion_tokens", "reasoning_tokens", "prompt_cache_hit_tokens", "prompt_cache_miss_tokens")
@@ -181,6 +182,20 @@ async def chat_completion(
                            "first_event_seconds": _since(note, "first_event", started), "first_thinking_seconds": _since(note, "first_thinking", started),
                            "finish_reason": note["finish"], "reasoning_effort": sent_effort,
                            **{k: counts.get(k, 0) for k in TOKEN_KEYS}})
+
+
+async def with_deadline(call: Awaitable[T], seconds: float) -> T:
+    """asyncio.wait_for, and a model call it stopped is recorded as "timeout": a call the orchestrator stops because another step already answered
+    stays "cancelled", which the admin pages do not count as failed (demo check 10/12: every cancelled call stored had been stopped on purpose)."""
+    record = REQUEST_CALLS.get()
+    start = len(record) if record is not None else 0
+    try:
+        return await asyncio.wait_for(call, seconds)
+    except asyncio.TimeoutError:
+        for r in (record or [])[start:]:
+            if r.get("status") == "cancelled":
+                r["status"] = "timeout"
+        raise
 
 
 def _since(note: Dict, key: str, started: float) -> Optional[float]:

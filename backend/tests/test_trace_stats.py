@@ -11,7 +11,7 @@ def call(purpose, seconds, status="ok", first=None, prompt=0, completion=0):
 TRACES = [
     {"llm_calls": [call("guard", 0.8, prompt=600, completion=5), call("plan", 3.0, prompt=4000, completion=900), call("answer", 10.0, first=9.0, prompt=9000, completion=1500)]},
     {"llm_calls": [call("guard", 1.2, prompt=620, completion=5), call("answer", 20.0, first=18.0, prompt=11000, completion=2500)]},
-    {"llm_calls": [call("guard", 3.0, status="cancelled", prompt=0, completion=0)]},
+    {"llm_calls": [call("guard", 3.0, status="timeout", prompt=0, completion=0)]},
     {"timings": {"total": 5.0}},  # an answer stored before llm_calls existed
     {"llm_calls": None},
 ]
@@ -27,7 +27,7 @@ def test_a_row_counts_calls_failures_seconds_and_tokens():
     answer, guard = rows["answer"], rows["guard"]
     assert answer["n"] == 2 and answer["failed"] == 0 and answer["seconds_p50"] == 15.0 and answer["seconds_max"] == 20.0
     assert answer["first_piece_p50"] == 13.5 and answer["prompt_tokens_mean"] == 10000 and answer["completion_tokens_mean"] == 2000
-    assert guard["n"] == 3 and guard["failed"] == 1  # the call the guard gave up on counts as failed
+    assert guard["n"] == 3 and guard["failed"] == 1  # the call past the guard deadline counts as failed (one cancelled on purpose does not)
     assert guard["first_piece_p50"] is None  # none of the guard's calls streams
 
 
@@ -107,3 +107,8 @@ def test_cache_hit_ratio_is_none_when_no_prompt_token_was_counted():
 def test_order_is_by_median_not_by_p95():
     traces = [{"llm_calls": [record("slow_tail", s) for s in (1.0, 1.0, 1.0, 50.0)] + [record("steady", s) for s in (2.0, 2.0, 2.0, 2.0)]}]
     assert [r["purpose"] for r in calls_by_purpose(traces)] == ["steady", "slow_tail"]
+
+
+def test_a_cancelled_call_is_not_counted_as_failed():
+    calls = [{"purpose": "guard", "status": s, "seconds": 1.0} for s in ("ok", "cancelled", "failed")]
+    assert calls_by_purpose([{"llm_calls": calls}])[0]["failed"] == 1

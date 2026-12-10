@@ -16,6 +16,7 @@ from app.modules.query_router.catalog_route import question_years, r5
 from app.modules.query_router.decomposer import decompose_query
 from app.modules.query_router.bridge import continue_plan
 from app.modules.query_router.input_policy import _split, detect_language, needs_lookup
+from app.modules.generation.llm_client import with_deadline
 from app.modules.query_router.planner import PlanItem, PlanUnavailable, plan_multi_doc, plan_with_then
 from app.modules.chat.scope import catalog_card, catalog_entry, document_label, text_years
 from app.modules.retrieval.hybrid_search import SEARCH_COUNTS, SEARCH_PARTS, HybridSearchService
@@ -65,7 +66,7 @@ async def within_deadline(call: Awaitable[T], fallback: T, degraded: List[str]) 
     """`call`, or `fallback` past PLAN_DEADLINE_SECONDS (the planner or the query split) or when the planner had no plan to give (PlanUnavailable: the
     model down, no valid plan twice); noted in `degraded` as "plan_deadline" or "plan_unavailable" (before 18/11 a failed planner was not noted at all)."""
     try:
-        return await asyncio.wait_for(call, settings.PLAN_DEADLINE_SECONDS)
+        return await with_deadline(call, settings.PLAN_DEADLINE_SECONDS)
     except asyncio.TimeoutError:
         logger.warning(f"Planner past its {settings.PLAN_DEADLINE_SECONDS:.0f} s deadline: the question goes on without its plan")
         degraded.append("plan_deadline")

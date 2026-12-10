@@ -34,7 +34,7 @@ def calls_by_purpose(traces: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
         first = _present(records, "first_piece_seconds")
         hits = sum(r.get("prompt_cache_hit_tokens") or 0 for r in records)
         cached_total = hits + sum(r.get("prompt_cache_miss_tokens") or 0 for r in records)
-        rows.append({"purpose": purpose, "n": len(records), "failed": sum(r.get("status") != "ok" for r in records),
+        rows.append({"purpose": purpose, "n": len(records), "failed": sum(r.get("status") not in ("ok", "cancelled") for r in records),
                      "seconds_p50": _pct(seconds, 50), "seconds_p90": _pct(seconds, 90), "seconds_p95": _pct(seconds, 95), "seconds_max": max(seconds),
                      "first_piece_p50": _pct_or_none(first, 50), "first_piece_p90": _pct_or_none(first, 90), "first_piece_p95": _pct_or_none(first, 95),
                      "first_event_p50": _pct_or_none(_present(records, "first_event_seconds"), 50),

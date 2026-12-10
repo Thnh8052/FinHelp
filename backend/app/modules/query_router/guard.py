@@ -21,7 +21,7 @@ from typing import Dict, Sequence, Tuple
 
 from app.core.config import settings
 from app.core.logging import logger
-from app.modules.generation.llm_client import LLMUnavailableError, chat_completion
+from app.modules.generation.llm_client import LLMUnavailableError, chat_completion, with_deadline
 from app.modules.query_router import gate
 from app.modules.query_router.input_policy import MAX_QUESTION_CHARS
 
@@ -119,7 +119,7 @@ async def classify(message: str, reports: Sequence[str]) -> Verdict:
     shown = list(reports)[:MAX_REPORTS] + ([f"and {len(reports) - MAX_REPORTS} more"] if len(reports) > MAX_REPORTS else [])
     user = PROMPT.format(reports="; ".join(shown) or "(none)", message=quoted(message[:MAX_MESSAGE]))
     try:
-        raw = await asyncio.wait_for(
+        raw = await with_deadline(
             chat_completion([{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}], max_tokens=60, json_mode=True,
                             timeout=settings.GUARD_TIMEOUT_SECONDS, retries=1, thinking=False, purpose="guard"),
             settings.GUARD_TIMEOUT_SECONDS)
