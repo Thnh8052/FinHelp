@@ -274,6 +274,20 @@ def build_master_readme() -> str:
         "> *File này do `versions/build_reports.py` sinh; không sửa tay.* Mỗi version là một thư mục riêng: `config.json`, `run.py`, `results/metrics.json`, "
         "`results/per_question*.jsonl` (kết quả từng câu), `results/run_manifest.json` (commit, gói, mã băm dữ liệu vào).",
         "",
+        "> **Đã chốt 10/12/2026.** Các thư mục `00_dataset_profile` đến `05_latency` là số liệu cuối của đồ án: không sửa, không chạy đè. "
+        "Chỉ được chạy lại ở chế độ replay để kiểm (`run_all_verify.py`, `04_end_to_end/replay_all.ps1`). "
+        "Bộ dữ liệu mới (T2-RAGBench, FinDER, ...) nếu đo thì ghi vào thư mục mới `06_external/`, không trộn vào các bảng trên.",
+        "",
+        "| Thư mục | Nội dung |", "| :--- | :--- |",
+        "| `00_dataset_profile/` | Mô tả 134 PDF và 350 câu hỏi |",
+        "| `01_single_doc/` | Tìm kiếm một báo cáo (FinanceBench 150): baseline bài báo đến v3 |",
+        "| `02_multi_doc/` | Tìm kiếm nhiều báo cáo (Gold v2 200): v0a đến v4 = production, các bậc một yếu tố |",
+        "| `03_probabilistic_audit/` | Kiểm định thống kê, độ ổn định 3 lượt của planner / câu hỏi con |",
+        "| `04_end_to_end/` | Câu trả lời cuối được judge chấm (350 câu) và độ ổn định của câu trả lời |",
+        "| `05_latency/` | Độ trễ: tắt suy nghĩ ở bước tách câu hỏi, chế độ tool có máy tính |",
+        "| `06_external/` | Dành cho bộ dữ liệu ngoài, đo sau ngày chốt |",
+        "| `_shared/` | Code chấm (`metrics.py`, `stats.py`), cache LLM/GPU, kiểm chỉ số; định nghĩa: [METRICS.md](METRICS.md) |",
+        "",
         "## 1. Dữ liệu",
         "",
     ]
@@ -350,14 +364,27 @@ def build_master_readme() -> str:
               f"- Một tài liệu `v3/R3f` (`compl@6`, 30 câu): **{s3['mean_pct']:.2f}% ± {s3['std_pct']:.2f}%**, cùng kết quả cả 3 lượt: {s3['agreement_3of3_cnt']}.",
               f"- Nhiều tài liệu `v4` (`page_compl`, 30 câu test): **{m4['mean_pct']:.2f}% ± {m4['std_pct']:.2f}%**, cùng kết quả cả 3 lượt: {m4['agreement_3of3_cnt']}.", ""]
     L += [
-        "## 5. Chưa đo (nêu rõ trong báo cáo)",
+        "## 5. Câu trả lời cuối (end-to-end, giai đoạn A 10/12/2026)",
         "",
-        "- **Chất lượng câu trả lời và hành vi** (chấm đáp án, từ chối đúng): thư mục này chỉ đo retrieval; bộ 100–200 câu hành vi làm sau.",
+        "Tìm kiếm đọc từ cache ở trên, bước viết câu trả lời production (`deepseek-flash`, chế độ tool, prompt v5), một judge `gpt-6-luna` chấm cả hai bộ "
+        "(sai số 2 %, đúng / sai / không trả lời, kèm nguyên nhân). Chi tiết, lệnh chạy lại: [04_end_to_end/README.md](04_end_to_end/README.md).",
+        "",
+        "| Bộ | Đúng | Sai | Không trả lời |", "| :--- | ---: | ---: | ---: |",
+        "| FinanceBench 150 | 123 (82,0 %) | 24 | 3 |",
+        "| Gold v2 200 (dev 131/140, test 50/60) | 181 (90,5 %) | 19 | 0 |",
+        "| Gộp 350 | 304 (86,9 %) | 43 | 3 |",
+        "",
+        "Độ ổn định của câu trả lời (cùng đoạn, 3 lượt, mẫu 30 + 30): FinanceBench 84,4 % ± 3,1 điểm, Gold v2 test 86,7 % ± 2,7 điểm (khoảng ±5–6 câu trên 350). "
+        "Độ trễ (chế độ tool so với bật suy nghĩ): [05_latency/](05_latency/).",
+        "",
+        "## 6. Chưa đo (nêu rõ trong báo cáo)",
+        "",
+        "- **Chấm tay**: 60 câu (30 + 30) để đo độ đồng ý giữa người và judge.",
         "- **Các đời prompt planner**: mọi version dùng cùng một bộ kế hoạch; đo đời prompt cũ cần gọi lại DeepSeek (~0,2 USD mỗi đời).",
         "- **Thời gian của các bản cũ**: chỉ bản cuối của mỗi nhánh được đo live.",
         "- **Một tài liệu, bước `L3 → v2/R0`** gộp sửa parser + cắt st1024 (cần nhúng lại một kho mới để tách).",
         "",
-        "## 6. Lệnh (từ `FinAnalyst-AI_production/`)",
+        "## 7. Lệnh (từ `FinAnalyst-AI_production/`)",
         "",
         "```powershell",
         "$py = 'backend\\.venv\\Scripts\\python.exe'",
@@ -373,6 +400,8 @@ def build_master_readme() -> str:
         "# Đếm cặp rerank còn thiếu (0 GPU), rồi chấm chúng trên GPU",
         "& $py versions/02_multi_doc/steps/run_steps.py --mode probe",
         "& $py versions/02_multi_doc/steps/run_steps.py --mode live --url <REMOTE_GPU_URL>",
+        "# Câu trả lời cuối: kiểm lại 6 lượt từ cache, 0 USD (PowerShell, khoảng 3 phút)",
+        "& versions/04_end_to_end/replay_all.ps1",
         "```",
         "",
     ]

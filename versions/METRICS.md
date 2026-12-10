@@ -1,7 +1,7 @@
 # Các chỉ số đo: định nghĩa, code, kiểm tra
 
 > Viết tay ngày 04/12/2026, không do `build_reports.py` sinh. Mọi dòng code dẫn tới `versions/_shared/metrics.py` (gọi tắt `metrics.py`) và `versions/_shared/stats.py`.
-> Phần này chỉ nói về **tìm kiếm (retrieval)**. Chỉ số cho câu trả lời của LLM sẽ thêm sau khi có kết quả end-to-end.
+> Mục 1-6: tìm kiếm (retrieval). Mục 7: câu trả lời cuối (thêm 10/12/2026). Mục 8: chỉ số nào là chuẩn phổ biến, chỉ số nào dự án tự đặt.
 
 ## 1. Thế nào là thành công (chủ dự án chốt 04/12/2026)
 
@@ -12,7 +12,7 @@ Một câu hỏi tài chính chỉ trả lời đúng được khi **mọi con s
 | Một câu hỏi, phần tìm kiếm | Mọi trang bằng chứng của gold nằm trong các đoạn gửi cho LLM | một báo cáo: `compl@6`; nhiều báo cáo: `page_compl` | 86,67 % (FinanceBench) / 90,37 % (Gold v2) |
 | Một câu hỏi, chọn báo cáo | Đã tìm trong đủ mọi báo cáo cần (không thì bằng chứng không thể có) | `doc full` | 99,47 % (Gold v2) |
 | Cả hệ thống, chi phí | Không mua độ đúng bằng cách nhồi ngữ cảnh | token gửi đi, số đoạn, cặp rerank, thời gian | 10.646 token, 14,4 đoạn, 129 cặp, 8,9 s trung vị / 13,5 s p90 (Gold v2) |
-| Câu hỏi, câu trả lời (sau) | Câu trả lời đúng theo gold | chưa đo | — |
+| Câu hỏi, câu trả lời | Câu trả lời đúng theo gold (judge, sai số 2 %) | độ chính xác end-to-end | 82,0 % (FinanceBench) / 90,5 % (Gold v2) |
 
 Ba chỉ số **đặt lên đầu báo cáo**: `compl@6`, `page_compl`, chi phí. Các chỉ số còn lại để giải thích vì sao đạt hoặc trượt.
 
@@ -115,3 +115,43 @@ Script viết riêng, không gọi `metrics.py` cho phần tính: `versions/_sha
 - Luật 30 % chỉ bỏ sót 4 câu có đủ chữ bằng chứng (đều ở L3, đoạn vắt trang).
 
 **Không tìm thấy lỗi tính toán nào trong `metrics.py`.**
+
+## 7. Câu trả lời cuối (end-to-end) — `04_end_to_end/judge.py`, `summarize.py`
+
+| Chỉ số | Đo gì | Cách tính | Code |
+|---|---|---|---|
+| **Độ chính xác** (chính) | Câu trả lời khớp đáp án gold | Judge `gpt-6-luna` (reasoning low, JSON) gán một trong ba nhãn đúng / sai / không trả lời; số cách đáp án ≤ 2 % vẫn tính đúng; số trung gian mà câu hỏi không hỏi không quyết định nhãn | `judge.py` (`PROMPT`, `judge_one`) |
+| Tỉ lệ sai / không trả lời | Hai loại thất bại tách riêng: nói sai nguy hiểm hơn từ chối | Đếm nhãn | `summarize.py` `run_stats` |
+| Nguyên nhân (`cause`) | Vì sao sai: khác định nghĩa, sai số, kết luận sai, thiếu một phần, sai công ty / kỳ, không trả lời | Judge ghi thêm một trường; **không bao giờ đổi nhãn** | `judge.py` `CAUSES` |
+| Chấm bằng máy (đối chiếu) | Kiểm judge bằng luật cố định trên Gold v2 (có `answer_spec`) | So số với dung sai; liệt kê câu judge và máy lệch nhau | `backend/evals/grading.py`, `judge.py` `machine_grade` |
+| Độ ổn định câu trả lời | Cùng đoạn trích, gọi bước viết 3 lần trên mẫu 30 + 30 | Trung bình ± độ lệch chuẩn số câu đúng; số câu cùng nhãn cả 3 lượt; danh sách câu đổi nhãn | `summarize.py` `stability` |
+| Dev / test | Khoảng cách trên công ty đã dùng khi chỉnh và công ty chưa thấy (Gold v2) | Tách theo `provenance.split` | `summarize.py` `by_split` |
+| Chi phí, độ trễ | USD bước trả lời và judge; giây p50 / p90 / p95 | Cộng `cost_usd`; thời gian từ log | `summarize.py`, `05_latency/` |
+
+## 8. Chỉ số phổ biến và chỉ số dự án tự đặt
+
+**Phổ biến** (dùng trong bài FinanceBench và các bài RAG / tìm kiếm thông tin):
+
+| Chỉ số | Ghi chú |
+|---|---|
+| `std R@k`, `std R@4096tok` | Recall@k đúng cách của bài FinanceBench (trúng trang hoặc trích nguyên văn); dùng để so với bài báo |
+| `strict R@k`, `page_R` | Vẫn là Recall@k / page hit, chỉ đổi luật "trúng" chặt hơn |
+| `docHit@6` | Hit rate mức tài liệu |
+| `MRR@10`, `nDCG@6` | Chỉ số xếp hạng chuẩn |
+| Độ chính xác câu trả lời bằng LLM-as-judge (đúng / sai / không trả lời) | Cách chấm của FinanceBench và đa số bài RAG |
+| Token gửi đi, độ trễ p50 / p90 | Chi phí và tốc độ |
+| Bootstrap ghép cặp 95 %, kiểm định dấu chính xác (McNemar) | So sánh hai hệ thống trên cùng câu hỏi |
+
+**Dự án tự đặt** (vì Recall@k chỉ cần một trang trúng, trong khi câu hỏi tài chính thiếu một con số là sai):
+
+| Chỉ số | Thấy thêm được gì |
+|---|---|
+| `compl@6`, `page_compl`, `compl@6_multi` | Đủ **mọi** trang bằng chứng: điều kiện cần để tính đúng đáp án |
+| Luật trang + chữ, `strict_compl`, `compl@6_page_text` | Đúng trang chưa đủ, đoạn phải chứa chữ của bằng chứng; chống tính may với đoạn dài |
+| `boundary_clipped_hit@k` | Đo mức bài báo tính may cho đoạn chỉ dính mép trang |
+| `ctx_slot`, `ctx_doc`, `ctx_union_50` (và biến thể) | Có đủ con số cần dùng không, bất kể số trang |
+| `doc full / exact / extra`, độ bền k3 / k4 / k5 | Lỗi nằm ở bước chọn báo cáo hay bước tìm trong báo cáo; hệ thống chịu được kế hoạch sai đến đâu |
+| Giai đoạn mất bằng chứng (`loss_stage`), vết điểm từng chunk | Bằng chứng rơi ở bước nào: tìm ban đầu, reranker, luật chọn |
+| Cặp rerank, số đoạn | Chi phí GPU; kiểm không mua độ đúng bằng cách nhồi ngữ cảnh |
+| Nguyên nhân sai (`cause`), chấm máy đối chiếu | Phân biệt lỗi thật với lệch định nghĩa; kiểm chính judge |
+| Độ ổn định 3 lượt (tìm kiếm và câu trả lời), khoảng cách dev / test | Bao nhiêu phần chênh lệch là nhiễu của LLM; kết quả có tổng quát sang công ty mới không |
