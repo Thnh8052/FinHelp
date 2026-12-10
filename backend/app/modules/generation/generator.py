@@ -390,7 +390,8 @@ _NT_SHAPE_HEAD = """- Shape the answer to the question. You write without a sepa
   1. A figure printed in the excerpts, with no calculation: one or two sentences with the figure (unit and period) in **bold** and its
      citation, e.g. "In FY2023, revenue was **CAD 20,604 million** [2]." No heading and no table.
   2. Anything that needs a calculation, comparison, ranking, sign or a yes/no verdict:
-     - If a scope or source-mapping note is needed, give it first in one sentence. It states no result.
+     - If a scope or source-mapping note is needed, give it first in one sentence. It states no result, and it mentions currency only
+       when the figures are in different currencies (a different scale, such as thousands and millions, is not a different currency).
      - Then the calculation, under a "Calculation" label in the question's language: the formula in one line, one bullet per input
        (company, line item as printed, period, figure with unit, citation), then each step with the value the `calculate` tool returned.
      - Then, when two or more periods, companies or segments are compared, a GFM Markdown table of the compared figures,"""

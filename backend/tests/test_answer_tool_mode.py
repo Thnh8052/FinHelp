@@ -193,3 +193,11 @@ def test_tool_answers_mention_currencies_only_when_they_differ():
     assert "Mention currencies only when\n       the compared figures are in different currencies." in nt
     assert "breakdowns and currency caveats, in the question's language" not in nt
     assert "presentation differences, breakdowns and currency caveats" in generator.SYSTEM_V5  # thinking mode unchanged (0 of 200 contradictions)
+
+
+def test_the_tool_scope_note_mentions_currency_only_when_it_differs():
+    # 3 of 69 replayed answers still opened with "different currencies (USD for both)" or took thousands vs millions for a currency (11/12)
+    nt = generator.SYSTEM_V5_NT
+    assert ("It states no result, and it mentions currency only\n       when the figures are in different currencies (a different scale, such as "
+            "thousands and millions, is not a different currency).") in nt
+    assert "It states no result, and it mentions currency" not in generator.SYSTEM_V5  # thinking mode unchanged
