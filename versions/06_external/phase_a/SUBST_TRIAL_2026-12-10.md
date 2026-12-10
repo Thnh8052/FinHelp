@@ -38,3 +38,7 @@ Không câu nào dính tới khoản thay thế:
 - Viết câu trả lời: 0,364 + 0,883 + 0,104 USD.
 - Judge: 0,079 USD.
 - **Tổng ≈ 1,43 USD.**
+
+## Quyết định
+
+Chủ dự án 10/12: **bỏ luật**, không sửa lời rồi đo lại. Prompt production giữ nguyên. Ghi vào `docs/VERSION_4/TRIED.md` mục PR-13.
