@@ -1,0 +1,10 @@
+20:39:40 | ===== END-TO-END production_single_doc_nothink | mode dry ===================
+20:39:40 | code commit = 4fb9103 | model = deepseek-flash | prompt = v5 | API calls: none
+20:39:40 | dry run: 20 questions, prompt tokens mean 6,707, estimated 0.0642 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-phase-a\versions\06_external\phase_a\results\vi_base\dry_run.md
+20:39:40 | ===== summary ===============================================================
+20:39:40 |   questions = 20
+20:39:40 |   model_calls = 20
+20:39:40 |   fixed_replies = 0
+20:39:40 |   estimated_usd = 0.064239
+20:39:40 |   prompt_tokens_mean = 6706.6
+20:39:40 |   questions logged = 0 | elapsed = 0.6 s

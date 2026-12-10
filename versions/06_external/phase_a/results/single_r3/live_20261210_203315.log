@@ -1,0 +1,45 @@
+20:33:15 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+20:33:15 | code commit = 4fb9103 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+20:33:15 | questions 30 | answered already 0 | to ask now 30 | spending cap 0.1 USD
+20:33:18 |   Q financebench_id_00407 | excerpts 6 pages [11, 3, 10, 18, 2, 6] | in 12,988 out 607 (thinking 0) | 2.92 s | 0.00090 USD | answered / accepted | 'Corporate bonds were the largest short-term investment at USD 416,420 thousand (about 82.0'
+20:33:19 |   Q financebench_id_00302 | excerpts 6 pages [58, 88, 57, 50, 62, 44] | in 14,234 out 607 (thinking 0) | 3.27 s | 0.00090 USD | answered / accepted | "Yes: Pfizer's net PP&E rose from USD 13,745 million (FY2020) to USD 14,882 million (FY2021"
+20:33:19 |   Q financebench_id_00382 | excerpts 6 pages [4, 1, 2, 13, 3, 14] | in 14,360 out 887 (thinking 0) | 3.76 s | 0.00127 USD | answered / accepted | 'Las Vegas Strip Resorts had the highest FY2022 EBITDAR contribution at USD 3,142,308 thous'
+20:33:20 |   Q financebench_id_00438 | excerpts 6 pages [54, 89, 57, 55, 65, 76] | in 14,068 out 988 (thinking 0) | 4.45 s | 0.00138 USD | answered / accepted | 'Operating margin is a useful metric for Adobe; it rose from 32.9% in FY2020 to 36.8% in FY'
+20:33:21 |   Q financebench_id_00521 | excerpts 6 pages [57, 54, 60, 50, 73, 103] | in 14,381 out 573 (thinking 0) | 2.79 s | 0.00090 USD | answered / accepted | 'Ulta Beauty reports no acquisitions in FY2023 or FY2022 (Acquisitions, net of cash acquire'
+20:33:22 |   Q financebench_id_00566 | excerpts 6 pages [77, 78, 38, 82, 25, 56] | in 16,480 out 650 (thinking 0) | 3.11 s | 0.00098 USD | answered / accepted | "No: Verizon's total balance-sheet debt fell 0.2%, from 150,868 USD million in FY2021 to 15"
+20:33:23 |   Q financebench_id_00585 | excerpts 6 pages [77, 78, 76, 56, 139, 27] | in 21,092 out 755 (thinking 0) | 4.0 s | 0.00118 USD | answered / accepted | "Boeing's effective tax rate was (0.6)% in FY2022 versus 14.7% in FY2021, a swing of about "
+20:33:24 |   Q financebench_id_00684 | excerpts 6 pages [50, 32, 29, 51, 53, 38] | in 13,545 out 943 (thinking 0) | 3.71 s | 0.00132 USD | answered / accepted | "Conclusion: No — Amcor's gross margin declined from 21.2% in FY2021 to 19.4% in FY2022 and"
+20:33:25 |   Q financebench_id_00724 | excerpts 6 pages [45, 45, 46, 38, 47, 49] | in 14,575 out 754 (thinking 0) | 3.05 s | 0.00110 USD | answered / accepted | 'Developed Rest of World had the biggest Q2 2023 year-over-year revenue drop, about -74.1% '
+20:33:26 |   Q financebench_id_00720 | excerpts 6 pages [63, 43, 96, 99, 47, 85] | in 16,262 out 1,293 (thinking 0) | 5.0 s | 0.00176 USD | answered / accepted | 'American Express reports no gross margin (no cost of goods sold); on the closest analogue,'
+20:33:27 |   Q financebench_id_00859 | excerpts 6 pages [85, 46, 38, 63, 47, 86] | in 14,318 out 754 (thinking 0) | 3.32 s | 0.00110 USD | answered / accepted | 'Cross currency swaps had the highest notional value in FY2021 at USD 32,502 million, versu'
+20:33:28 |   Q financebench_id_01077 | excerpts 6 pages [44, 23, 66, 69, 36, 71] | in 14,400 out 571 (thinking 0) | 2.99 s | 0.00087 USD | partial / accepted | 'FY2022: Current Health (Nov 2, 2021) and Yardbird (Nov 4, 2021); no acquisitions disclosed'
+20:33:28 |   Q financebench_id_00822 | excerpts 5 pages [2, 2, 1, 3, 4] | in 9,168 out 1,075 (thinking 0) | 4.68 s | 0.00148 USD | answered / accepted | 'Yes: Richard A. Johnson drew 16,105,005 votes against (29.6% of votes for), far above the '
+20:33:29 |   Q financebench_id_01319 | excerpts 6 pages [132, 216, 181, 215, 180, 133] | in 13,692 out 147 (thinking 0) | 1.93 s | 0.00037 USD | answered / accepted | "AES's FY2022 income statement does not explicitly outline restructuring costs, so the amou"
+20:33:30 |   Q financebench_id_01091 | excerpts 6 pages [113, 119, 16, 87, 93, 19] | in 12,917 out 543 (thinking 0) | 3.59 s | 0.00084 USD | answered / accepted | 'In short, yes — Boeing reports ongoing legal matters in FY2022 (the 737 MAX accident litig'
+20:33:31 |   Q financebench_id_01351 | excerpts 6 pages [49, 146, 148, 44, 96, 60] | in 15,381 out 390 (thinking 0) | 2.55 s | 0.00068 USD | answered / accepted | "American Express's effective tax rate fell 3.0 percentage points, from 24.6% in FY2021 to "
+20:33:31 |   Q financebench_id_01328 | excerpts 6 pages [79, 64, 49, 78, 104, 105] | in 15,692 out 519 (thinking 0) | 2.81 s | 0.00081 USD | answered / accepted | 'PepsiCo does not show a separate restructuring line in its FY2022 income statement; the ch'
+20:33:32 |   Q financebench_id_01491 | excerpts 6 pages [4, 2, 6, 20, 25, 15] | in 12,390 out 179 (thinking 0) | 1.56 s | 0.00039 USD | answered / accepted | 'Johnson & Johnson realised $13.2 billion in cash proceeds from the Kenvue debt offering an'
+20:33:32 |   Q financebench_id_01474 | excerpts 6 pages [3, 1, 2, 16, 4, 11] | in 12,825 out 735 (thinking 0) | 3.17 s | 0.00108 USD | answered / accepted | 'PepsiCo raised FY2023 guidance citing its strong start to the year: organic revenue growth'
+20:33:32 |   Q financebench_id_01928 | excerpts 6 pages [1, 12, 11, 13, 8, 7] | in 16,591 out 160 (thinking 0) | 1.62 s | 0.00039 USD | answered / accepted | "Amcor's FY2023 (twelve months ended June 30, 2023) Adjusted EBITDA was $2,018 million, ver"
+20:33:34 |   Q financebench_id_02981 | excerpts 6 pages [26, 65, 66, 68, 62, 28] | in 12,804 out 645 (thinking 0) | 2.79 s | 0.00096 USD | answered / accepted | "Corning's FY2019-FY2021 three-year average unadjusted operating income margin is 10.3% (11"
+20:33:34 |   Q financebench_id_03069 | excerpts 6 pages [60, 34, 56, 42, 36, 43] | in 13,735 out 385 (thinking 0) | 2.49 s | 0.00067 USD | answered / accepted | 'AMD FY2015 D&A from the cash flow statement was 167 million USD on net revenue of 3,991 mi'
+20:33:35 |   Q financebench_id_03471 | excerpts 6 pages [50, 52, 92, 49, 93, 53] | in 15,404 out 401 (thinking 0) | 2.55 s | 0.00070 USD | answered / accepted | 'General Mills FY2020 working capital ratio = 5,121.3 / 7,491.5 = 0.68'
+20:33:36 |   Q financebench_id_04080 | excerpts 6 pages [59, 62, 61, 60, 101, 89] | in 13,303 out 462 (thinking 0) | 2.56 s | 0.00074 USD | answered / accepted | 'Nike FY2021 inventory turnover = 24,576 / ((7,367 + 6,854)/2) = 3.46'
+20:33:36 |   Q financebench_id_03849 | excerpts 6 pages [67, 65, 101, 67, 66, 76] | in 22,238 out 925 (thinking 0) | 3.84 s | 0.00142 USD | answered / accepted | 'MGM Resorts FY2018-FY2020 average capex as % of revenue is 7.9% (12.6%, 5.7% and 5.2% for '
+20:33:37 |   Q financebench_id_04854 | excerpts 6 pages [52, 17, 28, 49, 37, 52] | in 14,782 out 397 (thinking 0) | 2.44 s | 0.00070 USD | answered / accepted | 'General Mills FY2020 free cash flow = 3,676.2 - 460.8 = USD 3,215.4 million.'
+20:33:38 |   Q financebench_id_04103 | excerpts 6 pages [55, 118, 57, 57, 104, 103] | in 14,361 out 866 (thinking 0) | 3.55 s | 0.00125 USD | partial / accepted | 'DSO is 36.40 days, but CCC cannot be computed because FY2019 COGS is not in the excerpts, '
+20:33:39 |   Q financebench_id_06272 | excerpts 6 pages [67, 66, 64, 63, 109, 65] | in 14,743 out 384 (thinking 0) | 2.48 s | 0.00067 USD | answered / accepted | "Coca-Cola's FY2022 dividend payout ratio, computed as cash dividends paid divided by net i"
+20:33:40 |   Q financebench_id_10420 | excerpts 6 pages [84, 214, 134, 133, 215, 2] | in 14,437 out 580 (thinking 0) | 2.88 s | 0.00093 USD | answered / accepted | 'AES FY2022 ROA = -505 / ((38,363 + 32,963)/2) = -0.01 (about -1.4%)'
+20:33:41 |   Q financebench_id_06741 | excerpts 6 pages [56, 51, 52, 30, 81, 47] | in 21,721 out 979 (thinking 0) | 4.52 s | 0.00148 USD | answered / accepted | "Walmart's FY2018-FY2020 average unadjusted EBITDA margin is 6.2% (FY2020 6.0%, FY2019 6.3%"
+20:33:41 | ===== summary ===============================================================
+20:33:41 |   questions = 30
+20:33:41 |   answered = 30
+20:33:41 |   fixed_replies = 0
+20:33:41 |   errors = 0
+20:33:41 |   not_run = 0
+20:33:41 |   missing = 0
+20:33:41 |   cost_usd_new = 0.029219
+20:33:41 |   cost_usd_total = 0.029219
+20:33:41 |   blocked = 0
+20:33:41 |   not_found = 0
+20:33:41 |   questions logged = 30 | elapsed = 26.1 s
