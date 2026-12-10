@@ -58,7 +58,11 @@ def run_tool(arguments: str) -> Dict[str, Any]:
     except (ValueError, AttributeError):
         expression = ""
     got = evaluate(expression, fraction=True) if isinstance(expression, str) and expression else None
-    return {"error": CANNOT} if got is None else {"value": round(got[0], 10)}
+    if got is None:
+        return {"error": CANNOT}
+    value = round(got[0], 10)
+    # a whole result goes as an int: "4346.0" was copied as "4,346.0" (Vietnamese "4,346,0") in 57 of 200 Gold v2 answers (demo check 10/12)
+    return {"value": int(value) if value.is_integer() else value}
 
 
 async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: int = MAX_TOKENS,

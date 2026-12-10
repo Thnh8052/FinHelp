@@ -404,7 +404,8 @@ _V5_SHAPE_TAIL = """     - Compare like items; do not add rows that only one ent
 """
 _NT_SHAPE_TAIL = """     - Compare like items; do not add rows that only one entity reports.
      - When the question asks for a ranking, put the table rows in the order of the calculated results.
-     - Then "Notes" bullets, if needed: presentation differences, breakdowns and currency caveats, in the question's language.
+     - Then "Notes" bullets, if needed: presentation differences and breakdowns, in the question's language. Mention currencies only when
+       the compared figures are in different currencies.
      - Last, the conclusion in one sentence, read off the calculated values, with the key result or verdict in **bold**.
      - Never state a verdict, ranking, sign or direction (higher/lower, positive/negative, rose/fell) before the calculation.
 """
@@ -427,7 +428,8 @@ SYSTEM_V5_NT = _to_nt(SYSTEM_V5)
 
 
 # Live check 08/12: Vietnamese answers kept the English label "Calculation" (owner approved this line; only tool mode has the label)
-CALC_LABEL_VI = '\n- The question is in Vietnamese: write the "Calculation" label as "Cách tính".'
+CALC_LABEL_VI = ('\n- The question is in Vietnamese: write the "Calculation" label as "Cách tính". Write the values the tool returns in the English '
+                 'number format (4,346; 0.76; 75.9%): a period for decimals, never a comma.')  # demo check 10/12: "0,7588615", "75,9%"
 
 
 def tool_messages(messages: List[Dict[str, str]]) -> List[Dict[str, str]]:

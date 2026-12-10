@@ -120,7 +120,7 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
     assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
     assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] and s["stream"] for s in sent)
     assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
-    assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422.0})}
+    assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422})}
     assert shown == ["The answer [1]."]
 
 
@@ -173,3 +173,23 @@ def test_a_vietnamese_question_gets_the_vietnamese_calculation_label():
     en = generator.tool_messages(generator.build_messages("ctx", "How much did Amazon's net income grow in 2018?"))[0]["content"]
     assert vi.endswith(generator.CALC_LINES + generator.CALC_LABEL_VI) and 'write the "Calculation" label as "Cách tính".' in generator.CALC_LABEL_VI
     assert en.endswith(generator.CALC_LINES) and "Cách tính" not in en
+
+
+# ---------------------------------------------------------------- number format and currency notes (demo check 10/12: "4,346,0", "different currencies (both USD)")
+def test_a_whole_result_reaches_the_model_without_a_decimal_tail():
+    # json.dumps(4346.0) is "4346.0": copied without a reasoning step it became "4,346.0", in Vietnamese "4,346,0" (Gold v2: 57 of 200 tool answers)
+    assert json.dumps(calculator.run_tool('{"expression": "10,073 - 5,727"}')) == '{"value": 4346}'
+    assert json.dumps(calculator.run_tool('{"expression": "12.5% * 200"}')) == '{"value": 25}'
+    assert json.dumps(calculator.run_tool('{"expression": "(1,185 + 454) / 1,513"}')) == '{"value": 1.0832782551}'  # a fraction keeps its precision
+
+
+def test_vietnamese_tool_answers_are_told_to_write_the_tool_values_in_english_format():
+    assert "a period for decimals, never a comma" in generator.CALC_LABEL_VI
+    assert generator.CALC_LABEL_VI.startswith('\n- The question is in Vietnamese: write the "Calculation" label as "Cách tính".')
+
+
+def test_tool_answers_mention_currencies_only_when_they_differ():
+    nt = generator.SYSTEM_V5_NT
+    assert "Mention currencies only when\n       the compared figures are in different currencies." in nt
+    assert "breakdowns and currency caveats, in the question's language" not in nt
+    assert "presentation differences, breakdowns and currency caveats" in generator.SYSTEM_V5  # thinking mode unchanged (0 of 200 contradictions)
