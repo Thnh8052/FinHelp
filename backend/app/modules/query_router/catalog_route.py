@@ -345,8 +345,12 @@ def year_uncertain(card):
     return card.get("catalog_source") == "rule" or "fiscal_year" in (card.get("catalog_unverified") or ())
 
 
+# "with" / "or" and the Vietnamese joining words split the clauses too (demo check 10/12: "Nike in FY2021 with Coca-Cola in FY2022" gave both
+# years to both companies and a false "Assumed: FY2021 from the comparative column" line; gold v2 mdg_b20_001/005, mdg_b12_008). A clause naming
+# no company joins the one before it (clause_periods), so a split inside one company's clause changes nothing.
 _CLAUSE_SEP = re.compile(
-    r"(?:\s*;\s*|\s*,\s*(?:and\b|while\b|whereas\b)?|\s+\b(?:vs\.?|versus|compared\s+(?:to|with)|while|whereas)\b\s+|\s+\band\b\s+)",
+    r"(?:\s*;\s*|\s*,\s*(?:and\b|while\b|whereas\b|còn\b|và\b)?|\s+\b(?:vs\.?|versus|compared\s+(?:to|with)|with|or|while|whereas)\b\s+|\s+\band\b\s+"
+    r"|\s+(?:so\s+với|với|và|còn|hay|hoặc)\s+)",
     re.I,
 )
 
@@ -416,7 +420,9 @@ def clause_periods(question, cards_list, matched_all=None):
             blocks[-1]["y"] |= sy
             blocks[-1]["qp"] = list(dict.fromkeys(blocks[-1]["qp"] + sqp))
         else:
-            blocks.append({"segs": [seg], "keys": keys, "indices": set(m), "y": sy, "qp": sqp})
+            first = YEAR.search(seg) or QPAIR.search(seg.lower())
+            leads = bool(first) and not company_matches(seg[: first.start()], [cards_list[i] for i in m])
+            blocks.append({"segs": [seg], "keys": keys, "indices": set(m), "y": sy, "qp": sqp, "leads": leads})
 
     last_y_block = max((bi for bi, b in enumerate(blocks) if b["y"] or b["qp"]), default=-1)
     share_last = False
@@ -437,6 +443,11 @@ def clause_periods(question, cards_list, matched_all=None):
         if not cy and not cp and share_last and own_bis[0] < last_y_block:
             cy = set(blocks[last_y_block]["y"])
             cp = list(blocks[last_y_block]["qp"])
+        elif not cy and not cp:  # no period of its own: the period written BEFORE the company of the clause before ("the FY2017 tax rate of Coca-Cola
+            # and PepsiCo", "in FY2017: Coca-Cola or PepsiCo"), not one written after it ("J&J's FY2018 revenue, and CVS's goodwill": J&J's own year)
+            prev = next((blocks[bi] for bi in range(own_bis[0] - 1, -1, -1) if blocks[bi]["y"] or blocks[bi]["qp"]), None)
+            if prev and prev["leads"]:
+                cy, cp = set(prev["y"]), list(prev["qp"])
         out[idx] = (cy, cp)
     return out
 

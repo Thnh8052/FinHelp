@@ -130,3 +130,39 @@ def test_quarter_pairs_of_another_company_invent_no_comparative_assumption():
     t = decide_targets("Compare the revenue of Intel in Q1 2023 and Salesforce in Q2 fiscal 2024.", [q1, s2], None, vi=False)
     assert sorted(t.document_ids) == ["crm", "intc"] and "comparative" not in t.understood
 
+
+
+# ---------------------------------------------------------------- each company keeps its own year when the clauses are joined by with / or / với / và (demo check 10/12)
+NKE21 = doc("nke21", "NIKE, Inc.", 2021, "NKE", end="2021-05-31", covered=[2021, 2020, 2019])
+KO22 = doc("ko22", "The Coca-Cola Company", 2022, "KO", covered=[2022, 2021, 2020])
+
+
+def _own_years(question, vi):
+    t = decide_targets(question, [NKE21, KO22], None, vi=vi)
+    assert sorted(t.document_ids) == ["ko22", "nke21"], question
+    assert "comparative column" not in t.understood and "cột so sánh" not in t.understood, (question, t.understood)
+
+
+def test_english_clauses_joined_by_with_or_keep_their_own_year():
+    _own_years("Compare Nike's net income in FY2021 with Coca-Cola's net income in FY2022. Which was higher?", vi=False)
+    _own_years("Which was more profitable, Nike in FY2021 or Coca-Cola in FY2022?", vi=False)
+
+
+def test_vietnamese_clauses_keep_their_own_year():
+    _own_years("So sánh lợi nhuận của Nike năm 2021 với Coca-Cola năm 2022", vi=True)
+    _own_years("Lợi nhuận của Nike năm 2021 và Coca-Cola năm 2022", vi=True)
+    _own_years("Lợi nhuận của Nike năm 2021 so với Coca-Cola năm 2022 thế nào?", vi=True)
+    _own_years("Nike năm 2021 lãi bao nhiêu, còn Coca-Cola năm 2022?", vi=True)
+    _own_years("Nike năm 2021 hay Coca-Cola năm 2022 lãi nhiều hơn?", vi=True)
+
+
+def test_one_year_shared_by_both_companies_still_applies_to_both():
+    # "in FY2017: Coca-Cola or PepsiCo": the year is asked of both (gold v2 mdg_b17_001); Coca-Cola's FY2017 comes from its FY2019 report
+    ko19, pep17 = doc("ko19", "The Coca-Cola Company", 2019, "KO", covered=[2019, 2018, 2017]), doc("pep17", "PepsiCo, Inc.", 2017, "PEP")
+    pep19 = doc("pep19", "PepsiCo, Inc.", 2019, "PEP", covered=[2019, 2018, 2017])  # losing the year would take PepsiCo's latest report
+    for q, vi in (("Which company had a higher gross margin in FY2017: Coca-Cola or PepsiCo?", False),
+                  ("What was the FY2017 effective tax rate of Coca-Cola and PepsiCo?", False),  # took PepsiCo FY2019 before 11/12
+                  ("Năm 2017, biên lợi nhuận gộp của Coca-Cola hay PepsiCo cao hơn?", True)):
+        t = decide_targets(q, [ko19, pep17, pep19], None, vi=vi)
+        assert sorted(t.document_ids) == ["ko19", "pep17"], q
+        assert "FY2017" in t.understood and ("comparative column" in t.understood or "cột so sánh" in t.understood), (q, t.understood)
