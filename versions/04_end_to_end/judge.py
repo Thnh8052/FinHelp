@@ -36,6 +36,7 @@ ANSWERS, JUDGED, SUMMARY = RESULTS / "answers.jsonl", RESULTS / "judge_luna.json
 URL, MODEL = "https://api.openai.com/v1/chat/completions", "gpt-6-luna"
 PRICE = {"in": 0.10e-6, "out": 0.50e-6}
 LABELS = ("correct", "incorrect", "not_answered")
+CAUSES = ("none", "definition_differs", "wrong_figure", "wrong_conclusion", "missing_part", "wrong_company_or_period", "no_answer")
 
 SYSTEM = """You grade answers of a financial-report question-answering system against a reference answer.
 Judge only whether the system answer agrees with the reference on what matters. Do not judge length, wording, format or extra detail.
@@ -47,6 +48,8 @@ Grade with exactly one label:
   A figure counts as matching when it is within 2 % of the reference, or differs only by rounding, or is the same value in another unit
   (million vs billion, thousands vs millions, a percent vs a ratio). Extra correct detail, another order of presentation, or a different
   but standard way of reaching the same figure do not matter.
+  The 2 % tolerance applies to every figure. A figure the question does not ask for (an input or an intermediate step) does not decide
+  the label, unless it makes a figure the question asks for differ from the reference by more than 2 %.
 - "incorrect": a key figure or conclusion is wrong, missing or contradicts the reference; or only part of the reference is answered; or
   the answer is about the wrong company or period.
 - "not_answered": the system says it cannot find, cannot answer, or that the information is not in the reports, and gives no answer to
@@ -63,7 +66,17 @@ Special cases, decided by the expected behaviour given with the question:
 - "answer_latest": "correct" if it uses the latest period the question allows and its figures match.
 Do not use outside knowledge to correct the reference: the reference is the truth for this grading.
 
-Reply with JSON only: {"grade": "correct" | "incorrect" | "not_answered", "note": "one sentence: what matched, or what is wrong or missing"}"""
+Also name the main cause. It never changes the label: an answer that uses another accepted definition is still "incorrect".
+- "none": the label is "correct".
+- "definition_differs": the figures follow another definition of the metric than the reference (for example net vs gross interest,
+  dividends declared vs paid, year-end vs average balances, total vs parent shareholders' equity), and are consistent with that definition.
+- "wrong_figure": a figure is misread or miscalculated under the reference's own definition.
+- "wrong_conclusion": the figures are fine but the conclusion (yes/no, higher/lower, ranking, a stated fact) is wrong.
+- "missing_part": part of the question, a company, a period or a listed item is left out.
+- "wrong_company_or_period": the answer is about another company or period.
+- "no_answer": the label is "not_answered".
+
+Reply with JSON only: {"grade": "correct" | "incorrect" | "not_answered", "cause": "<one cause above>", "note": "one sentence: what matched, or what is wrong or missing"}"""
 
 USER = """Expected behaviour: {behavior}
 Question: {question}
@@ -116,13 +129,15 @@ def http_post(key):
 
 def judge_one(gold, rec, post, sleep=time.sleep):
     body = payload(messages(gold, rec))
-    out, delay = {"id": rec["id"], "behavior": gold.get("behavior"), "grade": "", "note": "", "usage": {}, "error": ""}, 2.0
+    out, delay = {"id": rec["id"], "behavior": gold.get("behavior"), "grade": "", "cause": "", "note": "", "usage": {}, "error": ""}, 2.0
     for _ in range(3):
         try:
             resp = post(body)
             out["usage"] = resp.get("usage") or {}
             parsed = json.loads(resp["choices"][0]["message"].get("content") or "{}")
             out["grade"], out["note"], out["error"] = str(parsed.get("grade", "")), str(parsed.get("note", "")), ""
+            cause = str(parsed.get("cause", ""))
+            out["cause"] = cause if cause in CAUSES else ""  # the label is what counts: a bad cause is not worth a retry
             if out["grade"] in LABELS:
                 break
             out["error"], out["grade"] = "bad grade: " + out["grade"][:40], ""
@@ -188,6 +203,8 @@ def summary(golds, recs, judged):
     lines += ["", f"Machine grader passes: {sum(m for _, _, m in rows)}", "", "| Behaviour | correct | incorrect | not_answered |", "|---|---|---|---|"]
     for b in sorted({golds[i].get("behavior") for i, _, _ in rows}):
         lines.append(f"| {b} | " + " | ".join(str(by_beh.get((b, lab), 0)) for lab in LABELS) + " |")
+    causes = Counter(judged[i].get("cause") or "(none given)" for i, g, _ in rows if g != "correct")
+    lines += ["", "| Cause of a wrong or missing answer | Count |", "|---|---|"] + [f"| {k} | {v} |" for k, v in causes.most_common()]
     dis = [(i, g, m) for i, g, m in rows if disagrees(g, m)]
     lines += ["", f"## Disagreements with the machine grader ({len(dis)})", "", "| id | judge | machine | judge note |", "|---|---|---|---|"]
     lines += [f"| {i} | {g} | {'pass' if m else 'fail'} | {judged[i].get('note', '').replace('|', '/')} |" for i, g, m in dis]

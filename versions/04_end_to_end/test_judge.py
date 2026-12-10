@@ -102,3 +102,27 @@ def test_summary_counts_and_lists_disagreements():
     md = judge.summary({"q1": GOLD, "q2": ABSTAIN}, {"q1": rec("q1", "Revenue was $1,000 million."), "q2": rec("q2", "It is not available.")}, judged)
     assert "correct | 1" in md and "incorrect | 1" in md
     assert "q2" in md.split("Disagreements")[1] and "q1" not in md.split("Disagreements")[1]
+
+
+def test_prompt_asks_for_a_cause_and_says_unasked_figures_do_not_decide():
+    for c in judge.CAUSES:
+        assert c in judge.SYSTEM
+    assert "the question does not ask for" in judge.SYSTEM
+    assert set(judge.CAUSES) == {"none", "definition_differs", "wrong_figure", "wrong_conclusion", "missing_part",
+                                 "wrong_company_or_period", "no_answer"}
+
+
+def test_cause_is_stored_and_a_bad_cause_does_not_cost_a_retry():
+    post, calls = fake_post(['{"grade": "incorrect", "cause": "definition_differs", "note": "net vs gross interest"}'])
+    out = judge.judge_one(GOLD, rec("q1", "x"), post, sleep=lambda s: None)
+    assert out["grade"] == "incorrect" and out["cause"] == "definition_differs" and len(calls) == 1
+    post, calls = fake_post(['{"grade": "correct", "cause": "whatever", "note": "n"}'])
+    out = judge.judge_one(GOLD, rec("q1", "x"), post, sleep=lambda s: None)
+    assert out["grade"] == "correct" and out["cause"] == "" and len(calls) == 1
+
+
+def test_summary_counts_causes_of_wrong_answers():
+    judged = {"q1": {"grade": "incorrect", "cause": "definition_differs", "note": "a"},
+              "q2": {"grade": "incorrect", "cause": "definition_differs", "note": "b"}}
+    md = judge.summary({"q1": GOLD, "q2": ABSTAIN}, {"q1": rec("q1", "x"), "q2": rec("q2", "y")}, judged)
+    assert "| definition_differs | 2 |" in md
