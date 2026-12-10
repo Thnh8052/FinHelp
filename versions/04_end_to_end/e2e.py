@@ -83,6 +83,8 @@ PYMUPDF_PAGES = VERSIONS_DIR / "01_single_doc" / "v0_paper_baselines" / "work" /
 MARKDOWN_CHUNKS = CHUNKS_AUDIT_DIR / "st1024_chandra" / "chunks_eval_84.jsonl"
 RETRIEVAL_RUNS = {  # run -> (ranked chunks per question, chunk store)
     "production_single_doc": (VERSIONS_DIR / "01_single_doc" / "v3_chandra_final" / "results" / "per_question_R3f.jsonl", MARKDOWN_CHUNKS),
+    # production since 08/12 (VT-03): the decomposer writes the sub-questions with thinking off; same store and search as R3f
+    "production_single_doc_nothink": (VERSIONS_DIR / "05_latency" / "vt03_decomposer_thinking" / "results" / "per_question_off.jsonl", MARKDOWN_CHUNKS),
     **{n: (E2E_DIR / "work" / "retrieval" / n / "per_question_R3f.jsonl", E2E_DIR / "work" / "stores" / n / "chunks_eval_84.jsonl")
        for n in ("pymupdf_sliding", "pymupdf_structure", "production_parser_sliding")},
 }

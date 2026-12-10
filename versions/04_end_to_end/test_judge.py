@@ -126,3 +126,28 @@ def test_summary_counts_causes_of_wrong_answers():
               "q2": {"grade": "incorrect", "cause": "definition_differs", "note": "b"}}
     md = judge.summary({"q1": GOLD, "q2": ABSTAIN}, {"q1": rec("q1", "x"), "q2": rec("q2", "y")}, judged)
     assert "| definition_differs | 2 |" in md
+
+
+FB = {"financebench_id": "fb1", "question": "What is 3M's FY2018 capex?", "answer": "$1577.00", "justification": "Cash flow statement."}
+
+
+def test_finance_bench_gold_has_no_spec_so_no_machine_grade_and_the_message_still_builds():
+    assert judge.machine_grade(FB, rec("fb1", "Capex was $1,577 million.")) is None
+    user = judge.messages(FB, rec("fb1", "Capex was $1,577 million."))[1]["content"]
+    assert "Expected behaviour: answer" in user and "$1577.00" in user and "Numeric check values (when present; the tolerance applies): none" in user
+
+
+def test_summary_without_specs_has_no_machine_section():
+    md = judge.summary({"fb1": FB}, {"fb1": rec("fb1", "x")}, {"fb1": {"grade": "incorrect", "cause": "wrong_figure", "note": "n"}})
+    assert "incorrect | 1" in md and "Machine grader" not in md and "Disagreements" not in md
+
+
+def test_configure_points_at_a_set_and_a_results_folder(tmp_path):
+    old = (judge.SET, judge.ANSWERS, judge.JUDGED, judge.SUMMARY)
+    try:
+        judge.configure("fb150", tmp_path)
+        assert judge.SET == "fb150" and judge.ANSWERS == tmp_path / "answers.jsonl"
+        assert judge.JUDGED == tmp_path / "judge_luna.jsonl" and judge.SUMMARY == tmp_path / "judge_summary.md"
+        assert judge.LOADERS["fb150"] is judge.load_fb150 and judge.LOADERS["gold_v2"] is judge.load_gold_v2
+    finally:
+        judge.SET, judge.ANSWERS, judge.JUDGED, judge.SUMMARY = old

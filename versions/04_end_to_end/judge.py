@@ -25,14 +25,22 @@ from threading import Lock
 HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
-from _shared.datasets import BACKEND_DIR, load_gold_v2  # noqa: E402
+from _shared.datasets import BACKEND_DIR, load_fb150, load_gold_v2  # noqa: E402
 
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 from evals.grading import grade as _machine  # noqa: E402
 
-RESULTS = HERE / "production_multi_doc" / "results"
+LOADERS = {"gold_v2": load_gold_v2, "fb150": load_fb150}  # FinanceBench has no answer_spec: no machine grader beside the judge
+SET, RESULTS = "gold_v2", HERE / "production_multi_doc" / "results"
 ANSWERS, JUDGED, SUMMARY = RESULTS / "answers.jsonl", RESULTS / "judge_luna.jsonl", RESULTS / "judge_summary.md"
+
+
+def configure(set_name, results_dir):
+    """Judge another set or run: answers.jsonl is read from results_dir, judge_luna.jsonl and judge_summary.md are written there."""
+    global SET, ANSWERS, JUDGED, SUMMARY
+    results_dir = Path(results_dir)
+    SET, ANSWERS, JUDGED, SUMMARY = set_name, results_dir / "answers.jsonl", results_dir / "judge_luna.jsonl", results_dir / "judge_summary.md"
 URL, MODEL = "https://api.openai.com/v1/chat/completions", "gpt-6-luna"
 PRICE = {"in": 0.10e-6, "out": 0.50e-6}
 LABELS = ("correct", "incorrect", "not_answered")
@@ -155,6 +163,9 @@ def judge_one(gold, rec, post, sleep=time.sleep):
 
 
 def machine_grade(gold, rec):
+    """None when the gold has no answer_spec (FinanceBench)."""
+    if not gold.get("answer_spec"):
+        return None
     status = "not_found" if rec.get("outcome") == "fixed_reply" else rec.get("status")
     return bool(_machine(dict(gold, answer_spec=_spec(gold)), shown(rec), status))
 
@@ -197,14 +208,19 @@ def summary(golds, recs, judged):
     from collections import Counter
     rows = [(i, judged[i]["grade"], machine_grade(golds[i], recs[i])) for i in recs if judged.get(i, {}).get("grade")]
     c = Counter(g for _, g, _ in rows)
-    by_beh = Counter((golds[i].get("behavior"), g) for i, g, _ in rows)
-    lines = ["# Judge (gpt-6-luna) on production multi-doc answers", "", f"Judged: {len(rows)} of {len(recs)}", "",
+    by_beh = Counter((golds[i].get("behavior") or "answer", g) for i, g, _ in rows)
+    machine = any(m is not None for _, _, m in rows)
+    lines = [f"# Judge (gpt-6-luna) on {SET} answers ({ANSWERS.parent})", "", f"Judged: {len(rows)} of {len(recs)}", "",
              "| Label | Count |", "|---|---|"] + [f"| {lab} | {c.get(lab, 0)} |" for lab in LABELS]
-    lines += ["", f"Machine grader passes: {sum(m for _, _, m in rows)}", "", "| Behaviour | correct | incorrect | not_answered |", "|---|---|---|---|"]
-    for b in sorted({golds[i].get("behavior") for i, _, _ in rows}):
+    if machine:
+        lines += ["", f"Machine grader passes: {sum(bool(m) for _, _, m in rows)}"]
+    lines += ["", "| Behaviour | correct | incorrect | not_answered |", "|---|---|---|---|"]
+    for b in sorted({golds[i].get("behavior") or "answer" for i, _, _ in rows}):
         lines.append(f"| {b} | " + " | ".join(str(by_beh.get((b, lab), 0)) for lab in LABELS) + " |")
     causes = Counter(judged[i].get("cause") or "(none given)" for i, g, _ in rows if g != "correct")
     lines += ["", "| Cause of a wrong or missing answer | Count |", "|---|---|"] + [f"| {k} | {v} |" for k, v in causes.most_common()]
+    if not machine:
+        return "\n".join(lines) + "\n"
     dis = [(i, g, m) for i, g, m in rows if disagrees(g, m)]
     lines += ["", f"## Disagreements with the machine grader ({len(dis)})", "", "| id | judge | machine | judge note |", "|---|---|---|---|"]
     lines += [f"| {i} | {g} | {'pass' if m else 'fail'} | {judged[i].get('note', '').replace('|', '/')} |" for i, g, m in dis]
@@ -212,7 +228,7 @@ def summary(golds, recs, judged):
 
 
 def _inputs():
-    golds = {g["financebench_id"]: g for g in load_gold_v2()}
+    golds = {g["financebench_id"]: g for g in LOADERS[SET]()}
     recs = {r["id"]: r for r in map(json.loads, open(ANSWERS, encoding="utf-8"))}
     return golds, recs
 
@@ -235,7 +251,10 @@ def main():
     p.add_argument("--pilot", type=int, default=0)
     p.add_argument("--all", action="store_true")
     p.add_argument("--cap", type=float, default=0.30)
+    p.add_argument("--set", choices=tuple(LOADERS), default=SET)
+    p.add_argument("--results", type=Path, default=RESULTS, help="folder with answers.jsonl; the judge's files are written there")
     a = p.parse_args()
+    configure(a.set, a.results)
     golds, recs = _inputs()
     ids = pilot(golds, recs, a.pilot) if a.pilot else list(recs)
     if a.dry:
