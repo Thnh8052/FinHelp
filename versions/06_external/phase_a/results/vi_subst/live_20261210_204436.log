@@ -1,0 +1,35 @@
+20:44:36 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+20:44:36 | code commit = 3614c25 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+20:44:36 | questions 20 | answered already 0 | to ask now 20 | spending cap 0.06 USD
+20:44:38 |   Q financebench_id_03029 | excerpts 6 pages [47, 60, 46, 7, 49, 39] | in 14,741 out 253 (thinking 0) | 1.76 s | 0.00209 USD | answered / accepted | 'Capex năm FY2018 của 3M là 1,577 triệu USD (Purchases of PP&E trong báo cáo lưu chuyển tiề'
+20:44:39 |   Q financebench_id_03031 | excerpts 6 pages [68, 69, 30, 86, 70, 30] | in 16,582 out 470 (thinking 0) | 2.31 s | 0.00264 USD | answered / accepted | 'Vốn lưu động ròng FY2021 của Lockheed Martin là 5,818 triệu USD (19,815 − 13,997).'
+20:44:40 |   Q financebench_id_02608 | excerpts 6 pages [56, 57, 26, 91, 31, 26] | in 13,716 out 798 (thinking 0) | 4.02 s | 0.00259 USD | answered / accepted | 'Biên lợi nhuận ròng trung bình 3 năm FY2015-FY2017 của Best Buy là 2.8% (3.1%, 2.3%, 3.1%)'
+20:44:41 |   Q financebench_id_02981 | excerpts 6 pages [26, 65, 66, 68, 62, 28] | in 20,301 out 877 (thinking 0) | 3.94 s | 0.00270 USD | answered / accepted | 'Biên lợi nhuận hoạt động chưa điều chỉnh trung bình 3 năm FY2019-FY2021 của Corning là 10.'
+20:44:41 |   Q financebench_id_03069 | excerpts 6 pages [60, 34, 56, 42, 36, 43] | in 14,255 out 510 (thinking 0) | 2.71 s | 0.00233 USD | answered / accepted | 'Tỷ lệ D&A/doanh thu FY2015 của AMD là 4.2% (167 triệu USD trên 3,991 triệu USD).'
+20:44:41 |   Q financebench_id_03282 | excerpts 6 pages [45, 54, 19, 30, 44, 31] | in 15,244 out 215 (thinking 0) | 2.29 s | 0.00212 USD | answered / accepted | 'Tổng nợ ngắn hạn của Netflix tại 31/12/2017 là 5,466,312 nghìn USD, tương đương khoảng 5,4'
+20:44:43 |   Q financebench_id_03471 | excerpts 6 pages [50, 52, 92, 49, 93, 53] | in 15,968 out 499 (thinking 0) | 2.35 s | 0.00257 USD | answered / accepted | 'Hệ số vốn lưu động FY2020 của General Mills là 0.68 (5,121.3 / 7,491.5 triệu USD).'
+20:44:43 |   Q financebench_id_03473 | excerpts 6 pages [78, 75, 74, 76, 30, 127] | in 14,775 out 636 (thinking 0) | 2.69 s | 0.00252 USD | answered / accepted | 'ROA FY2017 của Coca-Cola theo công thức trên là 1.46%.'
+20:44:44 |   Q financebench_id_03620 | excerpts 6 pages [64, 65, 62, 31, 121, 63] | in 12,746 out 475 (thinking 0) | 2.69 s | 0.00206 USD | answered / accepted | 'EBITDA chưa điều chỉnh FY2022 của PepsiCo = 11,512 + 2,763 = 14,275 triệu USD'
+20:44:44 |   Q financebench_id_03718 | excerpts 6 pages [63, 64, 66, 39, 107, 67] | in 15,735 out 536 (thinking 0) | 3.09 s | 0.00258 USD | answered / accepted | 'CAGR 2 năm của tổng doanh thu Lockheed Martin từ FY2020 (65,398 triệu USD) đến FY2022 (65,'
+20:44:46 |   Q financebench_id_03838 | excerpts 6 pages [86, 87, 102, 90, 52, 62] | in 14,382 out 467 (thinking 0) | 2.68 s | 0.00228 USD | answered / accepted | 'Tổng doanh thu của Block tăng 101.5% từ FY2019 (4,713,500 nghìn USD) lên FY2020 (9,497,578'
+20:44:46 |   Q financebench_id_03882 | excerpts 6 pages [50, 31, 112, 122, 51, 56] | in 15,971 out 158 (thinking 0) | 1.46 s | 0.00216 USD | answered / accepted | 'Khoản phải thu thuần cuối FY2020 của Amcor là 1,615.9 triệu USD theo bảng cân đối kế toán.'
+20:44:46 |   Q financebench_id_03856 | excerpts 6 pages [61, 71, 77, 94, 57, 61] | in 14,386 out 545 (thinking 0) | 2.53 s | 0.00237 USD | answered / accepted | 'Hệ số dòng tiền hoạt động FY2017 của Adobe là 0.83 (2,912,853 / 3,527,457 nghìn USD).'
+20:44:48 |   Q financebench_id_03849 | excerpts 6 pages [67, 65, 101, 67, 66, 76] | in 23,051 out 993 (thinking 0) | 4.67 s | 0.00314 USD | answered / accepted | 'Tỷ lệ capex/doanh thu bình quân FY2018-FY2020 của MGM Resorts là 7.9% (12.6% năm 2018, 5.7'
+20:44:50 |   Q financebench_id_00005 | excerpts 6 pages [60, 61, 34, 35, 32, 59] | in 14,064 out 1,121 (thinking 0) | 4.74 s | 0.00301 USD | answered / accepted | 'Có: vốn lưu động FY2022 của Corning là 2,278 triệu USD (7,453 − 5,175), current ratio 1.4:'
+20:44:50 |   Q financebench_id_00070 | excerpts 6 pages [81, 82, 85, 65, 87, 141] | in 14,410 out 838 (thinking 0) | 4.43 s | 0.00273 USD | answered / accepted | 'Vốn lưu động FY2022 của American Water Works là -1,561 triệu USD (tài sản ngắn hạn 1,250 s'
+20:44:51 |   Q financebench_id_00080 | excerpts 6 pages [95, 69, 94, 61, 65, 70] | in 16,012 out 780 (thinking 0) | 4.12 s | 0.00292 USD | answered / accepted | 'PayPal có vốn lưu động dương 12,416 triệu USD tại 31/12/2022 (57,517 − 45,101), nhưng chỉ '
+20:44:53 |   Q financebench_id_00222 | excerpts 6 pages [56, 4, 58, 59, 67, 63] | in 14,868 out 1,189 (thinking 0) | 5.29 s | 0.00322 USD | answered / accepted | 'Hệ số thanh toán nhanh FY2022 của AMD là 1.57 (FY2021: 1.49), cho thấy thanh khoản ngắn hạ'
+20:44:54 |   Q financebench_id_00288 | excerpts 6 pages [21, 20, 6, 8, 3, 22] | in 15,082 out 837 (thinking 0) | 3.7 s | 0.00282 USD | answered / accepted | 'Không giảm: tiền và tương đương tiền tăng từ 840 triệu USD (30/07/2022) lên 1,093 triệu US'
+20:44:55 |   Q financebench_id_00438 | excerpts 6 pages [54, 89, 57, 55, 65, 76] | in 14,646 out 1,263 (thinking 0) | 4.82 s | 0.00324 USD | answered / accepted | 'Biên lợi nhuận hoạt động FY2022 là 34.6%, giảm 2.1 điểm phần trăm so với 36.8% của FY2021,'
+20:44:55 | ===== summary ===============================================================
+20:44:55 |   questions = 20
+20:44:55 |   answered = 20
+20:44:55 |   fixed_replies = 0
+20:44:55 |   errors = 0
+20:44:55 |   not_run = 0
+20:44:55 |   missing = 0
+20:44:55 |   cost_usd_new = 0.052081
+20:44:55 |   cost_usd_total = 0.052081
+20:44:55 |   blocked = 0
+20:44:55 |   not_found = 0
+20:44:55 |   questions logged = 20 | elapsed = 19.6 s
