@@ -600,7 +600,7 @@ def main() -> None:
     rows = load_gold_v2() if a.run == MULTI else load_fb150()
     rows = pilot_sample(rows, a.pilot) if a.pilot else rows
     os.chdir(BACKEND_DIR)  # production code may read relative paths
-    print(json.dumps(run(a.run, rows, a.mode, E2E_DIR / a.run / "results", a.max_usd, a.concurrency), indent=2))
+    print(json.dumps(run(a.run, rows, a.mode, E2E_DIR / "results" / a.run, a.max_usd, a.concurrency), indent=2))
 
 
 if __name__ == "__main__":

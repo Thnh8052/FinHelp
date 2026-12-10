@@ -5,7 +5,7 @@ Adapted from experiments/scripts/gold_v2/judge_luna_v2.py (20/11). The key is re
   python judge.py --dry                 token count and cost estimate, no call
   python judge.py --pilot 10            10 questions (one per behaviour first), PAID
   python judge.py --all --cap 0.30      every question not judged yet, PAID; then writes judge_summary.md
-Output: production_multi_doc/results/judge_luna.jsonl (resumable) and judge_summary.md
+Output: <results folder>/judge_luna.jsonl (resumable) and judge_summary.md; default folder results/multi (Gold v2)
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ if str(BACKEND_DIR) not in sys.path:
 from evals.grading import grade as _machine  # noqa: E402
 
 LOADERS = {"gold_v2": load_gold_v2, "fb150": load_fb150}  # FinanceBench has no answer_spec: no machine grader beside the judge
-SET, RESULTS = "gold_v2", HERE / "production_multi_doc" / "results"
+SET, RESULTS = "gold_v2", HERE / "results" / "multi"
 ANSWERS, JUDGED, SUMMARY = RESULTS / "answers.jsonl", RESULTS / "judge_luna.jsonl", RESULTS / "judge_summary.md"
 
 
