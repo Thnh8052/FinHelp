@@ -379,6 +379,19 @@ LANGUAGE_VI_V5 = (
 # Prompt v5 for answer mode "tool" (VT-12, owner approved 08/12/2026): the model writes with thinking off, so the answer shape is the order it works in,
 # calculations first and the verdict last (with v5's order it wrote the table or the opening verdict before computing and contradicted its own
 # conclusion on 5 of 200 Gold v2 questions). Only the answer-shape lines differ from SYSTEM_V5; CALC_LINES go last, after notes and language blocks.
+_V5_CURRENCY = (
+    "- Keep each figure in the currency and scale its report uses (e.g. CAD millions, GBP, USD thousands). When figures with different\n"
+    "  scales are combined, convert the scale explicitly and say so. Never convert between currencies unless the excerpts give the rate:\n"
+    "  when compared figures are in different currencies, give each in its own currency and say that a direct comparison needs an exchange rate."
+)
+_NT_CURRENCY = (
+    "- Keep each figure in the currency and scale its report uses (e.g. CAD millions, GBP, USD thousands). Different scales of the same\n"
+    "  currency (such as thousands and millions) are a unit difference, not a currency difference; when combined, convert the scale\n"
+    "  explicitly and say so. Never convert between currencies unless the excerpts give the rate: when compared figures are in different\n"
+    "  currencies, give each in its own currency and say that a direct comparison needs an exchange rate."
+)
+_V5_TABLE_EXAMPLE = "One period across companies: `| Metric | Company A FY2025 (CAD million) | Company B FY2025 (USD million) | Difference |`."
+_NT_TABLE_EXAMPLE = "One period across companies: `| Metric | Company A FY2025 (unit) | Company B FY2025 (unit) | Difference |`."
 _V5_SHAPE_HEAD = """- Shape the answer to the question:
   1. One figure or a yes/no: answer in one or two sentences, with the key figure (unit and period) or the verdict in **bold** and its
      citation, e.g. "In FY2023, revenue was **CAD 20,604 million** [2]." No heading and no table.
@@ -390,8 +403,7 @@ _NT_SHAPE_HEAD = """- Shape the answer to the question. You write without a sepa
   1. A figure printed in the excerpts, with no calculation: one or two sentences with the figure (unit and period) in **bold** and its
      citation, e.g. "In FY2023, revenue was **CAD 20,604 million** [2]." No heading and no table.
   2. Anything that needs a calculation, comparison, ranking, sign or a yes/no verdict:
-     - If a scope or source-mapping note is needed, give it first in one sentence. It states no result, and it mentions currency only
-       when the figures are in different currencies (a different scale, such as thousands and millions, is not a different currency).
+     - If a period-mapping or source note is needed, give it first in one sentence. It states no result.
      - Then the calculation, under a "Calculation" label in the question's language: the formula in one line, one bullet per input
        (company, line item as printed, period, figure with unit, citation), then each step with the value the `calculate` tool returned.
      - Then, when two or more periods, companies or segments are compared, a GFM Markdown table of the compared figures,"""
@@ -405,8 +417,7 @@ _V5_SHAPE_TAIL = """     - Compare like items; do not add rows that only one ent
 """
 _NT_SHAPE_TAIL = """     - Compare like items; do not add rows that only one entity reports.
      - When the question asks for a ranking, put the table rows in the order of the calculated results.
-     - Then "Notes" bullets, if needed: presentation differences and breakdowns, in the question's language. Mention currencies only when
-       the compared figures are in different currencies.
+     - Then "Notes" bullets, if needed: presentation differences and breakdowns, in the question's language.
      - Last, the conclusion in one sentence, read off the calculated values, with the key result or verdict in **bold**.
      - Never state a verdict, ranking, sign or direction (higher/lower, positive/negative, rose/fell) before the calculation.
 """
@@ -415,14 +426,22 @@ CALC_LINES = """
 Calculations
 - Call the `calculate` tool for every calculated figure, even a single subtraction or division, and use the value it returns.
   Never compute a result yourself.
-- Base every comparison you state (higher/lower, positive/negative, rose/fell) on values the tool returned."""
+- Use the `compare` tool when ranking 3 or more values, picking the highest/lowest among printed figures without arithmetic, or ordering dates (for two values `calculate` already returned, compare them directly without an extra tool round). Base every comparison you state (higher/lower, positive/negative, rose/fell) on values the tools returned."""
 
 
 def _to_nt(system: str) -> str:
-    for old in (_V5_SHAPE_HEAD, _V5_SHAPE_TAIL):
+    changes = (
+        (_V5_CURRENCY, _NT_CURRENCY),
+        (_V5_SHAPE_HEAD, _NT_SHAPE_HEAD),
+        (_V5_TABLE_EXAMPLE, _NT_TABLE_EXAMPLE),
+        (_V5_SHAPE_TAIL, _NT_SHAPE_TAIL),
+    )
+    for old, _ in changes:
         if system.count(old) != 1:
             raise ValueError("the v5 answer-shape lines are not in the system prompt")
-    return system.replace(_V5_SHAPE_HEAD, _NT_SHAPE_HEAD).replace(_V5_SHAPE_TAIL, _NT_SHAPE_TAIL)
+    for old, new in changes:
+        system = system.replace(old, new)
+    return system
 
 
 SYSTEM_V5_NT = _to_nt(SYSTEM_V5)
@@ -611,7 +630,8 @@ async def generate_answer(question: str, chunks: List[Dict[str, Any]], notes: Op
     if (mode or settings.ANSWER_MODE) == "tool" and settings.GENERATION_PROMPT == "v5":  # SYSTEM_V5_NT is written on v5's lines
         if sink:
             events.analyzing()  # tool rounds show nothing; the user sees that the answer is being worked on
-        answer = await calculator.answer(tool_messages(messages), purpose="answer", on_delta=hold_meta(sink) if sink else None)
+        answer = await calculator.answer(tool_messages(messages), purpose="answer", on_delta=hold_meta(sink) if sink else None,
+                                         first_tool_choice=calculator.first_tool_choice(question))
     else:
         answer = await chat_completion(messages, max_tokens=max_tokens, on_delta=hold_meta(sink) if sink else None, stream=True, purpose="answer",
                                        on_thinking=events.analyzing if sink else None)  # a stream even for a second writing: it may write as long as the first answer
