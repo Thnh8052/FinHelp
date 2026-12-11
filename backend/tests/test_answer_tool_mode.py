@@ -38,10 +38,62 @@ def test_tool_messages_rewrite_the_system_message_and_add_the_calculation_lines_
 # ---------------------------------------------------------------- the tool
 def test_the_tool_does_arithmetic_only_and_says_so_when_it_cannot():
     assert calculator.run_tool('{"expression": "(1,185 + 454) / 1,513"}') == {"value": 1.0832782551}
-    assert calculator.run_tool('{"expression": "12.5% * 200"}') == {"value": 25.0}
+    assert calculator.run_tool('{"expression": "12.5% * 200"}') == {"value": 25}
     for bad in ('{"expression": "max(1, 2)"}', '{"expression": "2015-05-31 - 2015-01-31"}', '{"expression": "__import__(\'os\')"}', "not json"):
-        assert calculator.run_tool(bad) == {"error": "cannot evaluate: only numbers with + - * / and brackets; compare values or order dates yourself"}
-    assert "Only arithmetic" in calculator.TOOL["function"]["description"]
+        assert calculator.run_tool(bad) == {"error": calculator.CANNOT}
+    assert "Arithmetic only" in calculator.TOOL["function"]["description"]
+
+
+def test_the_compare_tool_ranks_numbers_and_dates_and_rejects_arithmetic():
+    res = calculator.run_compare(json.dumps({"items": [
+        {"label": "investing", "value": "(3,611)"},
+        {"label": "operating", "value": "4,033"},
+        {"label": "financing", "value": "−4,554"},
+    ]}))
+    assert res["highest"] == "operating" and res["lowest"] == "financing"
+    assert [r["label"] for r in res["descending"]] == ["operating", "investing", "financing"]
+    assert [r["value"] for r in res["descending"]] == [4033, -3611, -4554]
+
+    pct = calculator.run_compare(json.dumps({"items": [{"label": "FedEx", "value": "6.85%"}, {"label": "Amcor", "value": "3.62%"}]}))
+    assert pct["highest"] == "FedEx" and pct["descending"][0]["value"] == "6.85%"
+
+    dates = calculator.run_compare(json.dumps({"items": [
+        {"label": "B", "value": "2015-05-31"}, {"label": "A", "value": "2015-01-31"}, {"label": "C", "value": "2015-08-30"},
+    ]}))
+    assert dates["earliest"] == "A" and dates["latest"] == "C" and dates["span_days"] == 211
+
+    for bad in (
+        json.dumps({"items": [{"label": "only_one", "value": "10"}]}),
+        json.dumps({"items": [{"label": "A", "value": "10 + 5"}, {"label": "B", "value": "20"}]}),
+        json.dumps({"items": [{"label": "A", "value": "6.85%"}, {"label": "B", "value": "0.036"}]}),
+        json.dumps({"items": [{"label": "A", "value": "2015-05-31"}, {"label": "B", "value": "100"}]}),
+        "not json",
+    ):
+        assert calculator.run_compare(bad) == {"error": calculator.CANNOT_COMPARE}
+
+
+def test_first_tool_choice_relaxes_to_auto_only_for_clearly_qualitative_questions():
+    for qual in (
+        "Who audited Costco and Walmart for FY2015?",
+        "Where are Coca-Cola and PepsiCo incorporated?",
+        "Name the reportable business segments of Microsoft in FY2021.",
+        "When did PG&E file for Chapter 11 protection?",
+        "What industry does Amcor primarily operate in?",
+        "Is Boeing's business subject to cyclicality?",
+        "Ai là đơn vị kiểm toán báo cáo tài chính của Costco năm 2015?",
+        "Kể tên các phân khúc kinh doanh của Microsoft năm 2021.",
+    ):
+        assert calculator.first_tool_choice(qual) is None, qual
+    for quant in (
+        "What was Costco's revenue in FY2015?",
+        "Which is more capital-intensive, FedEx in FY2023 or Amcor in FY2022?",
+        "Is 3M a capital-intensive business based on FY2022 data?",
+        "Has CVS Health paid dividends in Q2 FY2022?",
+        "Did AMD report customer concentration in FY22?",
+        "Among operating, investing and financing activities, which generated the highest net cash flow?",
+        "Doanh thu của Amazon năm 2018 tăng bao nhiêu phần trăm?",
+    ):
+        assert calculator.first_tool_choice(quant) == "required", quant
 
 
 # ---------------------------------------------------------------- the loop
@@ -118,9 +170,9 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
     replies += [_tool_reply("4,033 - 3,611"), {"content": "The answer [1].", "tool_calls": []}]
     shown = []
     assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
-    assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == [calculator.TOOL] and s["stream"] for s in sent)
+    assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == calculator.TOOLS and s["stream"] for s in sent)
     assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
-    assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422.0})}
+    assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422})}
     assert shown == ["The answer [1]."]
 
 
@@ -129,7 +181,7 @@ async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
     replies += [_tool_reply("1 + 1")] * calculator.MAX_TOOL_ROUNDS + [{"content": "Done.", "tool_calls": []}]
     assert await calculator.answer(MSG, purpose="answer") == "Done."
     assert len(sent) == calculator.MAX_TOOL_ROUNDS + 1 and sent[-1]["tool_choice"] == "none" and sent[-2]["tool_choice"] is None
-    assert all(s["tools"] == [calculator.TOOL] for s in sent)
+    assert all(s["tools"] == calculator.TOOLS for s in sent)
 
 
 async def test_text_written_before_a_tool_call_is_not_shown(fake):
@@ -173,3 +225,32 @@ def test_a_vietnamese_question_gets_the_vietnamese_calculation_label():
     en = generator.tool_messages(generator.build_messages("ctx", "How much did Amazon's net income grow in 2018?"))[0]["content"]
     assert vi.endswith(generator.CALC_LINES + generator.CALC_LABEL_VI) and 'write the "Calculation" label as "Cách tính".' in generator.CALC_LABEL_VI
     assert en.endswith(generator.CALC_LINES) and "Cách tính" not in en
+
+
+# ---------------------------------------------------------------- number format and currency notes (demo check 10/12: "4,346,0", "different currencies (both USD)")
+def test_a_whole_result_reaches_the_model_without_a_decimal_tail():
+    # json.dumps(4346.0) is "4346.0": copied without a reasoning step it became "4,346.0", in Vietnamese "4,346,0" (Gold v2: 57 of 200 tool answers)
+    assert json.dumps(calculator.run_tool('{"expression": "10,073 - 5,727"}')) == '{"value": 4346}'
+    assert json.dumps(calculator.run_tool('{"expression": "12.5% * 200"}')) == '{"value": 25}'
+    assert json.dumps(calculator.run_tool('{"expression": "(1,185 + 454) / 1,513"}')) == '{"value": 1.0832782551}'  # a fraction keeps its precision
+
+
+def test_vietnamese_tool_answers_are_told_to_write_the_tool_values_in_english_format():
+    assert "a period for decimals, never a comma" in generator.CALC_LABEL_VI
+    assert generator.CALC_LABEL_VI.startswith('\n- The question is in Vietnamese: write the "Calculation" label as "Cách tính".')
+
+
+def test_tool_answers_keep_currency_priming_out_of_the_answer_shape():
+    # Tool mode (thinking off) echoed "different currencies" in Scope note / Notes and took USD thousands vs millions for a currency (11/12).
+    # Keeping currency out of the opening note, table example and Notes leaves the single currency/scale rule in "Using the excerpts".
+    nt = generator.SYSTEM_V5_NT
+    assert nt.count("different\n  currencies") + nt.count("different currencies") == 1
+    assert "If a period-mapping or source note is needed, give it first in one sentence. It states no result." in nt
+    assert "Company A FY2025 (unit) | Company B FY2025 (unit)" in nt
+    assert "Company A FY2025 (CAD million)" not in nt
+    assert "presentation differences and breakdowns, in the question's language.\n" in nt
+    assert "Different scales of the same\n  currency (such as thousands and millions) are a unit difference, not a currency difference" in nt
+    # Thinking mode (SYSTEM_V5) stays unchanged (0 of 200 contradictions)
+    assert "presentation differences, breakdowns and currency caveats" in generator.SYSTEM_V5
+    assert "Company A FY2025 (CAD million)" in generator.SYSTEM_V5
+    assert "are a unit difference, not a currency difference" not in generator.SYSTEM_V5

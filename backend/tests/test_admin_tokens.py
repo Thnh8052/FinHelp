@@ -28,7 +28,7 @@ def test_model_calls_add_up_per_purpose_with_their_share_of_tokens_most_tokens_f
     from app.modules.admin.overview import purpose_rows
 
     traces = [{"llm_calls": [call("guard", 1.0, 700, 10), call("plan", 2.0, 1200, 200), call("answer", 9.0, 15000, 1300)]},
-              {"llm_calls": [call("guard", 3.0, 800, 10, status="cancelled"), call("answer", 11.0, 14000, 1200)]},
+              {"llm_calls": [call("guard", 3.0, 800, 10, status="timeout"), call("answer", 11.0, 14000, 1200)]},
               {"intent": "greeting"}]  # an answer stored before 20/11 or without a model call adds nothing
     rows = purpose_rows(traces)
     assert [r["purpose"] for r in rows] == ["answer", "guard", "plan"]  # guard 1,520 tokens, plan 1,400
@@ -76,3 +76,12 @@ def test_costs_add_up_per_day_model_and_user():
     assert c["per_day"] == {"2026-11-25": 0.3, "2026-11-26": 1.2}
     assert c["by_model"] == {"deepseek-flash": 1.5, None: 0.0}
     assert c["by_user"] == {"ann": 0.3, None: 1.2}
+
+
+def test_a_cancelled_call_is_not_counted_as_failed():
+    # The orchestrator cancels the guard or the search on purpose once another step has answered (llm_client sets status "cancelled"): not an error
+    from app.modules.admin.overview import purpose_rows
+    calls = [{"purpose": "guard", "status": s, "seconds": 1.0} for s in ("ok", "cancelled", "failed", "rejected")]
+    row = purpose_rows([{"llm_calls": calls}])[0]
+    assert row["calls"] == 4
+    assert row["failed"] == 2

@@ -65,7 +65,7 @@ def model_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def purpose_rows(traces: List[Dict[str, Any]], prices: Optional[Dict[str, float]] = None) -> List[Dict[str, Any]]:
     """The model calls of the window per purpose (guard, plan, answer...: llm_client.chat_completion's `purpose`), most tokens first: calls, calls that did
-    not end ok, seconds p50 / p90, prompt / completion tokens and the share of all tokens. Traces without llm_calls (before 20/11/2026) add nothing."""
+    not end ok (a call cancelled on purpose is not one), seconds p50 / p90, prompt / completion tokens and the share of all tokens. Traces without llm_calls (before 20/11/2026) add nothing."""
     by: Dict[str, List[Dict[str, Any]]] = {}
     for trace in traces:
         for record in trace.get("llm_calls") or []:
@@ -75,7 +75,7 @@ def purpose_rows(traces: List[Dict[str, Any]], prices: Optional[Dict[str, float]
         seconds = [r.get("seconds") or 0.0 for r in records]
         prompt = sum(r.get("prompt_tokens") or 0 for r in records)
         completion = sum(r.get("completion_tokens") or 0 for r in records)
-        rows.append({"purpose": purpose, "calls": len(records), "failed": sum(r.get("status") != "ok" for r in records),
+        rows.append({"purpose": purpose, "calls": len(records), "failed": sum(r.get("status") not in ("ok", "cancelled") for r in records),
                      "seconds_p50": _pct(seconds, 50), "seconds_p90": _pct(seconds, 90),
                      "prompt_tokens": prompt, "completion_tokens": completion, "tokens": prompt + completion,
                      **({"cost_usd": round(sum(call_cost(r, prices) for r in records), 6)} if prices else {})})

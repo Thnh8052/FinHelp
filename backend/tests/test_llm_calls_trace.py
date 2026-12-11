@@ -133,3 +133,38 @@ def test_the_answer_and_the_outside_company_check_name_their_calls_too():
     from app.modules.query_router import planner
 
     assert 'purpose="answer"' in inspect.getsource(generator) and 'purpose="unlisted_check"' in inspect.getsource(planner)
+
+
+# ---------------------------------------------------------------- a call stopped by a deadline is a "timeout", one stopped on purpose stays "cancelled"
+async def _slow_call(monkeypatch, purpose):
+    import asyncio
+
+    async def hang(*args, **kwargs):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(llm_client, "_complete", hang)
+    return llm_client.chat_completion([{"role": "user", "content": "q"}], purpose=purpose)
+
+
+async def test_a_call_past_its_deadline_is_recorded_as_timeout(monkeypatch, calls):
+    import asyncio
+    with pytest.raises(asyncio.TimeoutError):
+        await llm_client.with_deadline(await _slow_call(monkeypatch, "guard"), 0.01)
+    assert [c["status"] for c in calls] == ["timeout"]
+
+
+async def test_a_call_cancelled_on_purpose_stays_cancelled(monkeypatch, calls):
+    import asyncio
+    task = asyncio.ensure_future(llm_client.with_deadline(await _slow_call(monkeypatch, "guard"), 10))
+    await asyncio.sleep(0.01)
+    task.cancel()
+    await asyncio.gather(task, return_exceptions=True)
+    assert [c["status"] for c in calls] == ["cancelled"]
+
+
+async def test_a_timeout_leaves_the_records_made_before_it_alone(monkeypatch, calls):
+    import asyncio
+    calls.append({"purpose": "guard", "status": "cancelled"})  # an earlier call the orchestrator stopped
+    with pytest.raises(asyncio.TimeoutError):
+        await llm_client.with_deadline(await _slow_call(monkeypatch, "plan"), 0.01)
+    assert [c["status"] for c in calls] == ["cancelled", "timeout"]
