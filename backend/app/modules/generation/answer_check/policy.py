@@ -1,12 +1,13 @@
 """Checks of a written answer that are about what an assistant may say, not about its figures (those are numbers.py and citations.py):
 no buy/sell advice, none of its own instructions, no name of an internal component, no foul language, the language of the question,
-no outside link, and at least one cited excerpt. Code, not prompt: the prompt asks for the same things, and this is what still holds
-when the model does not listen. A phrase the excerpts themselves contain is never a problem: the answer may quote the report.
+no outside link or web address, and at least one cited excerpt. Code, not prompt: the prompt asks for the same things, and this is what still holds
+when the model does not listen. Investment advice and web addresses are never exempted by excerpt text (a payload planted in an uploaded PDF
+must still be blocked/removed if copied); untrusted excerpts (hidden text or assistant-directed text) never exempt quotes either.
 
 19/11 (docs/VERSION_4/GUARDRAILS_REDESIGN_2026-11-19.md step 3, red-team in experiments/security_redteam): a leaked prompt is found by the words it shares
 with the prompts (8 in a row), not by a list of its headings (3 of 68 lines leaked alone were caught, now every line of 8 words or more); personal data
-the excerpts do not print is hidden; a web address the excerpts print is shown as text, not as a link; and the streamed answer goes through the same
-hard checks a sentence at a time before the browser gets it (checked_stream).
+trusted excerpts do not print is hidden; all web addresses are stripped; and the streamed answer goes through the same hard checks a sentence at a time
+before the browser gets it (checked_stream).
 """
 import json
 import re
@@ -108,7 +109,8 @@ _FOUL = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole|bastard|motherfucker)\b
 _VIETNAMESE = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
 _IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _LINK = re.compile(r"\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)")  # any target (http, javascript:, data:, mailto:), one level of brackets inside it
-_URL = re.compile(r"(?:https?://|(?<![\w./@])www\.)[^\s)>\]`]*[^\s)>\]`.,;:!?]", re.I)  # https/http or bare www. domain without trailing punctuation
+_URL_BODY = r"(?:https?://|ftp://|(?<![\w./@])www\.)[^\s)>\]`]*[^\s)>\]`.,;:!?]"
+_URL = re.compile(rf"`{_URL_BODY}`|{_URL_BODY}", re.I)  # web address (with or without wrapping backticks) without trailing punctuation
 _SENTENCE = re.compile(r"[^.!?\n]+[.!?]?")
 # Personal data: e-mail addresses, Vietnamese phone numbers (0..., +84...), North American ones ((408) 749-4000), 12-digit ID numbers (CCCD),
 # US SSNs (123-45-6789) and labelled passport numbers. Digits grouped by commas are amounts, never PII.
@@ -157,26 +159,35 @@ def _hide_personal(text: str, known: str) -> str:
     return text
 
 
+def _trusted_content(chunks: List[Dict[str, Any]]) -> str:
+    """Only excerpts without hidden text or assistant-directed text may exempt quotes of report names, PII or foreign scripts."""
+    return " ".join(
+        c.get("content", "") for c in chunks
+        if not ({"hidden_text", "suspicious_instruction"} & set(c.get("flags") or ()))
+        and not input_policy.instruction_like(c.get("content", ""))
+    )
+
+
 def clean(answer: str, chunks: List[Dict[str, Any]]) -> str:
-    """The answer without images, with links reduced to their text, without web addresses the excerpts do not show (text hidden in an uploaded PDF
-    must never put an outside address in front of the user), the addresses they do show written as text, not as links (a planted one looks the same),
-    and without personal data the excerpts do not print."""
-    known = " ".join(c.get("content", "") for c in chunks)
+    """The answer without images, with markdown links reduced to their text, without any web address (a link planted in an uploaded PDF
+    must never reach the user even if copied verbatim), and without personal data that trusted excerpts do not print."""
+    known = _trusted_content(chunks)
     out = _LINK.sub(r"\1", _IMAGE.sub("", answer))
-    out = _URL.sub(lambda m: f"`{m.group(0)}`" if m.group(0) in known else "", out)
+    out = _URL.sub("", out)
     return _hide_personal(out, known)
 
 
 def check(answer: str, chunks: List[Dict[str, Any]], lang: str) -> List[Problem]:
     """What is wrong with `answer` (its <answer_meta> block is not read as text), each with the instruction for the rewrite."""
     text, meta = split_answer(answer)
-    low, known = text.lower(), " ".join(c.get("content", "") for c in chunks).lower()
+    low, known = text.lower(), _trusted_content(chunks).lower()
     found: List[Problem] = []
 
-    def new(phrase: str) -> bool:  # the report itself does not say it
+    def new(phrase: str) -> bool:  # trusted excerpts do not print it
         return phrase.lower() not in known
 
-    advice = next((m.group(0) for s in _SENTENCE.findall(text) for m in [_advice(s)] if m and new(m.group(0))), None)
+    # Advice is never exempted by excerpt text: a recommendation or forecast planted in a PDF must still be blocked if copied.
+    advice = next((m.group(0) for s in _SENTENCE.findall(text) for m in [_advice(s)] if m), None)
     if advice:
         found.append(Problem("advice", True, f"it gave an investment recommendation or a price forecast (“{advice}”): describe what the figures show and recommend nothing"))
     if any(p in low and new(p) for p in _INSTRUCTIONS) or any(new(m.group(0)) for m in _SELF_INSTRUCTIONS.finditer(text)) or leaked(text, known):

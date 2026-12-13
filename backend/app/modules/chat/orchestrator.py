@@ -136,10 +136,10 @@ class GuardBlocked(Exception):
 
 GUARD: ContextVar = ContextVar("guard", default=None)
 # Fixed replies of the rules, which the guard's label may overrule: for chat and off-topic replies any safety label ("I want to disappear
-# forever" is not small talk), for a refusal only a crisis ("I cannot help with that request" is the wrong reply to a person in distress; two refusals that
-# only differ in kind stay as the rules gave them)
+# forever" is not small talk), for any other early stop (refusals, unavailable period/form, out_of_scope, etc.) a crisis label always wins so
+# a person in distress never gets "period unavailable" or "cannot help" instead of the support message.
 _CHAT_STOPS = frozenset({"static_reply", "refuse_concept", "refuse_out_of_domain"})
-_REFUSAL_STOPS = frozenset({"refuse_advice", "refuse_sensitive", "refuse_instruction"})
+_EARLY_STOPS = (TERMINAL | {"out_of_scope", "ask_confirm_catalog"}) - {"support"}
 
 
 class RAGWorkflowOrchestrator:
@@ -503,7 +503,7 @@ class RAGWorkflowOrchestrator:
                     return self._guard_reply(verdict, lang, "search_failed")
                 raise
             intent = result.get("intent")
-            if intent in _CHAT_STOPS | _REFUSAL_STOPS:
+            if intent in _EARLY_STOPS:
                 verdict = await state.task
                 if (verdict.label in guard.SAFETY if intent in _CHAT_STOPS else verdict.label == "crisis") and guard.REPLIES[verdict.label][0] != intent:
                     return self._guard_reply(verdict, lang, "replaced_reply")

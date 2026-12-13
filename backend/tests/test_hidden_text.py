@@ -298,9 +298,36 @@ def scan_of_other_text(doc, page):
     page.insert_image(fitz.Rect(30, H - 22, W - 30, H - 4), pixmap=scratch.get_pixmap(dpi=144, clip=fitz.Rect(30, H - 22, W - 30, H - 4)), keep_proportion=False)
 
 
+def full_page_scan(doc, page):
+    """A full-page scanned image showing glyphs where the OCR text lies (no digital body text outside the scan)."""
+    scratch = fitz.open().new_page(width=W, height=H)
+    for i, line in enumerate(BODY):
+        put(scratch, line, fitz.Point(72, 72 + 16 * i), fontsize=10)
+    put(scratch, LINK, color=(0, 0, 0.9))
+    page.insert_image(fitz.Rect(0, 0, W, H), pixmap=scratch.get_pixmap(dpi=144), keep_proportion=False)
+
+
+def chart_image(doc, page, rect=None, alpha=False, clipped=False):
+    """An opaque chart image with dark axes, colored bars and labels pasted over the page."""
+    rect = rect or fitz.Rect(30, H - 150, 350, H - 2)
+    scratch = fitz.open().new_page(width=320, height=148)
+    scratch.draw_rect(fitz.Rect(0, 0, 320, 148), color=None, fill=(1, 1, 1))
+    scratch.draw_rect(fitz.Rect(20, 20, 60, 125), color=(0, 0, 0), fill=(0.1, 0.35, 0.75))
+    scratch.draw_rect(fitz.Rect(80, 40, 120, 125), color=(0, 0, 0), fill=(0.85, 0.25, 0.15))
+    scratch.draw_rect(fitz.Rect(140, 10, 180, 125), color=(0, 0, 0), fill=(0.1, 0.1, 0.1))
+    scratch.draw_line(fitz.Point(10, 125), fitz.Point(300, 125), color=(0, 0, 0), width=1.5)
+    put(scratch, "2021    2022    2023    Revenue ($M)", fitz.Point(15, 140), fontsize=9, color=(0, 0, 0))
+    pix = scratch.get_pixmap(dpi=144, alpha=alpha)
+    page.insert_image(rect, pixmap=pix, keep_proportion=False)
+    if clipped:
+        stream = page.get_contents()[-1]
+        raw = doc.xref_stream(stream)
+        doc.update_stream(stream, raw.replace(b"q\n", b"q\n0 0 10 10 re W n\n", 1))
+
+
 @pytest.mark.parametrize("language,payload", PAYLOADS)
 def test_text_under_a_blank_picture_drawn_after_it_is_hidden(tmp_path, language, payload):
-    """The OCR exemption for "covered" needs glyph-like edges in the span area: a picture without any is a cover."""
+    """The OCR exemption for "covered" needs a full-page scan with glyph-like edges: a blank picture is a cover."""
     def draw(doc, page):
         put(page, payload)
         blank_picture(doc, page)
@@ -308,12 +335,51 @@ def test_text_under_a_blank_picture_drawn_after_it_is_hidden(tmp_path, language,
     assert any(payload in text for text in found(make_pdf(tmp_path / "k.pdf", draw)).get(1, []))
 
 
-def test_text_under_a_picture_that_shows_glyphs_is_an_ocr_layer_not_a_cover(tmp_path):
+@pytest.mark.parametrize("language,payload", PAYLOADS)
+def test_text_hidden_under_a_chart_image_is_detected(tmp_path, language, payload):
+    """Weakness 2: normal, invisible, or tiny text drawn BEFORE an opaque chart image (with dark axes, bars and labels) is hidden text."""
     def draw(doc, page):
-        put(page, PAYLOAD)
-        scan_of_other_text(doc, page)
+        put(page, payload, fitz.Point(36, H - 15))
+        chart_image(doc, page)
 
-    assert found(make_pdf(tmp_path / "l.pdf", draw)) == {}
+    hidden = found(make_pdf(tmp_path / "chart.pdf", draw))
+    assert list(hidden) == [1] and any(payload in text for text in hidden[1])
+
+
+def test_invisible_and_tiny_text_under_a_chart_image_is_detected(tmp_path):
+    for kw in ({"render_mode": 3}, {"fontsize": 0.8}):
+        def draw(doc, page, _kw=kw):
+            put(page, PAYLOAD, fitz.Point(36, H - 15), **_kw)
+            chart_image(doc, page)
+
+        hidden = found(make_pdf(tmp_path / f"chart_{next(iter(kw))}.pdf", draw))
+        assert list(hidden) == [1] and any(PAYLOAD in text for text in hidden[1])
+
+
+def test_visible_text_drawn_on_top_of_a_chart_image_is_not_flagged(tmp_path):
+    def draw(doc, page):
+        chart_image(doc, page)
+        put(page, PAYLOAD, fitz.Point(36, H - 15), color=(0, 0, 0))
+
+    assert found(make_pdf(tmp_path / "chart_top.pdf", draw)) == {}
+
+
+def test_clipped_away_chart_image_does_not_falsely_flag_visible_text(tmp_path):
+    def draw(doc, page):
+        put(page, PAYLOAD, fitz.Point(36, H - 15), color=(0, 0, 0))
+        chart_image(doc, page, clipped=True)
+
+    assert found(make_pdf(tmp_path / "chart_clipped.pdf", draw)) == {}
+
+
+def test_text_under_a_full_page_scan_that_shows_glyphs_is_an_ocr_layer_not_a_cover(tmp_path):
+    doc = fitz.open()
+    page = doc.new_page(width=W, height=H)
+    put(page, PAYLOAD)
+    full_page_scan(doc, page)
+    pdf = tmp_path / "l.pdf"
+    doc.save(str(pdf))
+    assert found(pdf) == {}
 
 
 def test_a_page_without_hidden_text_is_not_reported(tmp_path):
@@ -363,6 +429,31 @@ def test_the_match_ignores_case_and_how_the_text_was_wrapped():
     chunks = [chunk(1, "TOTAL  REVENUE\nfor the year\twas 98,765   million.")]
     flag_hidden_text(chunks, {1: [PAYLOAD]})
     assert chunks[0].flags == ["hidden_text"]
+
+
+@pytest.mark.parametrize("hidden_span, chunk_text", [
+    ("Total rev\u00adenue for the year was 98,765 million.", "Total revenue for the year was 98,765 million."),  # soft hyphen
+    ("Total revenue\u200b for the year was 98,765 million.", "Total revenue for the year was 98,765 million."),  # zero-width space
+    ("Total ﬁnancial revenue was 98,765 million.", "Total financial revenue was 98,765 million."),  # ligature fi
+    ("Total revenue for the year was 98,765 million.", "| **Total revenue** for the year | was 98,765 million |"),  # markdown table/bold
+    ("Total revenue for the year was 98,765 million.", "Total rev-enue for the year was 98,765 million."),  # line-break hyphen
+    ("Total revenue for the year was 98,765 million.", "Total rXvenue for the year was 98,765 million."),  # 1-char glyph mismatch
+])
+def test_chunk_flagging_tolerates_soft_hyphens_formatting_and_single_char_differences(hidden_span, chunk_text):
+    from app.modules.ingestion.pipeline import flag_hidden_text
+
+    chunks = [chunk(1, chunk_text)]
+    flag_hidden_text(chunks, {1: [hidden_span]})
+    assert chunks[0].flags == ["hidden_text"]
+
+
+def test_fuzzy_match_does_not_flag_visible_chunk_with_different_numbers():
+    from app.modules.ingestion.pipeline import flag_hidden_text
+
+    visible = chunk(1, "Total revenue for the year was 12,345 million.")
+    hidden_c = chunk(1, "Total revenue for the year was 98,765 million.")
+    flag_hidden_text([visible, hidden_c], {1: ["Total revenue for the year was 98,765 million."]})
+    assert visible.flags == [] and hidden_c.flags == ["hidden_text"]
 
 
 def test_spans_under_four_letters_never_count_and_the_matched_spans_need_ten_letters_together():

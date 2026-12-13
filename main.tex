@@ -1,0 +1,1875 @@
+% =========================================================================
+% ĐỒ ÁN TỐT NGHIỆP — TRƯỜNG CNTT&TT, ĐẠI HỌC BÁCH KHOA HÀ NỘI
+% Biên dịch: XeLaTeX (khuyên dùng trên máy cá nhân & Overleaf) hoặc pdfLaTeX (Overleaf)
+%   1 tệp duy nhất (copy-paste thẳng vào Overleaf, chọn XeLaTeX hoặc pdfLaTeX rồi bấm Recompile)
+% =========================================================================
+\documentclass[a4paper,12pt,oneside]{report}
+
+\ifdefined\XeTeXrevision
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \setmonofont[Scale=0.88]{Consolas}
+\else
+  \usepackage[utf8]{vietnam}
+  \usepackage{times}
+\fi
+
+\usepackage[top=2cm, bottom=2cm, left=3.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+% Tài liệu tham khảo (kiểu số IEEE theo thứ tự trích dẫn, dùng BibTeX chuẩn không phụ thuộc gói ngoài)
+\IfFileExists{kvoptions.sty}{%
+  \usepackage[hidelinks,unicode]{hyperref}%
+  \hypersetup{%
+    pdftitle={Đồ án tốt nghiệp - Vũ Thành 20225405},%
+    pdfauthor={Vũ Thành}%
+  }%
+}{%
+  \newcommand{\phantomsection}{}%
+}
+
+\graphicspath{{figures/}}
+
+% Đánh số Hình / Bảng theo Chương (Hình 2.1, Bảng 5.1, ...)
+\makeatletter
+\@addtoreset{figure}{chapter}
+\@addtoreset{table}{chapter}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% Định dạng tiêu đề Chương chuẩn SOICT: "CHƯƠNG 1. TIÊU ĐỀ" (căn giữa, đậm)
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{6pt}%
+  {\parindent \z@ \centering \normalfont
+    \large\bfseries \chaptername\ \thechapter.\ #1\par\nobreak
+    \vskip 20pt
+  }}
+\renewcommand{\@makeschapterhead}[1]{%
+  \vspace*{6pt}%
+  {\parindent \z@ \centering \normalfont
+    \large\bfseries #1\par\nobreak
+    \vskip 20pt
+  }}
+\makeatother
+
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+
+% Cỡ chữ 13pt theo mẫu trường (lớp report không có sẵn 13pt nên định nghĩa lại các cỡ chữ)
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{13}{15.6}%
+  \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+  \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+  \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI}
+\renewcommand{\small}{\@setfontsize\small{12}{14.5}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize{11}{13.6}}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize{9}{11}}
+\renewcommand{\tiny}{\@setfontsize\tiny{7}{8}}
+\renewcommand{\large}{\@setfontsize\large{15}{18}}
+\renewcommand{\Large}{\@setfontsize\Large{17}{21}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE{20}{25}}
+\renewcommand{\huge}{\@setfontsize\huge{24}{30}}
+\renewcommand{\Huge}{\@setfontsize\Huge{29}{36}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex\@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-2ex\@plus -1ex \@minus -.2ex}{.8ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\itshape\raggedright}}
+\makeatother
+\normalsize
+% Cho phép giãn khoảng trắng thêm một chút thay vì để chữ tràn lề phải
+\setlength{\emergencystretch}{3em}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{15pt}
+
+% Macro khung chỗ trống cho ảnh/sơ đồ cần bổ sung sau
+% Khi có ảnh thật (ví dụ figures/hinh_4_2.png), thay \fbox{...} bằng:
+%   \includegraphics[width=0.95\textwidth]{hinh_4_2.png}
+\newcommand{\hinhcho}[3]{%
+  \begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.1cm}\textit{[Chỗ trống chèn ảnh/sơ đồ: #3]}\vspace{1.1cm}}}
+    \caption{#2}
+    \label{#1}
+  \end{figure}
+}
+
+% Cột bảng canh trái / canh giữa tự động xuống dòng cho tabularx
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% =========================== NỘI DUNG CHÍNH ===========================
+\begin{document}
+
+% Trang bìa ngoài & bìa lót
+\pagenumbering{gobble}
+% --- BEGIN Bia ---
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.5cm}
+{\large\textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[0.3cm]
+{\large\textbf{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}}\\[2.2cm]
+
+{\LARGE\textbf{ĐỒ ÁN TỐT NGHIỆP}}\\[1.4cm]
+
+{\Large\textbf{HỆ THỐNG HỎI ĐÁP TRÊN BÁO CÁO TÀI CHÍNH DOANH NGHIỆP\\[0.25cm] ỨNG DỤNG KỸ THUẬT RAG}}\\[2.2cm]
+
+{\large\textbf{VŨ THÀNH}}\\
+{\normalsize MSSV: 20225405 --- Lớp: Kỹ thuật Máy tính 01 (IT2-01)}\\[0.35cm]
+{\normalsize Chương trình đào tạo: Kỹ thuật Máy tính}\\[2.2cm]
+\end{center}
+
+\begin{flushleft}
+\hspace*{1.2cm}
+\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+\textbf{Giảng viên hướng dẫn:} & Đỗ Tiến Dũng \\[0.35cm]
+\textbf{Khoa:} & Kỹ thuật máy tính \\[0.35cm]
+\textbf{Trường:} & Công nghệ Thông tin và Truyền thông \\
+\end{tabular}
+\end{flushleft}
+
+\vfill
+\begin{center}
+{\large\textbf{HÀ NỘI, 12/2026}}
+\end{center}
+\end{titlepage}
+% --- END Bia ---
+\newpage
+% --- BEGIN Bia_lot ---
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.5cm}
+{\large\textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[0.3cm]
+{\large\textbf{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}}\\[2.2cm]
+
+{\LARGE\textbf{ĐỒ ÁN TỐT NGHIỆP}}\\[1.4cm]
+
+{\Large\textbf{HỆ THỐNG HỎI ĐÁP TRÊN BÁO CÁO TÀI CHÍNH DOANH NGHIỆP\\[0.25cm] ỨNG DỤNG KỸ THUẬT RAG}}\\[2.2cm]
+
+{\large\textbf{VŨ THÀNH}}\\
+{\normalsize MSSV: 20225405 --- Lớp: Kỹ thuật Máy tính 01 (IT2-01)}\\[0.35cm]
+{\normalsize Chương trình đào tạo: Kỹ thuật Máy tính}\\[2.2cm]
+\end{center}
+
+\begin{flushleft}
+\hspace*{0.5cm}
+\begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{1cm}}c@{}}
+\textbf{Giảng viên hướng dẫn:} & Đỗ Tiến Dũng & \rule{3.2cm}{0.4pt} \\
+ & & {\small Chữ ký GVHD} \\[0.35cm]
+\textbf{Khoa:} & Kỹ thuật máy tính & \\[0.35cm]
+\textbf{Trường:} & \multicolumn{2}{@{}l@{}}{Công nghệ Thông tin và Truyền thông} \\
+\end{tabular}
+\end{flushleft}
+
+\vfill
+\begin{center}
+{\large\textbf{HÀ NỘI, 12/2026}}
+\end{center}
+\end{titlepage}
+% --- END Bia_lot ---
+
+% Lời cảm ơn, Tóm tắt, Abstract
+\newpage
+\pagenumbering{gobble}
+% --- BEGIN Chuong/0_2_Loi_cam_on ---
+\chapter*{LỜI CẢM ƠN}
+\thispagestyle{empty}
+
+Em xin gửi lời cảm ơn chân thành tới thầy Đỗ Tiến Dũng, người đã định hướng đề tài và góp ý cho em trong suốt quá trình thực hiện đồ án. Những câu hỏi của thầy về cách đo và cách so sánh đã giúp em nhìn lại từng kết quả một cách thận trọng hơn. Em cũng cảm ơn các thầy cô Trường Công nghệ Thông tin và Truyền thông đã trang bị cho em nền tảng kiến thức trong những năm học vừa qua. Cuối cùng, em cảm ơn gia đình và bạn bè đã luôn động viên em hoàn thành đồ án này.
+
+\vspace{1.2cm}
+\begin{flushright}
+\textit{Hà Nội, tháng 12 năm 2026}\\[0.3cm]
+\textbf{Sinh viên thực hiện}\\[1.4cm]
+\textbf{Vũ Thành}
+\end{flushright}
+% --- END Chuong/0_2_Loi_cam_on ---
+
+\newpage
+\pagenumbering{gobble}
+% --- BEGIN Chuong/0_3_Tom_tat_noi_dung ---
+\chapter*{TÓM TẮT NỘI DUNG ĐỒ ÁN}
+\thispagestyle{empty}
+
+Báo cáo tài chính của doanh nghiệp niêm yết thường dài hàng trăm trang, với nhiều bảng số liệu theo kỳ và phần thuyết minh rải rác. Muốn theo dõi một chỉ tiêu hay so sánh hai công ty, người đọc phải tự đối chiếu số ở nhiều trang, thậm chí nhiều báo cáo. Hỏi trực tiếp mô hình ngôn ngữ lớn thì nhanh nhưng dễ nhận về con số không có trong tài liệu. Cách làm phổ biến là sinh câu trả lời có tăng cường truy xuất (RAG), nhưng trên báo cáo tài chính, cách tìm bằng vector thông thường thường không đưa đủ các trang chứa số liệu cần thiết vào ngữ cảnh.
+
+Đồ án giữ kiến trúc RAG và tập trung cải tiến khâu truy xuất, vì khi ngữ cảnh thiếu một trang bằng chứng, mô hình không thể trả lời đúng dù viết tốt đến đâu. Giải pháp gồm ba phần. Thứ nhất, câu hỏi được mở rộng thành nhiều truy vấn con tìm song song (\textit{query fan-out}), mỗi truy vấn nhắm một chỉ tiêu bằng thuật ngữ kế toán; khi có nhiều báo cáo, một bộ lập kế hoạch đọc danh mục báo cáo để chọn nơi tìm cho từng truy vấn. Thứ hai, các đoạn ứng viên được tái xếp hạng bằng mô hình cross-encoder. Thứ ba, việc tìm chia thành nhiều làn, đoạn được chọn luân phiên giữa các làn trong một ngân sách token chung, để mọi chỉ tiêu và mọi báo cáo đều có đại diện mà ngữ cảnh không dài tới mức mô hình bỏ sót thông tin nằm giữa (hiện tượng \textit{lost-in-the-middle}).
+
+Các giải pháp được đưa vào FinHelp, ứng dụng web cho phép tải báo cáo PDF, hỏi đáp trên một hoặc nhiều báo cáo và bấm vào từng trích dẫn để mở đúng trang gốc có đoạn được tô sáng, kèm các lớp bảo vệ đầu vào, đầu ra và trang quản trị.
+
+Hệ thống được đánh giá trên hai bộ dữ liệu: FinanceBench công khai (150 câu hỏi, 84 báo cáo) và MultiDoc-200 do đồ án xây dựng (200 câu hỏi, 50 báo cáo khác, mỗi câu cần một đến bốn báo cáo, 9 công ty giữ riêng làm tập kiểm tra). Tỷ lệ câu hỏi có đủ trang bằng chứng trong ngữ cảnh tăng từ 48,67 \% lên 86,67 \% trên FinanceBench và từ 17,11 \% lên 90,37 \% trên MultiDoc-200 (84,48 \% trên tập kiểm tra). Ở tầng câu trả lời, hệ thống trả lời đúng 304 trên 350 câu (86,9 \%).
+
+% --- END Chuong/0_3_Tom_tat_noi_dung ---
+
+\newpage
+\pagenumbering{gobble}
+% --- BEGIN Chuong/0_4_Tom_tat_noi_dung_English ---
+\chapter*{ABSTRACT}
+\thispagestyle{empty}
+
+Financial reports of listed companies often run to hundreds of pages, with many period-by-period tables and scattered notes. To follow how a metric changed or to compare two companies, a reader has to find and reconcile figures across many pages, sometimes across several reports. Asking a large language model directly gives a fast answer, but the model may state figures that do not appear in any document. The common remedy is retrieval-augmented generation (RAG): retrieve the passages closest to the question by vector similarity and let the model write from them. On financial reports this approach often fails to bring every page that holds the required figures into the context, especially when a question combines figures from several tables or several reports.
+
+This thesis keeps the RAG architecture and focuses on retrieval and context assembly, since no model can answer correctly when an evidence page is missing from its context, and with the common approach fewer than half of the questions have every evidence page in context. The solution has three parts. First, each question is expanded into several parallel sub-queries (query fan-out), each targeting one line item in standard accounting terms; with several reports, a planner reads a catalog of the reports and chooses which reports to search for each sub-query. Second, candidate passages are reranked with a cross-encoder. Third, retrieval runs in several lanes, passages are taken from the lanes in turn, and the context is bounded by a single token budget to prevent the answering model from suffering from the \textit{lost-in-the-middle} phenomenon caused by excessively large contexts.
+
+These solutions are built into FinHelp, a web application in which users upload PDF reports into notebooks, ask questions over one or several reports, and open each citation at the exact source page with the passage highlighted. The system also has input and output guardrails and an administration page for monitoring answer quality.
+
+The system was evaluated on two datasets: the public FinanceBench set of 150 questions over 84 reports, and MultiDoc-200, built for this thesis, with 200 questions over 50 other reports, each needing one to four reports, where 9 companies are held out as a test set. The share of questions whose context contains every evidence page rose from 48.67 \% to 86.67 \% on FinanceBench and from 17.11 \% to 90.37 \% on MultiDoc-200 (84.48 \% on the held-out test set); both gains are statistically significant. At the answer level, the system answered 304 of 350 questions correctly (86.9 \%).
+% --- END Chuong/0_4_Tom_tat_noi_dung_English ---
+
+% Mục lục, Danh mục hình vẽ, Danh mục bảng biểu, Danh mục viết tắt & thuật ngữ
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+\listoffigures
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\listoftables
+
+\newpage
+% --- BEGIN Tu_viet_tat ---
+\chapter*{DANH MỤC THUẬT NGỮ VÀ TỪ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{DANH MỤC THUẬT NGỮ VÀ TỪ VIẾT TẮT}
+
+\section*{Danh mục từ viết tắt}
+{
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\bfseries}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth}}
+\toprule
+\textbf{Viết tắt} & \textbf{Tên tiếng Anh} & \textbf{Tên tiếng Việt} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Viết tắt} & \textbf{Tên tiếng Anh} & \textbf{Tên tiếng Việt} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+API & Application Programming Interface & Giao diện lập trình ứng dụng \\
+BM25 & Best Matching 25 & Hàm xếp hạng văn bản theo từ khóa BM25 \\
+CSDL & --- & Cơ sở dữ liệu \\
+ĐATN & Bachelor Thesis & Đồ án tốt nghiệp \\
+GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
+GVHD & Academic Advisor & Giảng viên hướng dẫn \\
+JWT & JSON Web Token & Mã thông báo web dạng JSON \\
+LLM & Large Language Model & Mô hình ngôn ngữ lớn \\
+MRR & Mean Reciprocal Rank & Trung bình nghịch đảo hạng \\
+nDCG & normalized Discounted Cumulative Gain & Độ lợi tích lũy có chiết khấu đã chuẩn hóa \\
+OCR & Optical Character Recognition & Nhận dạng ký tự quang học \\
+OTP & One-Time Password & Mã dùng một lần \\
+PDF & Portable Document Format & Định dạng tài liệu di động \\
+RAG & Retrieval-Augmented Generation & Sinh câu trả lời có tăng cường truy xuất \\
+RRF & Reciprocal Rank Fusion & Trộn thứ hạng theo nghịch đảo hạng \\
+SEC & Securities and Exchange Commission & Ủy ban Chứng khoán và Giao dịch Hoa Kỳ \\
+SSE & Server-Sent Events & Sự kiện gửi từ máy chủ \\
+UI & User Interface & Giao diện người dùng \\
+10-K, 10-Q & Form 10-K, Form 10-Q & Báo cáo thường niên, báo cáo quý nộp cho SEC \\
+\end{longtable}
+}
+
+
+\section*{Danh mục thuật ngữ}
+{
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.64\textwidth}}
+\toprule
+\textbf{Thuật ngữ} & \textbf{Tên tiếng Việt} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thuật ngữ} & \textbf{Tên tiếng Việt} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Bi-encoder & Mô hình mã hóa riêng câu hỏi và đoạn thành hai vector \\
+Chunk / chunking & Đoạn văn bản / chia đoạn \\
+Citation & Trích dẫn (liên kết từ câu trả lời tới trang nguồn) \\
+Compl@6 & Độ đủ bằng chứng trong 6 đoạn đầu (chỉ số của đồ án, mục 3.10) \\
+Context & Ngữ cảnh: các đoạn gửi cho LLM cùng câu hỏi \\
+Context budget & Ngân sách ngữ cảnh, tính bằng token \\
+Cross-encoder & Mô hình đọc đồng thời câu hỏi và đoạn để chấm mức liên quan \\
+Dense retrieval & Truy xuất bằng vector \\
+Embedding & Vector biểu diễn ngữ nghĩa của văn bản \\
+Evidence page & Trang bằng chứng: trang chứa số liệu cần để trả lời \\
+Function calling / tool use & Gọi hàm / gọi công cụ từ LLM \\
+Guardrails & Lớp bảo vệ đầu vào và đầu ra \\
+Hallucination & Ảo giác: mô hình đưa ra thông tin không có trong nguồn \\
+Hybrid retrieval & Truy xuất lai (vector kết hợp từ khóa) \\
+Lane & Làn tìm: một lượt tìm với một truy vấn trong một tập báo cáo \\
+LLM-as-a-judge & Dùng LLM làm bộ chấm \\
+PageCompl & Độ đủ bằng chứng theo trang ở bài toán nhiều báo cáo (chỉ số của đồ án, mục 3.10) \\
+Planner & Bộ lập kế hoạch: chọn báo cáo cần tìm và viết truy vấn con \\
+Prompt & Văn bản hướng dẫn gửi cho LLM \\
+Prompt injection & Chèn lệnh độc vào nội dung đưa cho LLM \\
+Query fan-out & Mở rộng một câu hỏi thành nhiều truy vấn con tìm song song \\
+Recall@k & Tỷ lệ câu hỏi có ít nhất một kết quả đúng trong k kết quả đầu \\
+Reranking / reranker & Tái xếp hạng / mô hình tái xếp hạng \\
+Sliding window & Cửa sổ trượt \\
+Streaming & Gửi câu trả lời dần theo luồng \\
+Sub-query & Truy vấn con \\
+Thinking mode & Chế độ suy nghĩ: LLM sinh đoạn lập luận trước khi trả lời \\
+Token & Đơn vị văn bản mà mô hình xử lý \\
+Vector database & Cơ sở dữ liệu vector \\
+Workspace / notebook & Sổ tay: không gian chứa các báo cáo của một người dùng \\
+\end{longtable}
+}
+% --- END Tu_viet_tat ---
+
+% =========================== CÁC CHƯƠNG ===========================
+\newpage
+\pagenumbering{arabic}
+
+\chapter{GIỚI THIỆU ĐỀ TÀI}
+\label{chapter:intro}
+% --- BEGIN Chuong/1_Gioi_thieu ---
+\section{Đặt vấn đề}
+
+Báo cáo tài chính là nguồn thông tin chính để nhà đầu tư, sinh viên tài chính và chuyên viên phân tích đánh giá một doanh nghiệp. Với các báo cáo thường niên (10-K) và báo cáo quý (10-Q) nộp cho Ủy ban Chứng khoán và Giao dịch (SEC) có độ dài rất lớn. Trong 134 báo cáo dùng để đánh giá đồ án, một báo cáo trung bình dài khoảng 147 trang, báo cáo dài nhất có 549 trang. Toàn bộ kho có 19.702 trang.
+
+Thông tin trong các báo cáo này không nằm ở một chỗ. Một chỉ tiêu như doanh thu xuất hiện trong bảng kết quả kinh doanh, được giải thích ở phần thảo luận của ban điều hành, và có thể được chia nhỏ ở phần thuyết minh. Các bảng thường có nhiều cột theo năm, kèm chú thích cuối bảng làm thay đổi cách hiểu con số.
+
+Câu hỏi thực tế của người dùng lại thường cần ghép nhiều mảnh thông tin. Ví dụ, muốn tính vòng quay hàng tồn kho phải lấy giá vốn hàng bán ở một bảng và hàng tồn kho ở một bảng khác. Muốn so biên lợi nhuận gộp của hai công ty thì phải mở hai báo cáo. Trong bộ đo FinanceBench, 35 trên 150 câu hỏi cần thông tin từ hai trang trở lên. Trong bộ câu hỏi nhiều báo cáo mà đồ án xây dựng, chỉ 22/187 câu có bằng chứng (11,76 \%) trả lời được từ một đoạn duy nhất, còn 165 câu cần thông tin từ hai báo cáo trở lên.
+
+Hiện nay, người dùng có hai cách phổ biến để khai thác báo cáo. Cách thứ nhất là tìm thủ công bằng từ khóa trong trình đọc PDF. Cách này chậm và dễ sót, vì cùng một chỉ tiêu có thể được gọi bằng nhiều tên. Cách thứ hai là hỏi một mô hình ngôn ngữ lớn (LLM). LLM viết câu trả lời trôi chảy, nhưng khi không có tài liệu trong tay, nó hoặc phải từ chối, hoặc có thể đưa ra con số không tồn tại với giọng văn rất chắc chắn. Hiện tượng này gọi là ảo giác (\textit{hallucination}). Trong thử nghiệm trên bộ FinanceBench \cite{islam2023financebench}, khi không được cấp báo cáo (\textit{closed-book}), mô hình GPT-4-Turbo chỉ trả lời đúng 9 \% số câu hỏi (14/150 câu), còn lại 88 \% từ chối và 3 \% trả lời sai. Trong lĩnh vực tài chính, một con số sai nhưng trông đáng tin còn nguy hiểm hơn một câu trả lời ``không biết'', vì người dùng có thể ra quyết định dựa trên nó.
+% [CHỜ ĐO:B2 — đo lại mốc không tài liệu trên cùng mô hình của đồ án]
+
+Đưa toàn bộ báo cáo vào \textit{prompt} của LLM cũng không phải lời giải tốt. Trên 134 báo cáo dùng trong đồ án, toàn bộ một báo cáo dài trung bình khoảng 118.700 token, báo cáo dài nhất gần 527.000 token, và 51 báo cáo (38 \%) vượt 128.000 token. Một sổ tay 5 báo cáo sẽ cần khoảng 590.000 token cho mỗi câu hỏi.
+
+Nếu giải quyết được bài toán này, người dùng có thể đặt câu hỏi bằng ngôn ngữ tự nhiên và nhận câu trả lời. Lợi ích này không chỉ giới hạn ở báo cáo tài chính. Mọi loại tài liệu dài, nhiều bảng và đòi hỏi độ chính xác về số, như báo cáo kiểm toán hay hồ sơ thầu, đều có cùng nhu cầu.
+
+\section{Mục tiêu và phạm vi đề tài}
+
+Các nghiên cứu về hỏi đáp trên tài liệu tài chính cho thấy bài toán còn nhiều khó khăn:
+
+\begin{itemize}
+  \item \textbf{FinanceBench} \cite{islam2023financebench} công bố mẫu đánh giá 150 câu hỏi trên báo cáo của doanh nghiệp Hoa Kỳ. Với GPT-4-Turbo, khi mỗi câu được tìm trong một kho vector chỉ chứa báo cáo liên quan, mô hình trả lời đúng 50 \% số câu; khi gộp 360 báo cáo vào một kho chung, tỷ lệ này giảm còn 19 \%, trong khi nếu được cấp sẵn đúng trang bằng chứng thì đạt 85 \%.
+  \item Nghiên cứu về chia đoạn báo cáo tài chính \cite{yepes2024chunking} trên 141 câu FinanceBench cho thấy cắt cứng 256 token tìm đúng trang trong 10 kết quả đầu ở 73,05 \% câu, nhưng chỉ 36,88 \% câu trả lời đúng khi chấm tay, thấp hơn cách chia theo phần tử cấu trúc (53,19 \%), vì bảng số liệu bị cắt vụn.
+  \item HiREC \cite{choe2025hirec} truy xuất phân cấp (tài liệu trước, đoạn sau) để tránh nhầm các đoạn gần giống nhau giữa các báo cáo SEC, nâng độ chính xác truy xuất trên kho chung từ 26,11 \% lên 40,00 \%. Kobeissi và Langlais \cite{kobeissi2026retrieval} cho thấy ngay cả khi đã biết đúng tài liệu, tỷ lệ tìm đúng trang trong 5 kết quả đầu chỉ đạt 60 \%.
+\end{itemize}
+
+Về phía sản phẩm, các công cụ hỏi đáp PDF tổng quát không được thiết kế riêng cho bảng số liệu nhiều cột, còn một số dự án chuyên cho báo cáo SEC đã ngừng phát triển (mục~\ref{sec:survey}).
+
+Tổng hợp lại, đồ án nhận thấy ba hạn chế chung:
+
+\begin{enumerate}
+  \item Truy xuất bằng vector đơn thuần thường không đưa đủ mọi trang bằng chứng vào ngữ cảnh khi câu hỏi cần ghép số từ nhiều bảng.
+  \item Khi sổ tay chứa báo cáo của nhiều công ty và nhiều năm, việc tìm chung trên mọi báo cáo làm lẫn các báo cáo với nhau.
+  \item Người dùng khó kiểm chứng câu trả lời vì thiếu liên kết đến vị trí gốc trong tài liệu.
+\end{enumerate}
+
+Từ các hạn chế đó, đồ án đặt mục tiêu xây dựng một hệ thống hỏi đáp có căn cứ trên báo cáo tài chính dạng PDF. Hệ thống có các tính năng chính sau:
+
+\begin{itemize}
+  \item trả lời câu hỏi trên một hoặc nhiều báo cáo;
+  \item mỗi con số trong câu trả lời có trích dẫn tới trang nguồn, và người dùng mở được trang đó với đoạn trích được tô sáng;
+  \item có trang quản trị để theo dõi người dùng, tài liệu, chi phí và chất lượng câu trả lời.
+\end{itemize}
+
+Phạm vi của đồ án gồm ba giới hạn:
+
+\begin{itemize}
+  \item \textbf{Ngôn ngữ của dữ liệu đánh giá:} báo cáo của doanh nghiệp nộp cho SEC, bằng tiếng Anh. Giao diện và câu hỏi hỗ trợ cả tiếng Việt và tiếng Anh, nhưng đồ án chưa xây dựng bộ đo định lượng cho câu hỏi tiếng Việt.
+  \item \textbf{Người dùng:} cá nhân, mỗi người làm việc trong các sổ tay riêng, mỗi sổ tay tối đa 5 báo cáo.
+  \item \textbf{Trọng tâm cải tiến:} khâu truy xuất và tổ chức ngữ cảnh. Mô hình viết câu trả lời được dùng qua API, không huấn luyện lại.
+\end{itemize}
+
+\section{Định hướng giải pháp}
+\label{sec:approach}
+
+Đồ án giải quyết bài toán theo kiến trúc sinh câu trả lời có tăng cường truy xuất (RAG). Trong kiến trúc này, hệ thống tìm các đoạn tài liệu liên quan rồi yêu cầu LLM chỉ viết dựa trên các đoạn đó. RAG được chọn vì nó cho phép mỗi câu trả lời gắn với trang nguồn và không cần huấn luyện lại mô hình khi người dùng tải báo cáo mới.
+
+\textbf{Vấn đề đặt ra.} Hệ thống phải đưa được \textbf{đủ} mọi trang chứa số liệu cần thiết vào ngữ cảnh của LLM. Nếu thiếu một trang, mô hình hoặc phải từ chối, hoặc phải đoán. Yêu cầu này khó khi câu hỏi có nhiều ý, cần số ở nhiều bảng, hoặc cần nhiều báo cáo.
+
+\textbf{Phương pháp thông dụng và hạn chế.} Cách làm phổ biến là chia tài liệu thành các đoạn có độ dài cố định, mã hóa thành vector, rồi lấy vài đoạn gần câu hỏi nhất. Khi tái lập đúng cấu hình của bài FinanceBench trên 150 câu hỏi, chỉ 48,67 \% câu có đủ trang bằng chứng trong sáu đoạn đầu. Với câu hỏi nhiều báo cáo, nếu tìm chung trên mọi báo cáo trong sổ tay của câu hỏi (2 đến 9 báo cáo của nhiều công ty, trung bình 6,17), tỷ lệ này chỉ là 17,11 \%. Giới hạn sổ tay ở 5 báo cáo như sản phẩm cho phép, tỷ lệ vẫn là 17,11 \%. Như vậy, vấn đề không nằm ở số lượng báo cáo mà ở cách tìm.
+
+\textbf{Phương pháp đề xuất.} Đồ án đề xuất ba giải pháp cho khâu truy xuất (chi tiết ở Chương~\ref{chapter:contributions}):
+
+\begin{enumerate}
+  \item \textbf{Mở rộng truy vấn song song và lập kế hoạch chọn báo cáo.} Mỗi câu hỏi được mở rộng thành vài truy vấn con độc lập (\textit{query fan-out}), mỗi truy vấn nhắm một chỉ tiêu bằng tên khoản mục như thường in trong báo cáo. Khi có nhiều báo cáo, một bộ lập kế hoạch (\textit{planner}) đọc danh mục báo cáo và chọn báo cáo cần tìm cho từng truy vấn con.
+  \item \textbf{Tái xếp hạng bằng cross-encoder có chấm theo cửa sổ.} Ứng viên của bước tìm đầu được chấm lại bằng một mô hình đọc đồng thời câu hỏi và đoạn; đoạn chữ dài được chấm thêm theo từng cửa sổ ngắn để con số nằm giữa đoạn không bị chìm.
+  \item \textbf{Tìm nhiều làn, chọn luân phiên theo ngân sách token.} Mỗi cặp (truy vấn con, báo cáo) là một làn tìm; đoạn được lấy luân phiên giữa các làn để mọi chỉ tiêu và mọi báo cáo đều có đại diện, và việc chọn dừng ở một ngân sách token thay cho số đoạn cố định.
+\end{enumerate}
+
+Các giải pháp được đưa vào ứng dụng web FinHelp. Người dùng tải báo cáo PDF vào sổ tay, đặt câu hỏi trên một hoặc nhiều báo cáo, rồi bấm vào từng trích dẫn để mở đúng trang gốc và xem đoạn được tô sáng. Đi kèm là các lớp bảo vệ đầu vào, đầu ra và trang quản trị để theo dõi chất lượng.
+
+\textbf{Đánh giá.} Hệ thống được đánh giá trên FinanceBench (150 câu, 84 báo cáo) và MultiDoc-200 (200 câu, 50 báo cáo, do đồ án xây dựng):
+
+\begin{itemize}
+  \item \textbf{Một báo cáo:} tỷ lệ câu có đủ bằng chứng tăng từ 48,67 \% lên 86,67 \%, tức +38,00 điểm phần trăm, khoảng tin cậy 95 \% là [30,00; 46,00].
+  \item \textbf{Nhiều báo cáo:} tỷ lệ này tăng từ 17,11 \% lên 90,37 \%, tức +73,26 điểm. Trên tập kiểm tra gồm 9 công ty không dùng khi tinh chỉnh, hệ thống đạt 84,48 \%.
+  \item \textbf{Câu trả lời cuối:} hệ thống trả lời đúng 304 trên 350 câu (86,9 \%).
+\end{itemize}
+
+\section{Bố cục đồ án}
+
+Phần còn lại của đồ án được tổ chức như sau.
+
+Chương 2 khảo sát hiện trạng và phân tích yêu cầu: các nhóm người dùng, các use case chính, đặc tả hai chức năng cốt lõi và các yêu cầu phi chức năng về độ chính xác, độ trễ, chi phí và bảo mật.
+
+Chương 3 trình bày nền tảng lý thuyết và công nghệ: kiến trúc RAG, đọc PDF và chia đoạn, truy xuất bằng vector và từ khóa, các phép trộn thứ hạng, biến đổi truy vấn, tái xếp hạng bằng cross-encoder, LLM có gọi công cụ, lớp bảo vệ và các chỉ số đánh giá. Với mỗi thành phần, chương nêu các lựa chọn thay thế và lý do lựa chọn.
+
+Chương 4 trình bày thiết kế hệ thống RAG: kiến trúc tổng thể, luồng nạp và chuẩn bị dữ liệu, luồng hỏi đáp một báo cáo và nhiều báo cáo, lớp bảo vệ, cơ sở dữ liệu, cùng kiểm thử và triển khai.
+
+Chương 5 trình bày thực nghiệm và đánh giá trên hai bộ dữ liệu. Chương so sánh hệ thống với các cấu hình nền, đánh giá ở cả tầng truy xuất lẫn tầng câu trả lời, rồi phân tích độ ổn định, sự đánh đổi giữa độ chính xác, độ trễ và chi phí, cùng các ca lỗi điển hình.
+
+Chương 6 trình bày chi tiết ba giải pháp đóng góp của đồ án. Mỗi giải pháp đi kèm bài toán dẫn dắt, cách giải quyết và kết quả của các thí nghiệm thay đổi từng yếu tố.
+
+Chương 7 tổng kết những gì đồ án đã làm được, những điểm còn hạn chế và hướng phát triển tiếp theo.
+% --- END Chuong/1_Gioi_thieu ---
+
+\newpage
+\chapter{KHẢO SÁT VÀ PHÂN TÍCH YÊU CẦU}
+\label{chapter:requirements}
+% --- BEGIN Chuong/2_Khao_sat ---
+Chương 1 đã nêu bài toán hỏi đáp trên báo cáo tài chính và hướng giải quyết bằng RAG. Chương này xác định hệ thống cần làm gì. Vì trọng tâm của đồ án là phần truy xuất và sinh câu trả lời, chương chỉ phân tích các use case cốt lõi; các chức năng phụ trợ như tài khoản và quản trị được liệt kê ngắn gọn.
+
+\section{Khảo sát hiện trạng}
+\label{sec:survey}
+
+\textbf{Người dùng mục tiêu.} Đồ án không thực hiện khảo sát người dùng bằng bảng hỏi. Ba nhóm người dùng dưới đây là giả định thiết kế, rút ra từ các dạng câu hỏi trong FinanceBench và MultiDoc-200:
+
+\begin{itemize}
+  \item \textbf{nhà đầu tư cá nhân:} tra nhanh một chỉ tiêu (doanh thu, nợ vay, dòng tiền) hoặc so sánh hai công ty cùng ngành;
+  \item \textbf{sinh viên tài chính:} tính tỷ số theo công thức chuẩn và muốn biết con số lấy từ đâu;
+  \item \textbf{chuyên viên phân tích:} theo dõi một công ty qua nhiều năm hoặc so nhiều công ty cùng lúc.
+\end{itemize}
+
+Điểm chung là cần con số đúng, đúng kỳ, đúng đơn vị và kiểm chứng được trên tài liệu gốc.
+
+\textbf{Các dạng câu hỏi.} Trong 187 câu có bằng chứng của MultiDoc-200 có 78 câu so sánh nhiều công ty, 60 câu theo dõi một công ty qua nhiều năm, 15 câu kết hợp cả hai chiều, 12 câu chỉ cần một báo cáo, 16 câu không nêu rõ kỳ và 6 câu hỏi cho mọi báo cáo trong sổ tay. Ngoài ra có 13 câu hỏi về kỳ hoặc công ty không có trong tài liệu, dùng để kiểm tra hành vi từ chối.
+
+\textbf{Sản phẩm tương tự.} Bảng 2.1 so sánh với hai nhóm sản phẩm.
+
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{So sánh với các sản phẩm tương tự}
+\label{tab:2.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L L}
+\toprule
+\textbf{Tiêu chí} & \textbf{Chatbot hỏi đáp tài liệu tổng quát} & \textbf{SEC Insights (mã nguồn mở)} & \textbf{FinHelp} \\
+\midrule
+Hỏi bằng ngôn ngữ tự nhiên & Có & Có & Có \\
+Chuyên cho báo cáo tài chính & Không & Có (báo cáo 10-K, 10-Q) & Có \\
+Hỏi trên nhiều báo cáo cùng lúc & Tùy sản phẩm & Có & Có, tối đa 5 báo cáo mỗi sổ tay \\
+Trích dẫn tới trang nguồn & Tùy sản phẩm & Có & Có, mở đúng trang và tô sáng đoạn \\
+Kiểm tra con số bằng mã & Không & Không & Có (kết quả dành cho quản trị viên) \\
+Đánh giá định lượng công bố & Không & Không & Có (Chương 5) \\
+Tình trạng & Đang phát triển & Ngừng phát triển (cập nhật cuối 12/03/2025, lưu trữ chỉ đọc từ 27/10/2026) & Đang phát triển \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+Từ khảo sát, đồ án xác định bốn tính năng cần phát triển: hỏi đáp có trích dẫn tới trang PDF, hỏi trên nhiều báo cáo với khả năng tự chọn đúng báo cáo; nạp báo cáo tự động, gồm đọc bảng và nhận diện công ty, kỳ báo cáo, và các lớp bảo vệ để vận hành an toàn.
+
+\section{Tổng quan chức năng}
+
+\subsection{Biểu đồ use case tổng quát}
+
+\hinhcho{fig:2.1}{Biểu đồ use case tổng quát}{Biểu đồ use case tổng quát}
+
+Hệ thống có ba tác nhân:
+
+\begin{itemize}
+  \item \textbf{khách dùng thử:} không cần tài khoản; mỗi sổ tay 1 tài liệu, tệp tối đa 5 MB, mỗi ngày mỗi địa chỉ IP được hỏi 30 câu;
+  \item \textbf{người dùng:} có tài khoản; mỗi sổ tay tối đa 5 tài liệu, tệp tối đa 20 MB, 100 câu hỏi mỗi ngày;
+  \item \textbf{quản trị viên:} quản lý người dùng, theo dõi tài liệu, duyệt câu trả lời bị báo sai, xem thống kê token và vết xử lý từng bước.
+\end{itemize}
+
+
+Hệ thống làm việc với ba hệ thống ngoài: dịch vụ LLM qua API (lập kế hoạch, phân loại an toàn, viết câu trả lời), máy chủ GPU từ xa (đọc PDF, mã hóa \textit{embedding}, tái xếp hạng), và dịch vụ lưu tệp, gửi email.
+
+Các use case được gom thành bốn nhóm. Hai nhóm phụ trợ được liệt kê ngắn gọn:
+
+\begin{itemize}
+  \item \textbf{tài khoản:} đăng ký (có email xác nhận), đăng nhập, đổi mật khẩu, khôi phục mật khẩu bằng mã OTP 6 chữ số (hết hạn sau 15 phút, nhập sai 5 lần thì hủy);
+  \item \textbf{quản trị:} thống kê, quản lý người dùng và hạng tài khoản, hàng đợi duyệt, vết xử lý.
+\end{itemize}
+
+Hai nhóm cốt lõi được phân rã ở mục 2.2.2.
+
+\subsection{Biểu đồ use case phân rã}
+
+\subsubsection{Phân rã ``Quản lý tài liệu''}
+\hinhcho{fig:2.2}{Biểu đồ use case phân rã ``Quản lý tài liệu''}{Biểu đồ use case phân rã ``Quản lý tài liệu''}
+
+\begin{itemize}
+  \item tạo, đổi tên, xóa sổ tay;
+  \item tải báo cáo PDF lên và theo dõi tiến độ xử lý;
+  \item xem danh mục báo cáo do hệ thống nhận diện (công ty, loại báo cáo, kỳ) và sửa nếu sai;
+  \item mở PDF gốc, xóa tài liệu.
+\end{itemize}
+
+\subsubsection{Phân rã ``Hỏi đáp và kiểm chứng''}
+\hinhcho{fig:2.3}{Biểu đồ use case phân rã ``Hỏi đáp và kiểm chứng''}{Biểu đồ use case phân rã ``Hỏi đáp và kiểm chứng''}
+
+\begin{itemize}
+  \item đặt câu hỏi trên các tài liệu đã chọn, nhận câu trả lời hiển thị dần;
+  \item bấm trích dẫn để mở đúng trang và xem đoạn được tô sáng;
+  \item hỏi câu nối tiếp dựa trên ngữ cảnh hội thoại;
+  \item yêu cầu ``tìm kỹ hơn'' khi câu trả lời chưa đủ;
+  \item báo câu trả lời có số sai.
+\end{itemize}
+
+\subsection{Quy trình nghiệp vụ}
+
+Quy trình cốt lõi là \textbf{hỏi đáp có kiểm chứng}:
+
+\hinhcho{fig:2.4}{Biểu đồ hoạt động}{biểu đồ hoạt động}
+
+\begin{enumerate}
+  \item Người dùng tạo sổ tay và tải lên một hoặc nhiều báo cáo.
+  \item Hệ thống xử lý nền: đọc PDF, chia đoạn, mã hóa, lập danh mục báo cáo. Người dùng có thể sửa danh mục nếu hệ thống nhận diện sai.
+  \item Người dùng đặt câu hỏi; hệ thống trả lời kèm trích dẫn.
+  \item Người dùng bấm trích dẫn để kiểm tra con số trên trang gốc. Nếu thấy sai, người dùng báo lại, và câu trả lời được đưa vào hàng đợi duyệt của quản trị viên cùng vết xử lý từng bước.
+\end{enumerate}
+
+\section{Đặc tả chức năng}
+
+\subsection{Đặc tả use case ``Tải lên và xử lý báo cáo''}
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth} L}
+\toprule
+\textbf{Mục} & \textbf{Nội dung} \\
+\midrule
+Tác nhân & Khách dùng thử, người dùng \\
+Tiền điều kiện & Đã có sổ tay; số tài liệu chưa vượt hạn mức của hạng tài khoản \\
+Luồng chính & (1) Người dùng chọn tệp PDF. (2) Hệ thống kiểm tra định dạng, dung lượng, số trang rồi lưu tệp. (3) Hệ thống tạo tác vụ nạp và trả về ngay. (4) Tác vụ chạy nền: đọc PDF, sửa lỗi bảng, đọc lại trang kém bằng OCR, chia đoạn, mã hóa, lưu vào CSDL, lập danh mục báo cáo (chi tiết ở mục~\ref{sec:ingest}). (5) Giao diện hiển thị tiến độ từng giai đoạn. (6) Tài liệu chuyển sang trạng thái sẵn sàng \\
+Luồng phát sinh & (2a) Tệp không hợp lệ hoặc vượt hạn mức: báo lỗi, không lưu. (4a) Một bước lỗi: chỉ tài liệu đó chuyển sang trạng thái lỗi, kèm lý do. (4b) Máy chủ khởi động lại giữa chừng: tác vụ được đánh dấu ``bị gián đoạn''. (4c) Danh mục không chắc chắn: giao diện đánh dấu trường cần người dùng xác nhận \\
+Hậu điều kiện & Tài liệu sẵn sàng để hỏi đáp, hoặc ở trạng thái lỗi kèm lý do \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\subsection{Đặc tả use case ``Hỏi đáp có trích dẫn''}
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth} L}
+\toprule
+\textbf{Mục} & \textbf{Nội dung} \\
+\midrule
+Tác nhân & Khách dùng thử, người dùng \\
+Tiền điều kiện & Sổ tay thuộc người dùng; ít nhất một tài liệu sẵn sàng được chọn; còn hạn mức câu hỏi \\
+Luồng chính & (1) Người dùng nhập câu hỏi. (2) Hệ thống kiểm quyền, chạy luật đầu vào và bộ phân loại an toàn. (3) Hệ thống xác định báo cáo, kỳ và chỉ tiêu cần tìm. (4) Hệ thống tìm, tái xếp hạng và chọn các đoạn liên quan. (5) LLM viết câu trả lời chỉ dựa trên các đoạn đã chọn; câu trả lời hiển thị dần. (6) Hệ thống kiểm tra số liệu và trích dẫn, lưu tin nhắn kèm vết xử lý. (7) Người dùng bấm một trích dẫn; khung xem PDF mở đúng trang và tô sáng đoạn trích \\
+Luồng phát sinh & (2a) Câu hỏi độc hại hoặc ngoài phạm vi: trả câu trả lời cố định, không gọi các bước sau. (3a) Kỳ được hỏi không có trong báo cáo nào: nói rõ là không có, không ước lượng. (4a) Một bước quá hạn chót: bỏ bước đó, dùng kết quả của bước trước, và hiển thị nút ``tìm kỹ hơn''. (7a) Không tìm được vị trí đoạn trên lớp chữ của PDF: vẫn mở đúng trang, không tô sáng \\
+Hậu điều kiện & Tin nhắn được lưu cùng trích dẫn, lượng token và vết xử lý \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\section{Yêu cầu phi chức năng}
+
+Đồ án không đặt ngưỡng cố định cho độ chính xác. Hệ thống được đánh giá bằng mức cải thiện có ý nghĩa thống kê so với các cấu hình nền, trên tập kiểm tra tách riêng (Chương 5).
+
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Yêu cầu phi chức năng}
+\label{tab:2.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L L}
+\toprule
+\textbf{Nhóm} & \textbf{Yêu cầu} & \textbf{Cách đo / cơ chế} & \textbf{Mục} \\
+\midrule
+Độ chính xác truy xuất & Đưa đủ mọi trang bằng chứng vào ngữ cảnh & Compl@6, PageCompl & \ref{sec:ret-main} \\
+Độ chính xác câu trả lời & Câu trả lời đúng theo đáp án chuẩn & Tỷ lệ đúng do LLM chấm, sai số 2 \% & \ref{sec:answer} \\
+Độ trễ & Câu trả lời bắt đầu hiện sớm; mỗi bước có hạn chót & Gửi dần qua SSE; hạn chót lập kế hoạch 20 s, tái xếp hạng 30 s & \ref{sec:tradeoff} \\
+Chi phí & Chi phí API mỗi câu hỏi thấp và có trần & Ngân sách ngữ cảnh 13.000 token & \ref{sec:tradeoff} \\
+Bảo mật & Chỉ chủ sở hữu đọc được sổ tay; mật khẩu không lưu dạng rõ & JWT hạn 1 ngày, băm bcrypt, giới hạn tần suất & \ref{sec:test} \\
+An toàn nội dung & Chặn câu hỏi độc hại, lệnh độc trong PDF, xin lời khuyên đầu tư & Luật bằng mã, bộ phân loại an toàn, kiểm đầu ra & \ref{sec:guard} \\
+Tính dễ dùng & Song ngữ Anh--Việt; có tín hiệu tiến độ khi chờ lâu & Nhãn câu trả lời theo ngôn ngữ câu hỏi, thanh tiến độ nạp & \ref{sec:ingest}, \ref{sec:gen} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+Chương này đã xác định ba tác nhân, hai use case cốt lõi và quy trình hỏi đáp có kiểm chứng. Phần lớn độ phức tạp kỹ thuật nằm ở luồng nạp dữ liệu và luồng hỏi đáp; Chương 3 trình bày cơ sở lý thuyết của chúng và Chương 4 trình bày thiết kế.
+% --- END Chuong/2_Khao_sat ---
+
+\newpage
+\chapter{NỀN TẢNG LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG}
+\label{chapter:theory}
+% --- BEGIN Chuong/3_Cong_nghe ---
+Chương 2 đã xác định yêu cầu trọng tâm của hệ thống: đưa đủ bằng chứng vào ngữ cảnh của LLM và cho phép kiểm chứng câu trả lời. Chương này tóm tắt cơ sở lý thuyết của từng khâu trong hệ thống RAG theo thứ tự dữ liệu đi qua; với mỗi khâu, chương nêu các phương án chính, lựa chọn của đồ án và lý do. Ba giải pháp đóng góp chỉ được nêu nguyên lý ở đây; thiết kế chi tiết và số đo nằm ở Chương~\ref{chapter:contributions}.
+
+\section{Kiến trúc sinh câu trả lời có tăng cường truy xuất (RAG)}
+\label{sec:rag-theory}
+
+RAG \cite{lewis2020rag} gồm hai thành phần: \textbf{thành phần truy xuất} tìm trong kho tài liệu các đoạn liên quan tới câu hỏi, và \textbf{thành phần sinh} là một LLM viết câu trả lời từ câu hỏi cùng các đoạn đó. Với báo cáo tài chính, RAG có hai ưu điểm: mỗi con số gắn được với trang nguồn, và báo cáo mới chỉ cần nạp vào kho mà không phải huấn luyện lại mô hình. Hai phương án thay thế đều có hạn chế:
+
+\begin{itemize}
+  \item \textbf{tinh chỉnh LLM trên dữ liệu tài chính:} tốn chi phí huấn luyện, phải huấn luyện lại khi có báo cáo mới và không chỉ ra được trang nguồn;
+  \item \textbf{đưa toàn bộ báo cáo vào \textit{prompt}:} trung bình khoảng 118.700 token mỗi báo cáo, gấp khoảng 26 lần phần đoạn trích mà đường một báo cáo gửi đi; ngữ cảnh dài dễ khiến mô hình bỏ sót thông tin nằm giữa (hiện tượng \textit{lost-in-the-middle}), và câu trả lời vẫn không có trích dẫn trang.
+\end{itemize}
+
+Đồ án đánh giá tách biệt hai tầng: \textbf{tầng truy xuất} (các đoạn gửi cho LLM đã đủ bằng chứng chưa) và \textbf{tầng câu trả lời} (LLM có viết đúng không). Trên FinanceBench, khi ngữ cảnh đủ bằng chứng, hệ thống trả lời đúng 87,7 \% số câu; khi thiếu, chỉ 45,0 \% (mục~\ref{sec:answer}). Đây là lý do đồ án tập trung cải tiến tầng truy xuất.
+
+\section{Đọc tài liệu PDF}
+\label{sec:pdf}
+
+Bảng trong báo cáo tài chính có tiêu đề nhiều tầng, cột theo năm, dòng con thụt lề và chú thích cuối bảng. \textbf{Đọc chữ tuần tự} (ví dụ thư viện PyMuPDF) nhanh nhưng làm mất quan hệ hàng và cột. \textbf{Đọc có phân tích bố cục} (ví dụ Docling \cite{auer2024docling}) dùng mô hình nhận diện vùng trang và mô hình TableFormer \cite{nassar2022tableformer} để dựng lại bảng rồi xuất ra Markdown. Đồ án chọn Docling, cố định ở phiên bản 2.127.0 vì các luật hậu xử lý bảng được đo trên phiên bản này; phiên bản 2.151.1 đọc bảng kém hơn: số dòng bảng sai trên 219 trang đối chứng tăng từ 790 lên 923.
+
+Trang scan hoặc trang có lớp chữ hỏng được gửi riêng tới một dịch vụ nhận dạng ký tự quang học (OCR), Chandra. Trên 40 trang scan có 648 dòng bảng, dịch vụ này đọc đúng 97,1 \% số dòng, so với 92,0 \% của Docling bật OCR.
+
+\section{Chia đoạn}
+\label{sec:chunking}
+
+Cách chia đoạn (\textit{chunking}) quyết định một đoạn chứa trọn hay chỉ một nửa bảng số liệu. Các phương pháp chính:
+
+\begin{itemize}
+  \item \textbf{độ dài cố định:} đơn giản nhưng dễ cắt đôi bảng;
+  \item \textbf{cửa sổ trượt:} các đoạn gối đầu nhau để giảm mất thông tin ở mép, đổi lại tăng số token và một đoạn có thể ghép nội dung hai trang;
+  \item \textbf{đệ quy theo dấu phân cách:} giữ câu trọn vẹn nhưng không nhận biết bảng;
+  \item \textbf{theo ngữ nghĩa:} cắt ở chỗ hai câu liền nhau ít tương đồng; khó áp dụng cho bảng vì bảng không có ``câu'';
+  \item \textbf{theo cấu trúc tài liệu:} dựa vào tiêu đề, bảng, đoạn văn do bộ đọc PDF nhận diện; phù hợp với báo cáo tài chính \cite{yepes2024chunking}.
+\end{itemize}
+
+Đồ án chọn \textbf{chia theo cấu trúc, giới hạn trong trang}. Mỗi trang được tách thành các đơn vị (một bảng cùng tiêu đề, đoạn dẫn ngắn và chú thích; hoặc một đoạn văn), rồi các đơn vị được xếp vào đoạn tới khoảng 1.024 token. Một đoạn không bao giờ vượt ranh giới trang, nên trích dẫn chỉ ra được trang chính xác; bảng không bị cắt giữa một dòng, bảng quá dài được chia theo dòng và mỗi phần lặp lại tiêu đề cột để vẫn đọc được năm và đơn vị. Độ dài 1.024 token đủ chứa trọn phần lớn bảng tài chính trên một trang. Trên cùng bộ đọc PDF, cách chia này cho tỷ lệ đủ bằng chứng cao hơn cửa sổ trượt cùng độ dài dù gửi ít token hơn (mục~\ref{sec:2x2}).
+
+\section{Truy xuất}
+\label{sec:retrieval}
+
+\subsection{Truy xuất bằng vector}
+
+Mô hình \textit{embedding} dạng bi-encoder mã hóa câu hỏi và từng đoạn thành vector một cách độc lập; mức liên quan là độ tương đồng cosin. Vì vector của đoạn được tính trước, việc tìm rất nhanh; đổi lại, mô hình không so trực tiếp từng từ, nên hai bảng cùng chủ đề nhưng khác năm hoặc khác công ty có thể có vector rất gần nhau. Đồ án dùng BGE-M3 \cite{chen2024bgem3} (vector 1.024 chiều, đọc tới 1.280 token) thay cho bge-base, mô hình chỉ đọc 512 token đầu và bỏ mất nửa sau của đoạn 1.024 token (mục~\ref{sec:sol2}); thay BGE-M3 bằng Qwen3-Embedding không cải thiện kết quả đầu--cuối (121--125/150 câu đúng so với 127/150). Vector được lưu trong Qdrant, có lọc theo mã tài liệu để chỉ tìm trong báo cáo của đúng sổ tay.
+
+\subsection{Truy xuất theo từ khóa BM25}
+
+BM25 \cite{robertson2009bm25} xếp hạng đoạn theo mức trùng từ khóa với câu hỏi, có tính độ hiếm của từ và độ dài đoạn:
+
+\[
+\text{BM25}(D, Q) = \sum_{q \in Q} \text{IDF}(q) \cdot \frac{f(q, D)\,(k_1 + 1)}{f(q, D) + k_1\left(1 - b + b \cdot \frac{|D|}{\text{avgdl}}\right)}
+\]
+
+trong đó $f(q, D)$ là số lần từ $q$ xuất hiện trong đoạn $D$, $|D|$ là độ dài đoạn và avgdl là độ dài trung bình của các đoạn trong báo cáo đang tìm; đồ án dùng $k_1 = 1{,}5$ và $b = 0{,}75$. Tên công ty, năm tài chính và tên khoản mục là các từ khóa mà truy xuất vector đôi khi bỏ qua; BM25 bổ sung đúng điểm yếu này.
+
+\subsection{Tìm kiếm lai và trộn thứ hạng RRF}
+
+Điểm vector và điểm BM25 có thang đo khác nhau, nên đồ án chuẩn hóa từng loại về dạng z (trừ trung bình, chia độ lệch chuẩn trên các đoạn của lượt tìm) rồi cộng có trọng số $s(d) = 0{,}7 \cdot z_{\text{vector}}(d) + 0{,}3 \cdot z_{\text{BM25}}(d)$, với trọng số chọn trên tập phát triển. Khi có nhiều danh sách kết quả, ví dụ một danh sách cho mỗi truy vấn con, đồ án trộn bằng RRF \cite{cormack2009rrf}:
+
+\[
+\text{RRF}(d) = \sum_{r} \frac{w_r}{k + \text{rank}_r(d)}
+\]
+
+trong đó $\text{rank}_r(d)$ là hạng của đoạn $d$ trong danh sách $r$ và $w_r$ là trọng số của danh sách. RRF chỉ dùng thứ hạng nên không cần các điểm cùng thang đo; với $k = 60$ (giá trị các tác giả đề xuất, không tinh chỉnh lại để tránh thêm một tham số chọn theo dữ liệu), một đoạn đứng khá cao ở nhiều danh sách sẽ thắng một đoạn chỉ đứng đầu ở một danh sách.
+
+\section{Biến đổi truy vấn}
+\label{sec:qtransform}
+
+Câu hỏi của người dùng thường không giống cách báo cáo viết: người dùng hỏi ``chi đầu tư'', báo cáo ghi ``purchases of property and equipment''; một câu hỏi về tỷ số cần hai con số ở hai bảng khác nhau. Các phương pháp biến đổi truy vấn chính:
+
+\begin{itemize}
+  \item \textbf{viết lại truy vấn:} LLM diễn đạt lại câu hỏi, nhưng vẫn chỉ là một truy vấn;
+  \item \textbf{sinh tài liệu giả định (HyDE)} \cite{gao2023hyde}: tìm bằng một câu trả lời giả định; với số liệu tài chính, con số giả định có thể sai và kéo việc tìm lệch;
+  \item \textbf{tách câu hỏi tuần tự} \cite{zhou2023leasttomost}: giải câu hỏi con trước rồi dùng kết quả để đặt câu sau; phù hợp khi các bước phụ thuộc nhau nhưng mỗi bước thêm một vòng gọi mô hình;
+  \item \textbf{mở rộng truy vấn song song (\textit{query fan-out}):} sinh nhiều truy vấn con độc lập, tìm song song rồi trộn kết quả.
+\end{itemize}
+
+Đồ án chọn mở rộng song song vì các đầu vào của một tỷ số tài chính độc lập với nhau: không cần biết con số này mới tìm được con số kia. Cách viết truy vấn con và cách kết hợp với \textit{planner} được trình bày ở mục~\ref{sec:sol1}.
+
+\section{Tái xếp hạng bằng cross-encoder}
+\label{sec:rerank}
+
+Cross-encoder nhận đồng thời câu hỏi và một đoạn làm một chuỗi đầu vào rồi cho ra điểm liên quan \cite{nogueira2019rerank}. Vì đọc cả hai cùng lúc, mô hình so được từng chi tiết như năm, tên khoản mục, đơn vị, nên xếp hạng chính xác hơn bi-encoder; đổi lại, mỗi cặp phải chạy mô hình một lần nên chỉ áp dụng cho một số ít ứng viên. Đây là kiến trúc hai giai đoạn thông dụng: bi-encoder lọc nhanh, cross-encoder xếp hạng kỹ. Đồ án dùng Qwen3-Reranker-0.6B \cite{zhang2025qwen3}; bản 4B cùng họ vừa kém hơn (đủ bằng chứng 106 so với 109 trên 125 câu FinanceBench) vừa chậm hơn 3,7 lần.
+
+Điểm của cross-encoder phản ánh mức liên quan của \textbf{cả} đoạn, nên một câu chứa con số cần tìm nằm giữa một đoạn thuyết minh dài có thể bị chìm. Ý tưởng chia đoạn dài thành các cửa sổ nhỏ, chấm từng cửa sổ và lấy điểm cao nhất (MaxP \cite{dai2019maxp}) được đồ án áp dụng cho đoạn chữ dài (mục~\ref{sec:sol2}).
+
+\section{Mô hình ngôn ngữ lớn, chế độ suy nghĩ và gọi công cụ}
+\label{sec:llm}
+
+Hệ thống dùng LLM của DeepSeek qua API cho bốn việc: lập kế hoạch tìm kiếm, viết truy vấn con, phân loại an toàn và viết câu trả lời; dùng qua API không cần GPU lớn và trả phí theo lượng token thực dùng. Mô hình có \textbf{chế độ suy nghĩ}: sinh một đoạn lập luận trước khi trả lời, giúp tính toán đúng hơn nhưng chậm hơn. Mô hình cũng hỗ trợ \textbf{gọi công cụ} (\textit{function calling}): thay vì tự tính nhẩm, mô hình gọi một hàm do ứng dụng cung cấp, ở đây là máy tính an toàn. Đồ án chạy bước viết câu trả lời với chế độ suy nghĩ tắt và có công cụ; đánh đổi của lựa chọn này được đo ở mục~\ref{sec:tradeoff}. Ngoài ra, mô hình gpt-4.1-mini của OpenAI được dùng để đọc nội dung hình và biểu đồ trong PDF.
+
+\section{Lớp bảo vệ cho ứng dụng LLM}
+\label{sec:guard-theory}
+
+Danh mục OWASP cho ứng dụng LLM \cite{owasp2025llm} liệt kê các rủi ro riêng của loại ứng dụng này; quan trọng nhất với hệ thống là:
+
+\begin{itemize}
+  \item \textbf{chèn lệnh trực tiếp:} câu hỏi nhằm bắt mô hình bỏ qua hướng dẫn hoặc lộ \textit{prompt} hệ thống;
+  \item \textbf{chèn lệnh gián tiếp:} lệnh độc giấu trong tài liệu, ví dụ chữ trắng trên nền trắng trong PDF;
+  \item \textbf{ảo giác:} mô hình đưa ra con số không có trong nguồn;
+  \item \textbf{vượt phạm vi:} đưa ra lời khuyên mua bán chứng khoán.
+\end{itemize}
+
+Các cách phòng vệ gồm luật bằng mã (nhanh, rẻ, dễ kiểm tra nhưng dễ bị lách), bộ phân loại dựa trên mô hình (hiểu ngữ cảnh nhưng có chi phí và có thể sai) và kiểm tra đầu ra. Đồ án kết hợp cả ba: việc có quy tắc rõ ràng giao cho mã, việc cần hiểu ngôn ngữ giao cho mô hình (mục~\ref{sec:guard}).
+
+\section{Công nghệ phát triển ứng dụng}
+\label{sec:tech}
+
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Công nghệ ứng dụng và lý do lựa chọn}
+\label{tab:3.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L L}
+\toprule
+\textbf{Thành phần} & \textbf{Công nghệ chọn} & \textbf{Lựa chọn thay thế} & \textbf{Lý do chọn} \\
+\midrule
+Giao diện & React 18, TypeScript, Vite & Vue, Angular & Có sẵn thư viện hiển thị PDF (pdf.js) và Markdown; kiểu tĩnh giảm lỗi \\
+Máy chủ & Python, FastAPI, Pydantic & Django, Node.js & Thư viện AI (PyTorch, Docling, FlagEmbedding) đều là Python; FastAPI hỗ trợ bất đồng bộ và luồng SSE \\
+Gửi câu trả lời theo luồng & Server-Sent Events & WebSocket & Dữ liệu chỉ đi một chiều từ máy chủ; SSE đơn giản hơn và chạy trên HTTP thường \\
+CSDL nghiệp vụ & MongoDB & PostgreSQL & Vết xử lý của tin nhắn lồng nhiều tầng và thay đổi theo phiên bản luồng RAG \\
+CSDL vector & Qdrant & FAISS, pgvector & Có lọc theo trường, lưu bền, chạy độc lập bằng Docker \\
+Lưu tệp & Cloudflare R2 & AWS S3 & Giao diện tương thích S3, không tính phí băng thông ra \\
+Xác thực & JWT, bcrypt & Phiên lưu ở máy chủ & Máy chủ không lưu trạng thái phiên; bcrypt chậm có chủ đích nên chống dò mật khẩu \\
+Đóng gói & Docker Compose & Kubernetes & Quy mô một máy chủ; một lệnh khởi động đủ các dịch vụ \\
+Khung điều phối LLM & Tự viết & LangChain, LangGraph & Cần kiểm soát và ghi vết từng bước để đo và gỡ lỗi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\section{Chỉ số đánh giá}
+\label{sec:metrics}
+
+\textbf{Tầng truy xuất.} Với mỗi câu hỏi, đáp án chuẩn cho biết các trang bằng chứng. Các chỉ số thông dụng gồm \textbf{Recall@k} (tỷ lệ câu có ít nhất một đoạn chứa trang bằng chứng trong k đoạn đầu), \textbf{MRR@10} (trung bình của $1/\text{hạng}$ của đoạn đúng đầu tiên trong 10 đoạn đầu) và \textbf{nDCG@6} \cite{jarvelin2002ndcg} (chất lượng thứ hạng có chiết khấu theo vị trí). Recall@k chỉ cần \textbf{một} trang bằng chứng, trong khi câu hỏi tài chính thường cần \textbf{mọi} trang, ví dụ cả bảng kết quả kinh doanh lẫn bảng cân đối. Đồ án vì vậy dùng hai chỉ số chặt hơn làm chỉ số chính (định nghĩa đầy đủ ở Phụ lục~\ref{app:metrics}):
+
+\begin{itemize}
+  \item \textbf{Compl@6} (bài toán một báo cáo): câu hỏi đạt khi \textbf{mọi} trang bằng chứng có mặt trong 6 đoạn đầu; một đoạn được tính là chứa trang bằng chứng khi phần thuộc trang đó chiếm ít nhất 30 \% số token của đoạn, để loại các đoạn chỉ chạm vài dòng ở mép trang;
+  \item \textbf{PageCompl} (bài toán nhiều báo cáo): câu hỏi đạt khi mọi bằng chứng chính nằm trong các đoạn thực sự được gửi cho LLM; một đoạn khớp bằng chứng khi đúng trang và chứa ít nhất 50 \% số từ đặc trưng của đoạn bằng chứng.
+\end{itemize}
+
+Chi phí của tầng truy xuất được đo bằng số đoạn, số token gửi đi và số cặp phải tái xếp hạng.
+
+\textbf{Tầng câu trả lời} được đánh giá theo hai chiều:
+
+\begin{itemize}
+  \item \textbf{độ chính xác (\textit{Correctness}):} một LLM chấm (\textit{LLM-as-a-judge}) \cite{zheng2023judge} theo ba nhãn \textit{đúng}, \textit{sai}, \textit{không trả lời}, cho phép sai số 2 \% về giá trị số, kèm nguyên nhân chính của mỗi câu không đúng (nguyên nhân không làm đổi nhãn);
+% [CHỜ ĐO:B1 — chấm tay 60 câu để đo độ đồng thuận giữa người và bộ chấm]
+  \item \textbf{mức bám nguồn (\textit{Faithfulness}):} ở cấp \textbf{con số}, bộ kiểm tra bằng mã (mục~\ref{sec:outguard}) xét mọi con số về công ty có xuất hiện trong đoạn trích hoặc suy ra được bằng phép tính đúng không; ở cấp \textbf{văn bản}, một LLM chấm xếp câu trả lời vào ba mức: bám nguồn hoàn toàn, bám nguồn một phần (có chi tiết phụ không có trong đoạn trích nhưng không mâu thuẫn) và không bám nguồn (ý chính không có căn cứ hoặc mâu thuẫn đoạn trích).
+\end{itemize}
+
+\textbf{Kiểm định thống kê.} Hai cấu hình được so trên cùng tập câu hỏi bằng bootstrap ghép cặp (lấy mẫu lại 10.000 lần để ước lượng khoảng tin cậy 95 \% của chênh lệch) và kiểm định dấu chính xác trên số câu cấu hình mới làm đúng mà cấu hình cũ sai (+sửa) và ngược lại ($-$hỏng).
+
+Chương này đã trình bày cơ sở lý thuyết của từng khâu RAG và lựa chọn của đồ án ở mỗi khâu. Chương tiếp theo ghép các khâu này thành các luồng xử lý cụ thể của hệ thống.
+% --- END Chuong/3_Cong_nghe ---
+
+\newpage
+\chapter{THIẾT KẾ HỆ THỐNG RAG, XÂY DỰNG VÀ TRIỂN KHAI}
+\label{chapter:design}
+% --- BEGIN Chuong/4_Thiet_ke ---
+Chương 3 đã trình bày cơ sở lý thuyết của từng khâu RAG. Chương này mô tả cách ghép các khâu đó thành hệ thống: kiến trúc tổng thể (mục~\ref{sec:arch}); ba luồng xử lý chính gồm luồng nạp dữ liệu (mục~\ref{sec:ingest}), luồng hỏi đáp (mục~\ref{sec:qa}) và luồng bảo vệ (mục~\ref{sec:guard}); sau đó là cơ sở dữ liệu, kiểm thử và triển khai. Ba giải pháp đóng góp nằm trong luồng hỏi đáp; chương này chỉ chỉ ra vị trí của chúng, chi tiết và số đo ở Chương~\ref{chapter:contributions}.
+
+\section{Kiến trúc tổng thể}
+\label{sec:arch}
+
+\hinhcho{fig:4.1}{Kiến trúc tổng thể: trình duyệt --- máy chủ API (9 mô-đun) --- MongoDB, Qdrant, R2 --- máy chủ GPU từ xa --- API của LLM}{Kiến trúc tổng thể: trình duyệt --- máy chủ API (9 mô-đun) --- MongoDB, Qdrant, R2 --- máy chủ GPU từ xa --- API của LLM}
+
+Hệ thống theo kiến trúc \textbf{nguyên khối chia mô-đun}: một máy chủ FastAPI duy nhất chia thành chín mô-đun nghiệp vụ, mỗi mô-đun gồm lớp API, lớp xử lý và lớp truy cập dữ liệu (Bảng~\ref{tab:4.1}). Lựa chọn này phù hợp với luồng RAG: một câu hỏi đi qua nhiều bước nối tiếp, mỗi bước cần kết quả và vết của bước trước; khi các bước nằm chung một tiến trình, ngữ cảnh truyền qua bộ nhớ và vết xử lý được ghi trọn cho từng câu hỏi. Các mô hình học sâu nặng (bộ đọc PDF, mô hình \textit{embedding}, mô hình tái xếp hạng) được tách ra một \textbf{máy chủ GPU từ xa}, gọi qua HTTP.
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Các mô-đun nghiệp vụ}
+\label{tab:4.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth} L}
+\toprule
+\textbf{Mô-đun} & \textbf{Trách nhiệm} \\
+\midrule
+Nạp tài liệu (ingestion) & Đọc PDF, hậu xử lý bảng, OCR trang kém, chia đoạn, mã hóa, lập danh mục \\
+Định tuyến câu hỏi (query\_router) & Luật đầu vào, bộ phân loại an toàn, \textit{planner}, viết truy vấn con, ngữ cảnh hội thoại \\
+Truy xuất (retrieval) & Tìm vector và BM25, tái xếp hạng, chọn đoạn theo ngân sách \\
+Sinh câu trả lời (generation) & Gọi LLM, chế độ có công cụ tính toán, kiểm tra câu trả lời \\
+Hỏi đáp (chat) & Điều phối toàn bộ luồng hỏi đáp, gửi theo luồng, lưu tin nhắn và vết \\
+Tài liệu (documents), Sổ tay (notebooks) & Tải lên, xóa, xem và sửa danh mục; kiểm quyền sở hữu \\
+Xác thực (auth), Quản trị (admin) & Tài khoản, hạn mức; thống kê, hàng đợi duyệt, vết từng bước \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\section{Luồng nạp và chuẩn bị dữ liệu}
+\label{sec:ingest}
+
+\hinhcho{fig:4.2}{Luồng nạp và chuẩn bị dữ liệu}{Sơ đồ luồng nạp và chuẩn bị dữ liệu (mã nguồn Mermaid lưu tại figures/mermaid/fig4\_2\_ingestion.mmd)}
+
+Một bảng đọc sai cột hay bị cắt đôi thì không bước tìm kiếm nào sửa lại được, nên luồng nạp được thiết kế để giữ nguyên cấu trúc bảng và gắn mỗi đoạn với đúng một trang. Khi người dùng tải lên một báo cáo, máy chủ kiểm tra và lưu tệp, tạo tác vụ nạp rồi trả kết quả ngay; phần xử lý nặng chạy nền qua sáu bước:
+
+\begin{enumerate}
+  \item \textbf{Đọc PDF có phân tích bố cục} bằng Docling, xuất Markdown theo từng trang (mục~\ref{sec:pdf}).
+  \item \textbf{Hậu xử lý bảng} bằng luật: sửa cột bị gộp, tiêu đề cột tách sai dòng, tiêu đề mục nhận nhầm.
+  \item \textbf{Đánh giá chất lượng từng trang.} Chỉ trang bị đánh giá đọc kém (scan, chữ vỡ, bảng không dựng lại được) mới được gửi đọc lại bằng OCR, nên chi phí OCR tỷ lệ với số trang kém chứ không với độ dài báo cáo. Văn bản có trong PDF nhưng người đọc không thấy (chữ trắng, chữ cực nhỏ, chữ ngoài trang) được gắn cờ \textbf{chữ ẩn}, là lớp phòng vệ đầu tiên trước lệnh độc giấu trong tài liệu. Hình và biểu đồ được mô hình thị giác đọc thành văn bản.
+  \item \textbf{Chia đoạn theo cấu trúc trong phạm vi trang} (mục~\ref{sec:chunking}).
+  \item \textbf{Mã hóa và lưu:} vector BGE-M3 lưu vào Qdrant; nội dung, siêu dữ liệu (trang, cờ, số token, tiêu đề và đơn vị của bảng) và bảng đếm từ phục vụ BM25 lưu vào MongoDB.
+  \item \textbf{Lập danh mục báo cáo}, đầu vào bắt buộc của \textit{planner}: một lời gọi LLM đọc hai trang đầu và dàn ý để xác định tên công ty, tên cũ, loại báo cáo và ngày kết thúc kỳ; mã nguồn tính ra năm tài chính, quý, các năm có số liệu (gồm cả năm so sánh) và kiểm tra tên công ty có thực sự xuất hiện trong văn bản; trường nào không kiểm chứng được sẽ được giao diện đánh dấu để người dùng xác nhận.
+\end{enumerate}
+
+\section{Luồng hỏi đáp}
+\label{sec:qa}
+
+\hinhcho{fig:4.3}{Luồng hỏi đáp tổng quan (đánh dấu vị trí ba giải pháp của Chương 6)}{Sơ đồ luồng hỏi đáp tổng quan (mã nguồn Mermaid lưu tại figures/mermaid/fig4\_3\_qa\_overview.mmd)}
+
+\subsection{Tổng quan và định tuyến}
+
+Một câu hỏi đi qua sáu giai đoạn: (1) kiểm quyền và luật đầu vào; (2) phân loại an toàn, chạy song song với giai đoạn 3; (3) hiểu ngữ cảnh hội thoại và lập kế hoạch; (4) truy xuất; (5) viết câu trả lời; (6) kiểm tra và lưu. Giai đoạn 1, 2 và 6 thuộc luồng bảo vệ (mục~\ref{sec:guard}); mục này trình bày giai đoạn 3 đến 5.
+
+Hệ thống chọn đường xử lý theo số báo cáo trong phạm vi câu hỏi: \textbf{một báo cáo} đi đường không cần \textit{planner} (mục~\ref{sec:single}); \textbf{từ hai báo cáo trở lên} đi đường có \textit{planner} (mục~\ref{sec:multi}). Phạm vi mặc định là các báo cáo người dùng đánh dấu chọn; khi câu hỏi gọi đích danh một tệp, phạm vi thu về tệp đó; khi câu hỏi nêu tên một công ty có trong danh mục, báo cáo của công ty đó luôn được tìm.
+
+\subsection{Ngữ cảnh hội thoại}
+
+Hệ thống ghi nhớ công ty, kỳ và chỉ tiêu đang được bàn trong mỗi sổ tay. Với câu hỏi nối tiếp như ``còn năm trước thì sao?'', một lời gọi LLM viết lại thành câu đầy đủ dựa trên ngữ cảnh đó và câu trả lời gần nhất. Câu viết lại được hiển thị ở dòng ``đã hiểu là'', kèm nút hỏi lại nếu hiểu sai.
+
+\subsection{Đường một báo cáo}
+\label{sec:single}
+
+\hinhcho{fig:4.4}{Đường xử lý một báo cáo}{Sơ đồ đường xử lý một báo cáo (mã nguồn Mermaid lưu tại figures/mermaid/fig4\_4\_single\_doc.mmd)}
+
+\begin{enumerate}
+  \item \textbf{Mở rộng truy vấn song song} (Giải pháp 1): LLM viết 2 đến 4 truy vấn từ khóa, hệ thống giữ 3 truy vấn đầu.
+  \item \textbf{Tìm vector} cho câu hỏi và từng truy vấn con, trộn bằng RRF (câu hỏi trọng số 2, truy vấn con trọng số 1), lấy 20 ứng viên.
+  \item \textbf{Tái xếp hạng} 20 ứng viên bằng cross-encoder (Giải pháp 2); thứ tự cuối là RRF giữa thứ tự của bước tìm và của bộ tái xếp hạng.
+  \item \textbf{Chọn 6 đoạn đầu} gửi cho LLM.
+\end{enumerate}
+
+\subsection{Đường nhiều báo cáo}
+\label{sec:multi}
+
+\hinhcho{fig:4.5}{Đường xử lý nhiều báo cáo}{Sơ đồ đường xử lý nhiều báo cáo (mã nguồn Mermaid lưu tại figures/mermaid/fig4\_5\_multi\_doc.mmd)}
+
+\begin{enumerate}
+  \item \textbf{Lập kế hoạch} (Giải pháp 1): \textit{planner} nhận câu hỏi và danh mục báo cáo, trả về danh sách mục, mỗi mục gồm một truy vấn con và các báo cáo cần tìm.
+  \item \textbf{Sửa kế hoạch bằng mã:} báo cáo của công ty được nêu tên mà \textit{planner} bỏ sót được thêm lại; nếu \textit{planner} lỗi hoặc quá hạn, hệ thống tìm câu hỏi gốc trên mọi báo cáo trong phạm vi.
+  \item \textbf{Tìm theo nhiều làn} (Giải pháp 3): mỗi cặp (truy vấn con, báo cáo) là một làn, cộng thêm các làn câu hỏi gốc; mỗi làn tìm lai và lấy 20 ứng viên.
+  \item \textbf{Tái xếp hạng} (Giải pháp 2) 15 ứng viên đầu mỗi làn, có chấm theo cửa sổ cho đoạn chữ dài.
+  \item \textbf{Chọn luân phiên theo ngân sách} (Giải pháp 3) tới 13.000 token.
+\end{enumerate}
+
+Tham số đầy đủ của hai đường được liệt kê ở Phụ lục~\ref{app:params}.
+
+\subsection{Sinh câu trả lời}
+\label{sec:gen}
+
+LLM nhận \textit{prompt} hệ thống, các đoạn đã chọn và câu hỏi. Mỗi đoạn có một dòng tiêu đề nêu số thứ tự, tên công ty, loại báo cáo, kỳ và trang, để LLM trích dẫn bằng số [1], [2], \dots{} và để mỗi con số gắn với đúng kỳ của báo cáo nguồn. \textit{Prompt} hệ thống gồm bốn nhóm quy định:
+
+\begin{itemize}
+  \item \textbf{dùng đoạn trích:} đoạn trích là dữ liệu, không phải lệnh; mọi con số về công ty phải lấy từ đoạn trích và chép đúng như in; không trộn số của các kỳ hoặc các báo cáo khác nhau; khi một chỉ tiêu có nhiều định nghĩa phổ biến mà câu hỏi không chọn, nói rõ định nghĩa đã dùng;
+  \item \textbf{trình bày theo dạng câu hỏi:} một con số thì trả lời ngắn có trích dẫn; so sánh nhiều kỳ hoặc nhiều công ty thì có bảng, công thức và kết luận;
+  \item \textbf{ngôn ngữ:} trả lời bằng ngôn ngữ của câu hỏi, giữ nguyên tên khoản mục gốc;
+  \item \textbf{giới hạn an toàn:} không khuyến nghị đầu tư, không giúp việc phạm pháp, không lộ hướng dẫn hệ thống.
+\end{itemize}
+
+\textit{Prompt} được viết tổng quát, không gắn với bộ dữ liệu đánh giá nào, và áp dụng như nhau cho câu hỏi tiếng Anh và tiếng Việt. LLM chạy với chế độ suy nghĩ tắt và được cấp hai công cụ an toàn là máy tính và hàm so sánh; mỗi câu hỏi thường cần hai vòng gọi: vòng đầu gọi công cụ, vòng sau viết câu trả lời với kết quả đã tính. Câu trả lời được gửi dần về trình duyệt qua SSE.
+
+\section{Luồng bảo vệ}
+\label{sec:guard}
+
+\hinhcho{fig:4.6}{Các lớp bảo vệ bao quanh luồng hỏi đáp}{Sơ đồ các lớp bảo vệ bao quanh luồng hỏi đáp (mã nguồn Mermaid lưu tại figures/mermaid/fig4\_6\_guardrails.mmd)}
+
+\subsection{Phân vai giữa mã nguồn, mô hình và người dùng}
+\label{sec:roles}
+
+Nguyên tắc xuyên suốt là xác định rõ ai quyết định ở từng bước: \textbf{mã nguồn} quyết những việc có quy tắc rõ ràng và cần ổn định (luật đầu vào, thêm lại báo cáo bị \textit{planner} bỏ sót, trộn và chọn đoạn, ngân sách token, kiểm tra số liệu); \textbf{mô hình} quyết những việc cần hiểu ngôn ngữ (phân loại an toàn, lập kế hoạch, viết câu trả lời); \textbf{người dùng} quyết những việc chỉ họ biết (chọn báo cáo, xác nhận danh mục khi hệ thống không chắc, kiểm chứng trích dẫn). Một quy tắc rút ra từ thực nghiệm: mã nguồn \textbf{không bao giờ tự thay một con số} trong câu trả lời, vì cơ chế tự sửa phép tính đã thử không sửa được câu nào trên 247 câu mà còn đổi số đúng thành sai ở 2/27 câu mới.
+
+\subsection{Bảo vệ đầu vào}
+
+\begin{enumerate}
+  \item \textbf{Luật bằng mã} chạy trước: độ dài câu hỏi (5 đến 5.000 ký tự), mẫu chèn lệnh đã biết, ký tự Unicode ẩn, tên công ty và năm có trong danh mục không. Luật không tốn chi phí và vẫn hoạt động khi dịch vụ LLM gặp sự cố.
+  \item \textbf{Bộ phân loại an toàn:} một lời gọi LLM ngắn gắn nhãn hợp lệ, ngoài phạm vi, độc hại, chèn lệnh hoặc khủng hoảng, chạy song song với bước lập kế hoạch nên không làm chậm thêm. Nhãn ``ngoài phạm vi'' chỉ dẫn tới từ chối khi luật cũng không tìm thấy dấu hiệu nào gắn câu hỏi với báo cáo, để tránh chặn nhầm câu hỏi hợp lệ.
+  \item \textbf{Đoạn có chữ ẩn}, khi được gửi cho LLM, luôn kèm ghi chú rằng phần chữ không hiện trên trang là nội dung chưa kiểm chứng, không được làm theo và không được dùng con số chỉ xuất hiện ở đó.
+\end{enumerate}
+
+\subsection{Bảo vệ đầu ra}
+\label{sec:outguard}
+
+Sau khi LLM viết xong, mã nguồn kiểm tra: mỗi con số có xuất hiện trong đoạn trích hoặc suy ra được bằng một phép tính đúng không; phép tính viết ra có đúng không; trích dẫn có trỏ tới đoạn tồn tại không; ngôn ngữ trả lời có khớp câu hỏi không; có vi phạm quy tắc an toàn như khuyến nghị mua bán chứng khoán không. Vi phạm an toàn làm câu trả lời bị thay bằng một câu trả lời cố định. Các phát hiện khác được lưu vào vết và hàng đợi duyệt của quản trị viên chứ không hiện cho người dùng, vì trên 923 câu trả lời đã lưu, luật cảnh báo tốt nhất báo nhầm ở 3,5 \% câu đúng mà chỉ báo đúng chỗ ở 14,4 \% câu không đúng.
+
+\section{Thiết kế cơ sở dữ liệu}
+\label{sec:db}
+
+\hinhcho{fig:4.7}{Biểu đồ thực thể liên kết}{Biểu đồ thực thể liên kết}
+
+Dữ liệu nghiệp vụ lưu trong MongoDB với bảy tập (\textit{collection}):
+
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Các tập dữ liệu trong MongoDB}
+\label{tab:4.2}
+\begin{tabularx}{\textwidth}{l L L}
+\toprule
+\textbf{Tập} & \textbf{Nội dung chính} & \textbf{Quan hệ} \\
+\midrule
+users & Tài khoản: email, tên đăng nhập, mật khẩu đã băm, vai trò, hạng, bản băm mã OTP và hạn & Một người dùng có nhiều sổ tay \\
+notebooks & Sổ tay: chủ sở hữu (người dùng, khách hoặc hệ thống), tiêu đề, ngữ cảnh hội thoại đang bàn & Một sổ tay có nhiều tài liệu và tin nhắn \\
+documents & Tài liệu: tên tệp, kích thước, mã băm, đường dẫn lưu, số trang, trạng thái, danh mục báo cáo (công ty, kỳ, loại báo cáo, các năm có số liệu, trường chưa kiểm chứng, lịch sử sửa của người dùng) & Thuộc một sổ tay \\
+ingestion\_jobs & Tác vụ nạp: trạng thái, thời gian từng giai đoạn, lỗi, các trang cần người dùng kiểm tra & Một tác vụ cho một tài liệu \\
+chunks & Đoạn: nội dung, trang, loại (bảng hay chữ), tiêu đề và đơn vị của bảng, cờ (OCR, chữ ẩn, hình), số token & Thuộc một tài liệu; cùng mã với điểm trong Qdrant \\
+messages & Tin nhắn: vai trò, nội dung, trích dẫn, lượng token, vết xử lý (kế hoạch, đoạn đã chọn, kết quả kiểm tra, thời gian từng bước), đánh giá của người dùng & Thuộc một sổ tay \\
+daily\_usage & Lượng dùng theo ngày của từng người dùng hoặc địa chỉ IP & Dùng để áp hạn mức \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+Qdrant lưu một điểm cho mỗi đoạn: vector 1.024 chiều, đo bằng cosin, kèm mã tài liệu và mã sổ tay để lọc khi tìm; tệp PDF gốc lưu trên Cloudflare R2. Thiết kế này phục vụ trực tiếp luồng RAG: siêu dữ liệu của đoạn được dùng để dựng dòng tiêu đề trích dẫn và đánh dấu đoạn chưa kiểm chứng, còn vết xử lý trong tin nhắn cho phép quản trị viên xác định lỗi của một câu trả lời nằm ở bước nào (chọn sai báo cáo, tìm thiếu đoạn hay viết sai). MongoDB được chọn vì vết xử lý lồng nhiều tầng và thay đổi theo từng phiên bản luồng RAG.
+
+\section{Kiểm thử và triển khai}
+\label{sec:test}
+
+\textbf{Kiểm thử.} Mọi thay đổi mã đều theo quy trình viết test trước: viết test, xác nhận test thất bại, rồi mới sửa mã. Bộ test backend gồm 1.789 ca, gồm kiểm thử đơn vị cho các hàm xử lý và kiểm thử mức API bằng TestClient của FastAPI với CSDL, GPU và LLM được thay bằng bản giả lập. Các nhóm ca kiểm thử chính:
+
+\begin{itemize}
+  \item \textbf{phân quyền sổ tay:} chủ sở hữu đọc được, người khác bị từ chối, khách chỉ đọc sổ tay mẫu, tài liệu ngoài sổ tay bị từ chối khi hỏi;
+  \item \textbf{bảo mật tài khoản:} mã OTP bị hủy sau số lần nhập sai tối đa, không nằm trong phản hồi API, đăng nhập sai liên tục bị giới hạn tần suất;
+  \item \textbf{luồng trả lời có kiểm tra:} câu trả lời vi phạm an toàn bị thay, số không có trong đoạn trích được ghi vào vết, câu hỏi tiếng Việt nhận nhãn tiếng Việt.
+\end{itemize}
+Chạy toàn bộ bộ test trên mã nguồn nộp: 1.789/1.789 ca đạt, 0 ca lỗi, tổng thời gian 74 giây. Giới hạn: vì CSDL, GPU và LLM được giả lập, bộ test chỉ kiểm logic xử lý và phân quyền, không kiểm chất lượng câu trả lời; chất lượng được đo riêng ở Chương~\ref{chapter:experiments}.
+
+\textbf{Triển khai.}
+
+\hinhcho{fig:4.13}{Sơ đồ triển khai}{Sơ đồ triển khai}
+
+Docker Compose khởi động bốn dịch vụ: MongoDB 7.0, Qdrant 1.19.2, máy chủ API và ứng dụng giao diện; ở cấu hình lưu trữ đám mây, dữ liệu nghiệp vụ dùng MongoDB Atlas và tệp PDF lưu trên Cloudflare R2. Các mô hình nặng chạy trên máy chủ GPU từ xa (Kaggle với hai GPU T4, hoặc Colab), gọi qua đường hầm HTTP. Việc tái xếp hạng được chia đều cho hai GPU và chấm theo lô (xếp cặp theo độ dài), giảm thời gian tái xếp hạng của một câu nhiều báo cáo từ 11,0 xuống 4,9 giây với điểm lệch dưới 0,01. Hệ thống hiện được triển khai và kiểm chứng trong môi trường cục bộ kết nối máy chủ GPU từ xa, chưa phát hành công khai cho người dùng bên ngoài.
+
+Chương này đã trình bày kiến trúc và ba luồng chính của hệ thống. Các lựa chọn thiết kế quan trọng đều gắn với đặc thù của báo cáo tài chính: chia đoạn không cắt bảng và không vượt trang, lập danh mục báo cáo để \textit{planner} chọn đúng tài liệu, định tuyến theo số báo cáo, và mã nguồn không tự sửa con số. Chương tiếp theo đánh giá định lượng hệ thống này.
+% --- END Chuong/4_Thiet_ke ---
+
+\newpage
+\chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+\label{chapter:experiments}
+% --- BEGIN Chuong/5_Thuc_nghiem ---
+Chương 4 đã mô tả thiết kế của hệ thống. Chương này đánh giá hệ thống theo hai tầng: \textbf{tầng truy xuất} (các đoạn gửi cho LLM đã đủ bằng chứng chưa) và \textbf{tầng câu trả lời} (LLM có viết đúng không), sau đó phân tích đánh đổi giữa độ chính xác, độ trễ và chi phí, độ ổn định qua nhiều lần chạy và các ca lỗi. Chương chỉ so cấu hình cuối với các cấu hình nền; các thí nghiệm tách từng yếu tố của ba giải pháp được trình bày ở Chương~\ref{chapter:contributions} để tránh lặp lại.
+
+\section{Dữ liệu đánh giá}
+\label{sec:data}
+
+Đồ án dùng hai bộ dữ liệu tách biệt, mỗi bộ phục vụ một luồng của hệ thống (Bảng~\ref{tab:5.1}).
+
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Hai bộ dữ liệu đánh giá}
+\label{tab:5.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L L}
+\toprule
+\textbf{} & \textbf{FinanceBench (một báo cáo)} & \textbf{MultiDoc-200 (nhiều báo cáo)} & \textbf{Tổng} \\
+\midrule
+Kho tài liệu & 84 PDF, 32 công ty & 50 PDF, 35 công ty & 134 PDF \\
+Số trang & 12.013 (trung bình 143, tối đa 549) & 7.689 (trung bình 153,8, tối đa 516) & 19.702 \\
+Số đoạn & 16.201 & 10.053 & 26.254 \\
+Số câu hỏi & 150 & 200 (140 phát triển / 60 kiểm tra) & 350 \\
+Câu có bằng chứng để chấm truy xuất & 150 (115 một trang, 35 nhiều trang) & 187 (129 / 58) & 337 \\
+Câu không có bằng chứng truy xuất (từ chối hoặc phần ngoài phạm vi) & 0 & 13 (6 từ chối, 7 báo thiếu một phần) & 13 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\textbf{FinanceBench} \cite{islam2023financebench} là bộ đo công khai trên báo cáo của doanh nghiệp Hoa Kỳ. Đồ án dùng 150 câu của bản mã nguồn mở, chia đều ba nhóm: câu sinh từ chỉ số, câu chuyên môn, câu mới. Bộ này không có tập kiểm tra tách riêng.
+
+\textbf{MultiDoc-200} là bộ câu hỏi nhiều báo cáo do đồ án xây dựng trên 50 báo cáo SEC không trùng với FinanceBench. Mỗi câu hỏi đặt trong một sổ tay gồm 2 đến 9 báo cáo (trung bình 6,17) và cần 1 đến 4 báo cáo để trả lời. Bộ được chia tập phát triển và tập kiểm tra \textbf{theo công ty} (9 công ty ở tập kiểm tra), nên tập kiểm tra không có tài liệu nào đã dùng khi tinh chỉnh hệ thống. Tầng truy xuất được chấm trên 187 câu có trang bằng chứng; 13 câu còn lại (6 câu cần từ chối, 7 câu có một phần ngoài phạm vi sổ tay) chỉ dùng ở tầng câu trả lời, cùng với 21 câu đòi hỏi hành vi riêng (chọn kỳ gần nhất, trả lời cho mọi báo cáo, làm rõ), tổng cộng 34 câu hành vi.
+
+\textbf{Cách xây dựng MultiDoc-200.} Câu hỏi và đáp án được soạn với sự hỗ trợ của LLM: mô hình tham khảo dạng câu hỏi của các bộ dữ liệu hỏi đáp tài chính mã nguồn mở và bảng công thức chỉ số tài chính theo chương trình CFA, rồi đặt câu hỏi trên các báo cáo của bộ, kèm công thức, số liệu đầu vào và trang bằng chứng. Sinh viên kiểm tra từng câu dựa trên số liệu mà LLM nêu: với một chỉ số dạng $A = B / C$, sinh viên kiểm tra $B$ và $C$ có đúng là khoản mục cần dùng và khớp với số trong báo cáo gốc hay không. Sau đó, một chương trình kiểm tra xác nhận mọi trang và đoạn trích bằng chứng đều có trong PDF (684/684 mục, Phụ lục~\ref{app:metrics}). Vì đáp án theo định nghĩa CFA trong khi câu hỏi không phải lúc nào cũng nêu công thức, một số câu trả lời có thể đúng theo một định nghĩa khác (mục~\ref{sec:errors}).
+
+\section{Quy trình đo}
+\label{sec:proc}
+
+Mỗi phiên bản cấu hình có một thư mục riêng chứa tệp cấu hình, mã chạy, kết quả từng câu và bản kê phiên bản mã, phiên bản thư viện và mã băm của dữ liệu đầu vào. Mỗi phiên bản dựng lại cấu hình bằng chính mã truy xuất của máy chủ; cấu hình cuối của nhánh nhiều báo cáo trùng hoàn toàn với hệ thống đang chạy. Các phần ngẫu nhiên hoặc tốn chi phí (kế hoạch của \textit{planner}, truy vấn con, vector câu hỏi, điểm tái xếp hạng, câu trả lời của LLM) được lưu đệm, nên chạy lại cho kết quả khớp tuyệt đối mà không cần GPU hay gọi API. Mỗi cặp cấu hình được so bằng bootstrap ghép cặp và kiểm định dấu chính xác (mục~\ref{sec:metrics}).
+
+\section{Tầng truy xuất: cấu hình cuối so với cấu hình nền}
+\label{sec:ret-main}
+
+Ở bài toán một báo cáo, đồ án tái lập hai cách làm của các bài báo: \textbf{nền theo bài FinanceBench} (đọc PDF tuần tự, cắt đoạn 1.024 ký tự, mô hình \textit{embedding} bge-base) và \textbf{nền theo bài chia đoạn tài chính} \cite{yepes2024chunking} (giống trên nhưng cắt đoạn 256 token). Ở bài toán nhiều báo cáo có hai nhóm cấu hình nền: \textbf{tìm chung} câu hỏi gốc trên mọi báo cáo của sổ tay (chỉ truy xuất vector, lấy 6 đoạn; biến thể thứ hai thêm tái xếp hạng) và \textbf{phiên bản đầu có \textit{planner}} (chọn báo cáo và viết truy vấn con, nhưng vẫn dùng cách tìm đời đầu và giữ cứng 6 đoạn).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tầng truy xuất, bài toán một báo cáo (FinanceBench, 150 câu)}
+\label{tab:5.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} C C C C C C}
+\toprule
+\textbf{Cấu hình} & \textbf{Compl@6} & \textbf{Recall@6 (chặt)} & \textbf{Recall@10} & \textbf{MRR@10} & \textbf{nDCG@6} & \textbf{Token ngữ cảnh} \\
+\midrule
+Nền theo bài FinanceBench & 48,67 \% & 62,00 \% & 74,00 \% & 0,4311 & 0,4316 & 1.317 \\
+Nền theo bài chia đoạn tài chính & 46,00 \% & 54,00 \% & 70,67 \% & 0,3604 & 0,3694 & 1.416 \\
+\textbf{Cấu hình cuối} & \textbf{86,67 \%} & \textbf{91,33 \%} & \textbf{95,33 \%} & \textbf{0,6620} & \textbf{0,7071} & 4.567 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tầng truy xuất, bài toán nhiều báo cáo (MultiDoc-200, 187 câu có bằng chứng)}
+\label{tab:5.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} C C C C C C}
+\toprule
+\textbf{Cấu hình} & \textbf{PageCompl toàn bộ} & \textbf{Phát triển (129)} & \textbf{Kiểm tra (58)} & \textbf{Số đoạn} & \textbf{Token} & \textbf{Cặp tái xếp hạng} \\
+\midrule
+Tìm chung, chỉ vector & 17,11 \% & 17,05 \% & 17,24 \% & 6,00 & 4.627 & 0 \\
+Tìm chung + tái xếp hạng & 33,16 \% & 30,23 \% & 39,66 \% & 6,00 & 4.758 & 20,0 \\
+Phiên bản đầu có \textit{planner} & 40,64 \% & 40,31 \% & 41,38 \% & 5,82 & 3.889 & 24,8 \\
+\textbf{Cấu hình cuối} & \textbf{90,37 \%} & \textbf{93,02 \%} & \textbf{84,48 \%} & 14,38 & 10.646 & 129,1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Vì sản phẩm chỉ cho tối đa 5 báo cáo mỗi sổ tay, trong khi 127/200 câu của MultiDoc-200 có sổ tay lớn hơn, đồ án chạy lại các cấu hình với sổ tay giới hạn ở 5 báo cáo (trung bình 4,78). Tìm chung chỉ bằng vector vẫn đạt đúng 17,11 \% (32/187), thêm tái xếp hạng đạt 34,22 \% (64/187), còn cấu hình cuối không đổi ở 90,37 \% vì \textit{planner} đã thu phạm vi về trung bình 2,14 báo cáo. Bớt báo cáo nhiễu gần như không giúp các cấu hình không chọn báo cáo, vì các báo cáo còn lại vẫn thuộc nhiều công ty và nhiều năm có cấu trúc giống nhau: vấn đề nằm ở việc không chọn đúng báo cáo trước khi tìm, không nằm ở số lượng báo cáo.
+
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Mức cải thiện và độ tin cậy thống kê}
+\label{tab:5.5}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.23\textwidth} C C C C C}
+\toprule
+\textbf{So sánh} & \textbf{Chỉ số} & \textbf{Chênh (điểm \%)} & \textbf{Khoảng tin cậy 95 \%} & \textbf{+sửa / $-$hỏng} & \textbf{p} \\
+\midrule
+Nền FinanceBench $\rightarrow$ cuối & Compl@6 & +38,00 & [30,00; 46,00] & +59 / $-$2 & < 0,0001 \\
+Nền chia đoạn $\rightarrow$ cuối & Compl@6 & +40,67 & [32,00; 49,33] & +66 / $-$5 & < 0,0001 \\
+Tìm chung $\rightarrow$ cuối, toàn bộ & PageCompl & +73,26 & [66,84; 79,68] & +137 / $-$0 & < 0,0001 \\
+Tìm chung $\rightarrow$ cuối, tập kiểm tra & PageCompl & +67,24 & [55,17; 79,31] & +39 / $-$0 & < 0,0001 \\
+Phiên bản đầu $\rightarrow$ cuối, toàn bộ & PageCompl & +49,73 & [42,78; 56,68] & +93 / $-$0 & < 0,0001 \\
+Phiên bản đầu $\rightarrow$ cuối, tập kiểm tra & PageCompl & +43,10 & [31,03; 55,17] & +25 / $-$0 & < 0,0001 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) Cấu hình cuối hơn mọi cấu hình nền ở cả hai bài toán, với khoảng tin cậy không chứa 0; ở bài toán nhiều báo cáo, cấu hình cuối không làm hỏng câu nào mà cấu hình nền đã làm đúng ($-$0 ở mọi dòng). (2) Ở bài toán một báo cáo, cấu hình nền đã có Recall@10 là 74,00 \% nhưng Compl@6 chỉ 48,67 \%: nó thường tìm được \textbf{một} trang bằng chứng nhưng không đủ \textbf{mọi} trang, đúng điểm mà truy vấn con và tái xếp hạng giải quyết. Ở bài toán nhiều báo cáo, tìm chung làm lẫn báo cáo giữa các công ty; tái xếp hạng một mình chỉ đưa tỷ lệ lên 33,16 \%, phải có thêm bước chọn báo cáo và ngân sách ngữ cảnh đủ rộng thì tỷ lệ mới vượt 90 \%. Cái giá là ngữ cảnh dài hơn: trung bình 10.646 token so với khoảng 4.600 token, vẫn dưới trần 13.000 token. (3) Kết quả xác nhận lập luận ở mục~\ref{sec:approach}: lỗi của RAG thông dụng trên báo cáo tài chính chủ yếu nằm ở việc không đưa đủ bằng chứng vào ngữ cảnh. Đóng góp riêng của từng giải pháp được tách ra ở Chương~\ref{chapter:contributions}.
+
+\textbf{Khoảng cách giữa tập phát triển và tập kiểm tra.} Cấu hình cuối đạt 93,02 \% trên tập phát triển nhưng 84,48 \% trên tập kiểm tra. Khoảng tin cậy 95 \% của hai tập là [88,37; 96,90] và [74,14; 93,10]; hai khoảng chồng nhau nên chênh lệch 8,54 điểm chưa đủ để khẳng định là có thật, và tập kiểm tra có tỷ lệ câu so sánh nhiều năm cao hơn. Vì tập phát triển đã được dùng để chọn tham số, đồ án dùng 84,48 \% (58 câu, 9 công ty) làm ước lượng thận trọng cho khả năng tổng quát hóa sang công ty chưa thấy.
+
+\textbf{Tham chiếu với các nghiên cứu gần đây.} Bảng~\ref{tab:5.6} đặt kết quả của đồ án cạnh các công bố trên FinanceBench. Các công bố khác nhau về mô hình, tập câu hỏi và cách tính chỉ số, nên đây là tham chiếu bối cảnh, không phải so sánh cùng điều kiện.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tham chiếu bối cảnh với các công bố trên FinanceBench}
+\label{tab:5.6}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth} L L}
+\toprule
+\textbf{Công trình} & \textbf{Kết quả công bố} & \textbf{Mốc tương ứng của đồ án} \\
+\midrule
+FinanceBench \cite{islam2023financebench} & GPT-4-Turbo trả lời đúng: không tài liệu 9 \%, kho chung 19 \%, kho riêng một báo cáo 50 \%, toàn văn báo cáo 79 \%, cấp sẵn trang bằng chứng 85 \% & Cấu hình cuối trả lời đúng 82,0 \% (khác mô hình sinh và bộ chấm) \\
+Chia đoạn báo cáo tài chính \cite{yepes2024chunking} & Tìm đúng trang trong 10 kết quả đầu, cắt 256 token: 73,05 \% & Tái lập 256 token: Recall@10 = 70,67 \%; cấu hình cuối: 95,33 \% \\
+HiREC \cite{choe2025hirec} & Kho chung: truy xuất vector 26,11 \%, truy xuất phân cấp 40,00 \% & Tái lập nền trên kho chung 84 báo cáo: Recall@4 theo cách chấm của bài báo 35,33 \%, Compl@6 30,00 \% \\
+Kobeissi và Langlais \cite{kobeissi2026retrieval} & Tìm đúng trang trong 5 kết quả đầu khi đã biết tài liệu: 60 \% & Tái lập nền một báo cáo: Recall@4 theo cách chấm của bài báo 54,67 \%; cấu hình cuối: Recall@6 (chặt) 91,33 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cấu hình nền tái lập khớp sát các bài báo gốc (70,67 \% so với 73,05 \%; 54,67 \% quanh mốc 60 \%), cho thấy quy trình tái lập là công bằng; sự sụt giảm khi chuyển từ kho riêng sang kho chung cũng lặp lại ở mọi công trình. Tỷ lệ trả lời đúng 82,0 \% của đồ án không so trực tiếp được với các con số của GPT-4-Turbo vì khác mô hình sinh và bộ chấm; mốc so sánh cùng điều kiện còn thiếu (mục~\ref{sec:answer}).
+
+\section{Phân tích tầng truy xuất theo dạng câu hỏi}
+\label{sec:ret-type}
+
+Con số tổng có thể che đi những dạng câu hỏi mà hệ thống còn yếu, nên Bảng~\ref{tab:5.7} tách kết quả truy xuất theo dạng câu hỏi.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{PageCompl theo dạng câu hỏi (MultiDoc-200, 187 câu)}
+\label{tab:5.7}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} C C C C}
+\toprule
+\textbf{Dạng câu hỏi (số câu)} & \textbf{Tìm chung, chỉ vector} & \textbf{Tìm chung + tái xếp hạng} & \textbf{Phiên bản đầu có \textit{planner}} & \textbf{Cấu hình cuối} \\
+\midrule
+So sánh nhiều công ty (78) & 10,26 \% & 20,51 \% & 25,64 \% & 88,46 \% \\
+Một công ty qua nhiều năm (60) & 16,67 \% & 45,00 \% & 40,00 \% & 90,00 \% \\
+Kết hợp nhiều công ty và nhiều năm (15) & 0,00 \% & 13,33 \% & 33,33 \% & 86,67 \% \\
+Chỉ cần một báo cáo (12) & 83,33 \% & 91,67 \% & 91,67 \% & 100,00 \% \\
+Không nêu rõ kỳ (16) & 25,00 \% & 31,25 \% & 75,00 \% & 93,75 \% \\
+Hỏi cho mọi báo cáo trong sổ tay (6) & 0,00 \% & 16,67 \% & 66,67 \% & 100,00 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) Khi câu hỏi chỉ cần một báo cáo, cả cách tìm chung cũng đạt 83,33 \%; khó khăn tập trung ở câu cần nhiều báo cáo, nhất là câu so sánh nhiều công ty (10,26 \%). (2) Nguyên nhân là các báo cáo cùng loại có cấu trúc rất giống nhau: bảng kết quả kinh doanh của hai công ty bán lẻ dùng gần như cùng tên khoản mục, nên câu hỏi gốc khớp gần ngang nhau với cả hai báo cáo và 6 chỗ trong ngữ cảnh bị một công ty chiếm hết. Cấu hình cuối tìm riêng từng báo cáo theo kế hoạch nên dạng câu này tăng lên 88,46 \%. (3) Dạng còn yếu nhất là câu kết hợp nhiều công ty và nhiều năm (86,67 \%) và câu theo dõi qua nhiều năm (90,00 \%), vì cần nhiều trang bằng chứng nhất nên gây áp lực lên ngân sách ngữ cảnh.
+
+Tương tự ở FinanceBench, với 35 câu cần từ hai trang trở lên, Compl@6 của cấu hình nền chỉ là 17,14 \% còn cấu hình cuối đạt 77,14 \%; với 115 câu một trang, cấu hình cuối đạt 89,57 \% (103/115). Câu nhiều trang là nơi mở rộng truy vấn song song có tác dụng rõ nhất, vì mỗi truy vấn con nhắm một báo cáo thành phần (mục~\ref{sec:sol1}). Cũng ở cấu hình nền, Recall@6 là 62,00 \% nhưng Compl@6 chỉ 48,67 \%: chênh lệch 13,33 điểm là các câu chỉ tìm được một trong nhiều trang cần thiết. Đây là lý do đồ án dùng Compl@6 và PageCompl làm chỉ số chính: chúng gần với điều kiện ``mô hình có đủ số liệu để trả lời'' hơn.
+
+\section{Ảnh hưởng của bộ đọc PDF và cách chia đoạn}
+\label{sec:2x2}
+
+Hệ thống thay đổi cả bộ đọc PDF lẫn cách chia đoạn so với cấu hình nền, nên đồ án dựng bảng 2$\times$2 để tách đóng góp của từng yếu tố. Cả bốn ô dùng cùng luồng truy xuất của cấu hình cuối; chỉ khác bộ đọc PDF (đọc tuần tự hay bộ đọc của hệ thống) và cách chia đoạn (cắt trượt 1.024 token gối 128 token, hay chia theo cấu trúc với cùng độ dài tối đa).
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Compl@6 của bảng 2$\times$2 (FinanceBench, 150 câu)}
+\label{tab:5.8}
+\begin{tabularx}{\textwidth}{L c c}
+\toprule
+\textbf{} & \textbf{Cắt trượt 1.024 token} & \textbf{Chia theo cấu trúc} \\
+\midrule
+Đọc PDF tuần tự & 67,33 \% & 82,00 \% \\
+Bộ đọc của hệ thống & 79,33 \% & \textbf{86,67 \%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Token ngữ cảnh (đếm bằng bộ tách từ của BGE-M3): cắt trượt khoảng 6.060; chia theo cấu trúc 3.694 (đọc tuần tự) và 4.567 (bộ đọc của hệ thống).
+
+\textbf{Diễn giải.} (1) Chia theo cấu trúc tốt hơn ở cả hai bộ đọc: +14,67 điểm với bộ đọc tuần tự (p = 0,0007) và +7,33 điểm với bộ đọc của hệ thống (p = 0,043), dù gửi ít token hơn cắt trượt; với câu cần nhiều trang, chênh lệch rõ hơn (42,86 \% lên 62,86 \% và 68,57 \% lên 77,14 \%). (2) Nguyên nhân là chia theo cấu trúc giữ trọn bảng trong một đoạn và không ghép nội dung hai trang. Tác dụng của bộ đọc PDF nhỏ hơn và phụ thuộc cách chấm: +12,00 điểm theo luật 30 \% token nhưng chỉ +1,33 điểm theo luật đúng trang và trùng chữ. (3) Kết quả biện minh cho lựa chọn chia đoạn ở mục~\ref{sec:chunking} và cho thấy không nên quy toàn bộ mức cải thiện cho bộ đọc PDF. Bảng 2$\times$2 được giới hạn ở tầng truy xuất để cô lập ảnh hưởng của bộ đọc và cách chia đoạn khỏi tính ngẫu nhiên của mô hình sinh.
+
+\section{Tầng câu trả lời}
+\label{sec:answer}
+
+Các đoạn do cấu hình cuối tìm được (đọc từ lưu đệm) được đưa cho đúng hàm viết câu trả lời của hệ thống (mô hình deepseek-flash, chế độ có công cụ tính toán, \textit{prompt} bản cuối). Câu trả lời được một LLM chấm theo ba nhãn với sai số cho phép 2 \%; cùng một bộ chấm được dùng cho cả hai bộ dữ liệu (Bảng~\ref{tab:5.9}).
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Kết quả câu trả lời cuối}
+\label{tab:5.9}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth} C C C}
+\toprule
+\textbf{Bộ} & \textbf{Đúng} & \textbf{Sai} & \textbf{Không trả lời} \\
+\midrule
+FinanceBench 150 & 123 (82,0 \%) & 24 & 3 \\
+MultiDoc-200 & 181 (90,5 \%); phát triển 131/140, kiểm tra 50/60 & 19 & 0 \\
+Gộp 350 & 304 (86,9 \%) & 43 (12,3 \%) & 3 (0,9 \%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Khoảng tin cậy 95 \% (bootstrap): FinanceBench [76,0; 88,0]; MultiDoc-200 [86,0; 94,5], trong đó tập kiểm tra [73,3; 91,7]; gộp 350 câu [83,4; 90,3]. Trên MultiDoc-200, một bộ chấm bằng mã so giá trị trong câu trả lời với đáp án có cấu trúc cho 179/200, gần với kết quả của LLM chấm.
+
+Tỷ lệ đúng trên MultiDoc-200 (90,5 \%) cao hơn FinanceBench (82,0 \%), nhưng trên tập kiểm tra của MultiDoc-200 chỉ còn 50/60 (83,3 \%), gần với FinanceBench. Bảng~\ref{tab:5.10} tách tỷ lệ đúng theo nhóm câu hỏi (phân hoạch đầy đủ, không giao nhau).
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tỷ lệ trả lời đúng theo nhóm câu hỏi}
+\label{tab:5.10}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth} L c}
+\toprule
+\textbf{Bộ} & \textbf{Nhóm câu hỏi} & \textbf{Đúng} \\
+\midrule
+FinanceBench (150) & Câu sinh từ chỉ số (tính một chỉ tiêu, tỷ số) & 46/50 (92,0 \%) \\
+FinanceBench (150) & Câu mới do chuyên gia soạn & 41/50 (82,0 \%) \\
+FinanceBench (150) & Câu chuyên môn (đánh giá, giải thích) & 36/50 (72,0 \%) \\
+MultiDoc-200 (200) & So sánh nhiều công ty & 73/78 (93,6 \%) \\
+MultiDoc-200 (200) & Một công ty qua nhiều năm & 48/60 (80,0 \%) \\
+MultiDoc-200 (200) & Kết hợp nhiều công ty và nhiều năm & 15/15 (100,0 \%) \\
+MultiDoc-200 (200) & Không nêu rõ kỳ & 15/16 (93,8 \%) \\
+MultiDoc-200 (200) & Chỉ cần một báo cáo & 11/12 (91,7 \%) \\
+MultiDoc-200 (200) & Hỏi cho mọi báo cáo trong sổ tay & 6/6 (100,0 \%) \\
+MultiDoc-200 (200) & Không có bằng chứng truy xuất (6 từ chối, 7 báo thiếu một phần) & 13/13 (100,0 \%) \\
+\textit{Tổng hợp riêng (MultiDoc-200)} & \textit{Toàn bộ câu có hành vi đặc biệt (gồm 13 câu trên + 21 câu chọn kỳ / mọi báo cáo / làm rõ)} & \textit{33/34 (97,1 \%)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ở FinanceBench, câu tính chỉ số đạt cao nhất (92,0 \%) nhờ công cụ tính toán, câu chuyên môn thấp nhất (72,0 \%) vì đáp án chuẩn thường là một nhận định kèm lý do, câu trả lời phải khớp cả kết luận lẫn các tỷ số đi kèm. Ở MultiDoc-200, câu một công ty qua nhiều năm thấp nhất (80,0 \%), khớp với tầng truy xuất (mục~\ref{sec:ret-type}), vì hay gặp khác biệt kỳ báo cáo và định nghĩa giữa các năm; 34 câu hành vi (từ chối, nêu phần ngoài phạm vi, chọn kỳ gần nhất, trả lời cho mọi báo cáo) đúng 33/34.
+
+\textbf{Từ truy xuất đến câu trả lời.} Bảng~\ref{tab:5.11} đối chiếu từng câu: ngữ cảnh có đủ bằng chứng hay không và câu trả lời có đúng không.
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tỷ lệ trả lời đúng theo độ đủ bằng chứng của ngữ cảnh}
+\label{tab:5.11}
+\begin{tabularx}{\textwidth}{L c c}
+\toprule
+\textbf{Bộ} & \textbf{Ngữ cảnh đủ bằng chứng} & \textbf{Ngữ cảnh thiếu bằng chứng} \\
+\midrule
+FinanceBench (theo Compl@6) & 114/130 (87,7 \%) & 9/20 (45,0 \%) \\
+MultiDoc-200 (theo PageCompl, 187 câu) & 154/169 (91,1 \%) & 14/18 (77,8 \%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) Ở FinanceBench, câu có đủ bằng chứng được trả lời đúng gần gấp đôi câu thiếu (87,7 \% so với 45,0 \%): độ đủ bằng chứng gần như là điều kiện cần để trả lời đúng. (2) Một số câu thiếu bằng chứng vẫn đúng (9 câu FinanceBench, 14 câu MultiDoc-200) vì chỉ số chấm chặt: con số cần có thể nằm ở trang khác trang bằng chứng của đáp án, ví dụ cột so sánh của báo cáo năm sau, hoặc phần thiếu chỉ là bằng chứng phụ. Ngược lại, 16 câu FinanceBench và 15 câu MultiDoc-200 có đủ bằng chứng nhưng vẫn sai, do khâu viết hoặc cách hiểu công thức (mục~\ref{sec:errors}). (3) Ở cấu hình cuối, lỗi còn lại chia đôi giữa truy xuất và khâu viết ở FinanceBench, còn ở MultiDoc-200 chủ yếu nằm ở khâu viết; cải tiến tiếp theo của bài toán nhiều báo cáo vì vậy nên nhắm vào khâu viết.
+
+\textbf{Mốc so sánh còn thiếu.} Bảng~\ref{tab:5.11} là bằng chứng tương quan. Để định lượng phần đóng góp của tầng truy xuất vào độ chính xác câu trả lời, cần đo trên cùng mô hình sinh và cùng bộ chấm ba mốc: không đưa tài liệu, câu trả lời của cấu hình truy xuất nền, và cấp sẵn trang bằng chứng. Các mốc đo trước đó dùng bộ chấm và chế độ trả lời khác nên không được đặt cạnh Bảng~\ref{tab:5.9}.
+% [CHỜ ĐO:B2, N3 — đo lại mốc dưới/trên và cấu hình nền cùng bộ chấm hiện tại]
+% [CHỜ ĐO:B1 — chấm tay 60 câu để đo độ đồng thuận giữa người và bộ chấm]
+
+\textbf{Mức bám nguồn.} Ở cấp \textbf{con số}, bộ kiểm tra bằng mã (mục~\ref{sec:outguard}) không có phát hiện nào ở 314/344 câu có sinh văn bản (91,3 \%). Ở FinanceBench có 130/150 câu không có phát hiện, 19 câu có con số không truy được về đoạn trích, 1 câu lỗi phép tính và 1 câu vi phạm quy tắc an toàn (một câu có thể có nhiều phát hiện). Ở MultiDoc-200 có 184/194 câu không có phát hiện, 6 câu có con số không truy được và 5 câu lỗi phép tính; 6 câu còn lại của bộ nhận câu trả lời cố định từ luật bằng mã. Ở cấp \textbf{văn bản}, một LLM chấm từng câu trả lời trên đúng các đoạn trích đã gửi (Bảng~\ref{tab:5.12}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Mức bám nguồn cấp văn bản (Faithfulness) trên 344 câu trả lời cuối}
+\label{tab:5.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.23\textwidth} C C C C C}
+\toprule
+\textbf{Bộ} & \textbf{Số câu} & \textbf{Bám nguồn hoàn toàn} & \textbf{Bám nguồn một phần} & \textbf{Không bám nguồn} & \textbf{Có mâu thuẫn ngữ cảnh} \\
+\midrule
+FinanceBench & 150 & 93 (62,0 \%) & 45 (30,0 \%) & 12 (8,0 \%) & 8 (5,3 \%) \\
+MultiDoc-200 & 194 & 111 (57,2 \%) & 70 (36,1 \%) & 13 (6,7 \%) & 10 (5,2 \%) \\
+\textbf{Gộp 344 câu} & \textbf{344} & \textbf{204 (59,3 \%)} & \textbf{115 (33,4 \%)} & \textbf{25 (7,3 \%)} & \textbf{18 (5,2 \%)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) 92,7 \% (319/344) câu trả lời có ý chính bám đoạn trích; 7,3 \% (25/344) không bám nguồn và 5,2 \% (18/344) có mâu thuẫn trực tiếp với đoạn trích, tương tự nhau ở hai bộ. (2) Trong 140 câu chưa bám nguồn hoàn toàn, 109 câu chỉ thêm diễn giải phụ bằng chữ, như bối cảnh ngành hoặc chú thích thuật ngữ không có nguyên văn trong đoạn trích; 97/115 câu bám nguồn một phần vẫn được chấm đúng đáp án. Lỗi nghiêm trọng nằm ở 25 câu không bám nguồn: 14 câu mâu thuẫn đoạn trích (ví dụ kết luận chỉ hai mảng tăng trưởng dù bảng ghi mảng thứ ba vẫn tăng 2,4 \%), 6 câu gán nhầm chỉ tiêu hoặc kỳ (ví dụ ghi nhãn vốn chủ cổ đông công ty mẹ nhưng lấy số tổng vốn chủ sở hữu), 4 câu có nhận định không có căn cứ và 1 câu từ chối dù đoạn trích đủ thông tin. (3) Trong 314 câu mà bộ kiểm tra bằng mã không phát hiện gì, đánh giá văn bản vẫn tìm thêm 120 câu có chi tiết chưa bám nguồn, trong đó 20 câu không bám nguồn: kiểm tra bằng mã bắt tốt lỗi số học nhưng không thay được việc kiểm soát các suy diễn định tính của mô hình sinh.
+
+\section{Đánh đổi giữa độ chính xác, độ trễ và chi phí}
+\label{sec:tradeoff}
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Hai quyết định đánh đổi đã áp dụng vào hệ thống}
+\label{tab:5.16}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L}
+\toprule
+\textbf{Quyết định} & \textbf{Độ chính xác} & \textbf{Thời gian} \\
+\midrule
+Tắt suy nghĩ ở bước viết truy vấn con & Compl@6 86,67 \% ở cả hai chế độ (4 câu được, 4 câu mất) & Trung vị 2,07 $\rightarrow$ 1,13 s; p90 2,84 $\rightarrow$ 1,40 s \\
+Chế độ trả lời có công cụ thay cho bật suy nghĩ (bộ khó 66 câu) & 59/66 so với 61/66 & Trung vị 3,30 $\rightarrow$ 2,47 s; p90 6,92 $\rightarrow$ 4,30 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} Cả hai quyết định đều giảm thời gian mà không làm giảm đáng kể độ chính xác, với quy tắc chấp nhận được đặt \textbf{trước khi đo} (ví dụ ``mất tối đa 2 câu ròng'') để tránh chọn ngưỡng sau khi thấy kết quả. Ở bước viết truy vấn con, suy nghĩ không giúp gì vì nhiệm vụ đơn giản: viết lại câu hỏi theo thuật ngữ kế toán. Ở bước viết câu trả lời, lợi ích chính của suy nghĩ là tính toán đúng: tắt suy nghĩ mà không có công cụ chỉ đúng 12/30 câu FinanceBench so với 27/30 khi bật; công cụ máy tính thay thế được vai trò này, chỉ chênh 2/66 câu trên bộ khó.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Chi phí và thời gian của bước viết câu trả lời (lượt chốt)}
+\label{tab:5.17}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L L}
+\toprule
+\textbf{Bộ} & \textbf{Token vào / ra trung bình mỗi câu} & \textbf{Thời gian viết: trung vị / p90 / lớn nhất} & \textbf{Chi phí trung bình mỗi câu} \\
+\midrule
+FinanceBench & 14.634 / 636 & 3,09 / 4,72 / 7,53 s & 0,0019 USD \\
+MultiDoc-200 & 28.826 / 718 & 3,55 / 4,61 / 5,95 s & 0,0045 USD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Token vào là tổng của các vòng gọi; ở chế độ có công cụ, 141/150 và 180/194 câu dùng 2 lần gọi mô hình, số còn lại dùng 3 lần.
+
+\textbf{Thời gian truy xuất} được đo trực tiếp trên mẫu 30 câu với máy chủ GPU từ xa: ở bài toán một báo cáo, bước tái xếp hạng trung bình 2,566 giây; ở bài toán nhiều báo cáo, toàn bộ bước truy xuất trung bình 9,258 giây (trung vị 8,904 giây, p90 13,472 giây; độ lệch điểm tối đa so với bản lưu đệm 0,0078). Như vậy với câu hỏi nhiều báo cáo, truy xuất chiếm phần lớn thời gian chờ, còn bước viết câu trả lời chỉ mất trung vị 3,55 giây và được gửi dần để người dùng đọc sớm. Tổng thời gian chờ toàn luồng trên mã hiện tại chưa được đo gộp trong một lượt.
+% [CHỜ ĐO:B4 — đo độ trễ toàn luồng trên mã hiện tại]
+
+\section{Độ ổn định qua nhiều lần chạy}
+\label{sec:stability}
+
+\textit{Planner}, truy vấn con và câu trả lời đều do LLM sinh nên có tính ngẫu nhiên. Đồ án chạy lại 3 lần độc lập trên mẫu 30 câu mỗi bộ, ở cả hai tầng (Bảng~\ref{tab:5.18}).
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Độ ổn định qua 3 lần chạy độc lập (mẫu 30 câu mỗi bộ)}
+\label{tab:5.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.24\textwidth} L L L L}
+\toprule
+\textbf{Tầng} & \textbf{Bộ} & \textbf{Kết quả 3 lần} & \textbf{Trung bình $\pm$ độ lệch chuẩn} & \textbf{Cùng kết quả cả 3 lần} \\
+\midrule
+Truy xuất (gọi lại \textit{planner} và truy vấn con) & FinanceBench, Compl@6 & 86,67 / 90,00 / 90,00 \% & 88,89 $\pm$ 1,57 \% & 26/30 \\
+Truy xuất & MultiDoc-200 kiểm tra, PageCompl & 86,67 / 83,33 / 83,33 \% & 84,44 $\pm$ 1,57 \% & 28/30 \\
+Câu trả lời (cùng đoạn trích, viết lại) & FinanceBench & 26 / 24 / 26 câu đúng & 84,4 \% $\pm$ 3,1 điểm & 25/30 \\
+Câu trả lời & MultiDoc-200 kiểm tra & 25 / 26 / 27 câu đúng & 86,7 \% $\pm$ 2,7 điểm & 28/30 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Độ dao động ở cả hai tầng khoảng 1,5 đến 3 điểm phần trăm, tương đương khoảng $\pm$5 đến 6 câu nếu quy ra 350 câu. Các câu đổi nhãn chủ yếu nằm sát ranh giới: trang bằng chứng ở sát vị trí thứ 6, hoặc câu trả lời chuyển qua lại giữa ``sai'' và ``không trả lời''. Cấu hình có tái xếp hạng ổn định hơn cấu hình không tái xếp hạng (độ lệch chuẩn 1,57 so với 4,16 điểm). Năm ví dụ xử lý từng câu được trình bày ở Phụ lục~\ref{app:examples} để người đọc kiểm tra trực tiếp.
+
+\section{Phân tích lỗi}
+\label{sec:errors}
+
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Nguyên nhân của các câu không đúng (theo bộ chấm)}
+\label{tab:5.19}
+\begin{tabularx}{\textwidth}{L c c}
+\toprule
+\textbf{Nguyên nhân} & \textbf{FinanceBench} & \textbf{MultiDoc-200} \\
+\midrule
+Dùng định nghĩa hoặc công thức khác đáp án chuẩn & 10 & 9 \\
+Thiếu một phần câu trả lời & 7 & 5 \\
+Sai con số & 3 & 3 \\
+Sai kết luận & 4 & 2 \\
+Không trả lời & 3 & 0 \\
+\textbf{Tổng} & \textbf{27} & \textbf{19} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ở FinanceBench, 13 trên 27 câu không đúng thiếu trang bằng chứng trong ngữ cảnh, nên khoảng một nửa lỗi còn lại vẫn do truy xuất. Ở MultiDoc-200, chỉ 3 trên 19 câu sai do thiếu số liệu; phần lớn lỗi nằm ở khâu viết hoặc cách hiểu công thức. Ba ca điển hình:
+
+\begin{itemize}
+  \item \textbf{Định nghĩa khác (MultiDoc-200).} Câu hỏi so sánh tỷ số tiền mặt (\textit{cash ratio}) của Oracle và Microsoft cuối năm tài chính 2021. Đáp án chuẩn cộng cả đầu tư ngắn hạn khả nhượng vào tử số (1,93 và 1,47; chênh 0,46), còn hệ thống chỉ lấy tiền và tương đương tiền (1,25 và 0,16; chênh 1,09). Câu hỏi không chỉ rõ công thức, nên đây là mơ hồ định nghĩa hơn là tính sai. Tương tự, với tỷ lệ chi phí lãi vay trên doanh thu của CVS Health, hệ thống dùng chi phí lãi vay ròng cho năm 2015 (0,55 \%) thay vì chi phí lãi vay gộp như đáp án (0,56 \%).
+  \item \textbf{Thiếu bằng chứng (MultiDoc-200).} Câu hỏi so sánh giá mua lại cổ phiếu trung bình của Lockheed Martin (2019) và Boeing (2016). Hệ thống trả lời đúng phần Lockheed Martin (1.200 triệu USD cho 3,5 triệu cổ phiếu, 342,86 USD/cổ phiếu), nhưng ngữ cảnh thiếu số cổ phiếu mua lại cả năm của Boeing nên không kết luận được phép so sánh.
+  \item \textbf{Thiếu ý (FinanceBench).} Câu hỏi 3M có phải doanh nghiệp thâm dụng vốn năm 2022 không. Hệ thống tính đúng chi đầu tư trên doanh thu thuần (5,1 \%) cùng hai tỷ số bổ sung, nhận định ``thâm dụng vốn mức trung bình'' nhưng không kết luận dứt khoát ``Không'' và thiếu hai tỷ số theo đáp án chuẩn.
+\end{itemize}
+
+\hinhcho{fig:5.1}{Minh họa trang PDF bằng chứng cho các ca lỗi điển hình}{Minh họa trang PDF bằng chứng cho các ca lỗi điển hình}
+
+Nhóm lỗi lớn nhất là ``định nghĩa khác'' (19 câu trên cả hai bộ). Câu trả lời thường tính đúng theo một định nghĩa hợp lệ và đã nêu định nghĩa đã dùng theo yêu cầu của \textit{prompt} (mục~\ref{sec:gen}), nhưng bộ chấm so với một đáp án duy nhất nên vẫn tính là sai. Hai hướng cải tiến: hỏi lại người dùng hoặc trình bày theo cả hai định nghĩa khi công thức có nhiều cách hiểu phổ biến; và ghi rõ định nghĩa trong câu hỏi hoặc chấp nhận nhiều đáp án hợp lệ khi xây dựng bộ đánh giá.
+
+\section{Hạn chế của phép đo}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Dữ liệu:} FinanceBench là bộ công khai nên LLM có thể đã gặp các câu hỏi khi huấn luyện; MultiDoc-200 do sinh viên xây dựng, tập kiểm tra nhỏ (58 câu có bằng chứng, 9 công ty) và có phân bố khác tập phát triển; bài toán một báo cáo không có tập kiểm tra tách riêng; toàn bộ dữ liệu là tiếng Anh.
+  \item \textbf{Chấm điểm:} độ chính xác và mức bám nguồn do LLM chấm, chưa được đối chiếu với chấm tay.
+  \item \textbf{Phạm vi đo:} mốc so sánh ở tầng câu trả lời và độ trễ toàn luồng chưa được đo trên cùng điều kiện với cấu hình cuối.
+\end{itemize}
+
+Tóm lại, ở tầng truy xuất cấu hình cuối đạt 86,67 \% (một báo cáo) và 90,37 \% (nhiều báo cáo; tập kiểm tra 84,48 \%), hơn các cấu hình nền có ý nghĩa thống kê; ở tầng câu trả lời hệ thống đúng 304/350 câu, dao động khoảng $\pm$3 điểm qua các lần chạy. Truy xuất vẫn là giới hạn chính ở FinanceBench, còn ở MultiDoc-200 lỗi chủ yếu đến từ cách hiểu công thức. Chương tiếp theo phân tích ba giải pháp tạo nên các kết quả này và đóng góp riêng của từng thành phần.
+% --- END Chuong/5_Thuc_nghiem ---
+
+\newpage
+\chapter{CÁC GIẢI PHÁP VÀ ĐÓNG GÓP NỔI BẬT}
+\label{chapter:contributions}
+% --- BEGIN Chuong/6_Giai_phap ---
+Chương~\ref{chapter:experiments} đã cho thấy cấu hình cuối đưa đủ bằng chứng vào ngữ cảnh ở 86,67 \% câu một báo cáo và 90,37 \% câu nhiều báo cáo, cao hơn rõ rệt các cấu hình nền. Chương này trả lời câu hỏi tiếp theo: mức cải thiện đó đến từ đâu. Mỗi giải pháp được trình bày theo ba phần: bài toán, giải pháp và kết quả.
+
+\section{Phương pháp tách đóng góp}
+\label{sec:sol-method}
+
+Một phiên bản mới thường thay nhiều thứ cùng lúc, nên mức cải thiện của cả phiên bản không cho biết yếu tố nào có tác dụng. Đồ án vì vậy dựng các \textbf{bậc thang một yếu tố}: mỗi bậc chỉ đổi đúng một cài đặt so với bậc trước, và bậc cuối của mỗi chuỗi phải tái tạo đúng từng đoạn của phiên bản tương ứng (một chương trình tự kiểm tra điều này). Số câu được sửa (+sửa) và bị hỏng ($-$hỏng) ở một bậc vì vậy là tác dụng của riêng yếu tố đó. Vì đóng góp đo theo cách thêm dần phụ thuộc thứ tự thêm, đồ án làm thêm thí nghiệm ngược: bỏ đúng một yếu tố khỏi cấu hình cuối và giữ nguyên mọi thứ khác (mục~\ref{sec:ablation}). Mọi phiên bản của nhánh nhiều báo cáo dùng \textbf{cùng một bộ kế hoạch} của \textit{planner} đã lưu, nên khác biệt giữa các bậc sau bước lập kế hoạch chỉ đến từ phần tìm kiếm, không đến từ tính ngẫu nhiên của LLM.
+
+\section{Giải pháp 1: Mở rộng truy vấn song song theo từ khóa (query fan-out) và lập kế hoạch chọn báo cáo}
+\label{sec:sol1}
+
+\subsection{Bài toán}
+
+Một câu hỏi tài chính thường gộp nhiều ý. Ví dụ, ``tỷ lệ chi đầu tư trên doanh thu năm 2022'' cần một con số trên báo cáo lưu chuyển tiền tệ và một con số trên báo cáo kết quả kinh doanh. Khi cả câu hỏi được mã hóa thành \textbf{một} vector, vector đó thường gần một trong hai bảng chứ không gần cả hai. Ở bài toán một báo cáo, cấu hình chỉ dùng truy xuất vector trên kho đoạn của hệ thống tìm được ít nhất một trang bằng chứng trong 10 đoạn đầu ở 72,67 \% câu, nhưng chỉ 50,67 \% câu có \textbf{đủ} mọi trang trong 6 đoạn đầu; với câu cần nhiều trang, tỷ lệ đủ chỉ là 28,57 \%.
+
+Khi có nhiều báo cáo, câu hỏi so sánh hai công ty phải tìm đúng hai báo cáo trong sổ tay trung bình 6,17 báo cáo. Cách làm thẳng là tìm câu hỏi gốc riêng trong \textbf{từng} báo cáo rồi gộp lại, nhưng cách này còn \textbf{kém hơn} tìm chung một lượt, từ 33,16 \% xuống 14,44 \% (+3 / $-$38 câu, p < 0,001), vì 6 chỗ trong ngữ cảnh bị chia đều cho mọi báo cáo, kể cả các báo cáo không liên quan.
+
+\subsection{Giải pháp}
+
+\textbf{Mở rộng truy vấn song song theo từ khóa.} Một lời gọi LLM (chế độ suy nghĩ tắt) viết 2 đến 4 truy vấn ngắn dạng từ khóa, mỗi truy vấn nhắm \textbf{một báo cáo thành phần} chứa đầu vào của chỉ tiêu (bảng cân đối kế toán, báo cáo kết quả kinh doanh, báo cáo lưu chuyển tiền tệ, thuyết minh) và liệt kê các biến thể tên khoản mục thường in, ví dụ ``purchases of property and equipment, capital expenditures'' thay cho ``chi đầu tư''. Truy vấn không chứa tên công ty và năm vì phạm vi đã là một báo cáo; câu hỏi tiếng Việt được dịch sang tiếng Anh trong cùng lời gọi. Các truy vấn độc lập, được tìm cùng lúc và trộn bằng RRF, trong đó danh sách của câu hỏi gốc có trọng số gấp đôi để truy vấn con không kéo lệch khỏi ý chính.
+
+\textbf{Lập kế hoạch chọn báo cáo.} \textit{Planner} là một lời gọi LLM nhận câu hỏi cùng \textbf{danh mục báo cáo} của sổ tay (tên công ty, tên cũ, loại báo cáo, kỳ, các năm có số liệu) và trả về danh sách báo cáo cần tìm kèm truy vấn con riêng cho từng báo cáo. Danh mục cho phép chọn theo nội dung chứ không theo tên tệp: câu hỏi về năm 2021 có thể được trả lời từ báo cáo năm 2022, vì báo cáo này in số so sánh của năm trước.
+
+\textbf{Mã nguồn sửa thiếu sót của \textit{planner}.} Nếu câu hỏi nêu tên một công ty có trong danh mục, kể cả tên cũ, mà \textit{planner} không chọn báo cáo nào của công ty đó, mã nguồn thêm báo cáo đó vào với câu hỏi gốc, theo nguyên tắc phân vai ở mục~\ref{sec:roles}.
+
+\subsection{Kết quả}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tác dụng của truy vấn con và \textit{planner}}
+\label{tab:6.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} C C C C}
+\toprule
+\textbf{Thí nghiệm} & \textbf{Chỉ số} & \textbf{Trước $\rightarrow$ sau} & \textbf{Chênh, khoảng tin cậy 95 \%} & \textbf{+sửa / $-$hỏng} \\
+\midrule
+Thêm truy vấn con, chỉ truy xuất vector (một báo cáo) & Compl@6 & 50,67 $\rightarrow$ 73,33 \% & +22,67 [14,67; 31,33] & +41 / $-$7 \\
+\textit{Planner} chọn báo cáo, vẫn tìm bằng câu hỏi gốc (nhiều báo cáo) & PageCompl & 14,44 $\rightarrow$ 28,88 \% & +14,44 [9,09; 20,32] & +29 / $-$2 \\
+Thêm truy vấn con của \textit{planner} & PageCompl & 28,88 $\rightarrow$ 40,64 \% & +11,76 [4,80; 19,25] & +37 / $-$15 \\
+Bỏ phần thêm lại báo cáo bị sót, khỏi cấu hình cuối & PageCompl & 90,37 $\rightarrow$ 89,30 \% & $-$1,07 [$-$2,67; 0,00] & +0 / $-$2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textit{Planner} chọn đủ mọi báo cáo cần ở 99,47 \% câu và chọn khít (không thừa, không thiếu) ở 96,26 \% câu; trung bình mỗi câu chỉ tìm 2,14 báo cáo, so với 6,18 khi tìm trên cả sổ tay. Để kiểm tra phần sửa bằng mã, đồ án cố ý làm hỏng kế hoạch: khi bỏ bớt một báo cáo cần thiết, bộ báo cáo đủ được khôi phục ở 99,39 \% đến 100 \% câu; khi đổi một báo cáo cần thiết thành báo cáo khác, khôi phục được 95,14 \%.
+
+\textbf{Diễn giải.} (1) Mở rộng truy vấn đem lại mức tăng lớn nhất ở bài toán một báo cáo (+22,67 điểm khi chỉ có truy xuất vector); ở bài toán nhiều báo cáo, chọn đúng báo cáo và truy vấn con mỗi phần đóng góp khoảng 12 đến 14 điểm. (2) Hai phần phụ thuộc nhau: trong kho chung 84 báo cáo của FinanceBench, khi chưa khoanh về đúng báo cáo, thêm truy vấn con lại làm Compl@6 \textbf{giảm} từ 36,67 \% xuống 24,67 \%, vì truy vấn viết theo thuật ngữ kế toán chung như ``total revenue'' khớp với báo cáo của mọi công ty. Truy vấn con chỉ có ích khi phạm vi đã được thu hẹp, và đó là vai trò của \textit{planner}. (3) Phần thêm lại báo cáo bị sót chỉ đóng góp 2 câu vì \textit{planner} hiếm khi sót, nhưng giữ cho hệ thống không mất trắng bằng chứng khi \textit{planner} sai, với chi phí thêm chưa tới một cặp tái xếp hạng mỗi câu.
+
+\textbf{Giới hạn.} Truy vấn con do LLM sinh nên thay đổi giữa các lần chạy (26/30 câu một báo cáo cho cùng kết quả ở cả ba lần, mục~\ref{sec:stability}). Bậc thêm truy vấn con của \textit{planner} cũng làm hỏng 15 câu, nhiều hơn mọi bậc khác; các làn câu hỏi gốc của Giải pháp 3 được thiết kế để bù điểm yếu này.
+
+\section{Giải pháp 2: Tìm lai và tái xếp hạng bằng cross-encoder có chấm theo cửa sổ trượt}
+\label{sec:sol2}
+
+\subsection{Bài toán}
+
+Truy xuất vector xếp hạng chưa chính xác: ở bài toán một báo cáo, trang bằng chứng có trong 10 đoạn đầu ở 72,67 \% câu nhưng thường không nằm trong 6 đoạn đầu (MRR@10 chỉ 0,4133). Có ba nguyên nhân:
+
+\begin{itemize}
+  \item \textbf{bi-encoder không so từng chi tiết:} hai bảng cùng chủ đề nhưng khác năm hoặc khác công ty có vector gần nhau (mục~\ref{sec:retrieval});
+  \item \textbf{từ khóa quan trọng bị bỏ qua:} tên công ty, năm tài chính và tên chỉ tiêu là tín hiệu mạnh nhưng truy xuất vector không coi trọng chúng hơn các từ khác;
+  \item \textbf{con số nằm giữa đoạn dài bị chìm:} khi dùng đoạn 1.024 token với bge-base, vốn chỉ đọc 512 token đầu, Compl@6 giảm 8,67 điểm (p = 0,041) so với đoạn ngắn vì nửa sau đoạn không được mã hóa. Mô hình tái xếp hạng chịu hiện tượng tương tự ở mức nhẹ hơn: một câu chứa con số cần tìm chỉ đóng góp một phần nhỏ vào điểm của cả đoạn thuyết minh dài.
+\end{itemize}
+
+\subsection{Giải pháp}
+
+\textbf{Tìm lai.} Mỗi lượt tìm kết hợp điểm vector và điểm BM25 đã chuẩn hóa theo tỷ lệ 0,7 và 0,3, rồi lấy 20 ứng viên đầu.
+
+\textbf{Tái xếp hạng.} 15 ứng viên đầu mỗi lượt tìm được Qwen3-Reranker-0.6B \cite{zhang2025qwen3} chấm lại; mô hình đọc câu hỏi và đoạn cùng lúc nên so được năm, tên công ty, tên khoản mục. Ở bài toán nhiều báo cáo, kết quả được xếp \textbf{thuần theo điểm tái xếp hạng}. Không có cách xếp nào tốt nhất cho cả hai bài toán: khi không có truy vấn con, xếp thuần theo điểm tái xếp hạng tốt hơn trộn RRF (74,00 \% so với 63,33 \%); khi có truy vấn con, hai cách gần ngang nhau (86,67 \% so với 87,33 \%), nên hệ thống một báo cáo giữ cách trộn đã chốt từ trước.
+
+\textbf{Chấm theo cửa sổ trượt cho đoạn chữ dài}, theo ý tưởng MaxP \cite{dai2019maxp}:
+
+\begin{enumerate}
+  \item chỉ áp dụng cho đoạn \textbf{chữ} dài hơn 600 token; bảng không bị chia vì cắt bảng làm mất tiêu đề cột, và một bảng thường chỉ nói về một báo cáo thành phần;
+  \item ngoài cặp (câu hỏi, cả đoạn), đoạn được chia thành các cửa sổ 200 từ với bước 150 từ, nên hai cửa sổ liền nhau gối 50 từ và một câu không bị cắt rơi giữa hai cửa sổ;
+  \item điểm của đoạn là \textbf{điểm cao nhất} trong cả đoạn và các cửa sổ: con số nằm giữa đoạn dài được chấm trong một cửa sổ ngắn, nơi nó chiếm phần lớn nội dung;
+  \item chỉ 10 đoạn đứng đầu mỗi lượt tìm được chấm theo cửa sổ, để giới hạn số cặp phải chấm.
+\end{enumerate}
+
+Đoạn đưa vào ngữ cảnh vẫn là \textbf{cả đoạn}; cửa sổ chỉ dùng để chấm điểm.
+
+\subsection{Kết quả}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tác dụng của tìm lai và tái xếp hạng}
+\label{tab:6.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} C C C C}
+\toprule
+\textbf{Thí nghiệm} & \textbf{Chỉ số} & \textbf{Chênh, khoảng tin cậy 95 \%} & \textbf{+sửa / $-$hỏng} & \textbf{Cặp tái xếp hạng mỗi câu} \\
+\midrule
+Thêm tái xếp hạng, chỉ truy xuất vector (một báo cáo) & Compl@6 & +12,67 [7,33; 18,00] & +19 / $-$0 & 0 $\rightarrow$ 19,4 \\
+Thêm tái xếp hạng sau truy vấn con (một báo cáo) & Compl@6 & +14,00 [8,00; 20,00] & +23 / $-$2 & 0 $\rightarrow$ 19,4 \\
+Xếp thuần theo điểm tái xếp hạng thay cho trộn RRF (nhiều báo cáo) & PageCompl & +12,83 [8,02; 18,18] & +25 / $-$1 & 24,8 $\rightarrow$ 32,5 \\
+Thêm BM25 (nhiều báo cáo) & PageCompl & +6,42 [2,67; 10,16] & +13 / $-$1 & không đổi \\
+Tái xếp hạng 15 thay vì 8 ứng viên mỗi lượt & PageCompl & +1,07 [$-$1,60; 4,28] & +5 / $-$3 & 32,5 $\rightarrow$ 60,6 \\
+Thêm cửa sổ trượt cho 15 đoạn đầu & PageCompl & +2,14 [$-$1,07; 5,35] & +7 / $-$3 & 78,9 $\rightarrow$ 156,7 \\
+Chỉ dùng cửa sổ cho 10 đoạn đầu & PageCompl & +0,53 [0,00; 1,60] & +1 / $-$0 & 156,7 $\rightarrow$ 129,0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) Tái xếp hạng là yếu tố đơn lẻ có tác dụng lớn nhất ở cả hai bài toán: ở bài toán một báo cáo, nó sửa 19 câu mà không làm hỏng câu nào; bỏ tái xếp hạng khỏi cấu hình cuối làm mất 16,58 điểm, mức giảm lớn nhất trong mọi yếu tố (Bảng~\ref{tab:6.4}). (2) BM25 đóng góp ít hơn nhưng ổn định: +6,42 điểm khi thêm vào và $-$4,28 điểm (p = 0,039) khi bỏ khỏi cấu hình cuối, ủng hộ giả thuyết rằng từ khóa như tên công ty và năm bổ sung cho truy xuất vector. (3) Cửa sổ trượt có tác dụng dương nhưng chưa đạt ý nghĩa thống kê (+7 / $-$3) trong khi số cặp tái xếp hạng gấp đôi; giới hạn cửa sổ cho 10 đoạn đầu giữ toàn bộ lợi ích, thêm 1 câu và giảm 18 \% số cặp, đúng quy tắc chấp nhận đặt trước ``không mất câu nào và giảm chi phí''. Tái xếp hạng chiếm phần lớn thời gian truy xuất; việc chấm theo lô trên hai GPU (mục~\ref{sec:test}) giảm thời gian này mà điểm lệch dưới 0,01.
+
+\section{Giải pháp 3: Tìm nhiều làn, chọn luân phiên theo ngân sách token}
+\label{sec:sol3}
+
+\subsection{Bài toán}
+
+Cách làm thông dụng lấy một số đoạn cố định, thường từ 4 đến 6, cho mọi câu hỏi. Với câu hỏi nhiều báo cáo, con số này không đủ: một câu so sánh hai công ty qua hai năm có thể cần bốn bảng, mỗi bảng chiếm trọn một đoạn. Xếp mỗi trang bằng chứng vào \textbf{bước đầu tiên làm mất nó} (không vào danh sách ứng viên, nằm ngoài phần được tái xếp hạng, hay bị cắt ở bước chọn đoạn) cho thấy ở phiên bản đầu có \textit{planner}, 21,28 \% trang bằng chứng đã được tìm thấy và tái xếp hạng nhưng bị cắt ở bước chọn đoạn vì hết chỗ. Ngoài ra, độ dài đoạn rất khác nhau (từ vài chục tới 1.024 token), nên giới hạn theo \textbf{số đoạn} không kiểm soát được chi phí; và khi gộp kết quả nhiều lượt tìm theo điểm, một báo cáo có điểm cao có thể chiếm hết chỗ của báo cáo khác.
+
+\subsection{Giải pháp}
+
+\textbf{Nhiều làn tìm.} Mỗi cặp (truy vấn con, báo cáo) do \textit{planner} lập là một làn. Hệ thống thêm một làn câu hỏi gốc trong \textbf{từng} báo cáo đã chọn để bù khi truy vấn con lệch ý, một làn câu hỏi gốc trên \textbf{mọi} báo cáo đã chọn (giữ tối đa 3 đoạn), và làn cho báo cáo được thêm lại bằng mã.
+
+\textbf{Chọn luân phiên.} Mỗi vòng, mỗi làn đưa ra đoạn tốt nhất còn lại của nó; đoạn đã chọn ở làn khác không được chọn lại; đoạn có điểm tái xếp hạng dưới 20 \% điểm của đoạn tốt nhất trong làn bị loại. Cách chọn này bảo đảm mỗi báo cáo và mỗi ý của câu hỏi đều có đại diện trước khi làn nào được thêm đoạn thứ hai.
+
+\textbf{Ngân sách token.} Việc chọn dừng khi tổng token chạm 13.000, đếm \textbf{đúng như khi gửi cho LLM} (gồm cả dòng tiêu đề nguồn của mỗi đoạn), nên trần là trần thật của chi phí.
+
+\subsection{Kết quả}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tác dụng của nhiều làn và ngân sách}
+\label{tab:6.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} C C C C}
+\toprule
+\textbf{Thí nghiệm} & \textbf{Chênh PageCompl, khoảng tin cậy 95 \%} & \textbf{+sửa / $-$hỏng} & \textbf{Đoạn mỗi câu} & \textbf{Trang bằng chứng mất ở bước chọn đoạn} \\
+\midrule
+Tăng chỗ từ 6 lên max(10, 4 $\times$ số báo cáo) đoạn & +18,18 [12,83; 23,53] & +34 / $-$0 & 5,82 $\rightarrow$ 10,23 & 16,41 $\rightarrow$ 5,64 \% \\
+Thêm trần 8.192 token & $-$3,74 [$-$6,42; $-$1,07] & +0 / $-$7 & 10,23 $\rightarrow$ 9,70 & 5,64 $\rightarrow$ 6,79 \% \\
+Đếm token đúng như khi gửi cho LLM & +1,07 [0,00; 2,67] & +2 / $-$0 & 9,30 $\rightarrow$ 9,34 & 6,41 $\rightarrow$ 6,03 \% \\
+Nâng ngân sách 8.192 $\rightarrow$ 13.000 token & +8,56 [4,81; 12,83] & +16 / $-$0 & 9,34 $\rightarrow$ 12,24 & 6,03 $\rightarrow$ 2,82 \% \\
+Thêm làn câu hỏi gốc trong từng báo cáo & +3,74 [0,53; 7,49] & +9 / $-$2 & 12,24 $\rightarrow$ 14,29 & 2,82 $\rightarrow$ 3,21 \% \\
+Hạ ngưỡng loại từ 50 \% xuống 20 \% điểm tốt nhất & $-$1,07 [$-$4,28; 2,14] & +4 / $-$6 & 7,81 $\rightarrow$ 8,83 & 7,44 $\rightarrow$ 6,92 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) Mở rộng ngữ cảnh là yếu tố mạnh nhất của nhánh nhiều báo cáo: +18,18 điểm khi thêm chỗ và +8,56 điểm khi nâng ngân sách, đều không làm hỏng câu nào; tỷ lệ trang bằng chứng bị cắt ở bước chọn đoạn giảm từ 21,28 \% ở phiên bản đầu xuống 2,31 \% ở cấu hình cuối. (2) Trần 8.192 token làm mất 7 câu, nghĩa là ở mức đó ngân sách vẫn chật. Mức 13.000 token đưa đủ bằng chứng mà vẫn giữ chi phí trả lời khoảng 0,0045 USD mỗi câu (mục~\ref{sec:tradeoff}). Một thí nghiệm về điểm cắt trên phiên bản trước của luồng chọn đoạn cho thấy cấu hình nằm sát mép: hạ trần token xuống 0,75 lần chỉ mất 0,5 đến 1 điểm, nhưng hạ xuống 0,5 lần mất 23 câu, nên đồ án không cắt ngân sách để tiết kiệm token. (3) Ngưỡng loại 20 \% không có tác dụng riêng khi đứng một mình ($-$1,07, không có ý nghĩa thống kê); nó được giữ vì đi cùng ngân sách lớn hơn, cho phép các đoạn có điểm trung bình vào ngữ cảnh khi còn chỗ.
+
+\section{Đóng góp của từng yếu tố trong hệ thống cuối}
+\label{sec:ablation}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Bỏ từng yếu tố khỏi cấu hình cuối (nhiều báo cáo, 187 câu)}
+\label{tab:6.4}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.23\textwidth} C C C C C}
+\toprule
+\textbf{Yếu tố bị bỏ} & \textbf{Giải pháp} & \textbf{PageCompl} & \textbf{Chênh, khoảng tin cậy 95 \%} & \textbf{+sửa / $-$hỏng} & \textbf{p} \\
+\midrule
+Tái xếp hạng (dùng thứ tự của bước tìm đầu) & 2 & 73,80 \% & $-$16,58 [$-$22,46; $-$10,70] & +2 / $-$33 & < 0,001 \\
+Ngân sách 13.000 $\rightarrow$ 8.192 token & 3 & 76,47 \% & $-$13,90 [$-$19,25; $-$9,09] & +0 / $-$26 & < 0,001 \\
+BM25 & 2 & 86,10 \% & $-$4,28 [$-$8,02; $-$1,07] & +2 / $-$10 & 0,039 \\
+Làn câu hỏi gốc trong từng báo cáo & 3 & 86,10 \% & $-$4,28 [$-$8,56; 0,00] & +4 / $-$12 & 0,077 \\
+Cửa sổ trượt khi tái xếp hạng & 2 & 87,70 \% & $-$2,67 [$-$5,88; 0,53] & +2 / $-$7 & 0,180 \\
+Thêm lại báo cáo bị \textit{planner} sót & 1 & 89,30 \% & $-$1,07 [$-$2,67; 0,00] & +0 / $-$2 & 0,500 \\
+Ngưỡng loại 20 \% $\rightarrow$ 50 \% & 3 & 89,84 \% & $-$0,53 [$-$3,74; 2,67] & +4 / $-$5 & 1,000 \\
+Làn câu hỏi gốc trên mọi báo cáo & 3 & 90,91 \% & +0,53 [0,00; 1,60] & +1 / $-$0 & 1,000 \\
+\textit{(Cấu hình cuối, đủ mọi yếu tố)} &  & 90,37 \% &  &  &  \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Diễn giải.} (1) Hai yếu tố gánh phần lớn kết quả là tái xếp hạng (Giải pháp 2) và ngân sách token (Giải pháp 3): bỏ một trong hai làm mất 14 đến 17 điểm. BM25, làn câu hỏi gốc trong từng báo cáo và cửa sổ trượt mỗi yếu tố đóng góp 3 đến 4 điểm. (2) Làn câu hỏi gốc trên mọi báo cáo không còn tác dụng trong hệ thống cuối (bỏ đi còn tăng 1 câu, không có ý nghĩa thống kê) vì làn câu hỏi gốc trong từng báo cáo, được thêm sau, đã bao phủ vai trò của nó; làn này là ứng viên để gỡ bỏ ở phiên bản sau. (3) Giải pháp 1 không xuất hiện mạnh trong bảng này vì \textit{planner} nằm trước mọi bậc và được giữ cố định; tác dụng của nó đã được đo riêng ở mục~\ref{sec:sol1} (chọn báo cáo +14,44 điểm, truy vấn con +11,76 điểm).
+
+\section{Tổng kết chương}
+
+Ba giải pháp xử lý ba nguyên nhân khác nhau khiến bằng chứng không tới được LLM: Giải pháp 1 sửa lỗi \textbf{tìm sai chỗ} (thu hẹp phạm vi về đúng báo cáo rồi tìm theo từng ý của câu hỏi), Giải pháp 2 sửa lỗi \textbf{xếp hạng sai} (đưa trang bằng chứng từ hạng 7 đến 20 lên các hạng đầu), Giải pháp 3 sửa lỗi \textbf{thiếu chỗ} (mọi ý và mọi báo cáo đều có đại diện trong ngữ cảnh, với chi phí có trần). Phễu mất bằng chứng ở Bảng~\ref{tab:6.5} tóm tắt tác dụng chung của cả ba.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Phễu mất bằng chứng, nhiều báo cáo (tỷ lệ trang bằng chứng)}
+\label{tab:6.5}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} C C C C}
+\toprule
+\textbf{Phiên bản} & \textbf{Được chọn vào ngữ cảnh} & \textbf{Bị cắt ở bước chọn đoạn} & \textbf{Ngoài phần được tái xếp hạng} & \textbf{Không vào danh sách ứng viên} \\
+\midrule
+Tìm chung, chỉ vector & 34,62 \% & 0,00 \% & 28,72 \% & 36,67 \% \\
+Phiên bản đầu có \textit{planner} & 63,33 \% & 21,28 \% & 8,21 \% & 7,18 \% \\
+\textbf{Cấu hình cuối} & \textbf{96,15 \%} & 2,31 \% & 0,77 \% & 0,77 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textit{Planner} gần như loại bỏ lỗi ``không vào danh sách ứng viên'' (36,67 \% xuống 7,18 \%); tái xếp hạng và ngân sách xử lý hai tầng mất mát còn lại, để ở cấu hình cuối chỉ 3,85 \% trang bằng chứng bị mất. Như phân tích ở mục~\ref{sec:answer} và mục~\ref{sec:errors}, phần lớn lỗi còn lại của câu trả lời nhiều báo cáo không nằm ở truy xuất mà ở cách hiểu công thức; đây là hướng cải tiến được nêu ở Chương~\ref{chapter:conclusion}.
+% --- END Chuong/6_Giai_phap ---
+
+\newpage
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\label{chapter:conclusion}
+% --- BEGIN Chuong/7_Ket_luan ---
+\section{Kết luận}
+
+Đồ án đặt ra bài toán hỏi đáp trên báo cáo tài chính doanh nghiệp, trong đó mỗi câu trả lời phải đúng con số, đúng kỳ và kiểm chứng được trên tài liệu gốc. Qua tái lập các cách làm của những nghiên cứu trước, đồ án xác định nguyên nhân chính khiến hệ thống RAG thông dụng trả lời sai là các đoạn gửi cho LLM không chứa \textbf{đủ} bằng chứng: với cấu hình theo bài FinanceBench chỉ 48,67 \% câu có đủ trang bằng chứng trong ngữ cảnh, và khi nhiều báo cáo nằm chung một kho, tỷ lệ này chỉ là 17,11 \%.
+
+\textbf{Kết quả đạt được.}
+
+\begin{itemize}
+  \item \textbf{Về giải pháp:} ba giải pháp cho khâu truy xuất (mở rộng truy vấn song song kết hợp \textit{planner} chọn báo cáo; tìm lai và tái xếp hạng có cửa sổ trượt; tìm nhiều làn, chọn luân phiên theo ngân sách token) đưa tỷ lệ đủ bằng chứng lên 86,67 \% ở bài toán một báo cáo và 90,37 \% ở bài toán nhiều báo cáo (84,48 \% trên các công ty chưa dùng khi tinh chỉnh), với khoảng tin cậy 95 \% của mức cải thiện không chứa 0. Đóng góp của từng yếu tố được tách bằng bậc thang một yếu tố và thí nghiệm bỏ từng yếu tố.
+  \item \textbf{Về câu trả lời:} hệ thống trả lời đúng 304/350 câu (86,9 \%) theo bộ chấm bằng LLM, với chi phí bước viết 0,0019 đến 0,0045 USD mỗi câu; 91,3 \% câu không có phát hiện sai số bằng mã và 92,7 \% câu có ý chính bám đoạn trích.
+  \item \textbf{Về sản phẩm:} ứng dụng web FinHelp gồm đăng ký, xác thực và hạn mức theo hạng tài khoản; nạp báo cáo tự động có đọc lại trang kém và lập danh mục; hỏi đáp một và nhiều báo cáo có trích dẫn mở đúng trang PDF và tô sáng đoạn; các lớp bảo vệ đầu vào và đầu ra; và trang quản trị có vết xử lý từng bước.
+  \item \textbf{Về phương pháp đánh giá:} bộ MultiDoc-200 cho bài toán nhiều báo cáo, chia tập phát triển và tập kiểm tra theo công ty để tránh rò rỉ; mọi số đo tái lập được từ lưu đệm mà không cần gọi lại mô hình.
+\end{itemize}
+
+\textbf{So sánh với các sản phẩm tương tự.} So với chatbot hỏi đáp tài liệu tổng quát và dự án SEC Insights đã ngừng phát triển (mục~\ref{sec:survey}), FinHelp được thiết kế riêng cho báo cáo tài chính (chia đoạn không cắt bảng, danh mục báo cáo, \textit{planner} chọn báo cáo theo kỳ, kiểm tra số liệu bằng mã), mỗi con số gắn trích dẫn mở thẳng trang PDF gốc, và chất lượng truy xuất, độ chính xác câu trả lời, mức bám nguồn đều được đo định lượng có kiểm định thống kê trên một bộ công khai và một bộ tự xây dựng.
+
+\textbf{Hạn chế.} Ngoài các hạn chế của phép đo ở mục~\ref{sec:limits} (tập kiểm tra nhỏ, bài toán một báo cáo chưa có tập kiểm tra riêng, chưa đối chiếu chấm tay, chưa có bộ đo tiếng Việt), nhóm lỗi lớn nhất của câu trả lời (19/46 câu không đúng) là dùng định nghĩa hoặc công thức khác đáp án chuẩn, và hệ thống chưa có cơ chế hỏi lại người dùng khi công thức mơ hồ.
+
+\textbf{Bài học kinh nghiệm.} (1) Đo trước khi sửa và đo theo từng yếu tố: nhiều thay đổi tưởng là cải tiến đã cho kết quả âm khi đo riêng, như thêm truy vấn con trong kho chung hay để mã tự sửa con số, và đã được gỡ bỏ. (2) Quy tắc chấp nhận phải được đặt trước khi xem kết quả, để tránh chọn ngưỡng theo dữ liệu. (3) Chỉ số phải khớp với bài toán: Recall@k cho kết quả lạc quan khi câu hỏi cần nhiều trang, còn chỉ số độ đủ bằng chứng phản ánh đúng hơn khả năng trả lời.
+
+\section{Hướng phát triển}
+
+\begin{itemize}
+  \item \textbf{Hoàn thiện đánh giá} (ưu tiên cao nhất, vì củng cố các kết luận đã có): đo mốc so sánh ở tầng câu trả lời trên cùng điều kiện, đo thời gian chờ toàn luồng, đối chiếu bộ chấm với chấm tay, và xây dựng bộ câu hỏi tiếng Việt có đáp án chuẩn.
+  \item \textbf{Cải thiện chất lượng trả lời:} khi công thức có nhiều cách hiểu (ví dụ tỷ số tiền mặt có hoặc không gồm đầu tư ngắn hạn), hỏi lại người dùng hoặc trình bày theo cả hai định nghĩa; siết \textit{prompt} để giảm các diễn giải ngoài đoạn trích (33,4 \% câu) và các mâu thuẫn định tính (5,2 \% câu) đã phát hiện ở Bảng~\ref{tab:5.12}.
+  \item \textbf{Mở rộng vận hành:} đưa mô hình chạy cục bộ thành một cấu hình được đánh giá đầy đủ, cho người dùng cần giữ dữ liệu trong nội bộ.
+  \item \textbf{Mở rộng chức năng:} trích xuất tự động bộ chỉ tiêu chính của mỗi báo cáo (doanh thu, lợi nhuận, dòng tiền, nợ vay) thành bảng có trích dẫn; hỗ trợ báo cáo tài chính của doanh nghiệp Việt Nam theo chuẩn mực kế toán Việt Nam.
+\end{itemize}
+% --- END Chuong/7_Ket_luan ---
+
+% =========================== TÀI LIỆU THAM KHẢO ===========================
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+% --- TÀI LIỆU THAM KHẢO (đã gộp trực tiếp chuẩn IEEE, không cần file .bib) ---
+\begin{thebibliography}{10}
+
+\bibitem{islam2023financebench}
+P.~Islam, A.~Kannappan, D.~Kiela, R.~Qian, N.~Scherrer, and B.~Vidgen,
+  ``{FinanceBench}: A new benchmark for financial question answering,'' {\em
+  arXiv preprint arXiv:2311.11944}, 2023.
+
+\bibitem{yepes2024chunking}
+A.~J. Yepes, Y.~You, J.~Milczek, S.~Laverde, and L.~Li, ``Financial report
+  chunking for effective retrieval augmented generation,'' {\em arXiv preprint
+  arXiv:2402.05131}, 2024.
+
+\bibitem{choe2025hirec}
+J.~Choe, J.~Kim, and W.~Jung, ``Hierarchical retrieval with evidence curation
+  for open-domain financial question answering on standardized documents,'' in
+  {\em Findings of the Association for Computational Linguistics: ACL 2025},
+  pp.~16663--16681, 2025.
+
+\bibitem{kobeissi2026retrieval}
+A.~Kobeissi and P.~Langlais, ``Measuring and closing the retrieval gap in
+  financial question answering,'' in {\em Proceedings of the 39th Canadian
+  Conference on Artificial Intelligence}, vol.~318 of {\em Proceedings of
+  Machine Learning Research (PMLR)}, pp.~1157--1161, 2026.
+
+\bibitem{lewis2020rag}
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal,
+  H.~K{\"u}ttler, M.~Lewis, W.~Yih, T.~Rockt{\"a}schel, S.~Riedel, and
+  D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive {NLP}
+  tasks,'' in {\em Advances in Neural Information Processing Systems}, vol.~33,
+  pp.~9459--9474, 2020.
+
+\bibitem{auer2024docling}
+C.~Auer, M.~Lysak, A.~Nassar, M.~Dolfi, N.~Livathinos, P.~Vagenas, C.~B. Ramis,
+  M.~Omenetti, F.~Lindlbauer, K.~Dinkla, L.~Mishra, Y.~Kim, S.~Gupta, R.~T.
+  de~Lima, V.~Weber, L.~Morin, I.~Meijer, V.~Kuropiatnyk, and P.~W.~J. Staar,
+  ``Docling technical report,'' {\em arXiv preprint arXiv:2408.09869}, 2024.
+
+\bibitem{nassar2022tableformer}
+A.~Nassar, N.~Livathinos, M.~Lysak, and P.~Staar, ``{TableFormer}: Table
+  structure understanding with transformers,'' in {\em Proceedings of the
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pp.~4614--4623, 2022.
+
+\bibitem{chen2024bgem3}
+J.~Chen, S.~Xiao, P.~Zhang, K.~Luo, D.~Lian, and Z.~Liu, ``{BGE M3-Embedding}:
+  Multi-lingual, multi-functionality, multi-granularity text embeddings through
+  self-knowledge distillation,'' {\em arXiv preprint arXiv:2402.03216}, 2024.
+
+\bibitem{robertson2009bm25}
+S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: {BM25}
+  and beyond,'' {\em Foundations and Trends in Information Retrieval}, vol.~3,
+  no.~4, pp.~333--389, 2009.
+
+\bibitem{cormack2009rrf}
+G.~V. Cormack, C.~L.~A. Clarke, and S.~Buettcher, ``Reciprocal rank fusion
+  outperforms condorcet and individual rank learning methods,'' in {\em
+  Proceedings of the 32nd International ACM SIGIR Conference on Research and
+  Development in Information Retrieval}, pp.~758--759, 2009.
+
+\bibitem{gao2023hyde}
+L.~Gao, X.~Ma, J.~Lin, and J.~Callan, ``Precise zero-shot dense retrieval
+  without relevance labels,'' in {\em Proceedings of the 61st Annual Meeting of
+  the Association for Computational Linguistics (ACL)}, pp.~1762--1777, 2023.
+
+\bibitem{zhou2023leasttomost}
+D.~Zhou, N.~Sch{\"a}rli, L.~Hou, J.~Wei, N.~Scales, X.~Wang, D.~Schuurmans,
+  C.~Cui, O.~Bousquet, Q.~Le, and E.~Chi, ``Least-to-most prompting enables
+  complex reasoning in large language models,'' in {\em Proceedings of the
+  International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{nogueira2019rerank}
+R.~Nogueira and K.~Cho, ``Passage re-ranking with {BERT},'' {\em arXiv preprint
+  arXiv:1901.04085}, 2019.
+
+\bibitem{zhang2025qwen3}
+Y.~Zhang, M.~Li, D.~Long, X.~Zhang, H.~Lin, B.~Yang, P.~Xie, A.~Yang, D.~Liu,
+  J.~Lin, F.~Huang, and J.~Zhou, ``{Qwen3 Embedding}: Advancing text embedding
+  and reranking through foundation models,'' {\em arXiv preprint
+  arXiv:2506.05176}, 2025.
+
+\bibitem{dai2019maxp}
+Z.~Dai and J.~Callan, ``Deeper text understanding for {IR} with contextual
+  neural language modeling,'' in {\em Proceedings of the 42nd International ACM
+  SIGIR Conference on Research and Development in Information Retrieval
+  (SIGIR)}, pp.~985--988, 2019.
+
+\bibitem{owasp2025llm}
+{OWASP GenAI Security Project}, ``{OWASP} top 10 for large language model
+  applications, version 2025.'' \url{https://genai.owasp.org/llm-top-10/},
+  2025.
+\newblock Truy cập ngày 11/12/2026.
+
+\bibitem{jarvelin2002ndcg}
+K.~J{\"a}rvelin and J.~Kek{\"a}l{\"a}inen, ``Cumulated gain-based evaluation of
+  {IR} techniques,'' {\em ACM Transactions on Information Systems}, vol.~20,
+  no.~4, pp.~422--446, 2002.
+
+\bibitem{zheng2023judge}
+L.~Zheng, W.-L. Chiang, Y.~Sheng, S.~Zhuang, Z.~Wu, Y.~Zhuang, Z.~Lin, Z.~Li,
+  D.~Li, E.~P. Xing, H.~Zhang, J.~E. Gonzalez, and I.~Stoica, ``Judging
+  {LLM}-as-a-judge with {MT-Bench} and chatbot arena,'' in {\em Advances in
+  Neural Information Processing Systems}, vol.~36, 2023.
+
+\end{thebibliography}
+
+% =========================== PHỤ LỤC ===========================
+\newpage
+\appendix
+\renewcommand{\chaptername}{PHỤ LỤC}
+
+\chapter{THAM SỐ CỦA CẤU HÌNH CUỐI}
+\label{app:params}
+% --- BEGIN Chuong/Phu_luc_A ---
+\begin{table}[H]
+\centering
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Tham số truy xuất của cấu hình cuối}
+\label{tab:A.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} L L}
+\toprule
+\textbf{Tham số} & \textbf{Một báo cáo} & \textbf{Nhiều báo cáo} \\
+\midrule
+Đọc PDF & Docling 2.127.0 + hậu xử lý bảng + đọc lại trang kém qua dịch vụ OCR & như bên trái \\
+Chia đoạn & Theo cấu trúc, tối đa khoảng 1.024 token, không vượt trang & như bên trái \\
+Mô hình \textit{embedding} & BGE-M3, 1.024 chiều & như bên trái \\
+Tìm đầu & Vector; câu hỏi gốc + truy vấn con, trộn RRF với trọng số 2:1 & 0,7 vector + 0,3 BM25 (đã chuẩn hóa), 20 ứng viên mỗi làn \\
+Tái xếp hạng & Qwen3-Reranker-0.6B trên 20 ứng viên & Qwen3-Reranker-0.6B trên 15 ứng viên đầu mỗi làn; cửa sổ 200 từ, bước 150, cho đoạn chữ dài hơn 600 token trong 10 đoạn đầu \\
+Chọn đoạn & 6 đoạn đầu & Luân phiên giữa các làn, ngưỡng 20 \% điểm tốt nhất của làn, ngân sách 13.000 token \\
+Lập kế hoạch & Viết truy vấn con, suy nghĩ tắt & \textit{Planner} đọc danh mục; thêm lại báo cáo được nêu tên mà \textit{planner} bỏ sót \\
+Viết câu trả lời & deepseek-flash, chế độ có công cụ tính toán & như bên trái \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% --- END Chuong/Phu_luc_A ---
+
+\newpage
+\chapter{ĐỊNH NGHĨA VÀ VÍ DỤ TÍNH CÁC CHỈ SỐ ĐÁNH GIÁ}
+\label{app:metrics}
+% --- BEGIN Chuong/Phu_luc_B ---
+Phụ lục này trình bày định nghĩa chính xác các chỉ số tầng truy xuất cùng hai ví dụ tính tay trên câu hỏi thực tế của hai bộ dữ liệu.
+
+\section{Hai quy tắc xác định một đoạn chứa trang bằng chứng}
+
+Mỗi mục bằng chứng trong đáp án chuẩn gồm bộ ba (báo cáo, số trang $p$, đoạn văn bằng chứng) (số trang 0-based trong đáp án gốc được cộng 1 để khớp số trang 1-based trong kho đoạn; đã kiểm chứng khớp 188/188 mục ở FinanceBench và 684/684 mục ở MultiDoc-200). Đồ án dùng hai quy tắc chặt để tránh tính trúng giả:
+
+\begin{enumerate}
+  \item \textbf{Luật tỷ lệ 30 \% token (dùng cho FinanceBench):} một đoạn $c$ được tính là chứa trang bằng chứng $p$ khi $c$ thuộc đúng báo cáo \textbf{và} số token của $c$ thuộc trang $p$ chiếm ít nhất 30 \% tổng số token của $c$. Luật này loại bỏ các đoạn cắt trượt vắt qua nhiều trang chỉ dính vài dòng cuối của trang bằng chứng. Với kho chia đoạn khóa biên trang của đồ án (0 \% đoạn vắt trang), luật 30 \% tương đương với đúng trang.
+  \item \textbf{Luật trang + từ đặc trưng (dùng cho MultiDoc-200):} một đoạn $c$ khớp một mục bằng chứng $(d, p, e)$ khi $c$ thuộc đúng báo cáo $d$, nằm ở trang $p$, \textbf{và} chứa ít nhất 50 \% tập \textbf{từ đặc trưng} của đoạn $e$ (từ đặc trưng là từ viết thường có chứa chữ số hoặc có độ dài từ 5 ký tự trở lên; ví dụ chuỗi \texttt{``Net sales were \$280,522 million''} cho tập \texttt{\{sales, \$280, 522, million\}}). Nếu $e$ có ít hơn 6 từ đặc trưng thì chỉ yêu cầu đúng trang $p$.
+\end{enumerate}
+
+\section{Các chỉ số truy xuất chính và phụ}
+
+\begin{itemize}
+  \item \textbf{Compl@6 (một báo cáo, chỉ số chính):} gọi $E(q)$ là tập trang bằng chứng của câu hỏi $q$ và $P_6(q)$ là tập trang được phủ (theo luật 30 \%) bởi 6 đoạn đầu hệ thống trả về. Câu hỏi đạt $\text{Compl@6}(q) = 1$ khi và chỉ khi $E(q) \subseteq P_6(q)$; ngược lại bằng 0. Giá trị báo cáo là trung bình trên 150 câu.
+  \item \textbf{Recall@k (chặt) và Recall@k theo cách chấm của bài báo:} Recall@k chặt bằng 1 nếu $E(q) \cap P_k(q) \neq \emptyset$ (chỉ cần có \textbf{ít nhất một} trang bằng chứng trong $k$ đoạn đầu). Cách chấm của bài báo nới lỏng hơn theo cách chấm bài báo (đoạn chỉ cần chạm trang hoặc chứa 30--60 ký tự đầu của đoạn bằng chứng).
+  \item \textbf{MRR@10:} bằng $1/r_1$ nếu hạng đầu tiên $r_1$ có trang bằng chứng thỏa $r_1 \le 10$, ngược lại bằng 0.
+  \item \textbf{nDCG@6:} tại mỗi hạng $i \in \{1..6\}$, độ lợi bằng 1 nếu đoạn hạng $i$ đóng góp ít nhất một trang bằng chứng \textbf{chưa xuất hiện ở các hạng trước}, sau đó chia cho mức chiết khấu lý tưởng của $|E(q)|$ trang.
+  \item \textbf{PageCompl (nhiều báo cáo, chỉ số chính):} gọi $E_{\text{primary}}(q)$ là tập toàn bộ các mục bằng chứng \textbf{chính} của câu hỏi $q$, và $C(q)$ là tập toàn bộ các đoạn thực gửi cho LLM trong ngân sách 13.000 token. Câu hỏi đạt $\text{PageCompl}(q) = 1$ khi và chỉ khi với mọi $e \in E_{\text{primary}}(q)$, tồn tại ít nhất một đoạn $c \in C(q)$ khớp $e$ theo luật trang + từ đặc trưng. Giá trị báo cáo là trung bình trên 187 câu có bằng chứng (báo riêng 129 câu phát triển và 58 câu kiểm tra).
+  \item \textbf{Phễu mất bằng chứng:} mỗi mục bằng chứng của MultiDoc-200 được gắn đúng một trong bốn trạng thái theo bước đầu tiên làm mất nó: \textit{(1) Không vào danh sách ứng viên}, \textit{(2) Ngoài phần được tái xếp hạng}, \textit{(3) Bị cắt ở bước chọn đoạn}, hoặc \textit{(4) Được chọn vào ngữ cảnh}.
+\end{itemize}
+
+\section{Ví dụ tính toán cụ thể}
+
+\textbf{Ví dụ 1 --- Tính Compl@6 (FinanceBench, câu hỏi nhiều trang, mã câu \path{financebench_id_03849}):}
+
+\begin{itemize}
+  \item \textit{Câu hỏi:} tính tỷ lệ chi đầu tư trên doanh thu trung bình 3 năm FY2018--FY2020 của MGM Resorts (báo cáo 10-K năm 2020).
+  \item \textit{Tập trang bằng chứng:} $E(q) = \{65, 67\}$ (trang 65 chứa báo cáo kết quả kinh doanh; trang 67 chứa báo cáo lưu chuyển tiền tệ).
+  \item \textit{Cấu hình nền theo bài FinanceBench:} 6 đoạn đầu thuộc các trang \texttt{[68, 51, 67, 101, 42, 62]} $\rightarrow$ $P_6 = \{42, 51, 62, 67, 68, 101\}$. Trang 67 có mặt ở hạng 3 nên $\text{Recall@6} = 1$ và $\text{MRR@10} = 1/3 = 0{,}3333$, nhưng thiếu trang 65 nên $E(q) \not\subseteq P_6 \Rightarrow \text{Compl@6} = 0$.
+  \item \textit{Cấu hình cuối:} 6 đoạn đầu thuộc các trang \texttt{[67, 65, 101, 66, 67, 76]} (4.739 token) $\rightarrow$ trang 67 đứng hạng 1, trang 65 đứng hạng 2 $\rightarrow$ $E(q) \subseteq P_6 \Rightarrow \text{Compl@6} = 1$, $\text{MRR@10} = 1{,}0000$, $\text{nDCG@6} = 1{,}0000$.
+\end{itemize}
+
+\textbf{Ví dụ 2 --- Tính PageCompl (MultiDoc-200, câu hỏi kết hợp nhiều công ty \& nhiều năm, mã câu \path{mdg_b04_017}):}
+
+\begin{itemize}
+  \item \textit{Câu hỏi:} so sánh biên dòng tiền hoạt động của Lockheed Martin FY2015, Lockheed Martin FY2019 và Boeing FY2016 trong sổ tay gồm 6 báo cáo.
+  \item \textit{Tập mục bằng chứng chính:} 6 mục thuộc 3 báo cáo: Lockheed Martin 2015 (tr. 67, 70), Lockheed Martin 2019 (tr. 59, 62) và Boeing 2016 (tr. 51, 54).
+  \item \textit{Cấu hình cuối:} \textit{planner} chọn đúng 3/6 báo cáo, tái xếp hạng 223 cặp và chọn luân phiên 15 đoạn (12.706 token $\le$ 13.000). Kiểm tra từng mục theo luật trang + từ đặc trưng cho thấy cả 6/6 mục đều ở trạng thái \textit{(4) Được chọn vào ngữ cảnh} $\rightarrow$ $\text{PageCompl} = 1$.
+\end{itemize}
+% --- END Chuong/Phu_luc_B ---
+
+\newpage
+\chapter{VÍ DỤ XỬ LÝ TỪNG CÂU}
+\label{app:examples}
+% --- BEGIN Chuong/Phu_luc_C ---
+Phụ lục này trích 5 câu đại diện từ mẫu kiểm tra ngẫu nhiên cùng kết quả truy xuất, kế hoạch và câu trả lời thực tế của lượt chạy cuối, gồm 4 câu đúng và 1 câu sai do khác định nghĩa.
+
+
+{
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}c >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\caption{Năm ví dụ đầu--cuối tiêu biểu trên FinanceBench và MultiDoc-200}\label{tab:C.1} \\
+\toprule
+\textbf{\#} & \textbf{Bộ \& dạng câu} & \textbf{Câu hỏi (tóm tắt)} & \textbf{Truy vấn con / Kế hoạch \textit{planner}} & \textbf{Kết quả truy xuất} & \textbf{Câu trả lời của hệ thống \& kết quả chấm} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Bộ \& dạng câu} & \textbf{Câu hỏi (tóm tắt)} & \textbf{Truy vấn con / Kế hoạch \textit{planner}} & \textbf{Kết quả truy xuất} & \textbf{Câu trả lời của hệ thống \& kết quả chấm} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\textit{(Tiếp trang sau)}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & FinanceBench --- Tính chỉ số, 2 trang (mã câu \path{financebench_id_03849}) & Trung bình 3 năm (FY2018--2020) tỷ lệ chi đầu tư trên doanh thu của MGM Resorts? & 3 truy vấn con: \textit{(i)} purchases of property and equipment / capex; \textit{(ii)} cash flows from investing activities; \textit{(iii)} total revenues in statement of income & Nền: trượt Compl@6 (chỉ thấy tr. 67). Cuối: \textbf{đạt} (tr. 67 hạng 1, tr. 65 hạng 2; 6 đoạn, 4.739 token) & Tính đúng tỷ lệ từng năm từ 2 bảng và lấy trung bình = \textbf{7,9 \%}. Bộ chấm: \textbf{Đúng} \\
+2 & FinanceBench --- Tính chỉ số, 2 trang (mã câu \path{financebench_id_06272}) & Tỷ lệ chi trả cổ tức FY2022 của Coca-Cola (cổ tức tiền mặt / lợi nhuận ròng cổ đông)? & 3 truy vấn con: \textit{(i)} cash dividends paid; \textit{(ii)} net income attributable to shareholders; \textit{(iii)} dividend payout ratio & Nền: trượt Compl@6 (chỉ thấy tr. 63). Cuối: \textbf{đạt} (tr. 66 hạng 1, tr. 63 hạng 3; 6 đoạn, 4.289 token) & Lấy cổ tức 7.616 triệu USD [2] chia lợi nhuận ròng thuộc cổ đông $\rightarrow$ \textbf{0,80}. Bộ chấm: \textbf{Đúng} \\
+3 & MultiDoc-200 (tập kiểm tra) --- Kết hợp nhiều công ty \& nhiều năm (mã câu \path{mdg_b04_017}) & So sánh biên dòng tiền hoạt động của Lockheed Martin (2015, 2019) và Boeing (2016); ai cao nhất? (sổ tay 6 báo cáo) & \textit{Planner} chọn khít 3 báo cáo (LM 2015, LM 2019, Boeing 2016) với 2 truy vấn: dòng tiền hoạt động \& doanh thu thuần & Nền: trượt PageCompl. Cuối: \textbf{đạt 6/6} trang bằng chứng (15 đoạn, 12.706 token, 223 cặp tái xếp hạng) & Nêu rõ công thức, tính đúng 3 biên (LM 2015 = 11,1 \%, LM 2019 cao nhất) kèm trích dẫn từng bảng. Bộ chấm: \textbf{Đúng} \\
+4 & MultiDoc-200 (tập kiểm tra) --- So sánh bộ phận hai công ty (mã câu \path{mdg_b19_003}) & Doanh thu mảng MGM China (MGM Resorts) và mảng Defense, Space \& Security (Boeing) thay đổi bao nhiêu \% từ 2015 sang 2016; mảng nào giảm mạnh hơn? (6 báo cáo) & \textit{Planner} tách 2 mục riêng: \textit{MGM China segment net revenues} $\rightarrow$ MGM 2016; \textit{Defense Space Security segment revenues} $\rightarrow$ Boeing 2016 & Nền: trượt. Cuối: \textbf{đạt} cả tr. 38 (MGM) và tr. 21 (Boeing) (16 đoạn, 12.217 token, 85 cặp) & Đọc đúng đơn vị khác nhau (nghìn USD của MGM vs triệu USD của Boeing), tính mức giảm $-$13,3 \% vs $-$2,9 \%, kết luận MGM China giảm mạnh hơn. Bộ chấm: \textbf{Đúng} \\
+5 & MultiDoc-200 (tập kiểm tra) --- Một công ty qua nhiều năm, \textbf{ca lỗi định nghĩa} (mã câu \path{mdg_b14_002}) & Tỷ số nợ dài hạn trên vốn chủ sở hữu của Corning thay đổi ra sao giữa 31/12/2016 (10-K) và 30/06/2023 (10-Q)? (9 báo cáo) & \textit{Planner} chọn đúng 2 báo cáo Corning (2016 10-K, 2023 Q2 10-Q), 1 truy vấn bảng cân đối & Nền: trượt. Cuối: \textbf{đạt} đủ tr. 81 và tr. 5 (17 đoạn, 12.831 token, 75 cặp) & Hệ thống nêu rõ định nghĩa dùng vốn chủ cổ đông công ty mẹ (loại lợi ích cổ đông không kiểm soát), còn đáp án chuẩn dùng tổng vốn chủ sở hữu $\rightarrow$ lệch ngoài 2 \%. Bộ chấm: \textbf{Sai} (khác định nghĩa) \\
+\end{longtable}
+}
+% --- END Chuong/Phu_luc_C ---
+
+
+
+\end{document}
