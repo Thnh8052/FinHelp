@@ -1,0 +1,25 @@
+01:13:44 | ===== END-TO-END production_multi_doc | mode live ===========================
+01:13:44 | code commit = thesis-freeze-2026-12-13-6-g90ba716 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:13:44 | unlisted-company check: 2 questions need it | cached 2 | asked now 0 (0.00000 USD)
+01:14:09 | questions 8 | answered already 0 | to ask now 8 | spending cap 0.075 USD
+01:14:12 |   Q mdg_b06_001 | excerpts 17 pages [95, 105, 55, 216, 98, 102, 218, 181, 198, 193, 115, 195, 159, 172, 60, 99, 96] | in 30,470 out 519 (thinking 0) | 2.57 s | 0.00092 USD | answered / accepted | 'PG&E Corporation total operating revenues rose from 16,759 USD millions in FY2018 to 21,68'
+01:14:13 |   Q fb_expert_010 | excerpts 16 pages [136, 122, 121, 99, 60, 173, 99, 126, 50, 101, 185, 4, 175, 100, 100, 92] | in 28,545 out 827 (thinking 0) | 3.59 s | 0.00128 USD | answered / accepted | 'CVS Health entered a $13 billion unsecured bridge loan facility on May 20, 2015 for Omnica'
+01:14:14 |   Q mdg_b11_002 | excerpts 17 pages [43, 31, 47, 35, 50, 44, 90, 30, 94, 124, 89, 125, 88, 51, 61, 90, 123] | in 32,050 out 1,089 (thinking 0) | 4.16 s | 0.00159 USD | partial / accepted | 'Net bookings rose from 7,156 (FY2017) to 8,419 (FY2020), +1,263 or +17.6%; excess over GAA'
+01:14:14 |   Q mdg_b04_005 | excerpts 16 pages [106, 28, 77, 21, 67, 59, 10, 11, 9, 33, 87, 78, 51, 33, 36, 57] | in 48,079 out 1,182 (thinking 0) | 4.96 s | 0.00188 USD | answered / accepted | 'U.S. Government share: Lockheed Martin 78% in FY2015 (~USD 35.98bn) and 71% in FY2019 (~US'
+01:14:15 |   Q mdg_b11_003 | excerpts 15 pages [120, 60, 109, 139, 86, 28, 39, 85, 70, 103, 89, 119, 64, 83, 121] | in 31,276 out 563 (thinking 0) | 2.46 s | 0.00099 USD | answered / accepted | 'No: long-term debt, net was USD 4,390 million in FY2017 and USD 3,605 million in FY2020, a'
+01:14:16 |   Q mdg_b18_010 | excerpts 14 pages [162, 298, 163, 300, 46, 165, 49, 278, 64, 216, 75, 302, 300, 78] | in 30,560 out 391 (thinking 0) | 2.07 s | 0.00076 USD | answered / accepted | 'JPMorgan Chase reported net income of USD 48,334 million for FY2021, its most recent fisca'
+01:14:18 |   Q mdg_b13_012 | excerpts 14 pages [4, 7, 2, 1, 6, 7, 35, 11, 9, 36, 5, 12, 9, 14] | in 29,884 out 954 (thinking 0) | 4.09 s | 0.00145 USD | answered / accepted | 'Revenue rose 9.8% (USD 7,837M to 8,603M) and GAAP operating margin rose from 5.9% to 17.2%'
+01:14:18 |   Q mdg_b19_007 | excerpts 16 pages [105, 323, 57, 2, 70, 50, 38, 106, 111, 4, 110, 76, 111, 91, 32, 35] | in 29,181 out 493 (thinking 0) | 3.18 s | 0.00088 USD | answered / accepted | 'Boeing reports five principal segments (Commercial Airplanes, BMA, N&SS, GS&S, Boeing Capi'
+01:14:18 | ===== summary ===============================================================
+01:14:18 |   questions = 8
+01:14:18 |   answered = 8
+01:14:18 |   fixed_replies = 0
+01:14:18 |   unlisted_check_usd = 0.000558
+01:14:18 |   errors = 0
+01:14:18 |   not_run = 0
+01:14:18 |   missing = 0
+01:14:18 |   cost_usd_new = 0.009747
+01:14:18 |   cost_usd_total = 0.009747
+01:14:18 |   blocked = 0
+01:14:18 |   not_found = 0
+01:14:18 |   questions logged = 8 | elapsed = 33.4 s

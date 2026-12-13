@@ -1,0 +1,28 @@
+01:13:31 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+01:13:31 | code commit = thesis-freeze-2026-12-13-6-g90ba716 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:13:31 | questions 12 | answered already 0 | to ask now 12 | spending cap 0.075 USD
+01:13:34 |   Q financebench_id_07507 | excerpts 6 pages [63, 65, 62, 92, 51, 101] | in 15,484 out 408 (thinking 0) | 2.08 s | 0.00069 USD | answered / accepted | "Adobe's operating income rose 65.4% from USD 903,095 thousand in FY2015 to USD 1,493,602 t"
+01:13:35 |   Q financebench_id_01936 | excerpts 6 pages [15, 12, 42, 28, 37, 26] | in 14,499 out 744 (thinking 0) | 3.38 s | 0.00107 USD | answered / accepted | "At Dec 31, 2022 Amcor's restructuring liability was $93 million (employee $81m, fixed asse"
+01:13:36 |   Q financebench_id_00438 | excerpts 6 pages [54, 89, 57, 55, 65, 76] | in 21,949 out 971 (thinking 0) | 4.04 s | 0.00147 USD | answered / accepted | 'Operating margin is a useful metric for Adobe; it rose from 32.9% (FY2020) to 36.8% (FY202'
+01:13:36 | compare: arguments could not be evaluated
+01:13:37 |   Q financebench_id_01226 | excerpts 6 pages [20, 19, 24, 27, 21, 24] | in 15,605 out 1,124 (thinking 0) | 5.22 s | 0.00155 USD | answered / accepted | "3M's FY2022 operating margin fell 1.7 pp to 19.1% (20.8% excluding special items, down 1.4"
+01:13:38 |   Q financebench_id_02608 | excerpts 6 pages [56, 57, 26, 91, 31, 26] | in 20,850 out 887 (thinking 0) | 3.63 s | 0.00134 USD | answered / accepted | "Best Buy's FY2015–FY2017 three-year average net profit margin (net earnings from continuin"
+01:13:39 |   Q financebench_id_01902 | excerpts 6 pages [17, 19, 18, 17, 2, 16] | in 23,203 out 650 (thinking 0) | 3.06 s | 0.00108 USD | answered / accepted | 'Entertainment was the best-performing Domestic category in Q2 FY2024, with comparable sale'
+01:13:39 |   Q financebench_id_01091 | excerpts 6 pages [113, 119, 16, 87, 93, 19] | in 6,700 out 655 (thinking 0) | 2.79 s | 0.00088 USD | answered / accepted | "Boeing's FY2022 10-K reports ongoing 737 MAX accident litigation, an Embraer arbitration a"
+01:13:41 |   Q financebench_id_02416 | excerpts 6 pages [70, 71, 139, 117, 109, 3] | in 13,145 out 573 (thinking 0) | 2.81 s | 0.00087 USD | answered / accepted | 'The three acquisitions described are Array (USD 11.2 billion, July 2019), Trillium (USD 2.'
+01:13:41 |   Q financebench_id_00822 | excerpts 5 pages [2, 2, 1, 3, 4] | in 10,546 out 1,266 (thinking 0) | 4.33 s | 0.00179 USD | answered / accepted | 'Yes: Richard A. Johnson had 16,105,005 votes against (29.6% of for-plus-against), far more'
+01:13:41 |   Q financebench_id_00605 | excerpts 6 pages [8, 3, 6, 1, 7, 9] | in 15,397 out 453 (thinking 0) | 2.3 s | 0.00076 USD | answered / accepted | 'Q4 repurchases of $328.1 million were 36.5% of the $900.0 million repurchased in the fisca'
+01:13:43 |   Q financebench_id_00601 | excerpts 6 pages [2, 6, 3, 1, 8, 7] | in 23,930 out 1,014 (thinking 0) | 4.15 s | 0.00151 USD | answered / accepted | 'SG&A fell to 23.5% of net sales from 23.9% in the 52 weeks ended Jan 28, 2023, driven by l'
+01:13:44 |   Q financebench_id_00566 | excerpts 6 pages [77, 78, 38, 82, 25, 56] | in 16,973 out 733 (thinking 0) | 3.15 s | 0.00112 USD | answered / accepted | "No — Verizon's total debt fell from 150,868 USD millions in FY2021 to 150,639 USD millions"
+01:13:44 | ===== summary ===============================================================
+01:13:44 |   questions = 12
+01:13:44 |   answered = 12
+01:13:44 |   fixed_replies = 0
+01:13:44 |   errors = 0
+01:13:44 |   not_run = 0
+01:13:44 |   missing = 0
+01:13:44 |   cost_usd_new = 0.014109
+01:13:44 |   cost_usd_total = 0.014109
+01:13:44 |   blocked = 0
+01:13:44 |   not_found = 0
+01:13:44 |   questions logged = 12 | elapsed = 13.3 s

@@ -1,0 +1,11 @@
+01:12:40 | ===== END-TO-END production_multi_doc | mode dry ============================
+01:12:40 | code commit = thesis-freeze-2026-12-13-6-g90ba716 | model = deepseek-flash | prompt = v5 | API calls: none
+01:12:40 | unlisted-company check: 2 questions need it | cached 2 | all cached
+01:13:13 | dry run: 8 questions, prompt tokens mean 14,325, estimated 0.0488 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\04_end_to_end\results\multi_tag_trace\dry_run.md
+01:13:13 | ===== summary ===============================================================
+01:13:13 |   questions = 8
+01:13:13 |   model_calls = 8
+01:13:13 |   fixed_replies = 0
+01:13:13 |   estimated_usd = 0.04878
+01:13:13 |   prompt_tokens_mean = 14325.0
+01:13:13 |   questions logged = 0 | elapsed = 32.9 s
