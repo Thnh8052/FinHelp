@@ -93,8 +93,15 @@ def format_excerpts(chunks) -> str:
 def paths(label: str = "") -> dict:
     """Stored audit (label "") or a labelled re-run: reads results/<config>_<label>, writes <stem>_<label> beside the stored files."""
     sfx = f"_{label}" if label else ""
-    return {"results": lambda config: E2E / "results" / f"{config}{sfx}", "out": HERE / f"faithfulness_luna{sfx}.jsonl",
-            "summary": HERE / f"summary{sfx}.json", "readme": HERE / f"README{sfx}.md", "cache": HERE / f"items_cache{sfx}.jsonl"}
+    out = {"results": lambda config: E2E / "results" / f"{config}{sfx}", "out": HERE / f"faithfulness_luna{sfx}.jsonl",
+           "summary": HERE / f"summary{sfx}.json", "readme": HERE / f"README{sfx}.md", "cache": HERE / f"items_cache{sfx}.jsonl",
+           "run_name": lambda config: "production_single_doc_nothink" if config == "single" else e2e.MULTI, "answer_mode": "tool",
+           "note_only_changes": set()}
+    if label == "think_0412":  # the last full run with thinking on (04/12, before tool mode, ANSWER_MODE=think)
+        out.update(results=lambda config: E2E / f"production_{config}_doc" / "results",
+                   run_name=lambda config: "production_single_doc" if config == "single" else e2e.MULTI, answer_mode="think",
+                   note_only_changes={"mdg_b12_008", "mdg_b15_012", "mdg_b20_001", "mdg_b20_005"})  # PR #37 changed their notes, not excerpts
+    return out
 
 
 P = paths()
@@ -111,7 +118,7 @@ def load_items():
     items = []
     sha_mismatches = 0
     for config in ("single", "multi"):
-        run_name, loader = {"single": ("production_single_doc_nothink", e2e.load_fb150), "multi": (e2e.MULTI, e2e.load_gold_v2)}[config]
+        run_name, loader = P["run_name"](config), {"single": e2e.load_fb150, "multi": e2e.load_gold_v2}[config]
         rows = {r["financebench_id"]: r for r in loader()}
         unlisted = {}
         if config == "multi":
@@ -122,13 +129,14 @@ def load_items():
                         r = json.loads(line)
                         unlisted[r["id"]] = r.get("unlisted", [])
         answers = [json.loads(l) for l in open(P["results"](config) / "answers.jsonl", encoding="utf-8") if l.strip()]
-        grades = {j["id"]: j for j in map(json.loads, open(P["results"](config) / "judge_luna.jsonl", encoding="utf-8"))}
+        gpath = P["results"](config) / "judge_luna.jsonl"  # the 04/12 FinanceBench run was graded another way: no right/wrong cross-table
+        grades = {j["id"]: j for j in map(json.loads, open(gpath, encoding="utf-8"))} if gpath.exists() else {}
         print(f"Building {config} requests ({len(answers)} answers)...", flush=True)
         for idx, a in enumerate(answers, 1):
             if a.get("answer_raw") is None:
                 continue  # fixed code refusal (6 multi-doc items)
             req = e2e.build_request(run_name, rows[a["id"]], unlisted.get(a["id"], []) if config == "multi" else None)
-            if req.get("request_sha") != a.get("request_sha"):
+            if req.get("request_sha") != a.get("request_sha") and a["id"] not in P["note_only_changes"]:
                 sha_mismatches += 1
             chunks = req["chunks"]
             answer_shown = a.get("answer_shown") or a.get("answer_raw") or ""
@@ -322,6 +330,7 @@ def main():
     args = ap.parse_args()
     global P
     P = paths(args.label)
+    assert e2e.settings.ANSWER_MODE == P["answer_mode"], f"run with ANSWER_MODE={P['answer_mode']} so the requests rebuild as they were sent"
 
     items, sha_mismatches = load_items()
     print(f"Loaded {len(items)} generated answers (sha_mismatches={sha_mismatches})", flush=True)

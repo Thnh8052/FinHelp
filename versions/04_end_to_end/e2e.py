@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextvars
 import dataclasses
 import functools
 import hashlib
@@ -71,7 +72,7 @@ try:
     from app.modules.query_router.catalog_route import company_key  # noqa: E402
     from app.modules.query_router.input_policy import COMPARE_CUE, TERMINAL, instruction_like, mentioned_sources  # noqa: E402
     from app.modules.query_router.planner import PlanItem, name_candidates, unlisted_companies  # noqa: E402
-    from app.modules.generation import generator, llm_client  # noqa: E402
+    from app.modules.generation import calculator, generator, llm_client  # noqa: E402
     from app.modules.generation.answer_check import policy, review  # noqa: E402
     from app.modules.query_router.input_policy import PER_SOURCE_PREFIX, PRIOR_YEAR_NOTE, SourceInfo, decide  # noqa: E402
     from app.modules.query_router.target_resolver import Filing  # noqa: E402
@@ -401,9 +402,28 @@ def finish(raw: str, chunks: List[Dict[str, Any]], lang: str) -> Dict[str, Any]:
             "meta_valid": meta.get("valid"), "outcome": outcome, "findings": [dataclasses.asdict(f) for f in found]}
 
 
+TOOL_TRACE: contextvars.ContextVar = contextvars.ContextVar("tool_trace", default=None)
+_dispatch = calculator.dispatch_tool
+
+
+def _traced_dispatch(name: str, arguments: str) -> Dict[str, Any]:
+    """calculator.answer looks dispatch_tool up for every tool call: replaced in this process only (production code untouched) to keep
+    each call with the answer being written. A context variable, not a global list: four answers are written at once."""
+    result = _dispatch(name, arguments)
+    trace = TOOL_TRACE.get()
+    if trace is not None:
+        trace.append({"name": name, "arguments": arguments, "result": result})
+    return result
+
+
+calculator.dispatch_tool = _traced_dispatch
+
+
 async def _ask(req: Dict[str, Any], row: Dict[str, Any]) -> Dict[str, Any]:
     calls: List[Dict[str, Any]] = []
     token = llm_client.REQUEST_CALLS.set(calls)  # chat_completion appends one record per call: seconds, attempts, tokens
+    tools: List[Dict[str, Any]] = []
+    tool_token = TOOL_TRACE.set(tools)
     t0 = time.perf_counter()
     raw, error = None, None
     try:
@@ -415,12 +435,13 @@ async def _ask(req: Dict[str, Any], row: Dict[str, Any]) -> Dict[str, Any]:
         error = f"{type(exc).__name__}: {getattr(exc, 'code', '')}"
     finally:
         llm_client.REQUEST_CALLS.reset(token)
+        TOOL_TRACE.reset(tool_token)
     usage = {k: sum(c.get(k, 0) for c in calls) for k in llm_client.TOKEN_KEYS}
     rec = {"id": row["financebench_id"], "question": row["question"], "request_sha": req["request_sha"], "model": settings.DEFAULT_LLM_MODEL,
            "prompt": "own_knowledge" if req.get("direct") else settings.GENERATION_PROMPT, "excerpts": len(req["chunks"]), "pages": [c["page"] for c in req["chunks"]], "notes": req["notes"],
            "answer_raw": raw, "error": error, "usage": usage, "cost_usd": cost_usd(usage), "seconds": round(time.perf_counter() - t0, 2),
            "attempts": sum(c.get("attempts", 0) for c in calls), "first_piece_seconds": calls[0].get("first_piece_seconds") if calls else None,
-           "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+           "tool_calls": tools, "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if raw is not None:
         rec.update(finish(raw, req["chunks"], req["lang"]))
     return rec

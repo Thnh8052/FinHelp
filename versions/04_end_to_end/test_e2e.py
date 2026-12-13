@@ -367,3 +367,27 @@ def test_multi_doc_unlisted_check_runs_once_per_question_with_names_and_is_cache
 def test_multi_doc_replay_without_the_unlisted_check_refuses(tmp_path):
     with pytest.raises(RuntimeError, match="unlisted"):
         e2e.run(MULTI, [V2["mdg_b01_011"]], mode="replay", out_dir=tmp_path)
+
+
+def test_each_answer_keeps_the_tool_calls_it_made(tmp_path, monkeypatch):
+    """Tool mode: every call of `calculate` / `compare` (name, arguments the model sent, reply of the code) is kept with its own answer,
+    in order, even when answers are written at the same time."""
+    import asyncio
+    from app.modules.generation import calculator
+
+    async def writes_with_tools(question, chunks, notes, max_tokens):  # as calculator.answer: one dispatch_tool per tool call
+        n = len(question)
+        calculator.dispatch_tool("compare", f'{{"items": [{{"label": "A", "value": "{n}"}}, {{"label": "B", "value": "322"}}]}}')
+        await asyncio.sleep(0.01)  # the other answer writes in between
+        calculator.dispatch_tool("calculate", f'{{"expression": "{n} / 2"}}')
+        return "A [1].\n<answer_meta>{\"status\": \"answered\", \"short_answer\": \"A\", \"citations\": [1]}</answer_meta>"
+
+    monkeypatch.setattr(generator, "generate_answer", writes_with_tools)
+    rows = [r for r in GOLD if len(r["question"]) != len(GOLD[0]["question"])][:1] + GOLD[:1]
+    e2e.run("evidence_pages_pymupdf", rows, mode="live", out_dir=tmp_path, max_usd=1.0, concurrency=2)
+    saved = [json.loads(l) for l in (tmp_path / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(saved) == 2
+    for s in saved:
+        n = len(s["question"])
+        assert [c["name"] for c in s["tool_calls"]] == ["compare", "calculate"]
+        assert s["tool_calls"][1] == {"name": "calculate", "arguments": f'{{"expression": "{n} / 2"}}', "result": {"value": n / 2 if n % 2 else n // 2}}
