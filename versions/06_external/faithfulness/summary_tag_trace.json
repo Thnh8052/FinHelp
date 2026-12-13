@@ -1,0 +1,78 @@
+{
+  "total": 20,
+  "model": "gpt-6-luna",
+  "total_cost_usd": 0.02,
+  "splits": {
+    "single": {
+      "n": 12,
+      "grounded": 4,
+      "grounded_pct": 33.33,
+      "partially_grounded": 5,
+      "partially_grounded_pct": 41.67,
+      "ungrounded": 3,
+      "ungrounded_pct": 25.0,
+      "has_contradiction": 2,
+      "has_contradiction_pct": 16.67,
+      "unsupported_types": {
+        "ungrounded_text_claim": 5,
+        "contradiction": 1,
+        "ungrounded_figure": 1,
+        "wrong_attribution_or_period": 1
+      },
+      "correct_n": 0,
+      "correct_grounded": 0,
+      "incorrect_n": 12,
+      "incorrect_grounded": 4,
+      "no_code_finding_n": 11,
+      "no_code_finding_but_ungrounded_or_partial": 8,
+      "no_code_finding_but_ungrounded": 3
+    },
+    "multi": {
+      "n": 8,
+      "grounded": 3,
+      "grounded_pct": 37.5,
+      "partially_grounded": 2,
+      "partially_grounded_pct": 25.0,
+      "ungrounded": 3,
+      "ungrounded_pct": 37.5,
+      "has_contradiction": 3,
+      "has_contradiction_pct": 37.5,
+      "unsupported_types": {
+        "ungrounded_text_claim": 2,
+        "contradiction": 2,
+        "wrong_attribution_or_period": 1
+      },
+      "correct_n": 0,
+      "correct_grounded": 0,
+      "incorrect_n": 8,
+      "incorrect_grounded": 3,
+      "no_code_finding_n": 7,
+      "no_code_finding_but_ungrounded_or_partial": 4,
+      "no_code_finding_but_ungrounded": 2
+    },
+    "all": {
+      "n": 20,
+      "grounded": 7,
+      "grounded_pct": 35.0,
+      "partially_grounded": 7,
+      "partially_grounded_pct": 35.0,
+      "ungrounded": 6,
+      "ungrounded_pct": 30.0,
+      "has_contradiction": 5,
+      "has_contradiction_pct": 25.0,
+      "unsupported_types": {
+        "ungrounded_text_claim": 7,
+        "contradiction": 3,
+        "ungrounded_figure": 1,
+        "wrong_attribution_or_period": 2
+      },
+      "correct_n": 0,
+      "correct_grounded": 0,
+      "incorrect_n": 20,
+      "incorrect_grounded": 7,
+      "no_code_finding_n": 18,
+      "no_code_finding_but_ungrounded_or_partial": 12,
+      "no_code_finding_but_ungrounded": 5
+    }
+  }
+}
