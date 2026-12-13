@@ -17,3 +17,10 @@ results/single_tag and results/multi_tag for 20/20), each answer now carrying `t
 `python compare_fix_trial.py . <fix worktree>/backend/app/modules/generation/calculator.py` (0.0021 USD, results/single_compare_fix):
 one live answer of financebench_id_02416. The model called compare on the closing dates only (no amounts), listed the three acquisitions in
 the note's order and made no ranking claim: no contradiction, but the new `scale` field was not exercised. One sample.
+
+## Ranking question over mixed scales, fixed vs old compare (14/12, 0.0065 USD, results/compare_rank_trial)
+`python compare_fix_trial2.py . <fix calculator.py>`: "Rank the three acquisitions ... by the consideration paid" on the stored excerpts of 02416.
+- fixed (3 English + 1 Vietnamese): 4/4 sent `scale` (billion, billion, million) and ranked Array > Trillium > Therachon, right.
+- old (2 English): 2/2 converted 322 million to 0.322 itself and ranked right.
+When the question asks for the ranking, the model converts on its own; the 14/12 error came from a ranking the model added unasked, with the scale
+left in the labels. The scale field removes that path; this trial cannot show a gain on asked rankings (both arms right).

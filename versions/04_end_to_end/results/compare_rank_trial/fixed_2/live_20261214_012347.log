@@ -1,0 +1,16 @@
+01:23:47 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+01:23:47 | code commit = thesis-freeze-2026-12-13-8-g77d9c0e | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:23:47 | questions 1 | answered already 0 | to ask now 1 | spending cap 0.005 USD
+01:23:51 |   Q financebench_id_02416 | excerpts 6 pages [70, 71, 139, 117, 109, 3] | in 13,295 out 527 (thinking 0) | 3.19 s | 0.00082 USD | answered / accepted | 'Ranking by consideration paid: Array $11.2 billion, Trillium $2.0 billion, Therachon $322 '
+01:23:51 | ===== summary ===============================================================
+01:23:51 |   questions = 1
+01:23:51 |   answered = 1
+01:23:51 |   fixed_replies = 0
+01:23:51 |   errors = 0
+01:23:51 |   not_run = 0
+01:23:51 |   missing = 0
+01:23:51 |   cost_usd_new = 0.00082
+01:23:51 |   cost_usd_total = 0.00082
+01:23:51 |   blocked = 0
+01:23:51 |   not_found = 0
+01:23:51 |   questions logged = 1 | elapsed = 3.4 s

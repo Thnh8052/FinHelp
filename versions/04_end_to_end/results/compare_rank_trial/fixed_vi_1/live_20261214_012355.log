@@ -1,0 +1,16 @@
+01:23:55 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+01:23:55 | code commit = thesis-freeze-2026-12-13-8-g77d9c0e | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:23:55 | questions 1 | answered already 0 | to ask now 1 | spending cap 0.005 USD
+01:24:00 |   Q financebench_id_02416 | excerpts 6 pages [70, 71, 139, 117, 109, 3] | in 13,733 out 743 (thinking 0) | 4.04 s | 0.00249 USD | answered / accepted | 'Xếp hạng theo giá mua: Array 11.2 tỷ USD, Trillium 2.0 tỷ USD, Therachon 322 triệu USD.'
+01:24:00 | ===== summary ===============================================================
+01:24:00 |   questions = 1
+01:24:00 |   answered = 1
+01:24:00 |   fixed_replies = 0
+01:24:00 |   errors = 0
+01:24:00 |   not_run = 0
+01:24:00 |   missing = 0
+01:24:00 |   cost_usd_new = 0.00249
+01:24:00 |   cost_usd_total = 0.00249
+01:24:00 |   blocked = 0
+01:24:00 |   not_found = 0
+01:24:00 |   questions logged = 1 | elapsed = 4.5 s
