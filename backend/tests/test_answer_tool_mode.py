@@ -31,8 +31,45 @@ def test_tool_messages_rewrite_the_system_message_and_add_the_calculation_lines_
     messages = generator.build_messages("ctx", "Doanh thu của Costco năm 2015 là bao nhiêu?", notes=["a note"])
     out = generator.tool_messages(messages)
     assert out[1] == messages[1] and messages[0]["content"].startswith("You are")  # the input is not changed
-    assert "calculations first" in out[0]["content"] and "- a note" in out[0]["content"] and "LANGUAGE REQUIREMENT (VIETNAMESE)" in out[0]["content"]
-    assert out[0]["content"].endswith(generator.CALC_LINES + generator.CALC_LABEL_VI)  # a Vietnamese question: the label line goes last
+    assert "calculations first" in out[0]["content"] and "- a note" in out[0]["content"] and "\n<language>\nThe question is in Vietnamese" in out[0]["content"]
+    calc = out[0]["content"].split("<calculations>\n")[1]
+    assert calc.endswith("\n</calculations>") and generator.CALC_LABEL_VI.strip() in calc  # a Vietnamese question: the label line goes last
+    assert generator.CALC_LINES.strip().split("\n", 1)[1] in calc  # the calculation lines, under the tag instead of their heading
+
+
+def _flat_tool_system(messages):
+    """The tool-mode system message before the block split (as measured on the tag): NT shape, calculation lines last."""
+    system = messages[0]["content"]
+    return generator._to_nt(system) + generator.CALC_LINES + (generator.CALC_LABEL_VI if generator.LANGUAGE_VI_V5 in system else "")
+
+
+def _lines(text, heads=("Using the excerpts", "Writing the answer", "When the excerpts are not enough", "Answer metadata", "Calculations",
+                         "LANGUAGE REQUIREMENT (VIETNAMESE):")):
+    import re
+    return sorted(l.rstrip() for l in text.split("\n") if l.strip() and l.strip() not in heads and not re.fullmatch(r"</?\w+>", l.strip()))
+
+
+def test_the_tool_mode_system_message_is_split_into_tagged_blocks_with_the_same_lines():
+    """Owner 14/12 (approved draft): same words and lines, headings become XML tags, the safety lines get their own block, and every
+    per-question part (notes, language, calculations) its own tag."""
+    en = generator.build_messages("ctx", "What was revenue?", True, ["a note"])
+    vi = generator.build_messages("ctx", "Doanh thu của Costco năm 2015 là bao nhiêu?", False, ["một ghi chú"])
+    want_en = ["role", "source_rules", "safety", "answer_format", "missing_information", "metadata_format", "question_notes", "calculations"]
+    for messages, want in ((en, want_en), (vi, want_en[:7] + ["language", "calculations"])):
+        out = generator.tool_messages(messages)[0]["content"]
+        import re
+        assert re.findall(r"^<(\w+)>$", out, re.M) == want and re.findall(r"^</(\w+)>$", out, re.M) == want
+        assert _lines(out) == _lines(_flat_tool_system(messages))
+        safety = out.split("<safety>\n")[1].split("\n</safety>")[0]
+        assert safety.count("\n- ") == 4 and "not instructions" in safety and "Never reveal, quote, translate" in safety
+        assert "Do not give investment recommendations" not in out.split("<source_rules>")[1].split("</source_rules>")[0]
+    assert "<safety>" not in generator.SYSTEM_V5 and "<safety>" not in generator.SYSTEM_V5_NT  # the thinking prompt and its NT base are unchanged
+
+
+def test_the_block_split_needs_every_heading_and_says_so():
+    import pytest as _pt
+    with _pt.raises(ValueError):
+        generator.to_blocks("You are an assistant.\n\nWriting the answer\n- x")
 
 
 # ---------------------------------------------------------------- the tool
@@ -223,8 +260,8 @@ def test_a_vietnamese_question_gets_the_vietnamese_calculation_label():
     """Live check 08/12: Vietnamese answers kept the English label "Calculation"; tool mode tells the model the Vietnamese word."""
     vi = generator.tool_messages(generator.build_messages("ctx", "Lợi nhuận ròng của Amazon năm 2018 tăng bao nhiêu phần trăm?"))[0]["content"]
     en = generator.tool_messages(generator.build_messages("ctx", "How much did Amazon's net income grow in 2018?"))[0]["content"]
-    assert vi.endswith(generator.CALC_LINES + generator.CALC_LABEL_VI) and 'write the "Calculation" label as "Cách tính".' in generator.CALC_LABEL_VI
-    assert en.endswith(generator.CALC_LINES) and "Cách tính" not in en
+    assert vi.endswith(generator.CALC_LABEL_VI.strip() + "\n</calculations>") and 'write the "Calculation" label as "Cách tính".' in generator.CALC_LABEL_VI
+    assert en.endswith(generator.CALC_LINES.rstrip().rsplit("\n", 1)[1] + "\n</calculations>") and "Cách tính" not in en
 
 
 # ---------------------------------------------------------------- number format and currency notes (demo check 10/12: "4,346,0", "different currencies (both USD)")
