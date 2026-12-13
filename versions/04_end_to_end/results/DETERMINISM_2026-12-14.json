@@ -1,0 +1,16 @@
+{
+  "model": "deepseek-flash",
+  "temperature": 0.0,
+  "thinking": false,
+  "answers": [
+    "Operating margin measures the percentage of revenue left as operating profit after subtracting operating expenses like cost of goods sold, salaries, and overhead, showing how efficiently a company converts sales into profit from its core business. It can fall while revenue grows if costs rise faster than sales—for example, through discounting to win volume, higher input or labor costs, or heavy spending on marketing and expansion. Rapid growth can also bring inefficiencies, such as new facilities running below capacity or one-time integration costs, that temporarily compress the margin.",
+    "Operating margin measures the percentage of revenue left as operating profit after covering the core costs of running the business—cost of goods sold and operating expenses like sales, marketing, R&D, and administration—excluding interest and taxes. It can fall while revenue grows if costs rise faster than sales, such as through price cuts to win volume, higher input or labor costs, or heavy spending on expansion and customer acquisition. It may also decline from an unfavorable shift in sales mix toward lower-margin products or services.",
+    "Operating margin measures the percentage of revenue left as operating profit after subtracting operating expenses like cost of goods sold, salaries, and marketing, showing how efficiently a company converts sales into profit from its core business. It can fall while revenue grows if costs rise faster than sales—for example, through price cuts to win volume, higher input or labor costs, or heavy spending on expansion and marketing. It can also decline due to an unfavorable shift in sales mix toward lower-margin products or one-time operating charges."
+  ],
+  "identical": [
+    false,
+    false,
+    false
+  ],
+  "cost_usd": 0.00039180000000000004
+}
