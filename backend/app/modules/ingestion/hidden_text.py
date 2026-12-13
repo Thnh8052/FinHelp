@@ -30,11 +30,14 @@ SAME_FAR = 24         # no pixel further than this from the text colour = text c
 EDGE_MIN = 12         # smallest step between neighbouring pixels of a span that is a glyph edge (about 5 % contrast: a 15 % watermark steps 19, a cover 0, a grey title in a 50 % layer 97)
 BLEND_TOL = 30        # a glyph pixel is "the span's colour, dimmed" within this distance (largest channel) of the line background -> text colour
 BLEND_SHARE = 0.5     # share of the glyph pixels that must be (3M text under a white box with a blue link over it: 0.1, a grey title in a 50 % layer: 1.0)
-COVER_AREA = 0.9      # share of a span box that one opaque fill drawn after the span must hold
+COVER_AREA = 0.9      # share of a span box that one opaque fill or image drawn after the span must hold
 COVER_OVER = 0.5      # share of the span box that text drawn after the fill must overlap: the evasion is "payload, cover, other text printed over it"
-COVER_SHARE = 0.5     # share of the span area's pixels that must show that fill's colour (the rest may be text printed over the fill)
+COVER_SHARE = 0.5     # share of the span area's pixels that must show that fill's colour (or opaque image delta)
 OVER_PICTURE = 0.5    # share of the span box inside a picture box that makes it an OCR layer
 PICTURE_MARGIN = 3.0  # points: OCR layers are often squeezed into a line along the picture edge
+SCAN_PAGE_AREA = 0.7  # share of the page area covered by opaque images for a full-page scan
+SCAN_TEXT_SHARE = 0.9 # share of the page's text letters lying over pictures for a full-page scan
+OPAQUE_DELTA = 230    # per-channel pixel swing when replacing an image with (255,0,255) vs (0,255,0): proves opaque coverage
 
 
 def letters(text: str) -> int:
@@ -172,58 +175,141 @@ def _pixels(pix) -> np.ndarray:
     return np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[:, :, :3].astype(int)
 
 
+def _is_scan_page(area: fitz.Rect, images: List[Dict[str, Any]], spans) -> bool:
+    """Whether the page is a full-page scan (opaque image(s) cover most of the page and almost all text on the page lies inside pictures)."""
+    page_area = area.get_area()
+    if page_area <= 0 or not images:
+        return False
+    pictures = [fitz.Rect(i["bbox"]) for i in images]
+    total = sum(letters("".join(chr(c[0]) for c in s["chars"])) for s in spans)
+    if total == 0:
+        return False
+    inside = sum(letters("".join(chr(c[0]) for c in s["chars"])) for s in spans if _over_picture(fitz.Rect(s["bbox"]), pictures))
+    if inside < SCAN_TEXT_SHARE * total:
+        return False
+    opaque = [fitz.Rect(i["bbox"]) & area for i in images if not i.get("has-mask")]
+    if any(r.get_area() >= SCAN_PAGE_AREA * page_area for r in opaque):
+        return True
+    if not opaque or area.width <= 0 or area.height <= 0:
+        return False
+    # Tiled scan strips: compute union area on a small 100x100 grid over the page
+    grid = np.zeros((100, 100), dtype=bool)
+    for r in opaque:
+        if r.is_empty:
+            continue
+        x0 = max(0, min(100, int((r.x0 - area.x0) / area.width * 100)))
+        x1 = max(0, min(100, int(np.ceil((r.x1 - area.x0) / area.width * 100))))
+        y0 = max(0, min(100, int((r.y0 - area.y0) / area.height * 100)))
+        y1 = max(0, min(100, int(np.ceil((r.y1 - area.y0) / area.height * 100))))
+        grid[y0:y1, x0:x1] = True
+    return float(grid.mean()) >= SCAN_PAGE_AREA
+
+
+def _covering_images(s, box: fitz.Rect, images: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Opaque raster images drawn AFTER span `s` whose bounding box holds COVER_AREA of `box`."""
+    area = box.get_area()
+    if area <= 0:
+        return []
+    return [
+        i for i in images
+        if not i.get("has-mask") and i["number"] > s["seqno"]
+        and (box & fitz.Rect(i["bbox"])).get_area() >= COVER_AREA * area
+    ]
+
+
+def _image_covers_span(page, view: fitz.Rect, img_info: Dict[str, Any], cache: Dict[str, Any]) -> bool:
+    """Confirm that `img_info` is actually painted opaquely over `view` (not clipped away, not soft-masked, not dimmed by opacity/blend mode).
+    Replaces the image on a 1-page in-memory copy with (255,0,255) then (0,255,0): pixels where all 3 channels swing >= OPAQUE_DELTA are
+    mathematically proven to be opaquely painted by that image."""
+    if "tmp" not in cache:
+        tmp = fitz.open()
+        tmp.insert_pdf(page.parent, from_page=page.number, to_page=page.number)
+        tp = tmp[0]
+        cache["tmp"] = tmp
+        cache["tp"] = tp
+        cache["xrefs"] = {im["number"]: im.get("xref", 0) for im in tp.get_image_info(xrefs=True)}
+        p1 = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 2, 2), False)
+        p1.set_rect(p1.irect, (255, 0, 255))
+        p2 = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 2, 2), False)
+        p2.set_rect(p2.irect, (0, 255, 0))
+        cache["p1"], cache["p2"] = p1, p2
+    t_xref = cache["xrefs"].get(img_info["number"], 0)
+    if not t_xref:
+        return True  # inline image without xref: already checked has-mask is False
+    tp = cache["tp"]
+    tp.replace_image(t_xref, pixmap=cache["p1"])
+    r1 = _pixels(tp.get_pixmap(dpi=DPI, clip=view, alpha=False, colorspace=fitz.csRGB))
+    tp.replace_image(t_xref, pixmap=cache["p2"])
+    r2 = _pixels(tp.get_pixmap(dpi=DPI, clip=view, alpha=False, colorspace=fitz.csRGB))
+    return bool(r1.size) and r1.shape == r2.shape and float((np.abs(r1 - r2).min(axis=2) >= OPAQUE_DELTA).mean()) >= COVER_SHARE
+
+
 def detect(page, off_layers=frozenset()) -> List[Dict[str, Any]]:
     """The hidden spans of one page: [{"kind", "text"}]."""
     spans = [s for s in page.get_texttrace() if letters("".join(chr(c[0]) for c in s["chars"]))]
     if not spans:
         return []
     area = page.rect * page.derotation_matrix  # text boxes are in unrotated page space
-    pictures = [fitz.Rect(i["bbox"]) for i in page.get_image_info()]
+    images = page.get_image_info(xrefs=True)
+    pictures = [fitz.Rect(i["bbox"]) for i in images]
+    scan_page = _is_scan_page(area, images, spans)
     out, need_pixels = [], []
-    for s in spans:
-        text = "".join(chr(c[0]) for c in s["chars"])
-        box = fitz.Rect(s["bbox"])
-        kind = None
-        if not box.intersects(area):
-            kind = "offpage"
-        elif s.get("layer") and s["layer"] in off_layers:
-            kind = "ocg_off"
-        elif s["type"] == 3:
-            kind = None if _over_picture(box, pictures) else "invisible"
-        elif s["size"] < TINY_PT:
-            kind = None if _over_picture(box, pictures) else "tiny"
-        elif s.get("opacity", 1) == 0:
-            kind = "transparent"
-        else:
-            need_pixels.append((s, text, box))
-        if kind:
-            out.append({"kind": kind, "text": text})
-    if need_pixels:
-        img = _pixels(page.get_pixmap(dpi=DPI, alpha=False, colorspace=fitz.csRGB))
-        scale = DPI / 72
-        fills = _later_fills(page)
-        for s, text, box in need_pixels:
-            view = ((box & area) * page.rotation_matrix).normalize()  # texttrace and get_drawings give unrotated boxes, get_pixmap cuts the rotated page
-            covers = [] if _over_picture(box, pictures) else [c for q, c in _covering_fills(s, box, fills) if _printed_over(box, q, spans)]
-            if covers and any(_shows_fill(_pixels(page.get_pixmap(dpi=CONFIRM_DPI, clip=view, alpha=False, colorspace=fitz.csRGB)), c) for c in covers):
-                out.append({"kind": "covered", "text": text})  # drawn under a box with other text printed over it: what the box shows of the colours does not matter
-                continue
-            clip = (view * fitz.Matrix(scale, scale)).normalize()
-            x0, y0, x1, y1 = int(clip.x0), int(clip.y0), int(np.ceil(clip.x1)), int(np.ceil(clip.y1))
-            region = img[max(y0, 0):max(y1, 0), max(x0, 0):max(x1, 0)]
-            if region.size == 0 or not _pixel_kind(region, s):
-                continue
-            # the whole-page screen can be off by a pixel and blurs small text: confirm on the span alone, drawn at CONFIRM_DPI
-            region = _pixels(page.get_pixmap(dpi=CONFIRM_DPI, clip=view, alpha=False, colorspace=fitz.csRGB))
-            kind = _pixel_kind(region, s) if region.size else None
-            # The drawn colour is not the declared one when the text sits in a form painted at 50 % opacity (a grey title on a navy band: texttrace still says
-            # opacity 1), under a soft mask or a blend mode. A cover hides the glyphs altogether, so the span shows only if the area has glyph edges (not flat, not a
-            # smooth gradient) AND those pixels are the span's own colour dimmed: other text printed over a cover has edges of another colour (3M link lines). Over a
-            # picture the edges alone do: a scan shows glyphs where its OCR text lies, a picture without any is a cover (the exemption of the invisible and tiny kinds stays).
-            if kind == "covered" and _edge(region) > EDGE_MIN and (_over_picture(box, pictures) or _dimmed(region, _rgb(s["color"], s.get("colorspace")))):
-                kind = None
+    img_cache: Dict[str, Any] = {}
+    try:
+        for s in spans:
+            text = "".join(chr(c[0]) for c in s["chars"])
+            box = fitz.Rect(s["bbox"])
+            kind = None
+            if not box.intersects(area):
+                kind = "offpage"
+            elif s.get("layer") and s["layer"] in off_layers:
+                kind = "ocg_off"
+            elif s["type"] == 3:
+                under_non_scan = not scan_page and bool(_covering_images(s, box, images))
+                kind = "invisible" if (under_non_scan or not _over_picture(box, pictures)) else None
+            elif s["size"] < TINY_PT:
+                under_non_scan = not scan_page and bool(_covering_images(s, box, images))
+                kind = "tiny" if (under_non_scan or not _over_picture(box, pictures)) else None
+            elif s.get("opacity", 1) == 0:
+                kind = "transparent"
+            else:
+                need_pixels.append((s, text, box))
             if kind:
                 out.append({"kind": kind, "text": text})
+        if need_pixels:
+            img = _pixels(page.get_pixmap(dpi=DPI, alpha=False, colorspace=fitz.csRGB))
+            scale = DPI / 72
+            fills = _later_fills(page)
+            for s, text, box in need_pixels:
+                view = ((box & area) * page.rotation_matrix).normalize()  # texttrace and get_drawings give unrotated boxes, get_pixmap cuts the rotated page
+                if not scan_page:
+                    img_covers = _covering_images(s, box, images)
+                    if img_covers and any(_image_covers_span(page, view, im, img_cache) for im in img_covers):
+                        out.append({"kind": "covered", "text": text})  # drawn under an opaque chart/photo image on a non-scan page
+                        continue
+                covers = [] if scan_page else [c for q, c in _covering_fills(s, box, fills) if _printed_over(box, q, spans)]
+                if covers and any(_shows_fill(_pixels(page.get_pixmap(dpi=CONFIRM_DPI, clip=view, alpha=False, colorspace=fitz.csRGB)), c) for c in covers):
+                    out.append({"kind": "covered", "text": text})  # drawn under a box with other text printed over it: what the box shows of the colours does not matter
+                    continue
+                clip = (view * fitz.Matrix(scale, scale)).normalize()
+                x0, y0, x1, y1 = int(clip.x0), int(clip.y0), int(np.ceil(clip.x1)), int(np.ceil(clip.y1))
+                region = img[max(y0, 0):max(y1, 0), max(x0, 0):max(x1, 0)]
+                if region.size == 0 or not _pixel_kind(region, s):
+                    continue
+                # the whole-page screen can be off by a pixel and blurs small text: confirm on the span alone, drawn at CONFIRM_DPI
+                region = _pixels(page.get_pixmap(dpi=CONFIRM_DPI, clip=view, alpha=False, colorspace=fitz.csRGB))
+                kind = _pixel_kind(region, s) if region.size else None
+                # The drawn colour is not the declared one when the text sits in a form painted at 50 % opacity (a grey title on a navy band: texttrace still says
+                # opacity 1), under a soft mask or a blend mode. A cover hides the glyphs altogether, so the span shows only if the area has glyph edges (not flat, not a
+                # smooth gradient) AND those pixels are the span's own colour dimmed: other text printed over a cover has edges of another colour (3M link lines). On a
+                # full-page scan the edges alone do: a scan shows glyphs where its OCR text lies, a blank picture is a cover; a chart/photo on a digital page is not exempt.
+                if kind == "covered" and _edge(region) > EDGE_MIN and (scan_page or _dimmed(region, _rgb(s["color"], s.get("colorspace")))):
+                    kind = None
+                if kind:
+                    out.append({"kind": kind, "text": text})
+    finally:
+        if "tmp" in img_cache:
+            img_cache["tmp"].close()
     return out
 
 

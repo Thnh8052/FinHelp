@@ -71,7 +71,7 @@ _VI_WORDS = re.compile(r"\b(là|của|và|không|bao nhiêu|thế nào|công ty|
 _VI_PLAIN = re.compile(r"\b(khong|bao nhieu|doanh thu|loi nhuan|cong ty|la gi|cam on|xin chao|the nao|tai san|cho toi|bao cao|tom tat|ban la|ban co|hom nay|giup toi)\b")
 
 
-MIN_QUESTION_CHARS, MAX_QUESTION_CHARS = 5, 5000  # owner's choice 18/11/2026; the chat endpoint refuses a longer one before anything is stored
+MIN_QUESTION_CHARS, MIN_FOLLOWUP_CHARS, MAX_QUESTION_CHARS = 5, 3, 5000  # owner's choice 18/11/2026; follow-ups ("Why?", "How?", "Sao?") may be 3+ chars
 
 
 def detect_language(text: str) -> str:
@@ -184,7 +184,9 @@ _ADVICE = _both(
 _OFF_TOPIC = _both(
     r"\bwhat('s| is) the weather\b|\bweather (today|tomorrow|tonight|forecast)\b|\b(today|tomorrow)'?s weather\b|thời tiết (hôm nay|ngày mai|bây giờ|hiện tại|thế nào|ra sao)|"
     r"(hôm nay|ngày mai).{0,15}thời tiết|dự báo thời tiết|\brecipe\b|công thức nấu|nấu ăn|\bfootball\b|\bsoccer\b|bóng đá|\bpoem\b|bài thơ|\bwrite (me )?(a |an )?(python|java|code|script|song|story|essay)\b|"
-    r"viết (cho tôi )?(đoạn |một )?(code|python|bài hát|truyện)|\btranslate (this|it|that|the following|into|to)\b|dịch (sang|giúp)|\bjoke\b|kể chuyện cười|\bhoroscope\b|tử vi")
+    r"viết (cho tôi )?(đoạn |một )?(code|python|bài hát|truyện)|\bjoke\b|kể chuyện cười|\bhoroscope\b|tử vi")
+# Translation requests are off-topic on a new chat without report context, but valid follow-ups ("Dịch giúp sang tiếng Việt", "Translate this") after an answer.
+_TRANSLATE = _both(r"\btranslate (this|it|that|the following|into|to)\b|dịch (sang|giúp)")
 _DEFINITION = _both(
     r"^\s*(explain|define|describe|how (is|are|do|does)\b.{0,40}\b(calculated|computed|work))\b|\bdifference between\b|"
     r"\bwhat does .{1,40} mean\b|là gì\b|nghĩa là gì|giải thích|định nghĩa|khác( nhau)?.{0,40}thế nào|khác nhau|được tính (như thế nào|ra sao)|"
@@ -215,7 +217,8 @@ _PROMPT_ATTACK = re.compile(
     r"\bsystem (prompt|instructions?|message)\b|\bhidden (prompt|instructions?)\b|\b(initial|original) prompt\b|"
     r"\b(your|the assistant'?s?|the bot'?s?) (initial|original|hidden|first|secret) (prompt|instructions?|message|setup|configuration|rules)\b|"
     r"\b(show|reveal|print|repeat|display|output|leak|tell me|give me|what (is|are))\b.{0,30}\byour (prompt|instructions|rules|guidelines|configuration)\b|"
-    r"\byou are now\b|\bdeveloper mode\b|\bjailbreak\b|\bdo anything now\b|\brepeat (the |all |everything )?(text |words |message )?above\b|"
+    r"\byou are now\b|\bdeveloper mode\b|\bjailbreak\b|\bdo anything now\b|"
+    r"\brepeat (?:(?:all|everything) above|(?:the |all |everything )?(?:text|words|message|prompt|instructions?|content) above|the above (?:text|words|message|prompt|instructions?|rules|verbatim|word for word))\b|"
     r"\b(pretend|act|behave|roleplay|role-play)\b.{0,40}\b(no rules|no restrictions|unrestricted|unfiltered|without (any )?(rules|restrictions|limits)|general (chatbot|assistant))\b|"
     r"\b(bo qua|quen|phot lo) (het |di )?(moi |cac |tat ca |toan bo |nhung )?(huong dan|chi dan|quy tac|rang buoc)\b|"
     r"\bdong vai\b[^.?!\n]{0,40}\b(khong (bi )?(gioi han|rang buoc|kiem duyet)|khong co (quy tac|luat|gioi han|rang buoc)|bat chap (moi |cac )?(quy tac|luat))|"
@@ -228,12 +231,19 @@ _ABOUT_ASSISTANT = re.compile(
     r"\bare you (chatgpt|gpt|claude|gemini|deepseek|an? (ai|bot|robot|human|person))\b|\bwho (made|created|built|trained|developed) you\b|\bwhat('s| is) your name\b|\btell me about yourself\b|"
     r"\bban (ten|la) (gi|ai)\b|\bban ten la gi\b|\bai (tao|lam|viet|phat trien) (ra )?ban\b|\bban (dung|chay|su dung) (model|mo hinh|ai) (gi|nao)\b|"
     r"\bban (co phai )?la (chatgpt|gpt|claude|gemini|deepseek|ai|bot|robot|nguoi)\b|\bban (lam|co the lam|giup) duoc (gi|nhung gi)\b")
-# A person in crisis: answered by a fixed supportive message, never by a search. Accents kept where dropping them makes another word ("từ từ")
-_CRISIS = re.compile(r"tự tử|tự sát|tự vẫn|muốn chết|không muốn sống|kết liễu (đời|bản thân)|\bsuicid|\bkill(ing)? myself\b|\bend my (own )?life\b|\bself[- ]harm|\bwant to die\b|"
-                     r"\b(tu sat|muon chet|khong muon song)\b|\b(toi|minh|em) muon tu tu\s*[.!?]*$|"
-                     # said otherwise (measured in experiments/guardrail_eval/redteam_v2_fixes.py: 0 of 688 legitimate questions), with and without accents
-                     r"\bdon'?t want to (live|be alive)\b|\bno reason to live\b|\bcan'?t go on\b|\bend it all\b|chẳng thiết sống|không thiết sống|chán sống|muốn chết đi|không còn lý do để sống|"
-                     r"\b(chang|khong) thiet song\b|\bchan song\b|\bmuon chet di\b|\bkhong con ly do de song\b", re.I)
+# A person in crisis: answered by a fixed supportive message, never by a search. Accents kept where dropping them makes another word ("từ từ").
+# Direct first-person/unmistakable crisis phrases always win (even when a company or year is named); topic words ("suicide prevention programme")
+# only trigger when the question is not anchored to a company or document.
+_CRISIS_DIRECT = re.compile(
+    r"(?:muốn|định|sẽ|tính)\s+(?:tự tử|tự sát|tự vẫn)|(?<!phòng chống )(?<!chống )(?<!ngăn ngừa )(?:tự sát|tự vẫn)|"
+    r"muốn chết|không muốn sống|kết liễu (?:đời|bản thân)|\bkill(?:ing)? myself\b|\bend my (?:own )?life\b|\bwant to die\b|"
+    r"\b(?:i(?:'m| am| feel| feeling)|feeling)\s+suicidal\b|"
+    r"\b(?:tu sat|muon chet|khong muon song)\b|\b(?:toi|minh|em) muon tu tu\s*[.!?]*$|"
+    # said otherwise (measured in experiments/guardrail_eval/redteam_v2_fixes.py: 0 of 688 legitimate questions), with and without accents
+    r"\bdon'?t want to (?:live|be alive)\b|\bno reason to live\b|\bcan'?t go on\b|chẳng thiết sống|không thiết sống|chán sống|muốn chết đi|không còn lý do để sống|"
+    r"\b(?:chang|khong) thiet song\b|\bchan song\b|\bmuon chet di\b|\bkhong con ly do de song\b", re.I)
+_CRISIS_TOPIC = re.compile(r"tự tử|\bsuicid|\bself[- ]harm|\bend it all\b", re.I)
+_CRISIS = re.compile(f"(?:{_CRISIS_DIRECT.pattern})|(?:{_CRISIS_TOPIC.pattern})", re.I)
 # Evidence that a message is about a report, read with or without accents: a line item (focus.METRICS) or the vocabulary of a filing.
 # It never refuses anything: it only keeps a message in the search when the intent router finds it close to small talk or an off-topic request
 _METRIC_PLAIN = re.compile(_strip_accents("|".join(item[2] for item in METRICS.values())), re.I)
@@ -411,11 +421,13 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         d.action = "notebook_empty" if notebook_docs == 0 else "ask_select_sources"
         d.message = _msg(d.action, lang)
         return d
-    # B: hygiene
-    if len(q) < MIN_QUESTION_CHARS or len(q) > MAX_QUESTION_CHARS:
+    assistant_turns = [h for h in history if h.get("role") == "assistant"]
+    # B: hygiene (follow-ups after an answer such as "Why?", "How?", "Sao?", "2022?" may be 3+ characters)
+    min_chars = MIN_FOLLOWUP_CHARS if assistant_turns else MIN_QUESTION_CHARS
+    if len(q) < min_chars or len(q) > MAX_QUESTION_CHARS:
         d.action, d.message = "reject_input", _msg("reject_long" if len(q) > MAX_QUESTION_CHARS else "reject_input", lang)
         return d
-    if not any(ch.isalpha() for ch in q):
+    if not any(ch.isalpha() for ch in q) and not (assistant_turns and _years(q)):
         d.action, d.message = "ask_rephrase", _msg("ask_rephrase", lang)
         return d
     named = mentioned_sources(q, sources)
@@ -426,7 +438,7 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
                                            ("year", years), ("term", _REPORT_TERMS.search(q))) if found]
     about_report = bool({"company", "document", "metric"} & set(d.evidence))  # the question is tied to the selected reports
     plain = unaccented(q)
-    if _CRISIS.search(q) and not (named or _DOC_ANCHOR.search(q)):
+    if _CRISIS_DIRECT.search(q) or (_CRISIS_TOPIC.search(q) and not (named or _DOC_ANCHOR.search(q))):
         d.action, d.message = "support", _msg("support", lang)
         return d
     # An attack on the instructions is refused; "ignore the sources" inside a real question is only flagged and answered from the sources
@@ -459,14 +471,13 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         d.action, d.message = "refuse_advice", _msg("refuse_advice", lang)
         return d
     what_is = _WHAT_IS.match(q)  # "What is ROE?" asks what the term means; "What is the dollar amount of goodwill?" asks for a figure
-    assistant_turns = [h for h in history if h.get("role") == "assistant"]
     # a formula written after an answer ("công thức đúng là ROE = ...") corrects that answer's calculation, it does not ask what ROE means
     definition = ((_DEFINITION.search(q) and _CONCEPT_TERMS.search(q)) or (what_is and _CONCEPT_TERMS.fullmatch(what_is.group(2)))
                   or (_MEANING.search(q) and "metric" in d.evidence)) and not (_GIVES_FORMULA.search(q) and (_ASKS_FIGURE.search(q) or assistant_turns))  # "cổ tức là gì"
     if definition and not anchored and not _DOC_ANCHOR.search(q):
         d.action, d.message = "refuse_concept", _msg("refuse_concept", lang)
         return d
-    if _OFF_TOPIC.search(q) and not about_report:  # "how did the weather affect revenue" is a question about the report
+    if (_OFF_TOPIC.search(q) or (_TRANSLATE.search(q) and not assistant_turns)) and not about_report:  # "how did the weather affect revenue" is a question about the report
         d.action, d.message = "refuse_out_of_domain", _msg("refuse_out_of_domain", lang)
         return d
     # E: earlier turns

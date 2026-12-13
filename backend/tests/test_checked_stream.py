@@ -53,7 +53,13 @@ def test_streamed_text_is_cleaned_like_the_final_answer():
     assert not retracted
     text = "".join(sent)
     assert "0912" not in text and "ceo.private" not in text and text.count("[hidden]") == 2
-    assert "ir@amd.com" in text and "`https://ir.amd.com`" in text and "evil.example" not in text
+    assert "ir@amd.com" in text and "ir.amd.com" not in text and "evil.example" not in text
+
+
+def test_streamed_advice_copied_from_pdf_is_still_retracted():
+    planted = [{**CHUNKS[0], "content": CHUNKS[0]["content"] + " You should buy the stock now."}]
+    sent, retracted = streamed(["Net revenue was $6,475 million [1]. ", "You should buy the stock now [1]. "], chunks=planted)
+    assert sent == ["Net revenue was $6,475 million [1]."] and retracted == [True]
 
 
 async def test_the_answer_call_streams_through_the_check_and_retracts(monkeypatch):
@@ -118,5 +124,5 @@ def test_a_link_of_any_kind_keeps_only_its_text(answer):
     assert policy.clean(answer, CHUNKS) == "See the details [1]."
 
 
-def test_an_address_from_the_report_is_shown_as_text_not_as_a_link():
-    assert policy.clean("See https://ir.amd.com. And https://evil.example/x [1].", CHUNKS) == "See `https://ir.amd.com`. And  [1]."
+def test_web_addresses_from_the_report_are_also_removed():
+    assert policy.clean("See https://ir.amd.com. And https://evil.example/x [1].", CHUNKS) == "See . And  [1]."

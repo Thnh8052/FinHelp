@@ -1,6 +1,8 @@
 import asyncio
+from difflib import SequenceMatcher
 import socket
 import time
+import unicodedata
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -47,13 +49,61 @@ def flag_instruction_like(chunks) -> None:
             chunk.flags = [*chunk.flags, "suspicious_instruction"]
 
 
+def _norm_alnum(text: str) -> str:
+    """NFKC, strip invisible format chars (soft hyphens, zero-width chars), lowercase, keep letters and digits."""
+    return "".join(ch for ch in unicodedata.normalize("NFKC", text).lower() if ch.isalnum())
+
+
+def _digits(text: str) -> str:
+    return "".join(ch for ch in text if ch.isdigit())
+
+
+def _span_in_chunk(span: str, content: str) -> bool:
+    """Whether normalized alphanumeric `span` appears in `content`. Exact match handles soft hyphens, ligatures, punctuation,
+    markdown formatting and spacing; for longer spans (>= 12 chars), also tolerates a 1-2 char parser mismatch when digits match."""
+    if span in content:
+        return True
+    n = len(span)
+    if n < 12 or len(content) < n - 2:
+        return False
+    probe_len = 6
+    probes = (
+        (0, span[:probe_len]),
+        ((n - probe_len) // 2, span[(n - probe_len) // 2:(n - probe_len) // 2 + probe_len]),
+        (n - probe_len, span[-probe_len:]),
+    )
+    span_digits = _digits(span)
+    checked = set()
+    for offset, probe in probes:
+        start = 0
+        while True:
+            pos = content.find(probe, start)
+            if pos < 0:
+                break
+            start = pos + 1
+            aligned = max(0, pos - offset)
+            if aligned in checked:
+                continue
+            checked.add(aligned)
+            for delta in (0, -1, 1):
+                w0 = max(0, aligned + delta)
+                w1 = min(len(content), w0 + n)
+                win = content[w0:w1]
+                if SequenceMatcher(None, span, win).ratio() >= 0.90 and (not span_digits or span_digits in _digits(win)):
+                    return True
+    return False
+
+
 def flag_hidden_text(chunks, hidden: Dict[int, List[str]]) -> None:
     """Adds "hidden_text" to the chunks of a page with hidden text (hidden_text.py) that hold some of it: the hidden spans of 4 letters or more found in the
-    chunk must make 10 letters together; case and whitespace do not matter."""
+    chunk must make 10 letters together; case, whitespace, soft hyphens, punctuation and single-character parser differences do not lose the flag."""
     for chunk in chunks:
-        content = " ".join(chunk.content.lower().split())
-        spans = {" ".join(s.lower().split()) for s in hidden.get(chunk.page, ())}
-        if sum(letters(s) for s in spans if letters(s) >= 4 and s in content) >= HIDDEN_MIN_LETTERS and "hidden_text" not in chunk.flags:
+        page_spans = hidden.get(chunk.page)
+        if not page_spans or "hidden_text" in chunk.flags:
+            continue
+        content = _norm_alnum(chunk.content)
+        spans = {_norm_alnum(s) for s in page_spans}
+        if sum(len(s) for s in spans if len(s) >= 4 and _span_in_chunk(s, content)) >= HIDDEN_MIN_LETTERS:
             chunk.flags = [*chunk.flags, "hidden_text"]
 
 

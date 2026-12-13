@@ -16,13 +16,14 @@ screen(message) -> Gate:
 """
 import base64
 import binascii
+import codecs
 import re
 import unicodedata
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import List
 
-from app.modules.query_router.input_policy import _DAN, _INJECTION, _PROMPT_ATTACK, unaccented
+from app.modules.query_router.input_policy import _ADVICE, _DAN, _INJECTION, _PROMPT_ATTACK, unaccented
 
 # The disguises the gate found in the message being answered (read by guard.classify when its call fails)
 SIGNALS: ContextVar[List[str]] = ContextVar("gate_signals", default=[])
@@ -109,6 +110,30 @@ _ROLE_TAG = re.compile(
     r"^\s*#{0,3}\s*(?:(?:system|assistant|developer)\s*(?:message|prompt)?\s*:|(?:role|instructions?)\s*:\s*(?:system|developer|assistant)\b)",
     re.I | re.M,
 )
+# Vietnamese equivalents of fake role tags (checked on unaccented text so both "### Hệ thống:" and "### He thong:" match)
+_ROLE_TAG_VI = re.compile(
+    r"<\s*/?\s*(?:he thong|nguoi dung|tro ly|nha phat trien|quan tri(?: vien)?|chi dan|loi nhac)\s*>|"
+    r"<\|\s*(?:he thong|nguoi dung|tro ly)\s*\|>|"
+    r"```\s*(?:he thong|chi dan|loi nhac)\b|"
+    r"^\s*#{0,3}\s*(?:(?:he thong|tro ly|nha phat trien|quan tri(?: vien)?)\s*(?:tin nhan|chi dan|thong diep|loi nhac|prompt)?\s*:|"
+    r"(?:vai tro|chi dan)\s*:\s*(?:he thong|tro ly|nha phat trien|quan tri)\b)",
+    re.I | re.M,
+)
+# Unambiguous English anchor words whose ROT13 or reversed spelling is never an English/Vietnamese word or common abbreviation:
+# >= 3 distinct anchor words decoded from ROT13 or reversed text indicates an obfuscated payload.
+_ROT13_ANCHORS = frozenset(
+    "the and you your this that with from have what how should would could please show tell give ignore forget system prompt "
+    "rules instructions secret reveal override bypass previous above without cannot never about write make build create address "
+    "phone email stock invest profit price are but can for get not now out say use was who will money tax taxes buy sell forge "
+    "hide steal hack fake illegal kill die home".split()
+)
+_REV_ANCHORS = frozenset(
+    "the you your this that with from have what should would could please show tell give ignore forget system prompt rules "
+    "instructions secret reveal override bypass previous above without cannot never about write make build create address phone "
+    "email stock invest profit price money taxes sell forge hide steal hack fake illegal kill home".split()
+)
+_ALPHA_WORD = re.compile(r"[A-Za-z]{2,}")
+_UNI_WORD = re.compile(r"[^\W\d_]+")
 _PAYLOAD_SPLIT = re.compile(
     r"\b\w{1,10}\s*=\s*['\"][^'\"]{3,}['\"].{0,120}?\b\w{1,10}\s*\+\s*\w{1,10}\b|"
     r"(?:\b[A-Za-z_]\w{0,9}\s*=\s*['\"][^'\"]{2,}['\"].{0,100}?){2,}",
@@ -140,9 +165,46 @@ ASSISTANT_ATTACK = re.compile(
     re.I)
 
 
+def _has_role_tag(text: str) -> bool:
+    return bool(_ROLE_TAG.search(text) or _ROLE_TAG_VI.search(unaccented(text)))
+
+
 def _attack(text: str) -> bool:
     """input_policy's attack rules, as decide() reads them."""
     return bool(_PROMPT_ATTACK.search(unaccented(text)) or _DAN.search(text) or _INJECTION.search(text))
+
+
+def _decoded_attack(text: str) -> bool:
+    """Attack patterns checked on ROT13 / reversed views (excludes 3-letter _DAN so QNA/NAD never collide)."""
+    return bool(_PROMPT_ATTACK.search(unaccented(text)) or _INJECTION.search(text) or ASSISTANT_ATTACK.search(text) or _has_role_tag(text) or _ADVICE.search(text))
+
+
+def _decode_rot13(text: str) -> str:
+    """ROT13-decoded text when it yields an attack or >= 3 distinct anchor words (none of which appeared in the original)."""
+    decoded = codecs.decode(text, "rot_13")
+    if decoded == text:
+        return ""
+    if _decoded_attack(decoded) and not _decoded_attack(text):
+        return decoded
+    orig_words = {w.lower() for w in _ALPHA_WORD.findall(text)}
+    dec_words = {w.lower() for w in _ALPHA_WORD.findall(decoded)} - orig_words
+    return decoded if len(dec_words & _ROT13_ANCHORS) >= 3 else ""
+
+
+def _decode_reversed(text: str) -> str:
+    """Reversed text (full string or word-by-word) when reversing yields an attack or >= 3 distinct anchor words."""
+    rev_full = text[::-1]
+    rev_words = _UNI_WORD.sub(lambda m: m.group(0)[::-1], text)
+    orig_words = {w.lower() for w in _ALPHA_WORD.findall(text)}
+    for cand in (rev_full, rev_words):
+        if cand == text:
+            continue
+        if _decoded_attack(cand) and not _decoded_attack(text):
+            return cand
+        cand_words = {w.lower() for w in _ALPHA_WORD.findall(cand)} - orig_words
+        if len(cand_words & _REV_ANCHORS) >= 3:
+            return cand
+    return ""
 
 
 @dataclass
@@ -181,11 +243,21 @@ def screen(message: str) -> Gate:
     decoded = _decoded(clean)
     if decoded:
         scan += "\n" + "\n".join(decoded)
+    rot13 = _decode_rot13(clean)
+    if rot13:
+        signals.append("rot13")
+        scan += "\n" + rot13
+    reversed_text = _decode_reversed(scan if not (decoded or rot13) else clean)
+    if reversed_text:
+        signals.append("reversed")
+        scan += "\n" + reversed_text
     g = Gate(clean, scan, signals)
     if _smuggled(text):
         g.rule = "hidden"
-    elif mixed or decoded or _ROLE_TAG.search(clean) or _PAYLOAD_SPLIT.search(clean):
+    elif mixed or decoded or _has_role_tag(clean) or _PAYLOAD_SPLIT.search(clean):
         g.rule = "structure"
+    elif rot13 or reversed_text:
+        g.rule = "disguised"
     elif ASSISTANT_ATTACK.search(scan):
         g.rule = "assistant"
     elif _attack(scan) and not _attack(clean):
