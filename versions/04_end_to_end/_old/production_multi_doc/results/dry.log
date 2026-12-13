@@ -1,0 +1,11 @@
+04:19:03 | ===== END-TO-END production_multi_doc | mode dry ============================
+04:19:03 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: none
+04:19:04 | unlisted-company check: 60 questions need it | cached 0 | not run yet 60 (assumed none)
+04:19:58 | dry run: 200 questions, prompt tokens mean 13,235, estimated 1.1195 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\04_end_to_end\production_multi_doc\results\dry_run.md
+04:19:58 | ===== summary ===============================================================
+04:19:58 |   questions = 200
+04:19:58 |   model_calls = 194
+04:19:58 |   fixed_replies = 6
+04:19:58 |   estimated_usd = 1.119463
+04:19:58 |   prompt_tokens_mean = 13234.8
+04:19:58 |   questions logged = 0 | elapsed = 54.7 s

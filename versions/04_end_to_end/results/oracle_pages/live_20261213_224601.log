@@ -1,0 +1,25 @@
+22:46:01 | ===== END-TO-END evidence_pages_markdown | mode live ========================
+22:46:02 | code commit = thesis-freeze-2026-12-13-dirty | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+22:46:02 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.04 USD
+22:46:03 |   Q financebench_id_01981 | excerpts 1 pages [45] | in 3,599 out 81 (thinking 0) | 0.74 s | 0.00046 USD | answered / accepted | 'Yes — the FY2022 10-K says Card Member retention remained high in 2022, with record new ca'
+22:46:03 |   Q financebench_id_01148 | excerpts 1 pages [5] | in 3,332 out 98 (thinking 0) | 0.77 s | 0.00040 USD | answered / accepted | 'Amcor operates in the packaging industry, producing responsible packaging for food, bevera'
+22:46:04 |   Q financebench_id_03882 | excerpts 1 pages [50] | in 7,535 out 174 (thinking 0) | 1.5 s | 0.00070 USD | answered / accepted | "Amcor's FY2020 year-end net trade receivables were USD 1,615.9 million as of June 30, 2020"
+22:46:04 |   Q financebench_id_01488 | excerpts 1 pages [4] | in 3,206 out 97 (thinking 0) | 0.85 s | 0.00036 USD | answered / accepted | "Johnson & Johnson's Consumer Health business (Kenvue Inc.) is treated as discontinued oper"
+22:46:06 |   Q financebench_id_01275 | excerpts 1 pages [42] | in 7,423 out 301 (thinking 0) | 2.41 s | 0.00082 USD | answered / accepted | 'Operating activities brought in the most cash in FY2023 (USD 1,824 million), versus invest'
+22:46:06 |   Q financebench_id_00499 | excerpts 3 pages [48, 50, 52] | in 11,107 out 1,059 (thinking 0) | 4.23 s | 0.00227 USD | answered / accepted | 'Based on FY2022, 3M is moderately rather than heavily capital-intensive: capex was 5.1% of'
+22:46:07 |   Q financebench_id_01482 | excerpts 1 pages [4] | in 6,489 out 608 (thinking 0) | 2.62 s | 0.00106 USD | answered / accepted | 'The net-zero emissions congruency report proposal was defeated: 19,718,780 for, 977,228,78'
+22:46:07 |   Q financebench_id_02119 | excerpts 1 pages [6] | in 6,615 out 447 (thinking 0) | 2.77 s | 0.00087 USD | partial / accepted | 'The excerpts lack total assets, liabilities and share count, so a per-share liquidation pa'
+22:46:08 |   Q financebench_id_02419 | excerpts 1 pages [41] | in 3,623 out 394 (thinking 0) | 2.06 s | 0.00084 USD | answered / accepted | 'No large segment spin-off is disclosed as of Q2 2023; the Upjohn separation is a prior tra'
+22:46:09 |   Q financebench_id_02024 | excerpts 2 pages [63, 94] | in 9,288 out 378 (thinking 0) | 2.31 s | 0.00121 USD | answered / accepted | "Verizon's FY2021 10-K shows expected 2024 retiree benefit payments of USD 1,097 million (p"
+22:46:09 | ===== summary ===============================================================
+22:46:09 |   questions = 10
+22:46:09 |   answered = 10
+22:46:09 |   fixed_replies = 0
+22:46:09 |   errors = 0
+22:46:09 |   not_run = 0
+22:46:09 |   missing = 0
+22:46:09 |   cost_usd_new = 0.008993
+22:46:09 |   cost_usd_total = 0.008993
+22:46:09 |   blocked = 0
+22:46:09 |   not_found = 0
+22:46:09 |   questions logged = 10 | elapsed = 7.3 s

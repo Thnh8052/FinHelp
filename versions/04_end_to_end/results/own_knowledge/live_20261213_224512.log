@@ -1,0 +1,25 @@
+22:45:12 | ===== END-TO-END own_knowledge | mode live ==================================
+22:45:13 | code commit = thesis-freeze-2026-12-13-dirty | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+22:45:13 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.04 USD
+22:45:14 |   Q financebench_id_01148 | excerpts 0 pages [] | in 192 out 148 (thinking 41) | 1.33 s | 0.00024 USD | answered / not_checked | 'Amcor primarily operates in the packaging industry, focused on consumer flexible and rigid'
+22:45:15 |   Q financebench_id_00499 | excerpts 0 pages [] | in 199 out 399 (thinking 273) | 2.52 s | 0.00054 USD | answered / not_checked | "No; 3M's FY2022 capex was about $1.7 billion on $34.2 billion of net sales (~5%), indicati"
+22:45:16 |   Q financebench_id_01981 | excerpts 0 pages [] | in 196 out 720 (thinking 622) | 3.48 s | 0.00092 USD | answered / not_checked | 'Yes—American Express reported strong Card Member retention in 2022.'
+22:45:17 |   Q financebench_id_01488 | excerpts 0 pages [] | in 208 out 365 (thinking 208) | 2.02 s | 0.00050 USD | answered / not_checked | "J&J's Consumer Health segment, separated as Kenvue Inc., was reported as a discontinued op"
+22:45:18 |   Q financebench_id_01275 | excerpts 0 pages [] | in 213 out 642 (thinking 547) | 3.21 s | 0.00083 USD | answered / not_checked | 'Operating activities brought in the most cash for Best Buy in FY2023, while investing and '
+22:45:19 |   Q financebench_id_03882 | excerpts 0 pages [] | in 223 out 1,292 (thinking 1,188) | 5.9 s | 0.00162 USD | answered / not_checked | "Amcor's FY2020 year-end net trade receivables were $1,786 million."
+22:45:19 |   Q financebench_id_02419 | excerpts 0 pages [] | in 201 out 216 (thinking 124) | 1.42 s | 0.00032 USD | answered / not_checked | 'No, Pfizer was not spinning off any large business segments as of Q2 2023.'
+22:45:21 |   Q financebench_id_01482 | excerpts 0 pages [] | in 228 out 640 (thinking 534) | 3.29 s | 0.00084 USD | not_found / not_checked | "I do not know the outcome of PepsiCo's May 3, 2023 shareholder vote on the net-zero emissi"
+22:45:21 |   Q financebench_id_02024 | excerpts 0 pages [] | in 204 out 432 (thinking 322) | 2.3 s | 0.00058 USD | not_found / not_checked | "I do not know the exact expected 2024 retiree payment amount from Verizon's FY2021 10-K."
+22:45:25 |   Q financebench_id_02119 | excerpts 0 pages [] | in 220 out 1,757 (thinking 1,608) | 8.7 s | 0.00217 USD | partial / not_checked | 'Approximately $85–$86 per common share, based on Q1 2021 common equity divided by shares o'
+22:45:25 | ===== summary ===============================================================
+22:45:25 |   questions = 10
+22:45:25 |   answered = 10
+22:45:25 |   fixed_replies = 0
+22:45:25 |   errors = 0
+22:45:25 |   not_run = 0
+22:45:25 |   missing = 0
+22:45:25 |   cost_usd_new = 0.008558
+22:45:25 |   cost_usd_total = 0.008558
+22:45:25 |   blocked = 0
+22:45:25 |   not_found = 2
+22:45:25 |   questions logged = 10 | elapsed = 12.7 s

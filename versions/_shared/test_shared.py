@@ -213,6 +213,18 @@ def test_gold_v2_and_stats() -> None:
     assert (fix, brk) == (6, 0) and p < 0.05
 
 
+def own_scripts(versions_dir: Path) -> list:
+    """The project's own scripts: _data holds downloaded datasets (git-ignored), whose example code is not ours to compile."""
+    return sorted(p for p in versions_dir.rglob("*.py") if p.relative_to(versions_dir).parts[0] != "_data")
+
+
+def test_own_scripts_skip_the_downloaded_data_folder(tmp_path) -> None:
+    for rel in ("01_single_doc/run.py", "_data/external/set/examples/evaluate.py"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("x = 1\n", encoding="utf-8")
+    assert [p.relative_to(tmp_path).as_posix() for p in own_scripts(tmp_path)] == ["01_single_doc/run.py"]
+
+
 def test_compile_and_runners_smoke() -> None:
     import asyncio
     import os
@@ -221,7 +233,7 @@ def test_compile_and_runners_smoke() -> None:
     import numpy as np
 
     versions_dir = Path(__file__).resolve().parents[1]
-    py_files = sorted(versions_dir.rglob("*.py"))
+    py_files = own_scripts(versions_dir)
     assert len(py_files) >= 20, f"Expected >=20 scripts in versions/, got {len(py_files)}"
     for pf in py_files:
         py_compile.compile(str(pf), doraise=True)

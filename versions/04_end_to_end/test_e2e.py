@@ -104,6 +104,27 @@ def test_retrieval_runs_send_the_six_chunks_found():
         assert req["messages"][1]["content"].count("--- Excerpt [") == 6
 
 
+def test_paper_baseline_sends_the_six_chunks_of_the_financebench_paper_retrieval():
+    """The retrieval baseline of chapter 5 (FinanceBench paper: PyMuPDF text, 1,024-character chunks, bge-base): its stored top 6, in order.
+    Its store names the document doc_id and the page counts page_tok."""
+    v0 = VERSIONS_DIR / "01_single_doc" / "v0_paper_baselines"
+    r = TWO_PAGES
+    top = next(json.loads(l)["top_chunk_ids"][:6] for l in open(v0 / "results" / "per_question_BL1_fb_lc1024.jsonl", encoding="utf-8")
+               if json.loads(l)["id"] == r["financebench_id"])
+    store = {}
+    for line in open(v0 / "work" / "chunks_BL1_fb_lc1024.jsonl", encoding="utf-8"):
+        c = json.loads(line)
+        if c["chunk_id"] in top:
+            store[c["chunk_id"]] = c
+    chunks = e2e.context_chunks("paper_baseline", r)
+    assert [c["chunk_id"] for c in chunks] == top
+    assert [c["content"] for c in chunks] == [store[t]["text"] for t in top]
+    assert [c["document_id"] for c in chunks] == [store[t]["doc_id"] for t in top]
+    for c in chunks:
+        per_page = store[c["chunk_id"]]["page_tok"]
+        assert str(c["page"]) == max(per_page, key=lambda p: (per_page[p], -int(p)))
+
+
 def test_no_documents_sends_no_excerpt():
     req = e2e.build_request("no_documents", GOLD[0])
     assert req["chunks"] == []

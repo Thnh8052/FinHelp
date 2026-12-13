@@ -1,0 +1,27 @@
+20:11:27 | ===== END-TO-END production_multi_doc | mode live ===========================
+20:11:27 | code commit = 51878d6 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+20:11:27 | unlisted-company check: 1 questions need it | cached 1 | asked now 0 (0.00000 USD)
+20:12:04 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.05 USD
+20:12:08 |   Q mdg_b02_016 | excerpts 13 pages [77, 71, 5, 81, 59, 82, 3, 65, 33, 3, 61, 73, 64] | in 26,211 out 510 (thinking 0) | 2.94 s | 0.00407 USD | answered / accepted | 'eBay had 1 reportable segment in FY2015 and 3 in FY2019 (Marketplace, StubHub, Classifieds'
+20:12:08 |   Q mdg_b01_005 | excerpts 15 pages [40, 67, 90, 65, 65, 64, 74, 120, 18, 75, 66, 74, 76, 119, 49] | in 30,904 out 532 (thinking 0) | 3.31 s | 0.00479 USD | answered / accepted | "Walmart's FY2015 operating margin was 5.59% versus Costco's 3.12%, so Walmart was higher."
+20:12:08 |   Q mdg_b03_003 | excerpts 17 pages [152, 95, 191, 59, 30, 119, 30, 191, 92, 99, 158, 131, 172, 77, 165, 141, 153] | in 31,770 out 650 (thinking 0) | 3.52 s | 0.00508 USD | answered / accepted | 'Yes: long-term debt rose from USD 26,267 million in FY2015 to USD 64,699 million in FY2019'
+20:12:08 |   Q mdg_b04_017 | excerpts 15 pages [70, 43, 54, 67, 59, 51, 62, 51, 183, 33, 36, 21, 19, 27, 25] | in 31,107 out 758 (thinking 0) | 3.85 s | 0.00509 USD | answered / accepted | 'Lockheed Martin FY2019 had the highest operating cash flow margin at 12.2%, versus 11.1% f'
+20:12:11 |   Q mdg_b10_003 | excerpts 16 pages [40, 41, 59, 63, 31, 40, 58, 39, 19, 21, 58, 62, 44, 33, 45, 54] | in 31,218 out 569 (thinking 0) | 2.94 s | 0.00489 USD | answered / accepted | 'No: long-term debt fell from 30,675 USD million in FY2017 to 27,684 USD million in FY2018,'
+20:12:12 |   Q mdg_b13_014 | excerpts 13 pages [7, 9, 26, 71, 1, 2, 30, 6, 6, 7, 8, 42, 4] | in 27,113 out 693 (thinking 0) | 3.55 s | 0.00437 USD | answered / accepted | 'Repurchases were $1,677 million in the quarter ended 2022-10-31 vs $1,949 million in the q'
+20:12:12 |   Q mdg_b05_014 | excerpts 18 pages [46, 50, 5, 6, 7, 5, 6, 92, 87, 187, 89, 50, 148, 216, 320, 215, 211, 221] | in 28,679 out 779 (thinking 0) | 4.21 s | 0.00476 USD | answered / accepted | 'FY2018: more than 14 million people in 46 states and Ontario, Canada, about 1,600 communit'
+20:12:13 |   Q mdg_b14_008 | excerpts 18 pages [1, 27, 1, 24, 2, 4, 4, 20, 6, 20, 21, 28, 23, 30, 22, 8, 3, 32] | in 31,666 out 989 (thinking 0) | 4.09 s | 0.00546 USD | answered / accepted | "McDonald's: International Developmental Licensed Markets & Corporate led with 14.0% compar"
+20:12:14 |   Q mdg_b20_009 | excerpts 10 pages [83, 54, 84, 53, 86, 85, 79, 63, 69, 67] | in 22,327 out 132 (thinking 0) | 1.69 s | 0.00302 USD | answered / accepted | "FedEx's net income in FY2023 (ended May 31, 2023) was USD 3,972 million."
+20:12:16 |   Q mdg_b21_003 | excerpts 18 pages [48, 79, 68, 72, 3, 47, 78, 63, 110, 34, 80, 96, 20, 111, 73, 35, 110, 72] | in 30,689 out 1,215 (thinking 0) | 5.34 s | 0.00558 USD | answered / accepted | 'Amcor FY2022: one CAM (valuation of Russian assets/liabilities held for sale) citing a $90'
+20:12:16 | ===== summary ===============================================================
+20:12:16 |   questions = 10
+20:12:16 |   answered = 10
+20:12:16 |   fixed_replies = 0
+20:12:16 |   unlisted_check_usd = 0.000273
+20:12:16 |   errors = 0
+20:12:16 |   not_run = 0
+20:12:16 |   missing = 0
+20:12:16 |   cost_usd_new = 0.047115
+20:12:16 |   cost_usd_total = 0.047115
+20:12:16 |   blocked = 0
+20:12:16 |   not_found = 0
+20:12:16 |   questions logged = 10 | elapsed = 49.1 s

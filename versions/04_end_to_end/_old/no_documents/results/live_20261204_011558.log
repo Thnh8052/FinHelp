@@ -1,0 +1,3 @@
+01:15:58 | ===== END-TO-END no_documents | mode live ===================================
+01:15:58 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:15:58 | questions 150 | answered already 10 | to ask now 140 | spending cap 0.25 USD

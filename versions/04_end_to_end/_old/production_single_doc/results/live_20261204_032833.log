@@ -1,0 +1,24 @@
+03:28:33 | ===== END-TO-END production_single_doc | mode live ==========================
+03:28:34 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+03:28:34 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.05 USD
+03:28:38 |   Q financebench_id_01148 | excerpts 6 pages [55, 5, 32, 6, 30, 50] | in 5,686 out 241 (thinking 70) | 2.54 s | 0.00151 USD | answered / accepted | 'Amcor primarily operates in the packaging industry, producing flexible and rigid packaging'
+03:28:38 |   Q financebench_id_03882 | excerpts 6 pages [50, 31, 111, 51, 23, 81] | in 7,763 out 215 (thinking 128) | 3.44 s | 0.00180 USD | answered / accepted | "Amcor's FY2020 year-end net trade receivables were $1,615.9 million."
+03:28:39 |   Q financebench_id_01981 | excerpts 6 pages [85, 108, 29, 45, 56, 49] | in 6,604 out 581 (thinking 440) | 3.43 s | 0.00219 USD | answered / accepted | 'Yes — American Express reported that Card Member retention remained high in 2022, and prop'
+03:28:40 |   Q financebench_id_01488 | excerpts 6 pages [19, 2, 20, 21, 4, 12] | in 5,582 out 210 (thinking 111) | 1.7 s | 0.00144 USD | answered / accepted | "Johnson & Johnson's Consumer Health business, now Kenvue Inc., will be treated as a discon"
+03:28:41 |   Q financebench_id_01275 | excerpts 6 pages [42, 29, 39, 25, 30, 63] | in 7,132 out 258 (thinking 199) | 2.69 s | 0.00166 USD | answered / accepted | 'For Best Buy in FY2023 (fiscal year ended January 28, 2023), operating activities brought '
+03:28:43 |   Q financebench_id_01482 | excerpts 5 pages [4, 3, 1, 2, 5] | in 4,389 out 379 (thinking 218) | 2.91 s | 0.00113 USD | answered / accepted | 'The net-zero emissions congruency report proposal was defeated: 977,228,788 against vs 19,'
+03:28:45 |   Q financebench_id_02119 | excerpts 6 pages [81, 81, 82, 3, 3, 39] | in 7,326 out 1,078 (thinking 618) | 5.73 s | 0.00300 USD | answered / accepted | 'On a book-value basis at March 31, 2021, each JPMorgan common share represented $82.31 of '
+03:28:45 |   Q financebench_id_00499 | excerpts 6 pages [48, 52, 49, 39, 34, 50] | in 6,668 out 1,963 (thinking 1,559) | 10.86 s | 0.00368 USD | answered / accepted | 'No, by capex/net sales 3M was not highly capital-intensive in FY2022: capex was $1,749 mil'
+03:28:45 |   Q financebench_id_02419 | excerpts 6 pages [41, 58, 17, 38, 13, 17] | in 6,360 out 774 (thinking 600) | 4.55 s | 0.00208 USD | answered / accepted | 'No large business-segment spin-off is disclosed; the Q2 2023 10-Q references the mostly co'
+03:28:46 |   Q financebench_id_02024 | excerpts 6 pages [89, 94, 94, 41, 43, 50] | in 6,259 out 464 (thinking 323) | 2.92 s | 0.00195 USD | answered / accepted | 'Verizon expected 2024 retiree benefit payments of $1,097 million for pensions and $862 mil'
+03:28:46 | ===== summary ===============================================================
+03:28:46 |   questions = 10
+03:28:46 |   answered = 10
+03:28:46 |   errors = 0
+03:28:46 |   not_run = 0
+03:28:46 |   missing = 0
+03:28:46 |   cost_usd_new = 0.02043
+03:28:46 |   cost_usd_total = 0.02043
+03:28:46 |   blocked = 0
+03:28:46 |   not_found = 0
+03:28:46 |   questions logged = 10 | elapsed = 12.6 s

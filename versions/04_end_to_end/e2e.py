@@ -83,8 +83,13 @@ PYMUPDF_PAGES = VERSIONS_DIR / "01_single_doc" / "v0_paper_baselines" / "work" /
 MARKDOWN_CHUNKS = CHUNKS_AUDIT_DIR / "st1024_chandra" / "chunks_eval_84.jsonl"
 RETRIEVAL_RUNS = {  # run -> (ranked chunks per question, chunk store)
     "production_single_doc": (VERSIONS_DIR / "01_single_doc" / "v3_chandra_final" / "results" / "per_question_R3f.jsonl", MARKDOWN_CHUNKS),
+    # production since 08/12 (VT-03): the decomposer writes the sub-questions with thinking off; same store and search as R3f
+    "production_single_doc_nothink": (VERSIONS_DIR / "05_latency" / "vt03_decomposer_thinking" / "results" / "per_question_off.jsonl", MARKDOWN_CHUNKS),
     **{n: (E2E_DIR / "work" / "retrieval" / n / "per_question_R3f.jsonl", E2E_DIR / "work" / "stores" / n / "chunks_eval_84.jsonl")
        for n in ("pymupdf_sliding", "pymupdf_structure", "production_parser_sliding")},
+    # retrieval baseline of chapter 5 (FinanceBench paper: PyMuPDF text, 1,024-character chunks, bge-base); its store says doc_id / page_tok
+    "paper_baseline": (VERSIONS_DIR / "01_single_doc" / "v0_paper_baselines" / "results" / "per_question_BL1_fb_lc1024.jsonl",
+                       VERSIONS_DIR / "01_single_doc" / "v0_paper_baselines" / "work" / "chunks_BL1_fb_lc1024.jsonl"),
 }
 MULTI = "production_multi_doc"
 V4_ROWS = VERSIONS_DIR / "02_multi_doc" / "v4_winrank10_chandra" / "results" / "per_question.jsonl"
@@ -160,7 +165,7 @@ def _store(run: str) -> Dict[str, Dict[str, Any]]:
 
 
 def _main_page(chunk: Dict[str, Any]) -> int:
-    per_page = chunk["tokens_per_page"]
+    per_page = chunk.get("tokens_per_page") or chunk["page_tok"]
     return int(max(per_page, key=lambda p: (per_page[p], -int(p))))  # most tokens; a tie goes to the earlier page
 
 
@@ -170,7 +175,7 @@ def context_chunks(run: str, row: Dict[str, Any]) -> List[Dict[str, Any]]:
         return []
     if run in RETRIEVAL_RUNS:
         chunks = [_store(run)[cid] for cid in _ranked(run)[row["financebench_id"]]]
-        return [{"document_id": c["doc"], "document_label": fb_label(row), "page": _main_page(c), "content": c["text"], "chunk_id": c["chunk_id"]}
+        return [{"document_id": c.get("doc") or c["doc_id"], "document_label": fb_label(row), "page": _main_page(c), "content": c["text"], "chunk_id": c["chunk_id"]}
                 for c in chunks]
     doc = row["doc_name"]
     pages = list(dict.fromkeys(int(e["evidence_page_num"]) + 1 for e in row["evidence"]))  # gold pages are 0-based; a page listed twice is sent once
@@ -598,7 +603,7 @@ def main() -> None:
     rows = load_gold_v2() if a.run == MULTI else load_fb150()
     rows = pilot_sample(rows, a.pilot) if a.pilot else rows
     os.chdir(BACKEND_DIR)  # production code may read relative paths
-    print(json.dumps(run(a.run, rows, a.mode, E2E_DIR / a.run / "results", a.max_usd, a.concurrency), indent=2))
+    print(json.dumps(run(a.run, rows, a.mode, E2E_DIR / "results" / a.run, a.max_usd, a.concurrency), indent=2))
 
 
 if __name__ == "__main__":

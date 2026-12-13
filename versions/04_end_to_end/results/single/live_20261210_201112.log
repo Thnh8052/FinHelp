@@ -1,0 +1,26 @@
+20:11:12 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+20:11:13 | code commit = 51878d6 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+20:11:13 | questions 10 | answered already 0 | to ask now 10 | spending cap 0.05 USD
+20:11:15 |   Q financebench_id_01148 | excerpts 6 pages [55, 5, 30, 6, 32, 11] | in 12,906 out 201 (thinking 0) | 1.61 s | 0.00133 USD | answered / accepted | 'Amcor primarily operates in the packaging industry, producing responsible flexible and rig'
+20:11:15 |   Q financebench_id_03882 | excerpts 6 pages [50, 31, 112, 122, 51, 56] | in 15,481 out 189 (thinking 0) | 1.78 s | 0.00141 USD | answered / accepted | "Amcor's FY2020 year-end net trade receivables were USD 1,615.9 million (June 30, 2020), ve"
+20:11:16 | calculate: an expression could not be evaluated
+20:11:17 |   Q financebench_id_01488 | excerpts 6 pages [19, 2, 20, 12, 4, 21] | in 12,144 out 204 (thinking 0) | 1.75 s | 0.00103 USD | answered / accepted | "Johnson & Johnson's Consumer Health business (Kenvue Inc.) is presented as discontinued op"
+20:11:17 |   Q financebench_id_01981 | excerpts 6 pages [108, 85, 45, 56, 49, 50] | in 14,634 out 783 (thinking 0) | 3.64 s | 0.00255 USD | partial / accepted | 'No retention rate is disclosed; the report says retention remained high and proprietary ca'
+20:11:17 |   Q financebench_id_01275 | excerpts 6 pages [42, 29, 25, 39, 23, 30] | in 15,309 out 300 (thinking 0) | 2.34 s | 0.00157 USD | answered / accepted | 'Operating activities brought in the most cash in FY2023 at USD 1,824 million, versus inves'
+20:11:18 |   Q financebench_id_00499 | excerpts 6 pages [48, 24, 34, 27, 39, 24] | in 14,916 out 981 (thinking 0) | 4.72 s | 0.00264 USD | answered / accepted | 'On these figures 3M looks only moderately capital-intensive: capital spending was 5.1% of '
+20:11:20 |   Q financebench_id_01482 | excerpts 5 pages [4, 3, 1, 5, 2] | in 9,919 out 690 (thinking 0) | 3.17 s | 0.00121 USD | answered / accepted | 'The net-zero emissions congruency report proposal was defeated: 19,718,780 for, 977,228,78'
+20:11:20 |   Q financebench_id_02419 | excerpts 6 pages [41, 58, 38, 17, 13, 49] | in 13,704 out 480 (thinking 0) | 2.97 s | 0.00171 USD | answered / accepted | 'No large segment spin-off is disclosed as of Q2 2023; the report cites the completed Upjoh'
+20:11:20 |   Q financebench_id_02024 | excerpts 6 pages [89, 94, 94, 41, 43, 89] | in 12,958 out 430 (thinking 0) | 2.52 s | 0.00083 USD | answered / accepted | "Verizon's FY2021 10-K shows expected 2024 retiree payments of USD 1,097 million (pension) "
+20:11:21 |   Q financebench_id_02119 | excerpts 6 pages [81, 81, 82, 3, 39, 3] | in 15,698 out 650 (thinking 0) | 3.72 s | 0.00191 USD | partial / accepted | 'No liquidation value is disclosed; on book value at March 31, 2021, equity per share is 92'
+20:11:21 | ===== summary ===============================================================
+20:11:21 |   questions = 10
+20:11:21 |   answered = 10
+20:11:21 |   fixed_replies = 0
+20:11:21 |   errors = 0
+20:11:21 |   not_run = 0
+20:11:21 |   missing = 0
+20:11:21 |   cost_usd_new = 0.016182
+20:11:21 |   cost_usd_total = 0.016182
+20:11:21 |   blocked = 0
+20:11:21 |   not_found = 0
+20:11:21 |   questions logged = 10 | elapsed = 8.2 s

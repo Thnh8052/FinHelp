@@ -1,0 +1,8 @@
+03:28:21 | ===== END-TO-END production_parser_sliding | mode dry =======================
+03:28:21 | code commit = 1f353f4 | model = deepseek-flash | prompt = v5 | API calls: none
+03:28:25 | dry run: 150 questions, prompt tokens mean 7,347, estimated 0.5106 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\04_end_to_end\production_parser_sliding\results\dry_run.md
+03:28:25 | ===== summary ===============================================================
+03:28:25 |   questions = 150
+03:28:25 |   estimated_usd = 0.510613
+03:28:25 |   prompt_tokens_mean = 7347.0
+03:28:25 |   questions logged = 0 | elapsed = 3.5 s

@@ -1,0 +1,47 @@
+21:13:32 | ===== END-TO-END production_multi_doc | mode replay =========================
+21:13:33 | code commit = 934c650-dirty | model = deepseek-flash | prompt = v5 | API calls: none
+21:13:33 | unlisted-company check: 12 questions need it | cached 12 | all cached
+21:14:11 | questions 30 | answered already 30 | to ask now 0
+21:14:11 |   Q fb_expert_007 | excerpts 18 pages [49, 59, 50, 59, 88, 50, 90, 95, 87, 52, 63, 92, 27, 89, 85, 42, 76, 58] | in 31,615 out 998 (thinking 0) | 5.06 s | 0.00150 USD | answered / accepted | 'Boeing (Dec 31, 2016): ±25 bp discount rate changes pension PBO by ($2,218)m/$2,793m and n'
+21:14:11 |   Q fb_expert_012 | excerpts 15 pages [115, 10, 191, 37, 122, 6, 9, 186, 73, 47, 96, 71, 75, 121, 135] | in 30,702 out 939 (thinking 0) | 4.7 s | 0.00142 USD | answered / accepted | 'American Water Works expected USD 28m (2020), USD 310m (2021) and USD 14m (2022) of debt m'
+21:14:11 |   Q fb_expert_020 | excerpts 15 pages [120, 85, 139, 45, 117, 109, 39, 60, 89, 19, 119, 118, 83, 121, 138] | in 31,188 out 623 (thinking 0) | 3.11 s | 0.00103 USD | answered / accepted | 'Long-term debt at Dec 31, 2017 was USD 4,440 million gross (USD 4,390 million net); USD 1.'
+21:14:11 |   Q mdg_b04_002 | excerpts 14 pages [67, 59, 104, 8, 10, 33, 60, 19, 61, 68, 63, 71, 102, 32] | in 27,807 out 1,036 (thinking 0) | 4.12 s | 0.00153 USD | answered / accepted | 'Headcount fell from ~126,000 (2015) to ~110,000 (2019), -12.7%, while net sales rose from '
+21:14:11 |   Q mdg_b04_003 | excerpts 15 pages [91, 61, 83, 69, 70, 80, 43, 62, 70, 111, 67, 103, 71, 44, 59] | in 29,632 out 594 (thinking 0) | 3.13 s | 0.00098 USD | answered / accepted | 'No: long-term debt, net was 14,305 USD million at FY2015 and 11,404 USD million at FY2019,'
+21:14:11 |   Q mdg_b04_004 | excerpts 16 pages [67, 59, 4, 3, 3, 33, 32, 44, 74, 87, 28, 40, 36, 75, 78, 85] | in 45,641 out 1,421 (thinking 0) | 5.69 s | 0.00215 USD | answered / accepted | 'F-35 was ~20% of total and 59% of Aeronautics net sales in 2015, and 27% of total and 69% '
+21:14:11 |   Q mdg_b04_005 | excerpts 16 pages [106, 28, 77, 21, 67, 59, 10, 11, 9, 33, 87, 78, 51, 33, 36, 57] | in 31,273 out 1,219 (thinking 0) | 5.04 s | 0.00178 USD | answered / accepted | 'U.S. Government share: Lockheed Martin 78% in FY2015 (~USD 35.98bn) and 71% in FY2019 (~US'
+21:14:12 |   Q mdg_b04_008 | excerpts 16 pages [8, 33, 26, 19, 37, 38, 66, 25, 35, 4, 19, 34, 25, 36, 26, 57] | in 30,643 out 981 (thinking 0) | 4.16 s | 0.00149 USD | answered / accepted | "Lockheed Martin's FY2019 year-end backlog of USD 144.0 billion was about 2.52x Boeing's FY"
+21:14:12 |   Q mdg_b04_009 | excerpts 17 pages [59, 52, 62, 54, 19, 60, 51, 91, 50, 63, 57, 43, 56, 109, 21, 56, 63] | in 30,642 out 557 (thinking 0) | 3.02 s | 0.00094 USD | answered / accepted | 'Boeing FY2016 payout ratio 56.3% (2,756/4,895) vs Lockheed Martin FY2019 41.0% (2,556/6,23'
+21:14:12 |   Q mdg_b04_011 | excerpts 10 pages [59, 75, 36, 63, 3, 32, 77, 77, 78, 27] | in 21,990 out 355 (thinking 0) | 2.32 s | 0.00066 USD | answered / accepted | "Lockheed Martin's total net sales (revenue) in FY2019 were USD 59,812 million."
+21:14:12 |   Q mdg_b04_017 | excerpts 15 pages [70, 43, 54, 67, 59, 51, 62, 51, 183, 33, 36, 21, 19, 27, 25] | in 31,107 out 720 (thinking 0) | 3.42 s | 0.00116 USD | answered / accepted | 'Lockheed Martin FY2019 had the highest operating cash flow margin at 12.2%, versus 11.1% f'
+21:14:12 |   Q mdg_b05_006 | excerpts 16 pages [92, 87, 95, 109, 94, 89, 139, 133, 95, 90, 90, 47, 140, 45, 152, 88] | in 30,805 out 657 (thinking 0) | 3.2 s | 0.00111 USD | answered / accepted | 'Payout ratio (dividends declared / net income to common shareholders) rose from 57.7% in F'
+21:14:12 |   Q mdg_b06_001 | excerpts 17 pages [95, 105, 55, 216, 98, 102, 218, 181, 198, 193, 115, 195, 159, 172, 60, 99, 96] | in 29,926 out 659 (thinking 0) | 3.48 s | 0.00108 USD | answered / accepted | 'PG&E Corporation total operating revenues rose from USD 16,759 million in FY2018 to USD 21'
+21:14:12 |   Q mdg_b06_011 | excerpts 19 pages [56, 50, 8, 6, 112, 112, 65, 28, 109, 113, 58, 173, 26, 137, 27, 11, 28, 174, 91] | in 30,118 out 345 (thinking 0) | 2.65 s | 0.00072 USD | answered / accepted | 'Chapter 11 petitions were filed on January 29, 2019; the Emergence Date was July 1, 2020.'
+21:14:12 |   Q mdg_b07_005 | excerpts 16 pages [96, 134, 99, 69, 82, 113, 110, 113, 215, 182, 146, 178, 133, 166, 81, 109] | in 47,202 out 864 (thinking 0) | 4.91 s | 0.00150 USD | answered / accepted | "AES's dividends paid / operating cash flow ratio rose from 12.7% in FY2017 (317/2,504) to "
+21:14:12 |   Q mdg_b11_001 | excerpts 6 pages [43, 32, 42, 37, 122, 88] | in 14,879 out 930 (thinking 0) | 3.48 s | 0.00133 USD | answered / accepted | 'Q4 average MAUs: Activision 55→128 million (+132.7%), Blizzard 40→29 (−27.5%), King 290→24'
+21:14:12 |   Q mdg_b11_003 | excerpts 15 pages [120, 60, 109, 139, 86, 28, 39, 85, 70, 103, 89, 119, 64, 83, 121] | in 30,735 out 707 (thinking 0) | 3.17 s | 0.00115 USD | answered / accepted | 'No: long-term debt, net was USD 4,390 million at 12/31/2017 and USD 3,605 million at 12/31'
+21:14:12 |   Q mdg_b11_005 | excerpts 16 pages [131, 35, 132, 106, 47, 76, 65, 44, 134, 90, 61, 135, 104, 66, 51, 89] | in 31,831 out 805 (thinking 0) | 3.6 s | 0.00126 USD | answered / accepted | 'Effective tax rate fell from 76.3% in FY2017 (878/1,151) to 16.0% in FY2020 (419/2,616), a'
+21:14:12 |   Q mdg_b11_006 | excerpts 17 pages [91, 35, 94, 64, 90, 28, 62, 39, 46, 47, 47, 61, 71, 109, 92, 146, 89] | in 47,131 out 604 (thinking 0) | 3.98 s | 0.00120 USD | answered / accepted | 'Dividends paid / net income fell from 0.83 in FY2017 (226/273) to 0.14 in FY2020 (316/2,19'
+21:14:12 |   Q mdg_b11_010 | excerpts 12 pages [35, 36, 61, 94, 30, 93, 96, 90, 31, 38, 95, 89] | in 24,094 out 435 (thinking 0) | 2.27 s | 0.00079 USD | answered / accepted | "Activision Blizzard's FY2020 (year ended December 31, 2020) total net revenues were USD 8,"
+21:14:12 |   Q mdg_b14_002 | excerpts 17 pages [81, 5, 106, 77, 2, 11, 84, 7, 22, 84, 98, 32, 96, 32, 82, 6, 31] | in 31,710 out 836 (thinking 0) | 4.06 s | 0.00130 USD | answered / accepted | "Corning's long-term debt-to-equity ratio rose from 0.20 at Dec 31, 2016 (3,646/17,893 USD "
+21:14:12 |   Q mdg_b14_003 | excerpts 16 pages [27, 24, 20, 20, 28, 23, 30, 21, 18, 19, 29, 3, 22, 31, 4, 15] | in 29,276 out 700 (thinking 0) | 3.62 s | 0.00112 USD | answered / accepted | 'In Q2 2023 Optical Communications net sales fell 18.8% to USD 1,066 million while Display '
+21:14:12 |   Q mdg_b14_004 | excerpts 13 pages [5, 4, 2, 24, 6, 11, 23, 3, 32, 32, 31, 7, 9] | in 23,176 out 611 (thinking 0) | 3.15 s | 0.00099 USD | answered / accepted | "Corning's current ratio improved from 1.44 at December 31, 2022 to 1.65 at June 30, 2023 ("
+21:14:12 |   Q mdg_b14_008 | excerpts 18 pages [1, 27, 1, 24, 2, 4, 4, 20, 6, 20, 21, 28, 23, 30, 22, 8, 3, 32] | in 31,666 out 900 (thinking 0) | 4.4 s | 0.00140 USD | answered / accepted | "McDonald's International Developmental Licensed Markets & Corporate led with 14.0% compara"
+21:14:12 |   Q mdg_b14_009 | excerpts 13 pages [3, 6, 2, 2, 5, 32, 1, 4, 23, 6, 3, 21, 30] | in 23,715 out 156 (thinking 0) | 2.18 s | 0.00045 USD | answered / accepted | "Operating income for the quarter ended June 30, 2023 was USD 3,104.1 million at McDonald's"
+21:14:12 |   Q mdg_b19_003 | excerpts 16 pages [112, 33, 40, 57, 38, 21, 70, 111, 19, 37, 3, 41, 22, 40, 110, 107] | in 30,106 out 607 (thinking 0) | 3.16 s | 0.00099 USD | answered / accepted | 'MGM China net revenues fell 13.3% (USD 2,214,767k to 1,920,487k) and Boeing BDS revenues f'
+21:14:12 |   Q mdg_b19_005 | excerpts 12 pages [54, 50, 57, 51, 56, 52, 19, 19, 194, 109, 40, 56] | in 23,214 out 833 (thinking 0) | 3.35 s | 0.00127 USD | answered / accepted | 'Boeing FCF was 6,245 (FY2014), 6,913 (FY2015) and 7,886 (FY2016) USD million; it rose ever'
+21:14:13 |   Q mdg_b19_007 | excerpts 16 pages [105, 323, 57, 2, 70, 50, 38, 106, 111, 4, 110, 76, 111, 91, 32, 35] | in 28,535 out 483 (thinking 0) | 2.84 s | 0.00086 USD | answered / accepted | 'Boeing reports more segments: 5 versus 2, a difference of 3.'
+21:14:13 |   Q mdg_b21_001 | excerpts 13 pages [135, 107, 105, 108, 76, 106, 65, 132, 134, 138, 28, 131, 87] | in 26,432 out 804 (thinking 0) | 4.14 s | 0.00126 USD | answered / accepted | 'Gross unrecognized tax benefits were $1,138 million at 31 Dec 2017 ($1,114 million affecti'
+21:14:13 |   Q mdg_sup_017 | excerpts 14 pages [15, 22, 51, 79, 19, 21, 102, 9, 5, 50, 80, 57, 77, 52] | in 22,658 out 602 (thinking 0) | 2.94 s | 0.00097 USD | answered / accepted | 'Boeing: 150,500 employees and USD 628.38 thousand revenue per employee in 2016; Corning: 4'
+21:14:13 | ===== summary ===============================================================
+21:14:13 |   questions = 30
+21:14:13 |   answered = 30
+21:14:13 |   fixed_replies = 0
+21:14:13 |   unlisted_check_usd = 0.003051
+21:14:13 |   errors = 0
+21:14:13 |   not_run = 0
+21:14:13 |   missing = 0
+21:14:13 |   cost_usd_new = 0.0
+21:14:13 |   cost_usd_total = 0.035387
+21:14:13 |   blocked = 0
+21:14:13 |   not_found = 0
+21:14:13 |   questions logged = 30 | elapsed = 40.2 s

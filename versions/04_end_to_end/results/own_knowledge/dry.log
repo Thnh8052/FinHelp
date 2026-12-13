@@ -1,0 +1,10 @@
+22:44:26 | ===== END-TO-END own_knowledge | mode dry ===================================
+22:44:27 | code commit = thesis-freeze-2026-12-13-dirty | model = deepseek-flash | prompt = v5 | API calls: none
+22:44:27 | dry run: 10 questions, prompt tokens mean 172, estimated 0.0125 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\04_end_to_end\results\own_knowledge\dry_run.md
+22:44:27 | ===== summary ===============================================================
+22:44:27 |   questions = 10
+22:44:27 |   model_calls = 10
+22:44:27 |   fixed_replies = 0
+22:44:27 |   estimated_usd = 0.012517
+22:44:27 |   prompt_tokens_mean = 172.4
+22:44:27 |   questions logged = 0 | elapsed = 0.3 s

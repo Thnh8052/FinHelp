@@ -1,0 +1,27 @@
+[e2e_production_single_doc_nothink] ===== END-TO-END production_single_doc_nothink | mode live ==================
+[e2e_production_single_doc_nothink] code commit = 3614c25 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+[e2e_production_single_doc_nothink] questions 20 | answered already 0 | to ask now 20 | spending cap 0.06 USD
+[e2e_production_single_doc_nothink] ===== summary ===============================================================
+[e2e_production_single_doc_nothink]   questions = 20
+[e2e_production_single_doc_nothink]   answered = 20
+[e2e_production_single_doc_nothink]   fixed_replies = 0
+[e2e_production_single_doc_nothink]   errors = 0
+[e2e_production_single_doc_nothink]   not_run = 0
+[e2e_production_single_doc_nothink]   missing = 0
+[e2e_production_single_doc_nothink]   cost_usd_new = 0.052288
+[e2e_production_single_doc_nothink]   cost_usd_total = 0.052288
+[e2e_production_single_doc_nothink]   blocked = 0
+[e2e_production_single_doc_nothink]   not_found = 0
+[e2e_production_single_doc_nothink]   questions logged = 20 | elapsed = 19.8 s
+{
+  "questions": 20,
+  "answered": 20,
+  "fixed_replies": 0,
+  "errors": 0,
+  "not_run": 0,
+  "missing": 0,
+  "cost_usd_new": 0.052288,
+  "cost_usd_total": 0.052288,
+  "blocked": 0,
+  "not_found": 0
+}

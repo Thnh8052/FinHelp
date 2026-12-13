@@ -1,0 +1,12 @@
+cases: gold_v2 60, financebench 42, dropped 40 | calls still to make 224
+spent now 0.0635 USD
+gold_v2 (60, expect none): current 56/60 as expected reworded 59/60 as expected
+   mdg_b04_005: current ['U.S. Government'] -> reworded [] | expect none | What percentage of revenue came from the U.S. Government for Lockheed Martin in 2015 and 2019 and fo
+   mdg_b21_001: current ['IRS'] -> reworded [] | expect none | For Activision Blizzard in FY2017 and FY2020, what were the gross unrecognized tax benefits at each 
+   fb_expert_009: current ['GLOBALFOUNDRIES'] -> reworded [] | expect none | What purchase obligations did AMD have under its wafer supply agreement with GLOBALFOUNDRIES accordi
+   fb_expert_012: current ['FERC'] -> reworded [] | expect none | What debt maturities and sinking fund payments did American Water Works expect for 2020, 2021 and 20
+   mdg_b20_007: current [] -> reworded ['Afterpay'] | expect none | On what date did Block complete its acquisition of Afterpay Limited, and how many shares of Block Cl
+financebench (42, expect none): current 41/42 as expected reworded 42/42 as expected
+   financebench_id_01491: current ['Kenvue'] -> reworded [] | expect none | What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Co
+dropped (40, expect flag): current 40/40 as expected reworded 39/40 as expected
+   mdg_b02_004: current ['eBay', 'StubHub'] -> reworded ['StubHub'] | expect flag EBAY | How did the number of active buyers on eBay's Marketplace and StubHub platforms change from the end 
