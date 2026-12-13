@@ -27,6 +27,19 @@ def test_the_no_thinking_prompt_changes_only_the_answer_shape():
         assert nt.split(part)[1][:400] == generator.SYSTEM_V5.split(part)[1][:400]
 
 
+def test_the_no_thinking_prompt_ends_with_the_consistency_checks_the_owner_approved():
+    """Owner 14/12: 20 tag answers contradicted their own excerpts (comparison words against the figures, unasked rankings, period labels,
+    claims about what a report says). Tool mode only: the thinking prompt is unchanged."""
+    block = generator.NT_CONSISTENCY
+    assert block.startswith("Consistency checks (apply to every sentence as you write it)\n")
+    assert "only when the question asks for it or an excerpt says so" in block and "Use the period label the report itself uses" in block
+    nt = generator.SYSTEM_V5_NT
+    assert nt.count(block) == 1 and nt.split(block)[1].startswith("\n\nAnswer metadata\n")
+    assert block not in generator.SYSTEM_V5
+    out = generator.tool_messages(generator.build_messages("ctx", "What was revenue?"))
+    assert block in out[0]["content"]
+
+
 def test_tool_messages_rewrite_the_system_message_and_add_the_calculation_lines_last():
     messages = generator.build_messages("ctx", "Doanh thu của Costco năm 2015 là bao nhiêu?", notes=["a note"])
     out = generator.tool_messages(messages)

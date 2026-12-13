@@ -429,8 +429,22 @@ Calculations
 - Use the `compare` tool when ranking 3 or more values, picking the highest/lowest among printed figures without arithmetic, or ordering dates (for two values `calculate` already returned, compare them directly without an extra tool round). Base every comparison you state (higher/lower, positive/negative, rose/fell) on values the tools returned."""
 
 
+# Owner 14/12 (approved wording): 20 tag answers contradicted their own excerpts; the checks go last, before the metadata. Tool mode only.
+NT_CONSISTENCY = """Consistency checks (apply to every sentence as you write it)
+- A comparison word (higher/lower, larger/smaller, rose/fell, positive/negative, first/last) must agree with the figures you have
+  written. Compare figures printed in different scales (thousands, millions, billions) only after converting them to one scale.
+- Rank items, or call one the largest, main or best, only when the question asks for it or an excerpt says so; otherwise list the
+  items in the order the report gives them.
+- Use the period label the report itself uses (its own fiscal-year name, three, six or nine months). When the question's label
+  differs, state the mapping once and keep the report's label.
+- A statement about what a report says (its segments, legal matters, what an amount includes or excludes) must be stated in an
+  excerpt; do not infer it from a figure or from general knowledge."""
+_V5_META_HEAD = "\n\nAnswer metadata\nAfter the answer"
+
+
 def _to_nt(system: str) -> str:
     changes = (
+        (_V5_META_HEAD, "\n\n" + NT_CONSISTENCY + _V5_META_HEAD),
         (_V5_CURRENCY, _NT_CURRENCY),
         (_V5_SHAPE_HEAD, _NT_SHAPE_HEAD),
         (_V5_TABLE_EXAMPLE, _NT_TABLE_EXAMPLE),
