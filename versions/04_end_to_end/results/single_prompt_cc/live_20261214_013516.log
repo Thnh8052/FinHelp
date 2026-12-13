@@ -1,0 +1,38 @@
+01:35:16 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+01:35:16 | code commit = thesis-freeze-2026-12-13-9-gcd46b23 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:35:16 | questions 22 | answered already 0 | to ask now 22 | spending cap 0.08 USD
+01:35:20 |   Q financebench_id_07507 | excerpts 6 pages [63, 65, 62, 92, 51, 101] | in 15,882 out 373 (thinking 0) | 2.22 s | 0.00247 USD | answered / accepted | "Adobe's operating income rose from 903,095 thousand USD in FY2015 to 1,493,602 thousand US"
+01:35:21 |   Q financebench_id_01865 | excerpts 6 pages [21, 19, 32, 28, 27, 20] | in 15,750 out 801 (thinking 0) | 3.83 s | 0.00298 USD | partial / accepted | 'Only Health Care segment data is in the excerpts: FY2022 sales fell 2.0% to USD 8,421 mill'
+01:35:22 |   Q financebench_id_00499 | excerpts 6 pages [48, 24, 34, 27, 39, 24] | in 23,910 out 962 (thinking 0) | 5.25 s | 0.00325 USD | answered / accepted | "Based on FY2022, 3M's capex was 5.1% of net sales (1,749/34,229), 0.96x D&A and 31.3% of o"
+01:35:23 |   Q financebench_id_01226 | excerpts 6 pages [20, 19, 24, 27, 21, 24] | in 16,010 out 1,193 (thinking 0) | 5.34 s | 0.00345 USD | answered / accepted | "3M's FY2022 operating margin fell 1.7 points to 19.1%, driven mainly by a 2.4-point raw ma"
+01:35:24 |   Q financebench_id_00438 | excerpts 6 pages [54, 89, 57, 55, 65, 76] | in 22,536 out 814 (thinking 0) | 4.27 s | 0.00285 USD | answered / accepted | "Conclusion: Adobe's operating margin was 34.6% in FY2022, down 2.1 percentage points from "
+01:35:25 | compare: arguments could not be evaluated
+01:35:25 |   Q financebench_id_01936 | excerpts 6 pages [15, 12, 42, 28, 37, 26] | in 14,897 out 886 (thinking 0) | 3.9 s | 0.00282 USD | answered / accepted | "At December 31, 2022 (FY2023 Q2 close) Amcor's restructuring liability was $93 million, mo"
+01:35:26 |   Q financebench_id_02608 | excerpts 6 pages [56, 57, 26, 91, 31, 26] | in 14,112 out 687 (thinking 0) | 2.93 s | 0.00246 USD | answered / accepted | "Best Buy's FY2015–FY2017 three-year average net profit margin is 2.8% (margins of 3.06%, 2"
+01:35:26 |   Q financebench_id_00563 | excerpts 6 pages [48, 43, 49, 67, 54, 68] | in 23,465 out 821 (thinking 0) | 3.9 s | 0.00291 USD | answered / accepted | 'Excluding Embedded, Data Center sales rose the most proportionally from FY2021 to FY2022, '
+01:35:28 |   Q financebench_id_01902 | excerpts 6 pages [17, 19, 18, 17, 2, 16] | in 23,800 out 744 (thinking 0) | 3.73 s | 0.00288 USD | answered / accepted | 'Entertainment was the best-performing Domestic category in Q2 FY2024, with comparable sale'
+01:35:28 |   Q financebench_id_00464 | excerpts 6 pages [22, 12, 63, 30, 10, 8] | in 7,073 out 325 (thinking 0) | 2.0 s | 0.00172 USD | answered / accepted | "Yes — Boeing's FY2022 10-K describes the airline industry as historically cyclical and ver"
+01:35:28 |   Q financebench_id_01091 | excerpts 6 pages [113, 119, 16, 87, 93, 19] | in 6,899 out 579 (thinking 0) | 2.85 s | 0.00220 USD | answered / accepted | "Yes — Boeing's FY2022 10-K reports ongoing 737 MAX accident litigation (with a $219 Q2 202"
+01:35:30 |   Q financebench_id_01491 | excerpts 6 pages [4, 2, 6, 20, 25, 15] | in 13,334 out 172 (thinking 0) | 1.51 s | 0.00172 USD | answered / accepted | 'J&J realised $13.2 billion in cash proceeds from the Kenvue debt offering and IPO, as stat'
+01:35:31 |   Q financebench_id_00299 | excerpts 6 pages [9, 30, 160, 28, 33, 19] | in 16,394 out 624 (thinking 0) | 2.9 s | 0.00254 USD | answered / accepted | 'Commercial Banking had the lowest net revenue among the four reportable segments in 2021 Q'
+01:35:32 |   Q financebench_id_00790 | excerpts 6 pages [108, 75, 110, 109, 115, 113] | in 22,287 out 1,173 (thinking 0) | 5.25 s | 0.00320 USD | answered / accepted | "Based on FY2022 data, CVS Health's PP&E is 5.6% of total assets and 4.0% of revenues (13.5"
+01:35:33 |   Q financebench_id_02049 | excerpts 6 pages [85, 85, 84, 89, 86, 183] | in 14,508 out 700 (thinking 0) | 3.02 s | 0.00233 USD | answered / accepted | 'Yes: average Total VaR fell from 54 USD millions in Q2 2022 to 47 USD millions in Q2 2023,'
+01:35:33 |   Q financebench_id_00822 | excerpts 5 pages [2, 2, 1, 3, 4] | in 16,233 out 1,286 (thinking 0) | 5.02 s | 0.00250 USD | answered / accepted | 'Yes — Richard A. Johnson had 16,105,005 votes against (29.6% of for + against), about 2.65'
+01:35:34 |   Q financebench_id_01254 | excerpts 6 pages [64, 64, 64, 32, 62, 74] | in 16,348 out 469 (thinking 0) | 2.72 s | 0.00253 USD | answered / accepted | 'Yes — MGM paid USD 4,048 thousand in dividends to common shareholders in FY2022 (about $0.'
+01:35:35 |   Q financebench_id_02416 | excerpts 6 pages [70, 71, 139, 117, 109, 3] | in 13,542 out 577 (thinking 0) | 3.05 s | 0.00227 USD | answered / accepted | 'The three acquisitions described are Trillium ($2.0 billion, Nov 2021), Array ($11.2 billi'
+01:35:36 |   Q financebench_id_00521 | excerpts 6 pages [57, 54, 60, 50, 73, 103] | in 15,540 out 635 (thinking 0) | 3.25 s | 0.00260 USD | answered / accepted | 'Ulta Beauty reports no acquisitions in fiscal 2022 or fiscal 2021 (years ended January 28,'
+01:35:36 |   Q financebench_id_00601 | excerpts 6 pages [2, 6, 3, 1, 8, 7] | in 16,163 out 820 (thinking 0) | 3.46 s | 0.00275 USD | answered / accepted | "Ulta Beauty's SG&A fell to 23.5% of net sales in the 52 weeks ended January 28, 2023 from "
+01:35:37 |   Q financebench_id_00605 | excerpts 6 pages [8, 3, 6, 1, 7, 9] | in 15,795 out 373 (thinking 0) | 2.63 s | 0.00236 USD | answered / accepted | "About 36.5% of Ulta Beauty's fiscal 2022 stock repurchase spend occurred in the fourth qua"
+01:35:39 |   Q financebench_id_00566 | excerpts 6 pages [77, 78, 38, 82, 25, 56] | in 26,164 out 658 (thinking 0) | 3.77 s | 0.00303 USD | answered / accepted | "No — Verizon's total balance-sheet debt fell slightly, from 150,868 USD millions in FY2021"
+01:35:39 | ===== summary ===============================================================
+01:35:39 |   questions = 22
+01:35:39 |   answered = 22
+01:35:39 |   fixed_replies = 0
+01:35:39 |   errors = 0
+01:35:39 |   not_run = 0
+01:35:39 |   missing = 0
+01:35:39 |   cost_usd_new = 0.057821
+01:35:39 |   cost_usd_total = 0.057821
+01:35:39 |   blocked = 0
+01:35:39 |   not_found = 0
+01:35:39 |   questions logged = 22 | elapsed = 22.9 s

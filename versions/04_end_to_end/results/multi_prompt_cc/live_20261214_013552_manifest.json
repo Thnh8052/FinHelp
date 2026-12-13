@@ -1,0 +1,83 @@
+{
+  "version_id": "e2e_production_multi_doc",
+  "track": "end_to_end",
+  "mode": "live",
+  "timestamp": "2026-12-14T01:36:58+07:00",
+  "backend_git_commit": "thesis-freeze-2026-12-13-9-gcd46b23",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.16.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "1.28.0",
+    "tiktoken": "0.14.0",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1"
+  },
+  "config": {
+    "run": "production_multi_doc",
+    "model": "deepseek-flash",
+    "prompt": "v5",
+    "max_tokens": 1200,
+    "min_max_tokens": 24000,
+    "output_checks": true,
+    "prices_per_m": [
+      0.006,
+      0.3,
+      1.2
+    ],
+    "questions": [
+      "mdg_b02_002",
+      "mdg_b02_004",
+      "mdg_b04_005",
+      "mdg_b06_001",
+      "fb_expert_007",
+      "fb_expert_009",
+      "fb_expert_010",
+      "mdg_b11_002",
+      "mdg_b11_003",
+      "mdg_b13_012",
+      "mdg_b15_013",
+      "mdg_b16_012",
+      "mdg_b17_008",
+      "mdg_sup_029",
+      "mdg_b18_010",
+      "mdg_b19_002",
+      "mdg_b19_007",
+      "mdg_b20_005"
+    ]
+  },
+  "inputs": {
+    "gold": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\.claude\\worktrees\\eval-baselines\\versions\\_data\\data\\gold_review\\multidoc_gold_200_v2_company_split.jsonl",
+      "sha256": "01e22dc22d37c5f4964f1b6fd7897d2cd27baf3d8125f38d4ba05b53748d0038"
+    },
+    "catalog": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\.claude\\worktrees\\eval-baselines\\versions\\_data\\outputs\\cache\\multi_doc_planner\\catalog_vlm3.jsonl",
+      "sha256": "9a2cd312e9646c4c8776e05243003b43712ebcb3e5786316ed0a3a9f2683a1bb"
+    },
+    "v4 chunks": {
+      "path": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\.claude\\worktrees\\eval-baselines\\versions\\02_multi_doc\\v4_winrank10_chandra\\results\\per_question.jsonl",
+      "sha256": "2c741dc97447e02a085e5b041c3f08c3557bcc01eb7f23ff3a08b2db0ed2e684"
+    }
+  },
+  "outputs": {
+    "answers": "C:\\Users\\ThanhDz\\Downloads\\DATN_Finance\\FinAnalyst-AI_production\\.claude\\worktrees\\eval-baselines\\versions\\04_end_to_end\\results\\multi_prompt_cc\\answers.jsonl"
+  },
+  "extra": {
+    "questions": 18,
+    "answered": 16,
+    "fixed_replies": 0,
+    "unlisted_check_usd": 0.001429,
+    "errors": 0,
+    "not_run": 2,
+    "missing": 2,
+    "cost_usd_new": 0.077794,
+    "cost_usd_total": 0.077794,
+    "blocked": 0,
+    "not_found": 0
+  }
+}

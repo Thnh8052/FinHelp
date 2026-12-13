@@ -1,0 +1,33 @@
+01:35:52 | ===== END-TO-END production_multi_doc | mode live ===========================
+01:35:53 | code commit = thesis-freeze-2026-12-13-9-gcd46b23 | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:35:53 | unlisted-company check: 6 questions need it | cached 6 | asked now 0 (0.00000 USD)
+01:36:40 | questions 18 | answered already 0 | to ask now 18 | spending cap 0.08 USD
+01:36:44 |   Q mdg_b02_004 | excerpts 17 pages [4, 7, 35, 38, 4, 41, 64, 38, 37, 48, 5, 71, 82, 41, 36, 40, 72] | in 31,723 out 510 (thinking 0) | 2.92 s | 0.00475 USD | answered / accepted | "Active buyers on eBay's Marketplace and StubHub platforms went from more than 162 million "
+01:36:44 |   Q mdg_b06_001 | excerpts 17 pages [95, 105, 55, 216, 98, 102, 218, 181, 198, 193, 115, 195, 159, 172, 60, 99, 96] | in 30,868 out 518 (thinking 0) | 3.14 s | 0.00484 USD | answered / accepted | 'PG&E Corporation total operating revenues rose from 16,759 USD million in FY2018 to 21,680'
+01:36:44 |   Q mdg_b02_002 | excerpts 17 pages [59, 45, 82, 32, 35, 60, 65, 62, 66, 77, 68, 61, 61, 102, 63, 67, 108] | in 29,683 out 589 (thinking 0) | 3.79 s | 0.00472 USD | answered / accepted | "eBay's income from operations rose from 2,197 USD millions in FY2015 to 2,321 USD millions"
+01:36:46 |   Q mdg_b04_005 | excerpts 16 pages [106, 28, 77, 21, 67, 59, 10, 11, 9, 33, 87, 78, 51, 33, 36, 57] | in 48,678 out 1,178 (thinking 0) | 5.52 s | 0.00593 USD | answered / accepted | 'U.S. Government share: Lockheed Martin 78% in FY2015 (~USD 35.98bn) and 71% in FY2019 (~US'
+01:36:48 |   Q fb_expert_007 | excerpts 18 pages [49, 59, 50, 59, 88, 50, 90, 95, 87, 52, 63, 92, 27, 89, 85, 42, 76, 58] | in 32,678 out 851 (thinking 0) | 4.26 s | 0.00548 USD | answered / accepted | 'Boeing (Dec 31, 2016): 25 bp discount-rate change moves PBO by -$2,218M/+$2,793M and net p'
+01:36:49 |   Q fb_expert_010 | excerpts 16 pages [136, 122, 121, 99, 60, 173, 99, 126, 50, 101, 185, 4, 175, 100, 100, 92] | in 28,943 out 805 (thinking 0) | 4.1 s | 0.00487 USD | answered / accepted | 'CVS Health entered a $13 billion unsecured bridge loan facility on May 20, 2015 for the Om'
+01:36:50 |   Q fb_expert_009 | excerpts 19 pages [64, 30, 102, 106, 17, 37, 4, 57, 65, 14, 14, 102, 15, 103, 45, 95, 49, 101, 64] | in 31,721 out 1,150 (thinking 0) | 5.9 s | 0.00570 USD | partial / accepted | "AMD's FY2018 10-K reports $2,435 million of minimum obligations to GF ($1,200M in 2019, $7"
+01:36:51 |   Q mdg_b11_002 | excerpts 17 pages [43, 31, 47, 35, 50, 44, 90, 30, 94, 124, 89, 125, 88, 51, 61, 90, 123] | in 32,400 out 1,062 (thinking 0) | 4.47 s | 0.00569 USD | partial / accepted | 'Net bookings rose from $7,156M (FY2017) to $8,419M (FY2020), +$1,263M or 17.6%; net bookin'
+01:36:52 |   Q mdg_b11_003 | excerpts 15 pages [120, 60, 109, 139, 86, 28, 39, 85, 70, 103, 89, 119, 64, 83, 121] | in 31,674 out 645 (thinking 0) | 3.36 s | 0.00508 USD | answered / accepted | 'No. Long-term debt, net was 4,390 USD millions at December 31, 2017 and 3,605 USD millions'
+01:36:52 |   Q mdg_b15_013 | excerpts 23 pages [81, 101, 122, 191, 135, 123, 37, 56, 136, 84, 190, 66, 38, 134, 32, 102, 137, 138, 35, 82, 193, 33, 80] | in 16,153 out 389 (thinking 0) | 1.83 s | 0.00475 USD | answered / accepted | 'NIKE: PricewaterhouseCoopers LLP, Portland, Oregon; Walmart: Ernst & Young LLP, Rogers, Ar'
+01:36:53 |   Q mdg_b13_012 | excerpts 14 pages [4, 7, 2, 1, 6, 7, 35, 11, 9, 36, 5, 12, 9, 14] | in 30,282 out 848 (thinking 0) | 3.85 s | 0.00510 USD | answered / accepted | 'Between the two quarters, revenue rose 9.8% (from 7,837 to 8,603 USD millions) while the G'
+01:36:54 |   Q mdg_b16_012 | excerpts 5 pages [17, 37, 67, 34, 38] | in 12,730 out 464 (thinking 0) | 2.81 s | 0.00200 USD | partial / accepted | "Amazon FY2018 net sales were USD 232,887 million; Walmart's FY2015 net sales are not in th"
+01:36:55 |   Q mdg_b18_010 | excerpts 14 pages [162, 298, 163, 300, 46, 165, 49, 278, 64, 216, 75, 302, 300, 78] | in 30,960 out 226 (thinking 0) | 1.94 s | 0.00448 USD | answered / accepted | 'JPMorgan Chase reported net income of USD 48,334 million for FY2021 (year ended December 3'
+01:36:55 |   Q mdg_b17_008 | excerpts 19 pages [135, 3, 4, 5, 87, 31, 133, 58, 68, 134, 60, 43, 52, 132, 53, 50, 32, 5, 53] | in 32,843 out 398 (thinking 0) | 3.17 s | 0.00499 USD | answered / accepted | 'Both companies reported six segments for the periods covered by their respective reports.'
+01:36:56 |   Q mdg_sup_029 | excerpts 12 pages [60, 72, 57, 45, 56, 58, 70, 71, 69, 101, 84, 71] | in 37,380 out 550 (thinking 0) | 3.65 s | 0.00405 USD | answered / accepted | "Microsoft's FY2021 cash-to-income ratio of 1.25 was higher than Oracle's 1.16, meaning Mic"
+01:36:58 |   Q mdg_b19_002 | excerpts 16 pages [38, 120, 57, 21, 70, 36, 118, 28, 111, 19, 38, 116, 107, 51, 5, 34] | in 33,204 out 689 (thinking 0) | 3.34 s | 0.00537 USD | answered / accepted | "MGM Resorts' Domestic resorts segment was 74.6% of FY2016 net revenues (7,055,718 of 9,455"
+01:36:58 | ===== summary ===============================================================
+01:36:58 |   questions = 18
+01:36:58 |   answered = 16
+01:36:58 |   fixed_replies = 0
+01:36:58 |   unlisted_check_usd = 0.001429
+01:36:58 |   errors = 0
+01:36:58 |   not_run = 2
+01:36:58 |   missing = 2
+01:36:58 |   cost_usd_new = 0.077794
+01:36:58 |   cost_usd_total = 0.077794
+01:36:58 |   blocked = 0
+01:36:58 |   not_found = 0
+01:36:58 |   questions logged = 16 | elapsed = 65.2 s
