@@ -1,0 +1,16 @@
+01:21:40 | ===== END-TO-END production_single_doc_nothink | mode live ==================
+01:21:40 | code commit = thesis-freeze-2026-12-13-7-gcbab42e | model = deepseek-flash | prompt = v5 | API calls: only for questions not answered yet
+01:21:40 | questions 1 | answered already 0 | to ask now 1 | spending cap 0.01 USD
+01:21:44 |   Q financebench_id_02416 | excerpts 6 pages [70, 71, 139, 117, 109, 3] | in 13,329 out 588 (thinking 0) | 3.65 s | 0.00211 USD | answered / accepted | "The three main acquisitions described in Pfizer's FY2021 10-K are Trillium (Nov 2021, $2.0"
+01:21:44 | ===== summary ===============================================================
+01:21:44 |   questions = 1
+01:21:44 |   answered = 1
+01:21:44 |   fixed_replies = 0
+01:21:44 |   errors = 0
+01:21:44 |   not_run = 0
+01:21:44 |   missing = 0
+01:21:44 |   cost_usd_new = 0.002108
+01:21:44 |   cost_usd_total = 0.002108
+01:21:44 |   blocked = 0
+01:21:44 |   not_found = 0
+01:21:44 |   questions logged = 1 | elapsed = 4.6 s

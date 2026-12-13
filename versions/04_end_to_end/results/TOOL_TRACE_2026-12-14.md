@@ -12,3 +12,8 @@ results/single_tag and results/multi_tag for 20/20), each answer now carrying `t
 - compare, financebench_id_01902: "(6.4)%" was refused (the parser accepts "(6.4%)" and "-6.4%", not the percent sign after the bracket);
   the model retried with "-6.4%".
 - mdg_b19_007: compare called on segment counts (5 vs 2): a call with nothing to decide, under tool_choice "required".
+
+## Trial of the scale-aware compare (branch fix/compare-units 0242d0f), 14/12
+`python compare_fix_trial.py . <fix worktree>/backend/app/modules/generation/calculator.py` (0.0021 USD, results/single_compare_fix):
+one live answer of financebench_id_02416. The model called compare on the closing dates only (no amounts), listed the three acquisitions in
+the note's order and made no ranking claim: no contradiction, but the new `scale` field was not exercised. One sample.
