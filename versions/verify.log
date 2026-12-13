@@ -1,25 +1,36 @@
-run_all_verify | 2026-12-04T01:46:08 | commit 1f353f4 | python 3.13.7
+run_all_verify | 2026-12-13T23:11:49 | commit thesis-freeze-2026-12-13-2-g1736f09-dirty | python 3.13.7
 every runner re-runs in --mode replay (cache only: 0 GPU, 0 API); every metric measured before must come back identical (ignored, wall-clock only: ['live_score_sec', 'live_timing', 'newly_scored_pairs'])
 
 [REPLAY] 01_single_doc/v0_paper_baselines
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v0_paper_baselines\run.py --mode replay
-  exit 0 after 7.8 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v0_paper_baselines\results\run.log
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v0_paper_baselines\run.py --mode replay
+  exit 0 after 24.4 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v0_paper_baselines\results\run.log
   [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
   BL1_fb_lc1024: strict R@6 62.0%, compl@6 48.67%
   BL2_cp_tok256: strict R@6 54.0%, compl@6 46.0%
 
 [REPLAY] 01_single_doc/v1_docling_sliding
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v1_docling_sliding\run.py --mode replay
-  exit 0 after 16.0 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v1_docling_sliding\results\run.log
-  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
-  L1_docraw_tok256_bgebase: strict R@6 57.33%, compl@6 47.33%
-  L2_docraw_s1024_bgebase: strict R@6 49.33%, compl@6 38.67%
-  L1b_docraw_tok256_bgem3: strict R@6 54.67%, compl@6 43.33%
-  L3_docraw_s1024_bgem3: strict R@6 58.0%, compl@6 49.33%
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v1_docling_sliding\run.py --mode replay
+  exit 3221225477 after 81.5 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v1_docling_sliding\results\run.log
+  [FAIL] the runner stopped; last lines of its error output:
+    [single_v1_docling_sliding] ===== RUN single_v1_docling_sliding =========================================
+    [single_v1_docling_sliding] mode = replay (cache only: 0 GPU, 0 API)
+    [single_v1_docling_sliding] started = 2026-12-13T23:12:16+07:00
+    [single_v1_docling_sliding] code commit = thesis-freeze-2026-12-13-2-g1736f09-dirty
+    [single_v1_docling_sliding] log file = C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v1_docling_sliding\results\run.log
+    [single_v1_docling_sliding] ===== configuration =========================================================
+    [single_v1_docling_sliding]   version_id = single_v1_docling_sliding
+    [single_v1_docling_sliding]   description = 2x2 factorial ablation on Docling raw (84 eval_84 PDFs): {fixed 256 cl100k, sliding 1024/128} x {bge-base-en-v1.5 (512 tok), BGE-M3 (8192 tok)} -> L1, L1b, L2 (512-tok truncation diagnostic), L3.
+    [single_v1_docling_sliding]   parser = Docling raw (experiments/outputs/parsing/1_docling_raw/eval_84, 84 docs)
+    [single_v1_docling_sliding]   variants = {'L1_docraw_tok256_bgebase': {'chunking': 'fixed 256 cl100k', 'embedder': 'BAAI/bge-base-en-v1.5'}, 'L1b_docraw_tok256_bgem3': {'chunking': 'fixed 256 cl100k', 'embedder': 'BAAI/bge-m3'}, 'L2_docraw_s1024_bgebase': {'chunking': 'sliding 1024/128 bge-m3 tok', 'embedder': 'BAAI/bge-base-en-v1.5 (truncated at 512 tok)'}, 'L3_docraw_s1024_bgem3': {'chunking': 'sliding 1024/128 bge-m3 tok', 'embedder': 'BAAI/bge-m3'}}
+    [single_v1_docling_sliding]   variants run = ['L1', 'L1b', 'L2', 'L3']
+    [single_v1_docling_sliding] ===== inputs ================================================================
+    [single_v1_docling_sliding]   gold: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\_data\data\gold_v1\financebench_150\financebench_open_source.jsonl  (0.93 MB, sha256 a5a2aa673e573e55, 150 lines)
+    [single_v1_docling_sliding]   Docling raw pages: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\_data\outputs\parsing\1_docling_raw\eval_84  (folder, 12,265 files)
+    [single_v1_docling_sliding]   work folder (chunks, embeddings): C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v1_docling_sliding\work  (MISSING)
 
 [REPLAY] 01_single_doc/v2_st1024_rerank_subq
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v2_st1024_rerank_subq\run.py --mode replay
-  exit 0 after 32.4 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v2_st1024_rerank_subq\results\run.log
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v2_st1024_rerank_subq\run.py --mode replay
+  exit 0 after 42.2 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v2_st1024_rerank_subq\results\run.log
   [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
   R0: strict R@6 62.0%, compl@6 50.67%
   R1: strict R@6 80.0%, compl@6 74.0%
@@ -29,8 +40,8 @@ every runner re-runs in --mode replay (cache only: 0 GPU, 0 API); every metric m
   R3f: strict R@6 92.0%, compl@6 87.33%
 
 [REPLAY] 01_single_doc/v3_chandra_final
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v3_chandra_final\run.py --mode replay
-  exit 0 after 31.8 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\01_single_doc\v3_chandra_final\results\run.log
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v3_chandra_final\run.py --mode replay
+  exit 0 after 46.2 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\01_single_doc\v3_chandra_final\results\run.log
   [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
   R0: strict R@6 61.33%, compl@6 50.0%
   R1: strict R@6 79.33%, compl@6 73.33%
@@ -40,45 +51,412 @@ every runner re-runs in --mode replay (cache only: 0 GPU, 0 API); every metric m
   R3f: strict R@6 91.33%, compl@6 86.67%
 
 [REPLAY] 02_multi_doc/v0_shared_no_planner
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v0_shared_no_planner\run.py --mode replay
-  exit 0 after 13.2 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v0_shared_no_planner\results\run.log
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v0_shared_no_planner\run.py --mode replay
+  exit 0 after 29.6 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v0_shared_no_planner\results\run.log
   [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
   v0a_dense: page_compl 17.11% (32/187)
   v0b_dense_qwen: page_compl 33.16% (62/187)
 
 [REPLAY] 02_multi_doc/v1_planner_baseline
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v1_planner_baseline\run.py --mode replay
-  exit 0 after 10.2 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v1_planner_baseline\results\run.log
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v1_planner_baseline\run.py --mode replay
+  exit 0 after 18.5 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v1_planner_baseline\results\run.log
   [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
   page_compl 40.64% (76/187), ctx_slot 58.82%
 
 [REPLAY] 02_multi_doc/v2_planner_q13af_rel50
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v2_planner_q13af_rel50\run.py --mode replay
-  exit 0 after 16.3 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v2_planner_q13af_rel50\results\run.log
-  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v2_planner_q13af_rel50\run.py --mode replay
+  exit 0 after 25.0 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v2_planner_q13af_rel50\results\run.log
+  [FAIL] 17 measured value(s) changed (old -> new):
+    summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    summary.budget.mean_chunks: 7.81 -> 7.8
+    summary.budget.mean_ctx_cl100k: 5810 -> 5807
+    summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    summary.budget.asked_tokens_mean: 50820 -> 50762
+    summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
   page_compl 74.33% (139/187), ctx_slot 85.56%
 
 [REPLAY] 02_multi_doc/v3_tk49_prod
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v3_tk49_prod\run.py --mode replay
-  exit 0 after 24.4 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v3_tk49_prod\results\run.log
-  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v3_tk49_prod\run.py --mode replay
+  exit 0 after 37.8 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v3_tk49_prod\results\run.log
+  [FAIL] 17 measured value(s) changed (old -> new):
+    summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    summary.budget.mean_chunks: 14.43 -> 14.44
+    summary.budget.mean_ctx_cl100k: 10727 -> 10729
+    summary.budget.asked_pairs_mean: 156.72 -> 156.58
+    summary.budget.asked_tokens_mean: 90246 -> 90161
+    summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
   page_compl 89.84% (168/187), ctx_slot 93.58%
 
 [REPLAY] 02_multi_doc/v4_winrank10_chandra
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v4_winrank10_chandra\run.py --mode replay
-  exit 0 after 24.5 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\v4_winrank10_chandra\results\run.log
-  [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v4_winrank10_chandra\run.py --mode replay
+  exit 0 after 36.6 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\v4_winrank10_chandra\results\run.log
+  [FAIL] 16 measured value(s) changed (old -> new):
+    summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    summary.budget.mean_ctx_cl100k: 10646 -> 10643
+    summary.budget.asked_pairs_mean: 129.05 -> 128.93
+    summary.budget.asked_tokens_mean: 81964 -> 81884
+    summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
   page_compl 90.37% (169/187), ctx_slot 94.12%
 
 [REPLAY] 03_probabilistic_audit/stability_3runs
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\03_probabilistic_audit\stability_3runs.py --mode replay
-  exit 0 after 28.5 s
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\03_probabilistic_audit\stability_3runs.py --mode replay
+  exit 0 after 43.2 s
   [PASS] 1 metrics file(s), every earlier value identical (0.00 drift)
 
 [REPLAY] 02_multi_doc/steps (one-factor steps + leave-one-out)
-  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\steps\run_steps.py --mode replay
-  exit 0 after 279.6 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\02_multi_doc\steps\results\steps_run.log
-  [PASS] 27 metrics file(s), every earlier value identical (0.00 drift)
+  command: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\backend\.venv\Scripts\python.exe C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\steps\run_steps.py --mode replay
+  exit 0 after 402.9 s | detail: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\02_multi_doc\steps\results\steps_run.log
+  [FAIL] 317 measured value(s) changed (old -> new):
+    s4: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    s4: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    s4: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    s4: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    s4: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    s4: summary.budget.mean_ctx_cl100k: 4342 -> 4341
+    s4: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    s4: summary.budget.asked_tokens_mean: 50820 -> 50762
+    s4: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    s4: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    s4: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    s4: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    s4: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    s4: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    s4: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    s4: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    s5a: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    s5a: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    s5a: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    s5a: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    s5a: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    s5a: summary.budget.mean_chunks: 10.23 -> 10.21
+    s5a: summary.budget.mean_ctx_cl100k: 7463 -> 7445
+    s5a: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    s5a: summary.budget.asked_tokens_mean: 50820 -> 50762
+    s5a: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    s5a: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    s5a: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    s5a: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    s5a: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    s5a: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    s5a: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    s5a: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    s5b: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    s5b: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    s5b: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    s5b: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    s5b: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    s5b: summary.budget.mean_chunks: 9.7 -> 9.69
+    s5b: summary.budget.mean_ctx_cl100k: 7040 -> 7036
+    s5b: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    s5b: summary.budget.asked_tokens_mean: 50820 -> 50762
+    s5b: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    s5b: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    s5b: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    s5b: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    s5b: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    s5b: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    s5b: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    s5b: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    s6: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    s6: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    s6: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    s6: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    s6: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    s6: summary.budget.mean_chunks: 7.81 -> 7.8
+    s6: summary.budget.mean_ctx_cl100k: 5810 -> 5807
+    s6: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    s6: summary.budget.asked_tokens_mean: 50820 -> 50762
+    s6: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    s6: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    s6: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    s6: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    s6: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    s6: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    s6: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    s6: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    t1: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    t1: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    t1: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    t1: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    t1: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    t1: summary.budget.mean_chunks: 8.83 -> 8.82
+    t1: summary.budget.mean_ctx_cl100k: 6426 -> 6422
+    t1: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    t1: summary.budget.asked_tokens_mean: 50820 -> 50762
+    t1: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    t1: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    t1: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    t1: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    t1: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    t1: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    t1: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    t1: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    t2: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    t2: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    t2: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    t2: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    t2: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    t2: summary.budget.mean_chunks: 9.3 -> 9.31
+    t2: summary.budget.mean_ctx_cl100k: 6691 -> 6695
+    t2: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    t2: summary.budget.asked_tokens_mean: 50820 -> 50762
+    t2: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    t2: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    t2: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    t2: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    t2: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    t2: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    t2: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    t2: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    t3a: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    t3a: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    t3a: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    t3a: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    t3a: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    t3a: summary.budget.mean_chunks: 9.34 -> 9.35
+    t3a: summary.budget.mean_ctx_cl100k: 6726 -> 6730
+    t3a: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    t3a: summary.budget.asked_tokens_mean: 50820 -> 50762
+    t3a: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    t3a: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    t3a: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    t3a: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    t3a: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    t3a: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    t3a: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    t3a: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    t3b: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    t3b: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    t3b: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    t3b: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    t3b: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    t3b: summary.budget.mean_chunks: 12.24 -> 12.22
+    t3b: summary.budget.mean_ctx_cl100k: 8864 -> 8850
+    t3b: summary.budget.asked_pairs_mean: 61.03 -> 60.96
+    t3b: summary.budget.asked_tokens_mean: 50820 -> 50762
+    t3b: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    t3b: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    t3b: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    t3b: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    t3b: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    t3b: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    t3b: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    t3b: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    t4: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    t4: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    t4: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    t4: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    t4: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    t4: summary.budget.mean_ctx_cl100k: 10530 -> 10529
+    t4: summary.budget.asked_pairs_mean: 78.89 -> 78.82
+    t4: summary.budget.asked_tokens_mean: 66757 -> 66694
+    t4: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    t4: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    t4: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    t4: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    t4: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    t4: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    t4: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    t4: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    t5: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    t5: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    t5: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    t5: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    t5: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    t5: summary.budget.mean_chunks: 14.43 -> 14.44
+    t5: summary.budget.mean_ctx_cl100k: 10727 -> 10729
+    t5: summary.budget.asked_pairs_mean: 156.72 -> 156.58
+    t5: summary.budget.asked_tokens_mean: 90246 -> 90161
+    t5: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    t5: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    t5: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    t5: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    t5: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    t5: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    t5: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    t5: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    u1: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    u1: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    u1: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    u1: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    u1: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    u1: summary.budget.mean_ctx_cl100k: 10676 -> 10674
+    u1: summary.budget.asked_pairs_mean: 129.03 -> 128.91
+    u1: summary.budget.asked_tokens_mean: 81957 -> 81877
+    u1: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    u1: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    u1: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    u1: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    u1: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    u1: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    u1: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    u1: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    u2: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    u2: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    u2: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    u2: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    u2: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    u2: summary.budget.mean_ctx_cl100k: 10646 -> 10643
+    u2: summary.budget.asked_pairs_mean: 129.05 -> 128.93
+    u2: summary.budget.asked_tokens_mean: 81964 -> 81884
+    u2: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    u2: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    u2: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    u2: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    u2: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    u2: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    u2: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    u2: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_bm25: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_bm25: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_bm25: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_bm25: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_bm25: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_bm25: summary.budget.mean_chunks: 14.31 -> 14.32
+    x_bm25: summary.budget.mean_ctx_cl100k: 10410 -> 10411
+    x_bm25: summary.budget.asked_pairs_mean: 113.39 -> 113.28
+    x_bm25: summary.budget.asked_tokens_mean: 74347 -> 74276
+    x_bm25: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_bm25: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_bm25: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_bm25: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_bm25: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_bm25: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_bm25: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_bm25: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_budget: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_budget: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_budget: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_budget: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_budget: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_budget: summary.budget.mean_ctx_cl100k: 7264 -> 7265
+    x_budget: summary.budget.asked_pairs_mean: 129.05 -> 128.93
+    x_budget: summary.budget.asked_tokens_mean: 81964 -> 81884
+    x_budget: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_budget: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_budget: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_budget: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_budget: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_budget: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_budget: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_budget: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_doclane: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_doclane: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_doclane: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_doclane: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_doclane: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_doclane: summary.budget.mean_chunks: 12.39 -> 12.38
+    x_doclane: summary.budget.mean_ctx_cl100k: 9021 -> 9006
+    x_doclane: summary.budget.asked_pairs_mean: 94.42 -> 94.31
+    x_doclane: summary.budget.asked_tokens_mean: 60525 -> 60451
+    x_doclane: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_doclane: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_doclane: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_doclane: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_doclane: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_doclane: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_doclane: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_doclane: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_qlane: summary.all.ctx_doc_pct: 98.4 -> 98.93
+    x_qlane: summary.dev.ctx_doc_pct: 98.45 -> 99.22
+    x_qlane: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_qlane: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_qlane: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_qlane: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_qlane: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_qlane: summary.budget.mean_chunks: 14.35 -> 14.36
+    x_qlane: summary.budget.mean_ctx_cl100k: 10601 -> 10602
+    x_qlane: summary.budget.asked_pairs_mean: 129.05 -> 128.93
+    x_qlane: summary.budget.asked_tokens_mean: 81964 -> 81884
+    x_qlane: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_qlane: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_qlane: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_qlane: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_qlane: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_qlane: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_qlane: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_qlane: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_rel: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_rel: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_rel: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_rel: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_rel: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_rel: summary.budget.mean_ctx_cl100k: 9204 -> 9206
+    x_rel: summary.budget.asked_pairs_mean: 129.05 -> 128.93
+    x_rel: summary.budget.asked_tokens_mean: 81964 -> 81884
+    x_rel: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_rel: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_rel: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_rel: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_rel: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_rel: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_rel: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_rel: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_rerank: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_rerank: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_rerank: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_rerank: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_rerank: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_rerank: summary.budget.mean_chunks: 16.86 -> 16.85
+    x_rerank: summary.budget.mean_ctx_cl100k: 12172 -> 12169
+    x_rerank: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_rerank: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_rerank: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_rerank: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_rerank: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_rerank: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_rerank: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_rerank: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
+    x_windows: summary.doc_routing.all.exact_pct: 96.26 -> 96.79
+    x_windows: summary.doc_routing.all.docs_mean: 2.14 -> 2.13
+    x_windows: summary.doc_routing.dev.exact_pct: 96.9 -> 97.67
+    x_windows: summary.doc_routing.dev.docs_mean: 2.21 -> 2.2
+    x_windows: summary.doc_routing.dev.extra_docs_mean: 0.03 -> 0.02
+    x_windows: summary.budget.mean_chunks: 14.27 -> 14.28
+    x_windows: summary.budget.mean_ctx_cl100k: 10504 -> 10503
+    x_windows: summary.budget.asked_pairs_mean: 78.93 -> 78.86
+    x_windows: summary.budget.asked_tokens_mean: 66765 -> 66701
+    x_windows: summary.robustness_wrong_plans.k3_u0.exact_pct: 96.97 -> 97.58
+    x_windows: summary.robustness_wrong_plans.k3_u0.docs_mean: 2.28 -> 2.27
+    x_windows: summary.robustness_wrong_plans.k3_u1.exact_pct: 97.56 -> 98.17
+    x_windows: summary.robustness_wrong_plans.k3_u1.docs_mean: 2.29 -> 2.28
+    x_windows: summary.robustness_wrong_plans.k3_u2.exact_pct: 94.87 -> 97.44
+    x_windows: summary.robustness_wrong_plans.k3_u2.docs_mean: 3.15 -> 3.13
+    x_windows: summary.robustness_wrong_plans.k3_u2.extra_docs_mean: 0.05 -> 0.03
+    x_windows: summary.robustness_wrong_plans.k4.docs_mean: 3.08 -> 3.07
 
-total 485 s
-[ALL 9 VERSIONS + STABILITY + STEPS VERIFIED: 100% REPRODUCIBLE IN --mode replay] log: C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\versions\verify.log
+total 788 s
+[VERIFY FAILED] [('01_single_doc/v1_docling_sliding', 'nonzero_exit'), ('02_multi_doc/v2_planner_q13af_rel50', 'metric_drift'), ('02_multi_doc/v3_tk49_prod', 'metric_drift'), ('02_multi_doc/v4_winrank10_chandra', 'metric_drift'), ('02_multi_doc/steps (one-factor steps + leave-one-out)', 'metric_drift')]

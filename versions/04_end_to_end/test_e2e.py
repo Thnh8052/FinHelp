@@ -272,6 +272,33 @@ def test_multi_doc_sends_the_v4_chunks_in_order_with_production_labels():
     assert req["messages"] == generator.build_messages(generator.build_context(req["chunks"]), r["question"], True, req["notes"])
 
 
+def test_multi_doc_own_knowledge_names_every_selected_report_and_sends_no_excerpt():
+    """Lower bound for Gold v2: the model answers from what it knows, told which reports the notebook holds; no input rule, no excerpt."""
+    r = V2["mdg_b01_001"]
+    req = e2e.build_request(e2e.MULTI_OWN, r)
+    assert req["chunks"] == [] and req["messages"][0]["content"] == e2e.OWN_KNOWLEDGE_SYSTEM
+    user = req["messages"][1]["content"]
+    assert all(document_label(d) in user for d in e2e.v2_scope(r)) and user.endswith(f"Question: {r['question']}")
+
+
+def test_multi_doc_oracle_sends_one_excerpt_per_primary_evidence_page_through_the_production_path():
+    """Upper bound of retrieval for Gold v2: every primary evidence page once, as production's parser left it (its chunks joined),
+    with the same input rules, notes and messages as the production run; a question with no evidence page gets no excerpt."""
+    r = V2["mdg_b01_001"]
+    pages = list(dict.fromkeys((e["doc_name"].lower(), int(e["evidence_page_num"]) + 1) for e in r["evidence"]
+                               if "evidence_page_num" in e and e.get("is_primary", True)))
+    req = e2e.build_request(e2e.MULTI_ORACLE, r, unlisted=[])
+    assert [(c["document_id"], c["page"]) for c in req["chunks"]] == pages
+    store = load_audit_chunks("st1024_chandra", "heldout_50")
+    for c in req["chunks"]:
+        assert c["content"] == "\n\n".join(x["text"] for x in store if x["doc_id"].lower() == c["document_id"] and x["page_num"] == c["page"])
+    labels = {d.document_id: document_label(d) for d in e2e.v2_scope(r)}
+    assert all(c["document_label"] == labels[c["document_id"]] for c in req["chunks"])
+    assert req["messages"] == generator.build_messages(generator.build_context(req["chunks"]), r["question"], True, req["notes"])
+    no_ev = next(x for x in V2.values() if not any("evidence_page_num" in e for e in x["evidence"] or []))
+    assert e2e.oracle_chunk_pages(no_ev) == []
+
+
 def test_multi_doc_scope_is_the_workspace_with_catalog_identity():
     r = V2["mdg_b01_001"]
     scope = e2e.v2_scope(r)

@@ -16,6 +16,8 @@ def test_configs_map_to_e2e_runs_and_the_right_question_set():
     assert r.CONFIGS["single"][0] == "production_single_doc_nothink" and r.CONFIGS["multi"][0] == r.e2e.MULTI
     assert r.CONFIGS["own_knowledge"][0] == "own_knowledge" and r.CONFIGS["oracle_pages"][0] == "evidence_pages_markdown"
     assert r.CONFIGS["paper_baseline"][0] == "paper_baseline" and r.question_set("paper_baseline") == "fb150"
+    assert r.CONFIGS["multi_own_knowledge"][0] == r.e2e.MULTI_OWN and r.question_set("multi_own_knowledge") == "gold_v2"
+    assert r.CONFIGS["multi_oracle_pages"][0] == r.e2e.MULTI_ORACLE and r.question_set("multi_oracle_pages") == "gold_v2"
     assert all(run in r.e2e.RUNS for run, _ in r.CONFIGS.values())
     assert r.question_set("multi") == "gold_v2" and r.question_set("single") == "fb150" and r.question_set("oracle_pages") == "fb150"
 
@@ -36,6 +38,20 @@ def test_each_run_has_its_own_folder_under_results():
     assert r.out_dir("single", 1) == HERE / "results" / "single"
     assert r.out_dir("multi", 2) == HERE / "results" / "multi_r2"
     assert r.out_dir("own_knowledge", 1) == HERE / "results" / "own_knowledge"
+
+
+def test_a_labelled_run_gets_its_own_folder_and_does_not_reuse_the_old_unlisted_check():
+    """A re-run on another backend (e.g. the frozen tag) writes beside the old answers, never over them, and asks the unlisted check again."""
+    assert r.out_dir("single", 1, "tag") == HERE / "results" / "single_tag"
+    assert r.out_dir("multi", 2, "tag") == HERE / "results" / "multi_r2_tag"
+    assert r.reuse_unlisted_cache("") and not r.reuse_unlisted_cache("tag")
+
+
+def test_the_oracle_run_reads_the_unlisted_check_of_the_production_run_with_the_same_label():
+    """Same question and notebook, so the same unlisted-company check: the oracle reuses the production run's answer to it, never pays twice."""
+    assert r.unlisted_source("multi_oracle_pages", "tag") == HERE / "results" / "multi_tag" / "unlisted.jsonl"
+    assert r.unlisted_source("multi_oracle_pages", "") == HERE / "results" / "multi" / "unlisted.jsonl"
+    assert r.unlisted_source("multi", "") == HERE / "results" / "multi" / "unlisted.jsonl" and r.unlisted_source("multi", "tag") is None
 
 
 def test_single_doc_uses_the_production_ranking_with_decomposer_thinking_off():

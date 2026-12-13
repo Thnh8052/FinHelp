@@ -33,6 +33,8 @@ import judge  # noqa: E402
 CONFIGS = {  # config -> (e2e run, question loader)
     "single": ("production_single_doc_nothink", e2e.load_fb150),
     "multi": (e2e.MULTI, e2e.load_gold_v2),
+    "multi_own_knowledge": (e2e.MULTI_OWN, e2e.load_gold_v2),
+    "multi_oracle_pages": (e2e.MULTI_ORACLE, e2e.load_gold_v2),
     "single_r3f": ("production_single_doc", e2e.load_fb150),
     "own_knowledge": ("own_knowledge", e2e.load_fb150),
     "oracle_pages": ("evidence_pages_markdown", e2e.load_fb150),
@@ -62,8 +64,22 @@ def select(rows, config, repeat, pilot):
     return e2e.pilot_sample(rows, pilot) if pilot else rows
 
 
-def out_dir(config, repeat):
-    return HERE / "results" / (config if repeat == 1 else f"{config}_r{repeat}")
+def out_dir(config, repeat, label=""):
+    name = config if repeat == 1 else f"{config}_r{repeat}"
+    return HERE / "results" / (f"{name}_{label}" if label else name)
+
+
+def unlisted_source(config, label):
+    """Where a multi-doc run takes the unlisted-company check from: the production run with the same label (same questions, same notebooks);
+    None = ask it again (a labelled production run)."""
+    if CONFIGS[config][0] == e2e.MULTI and not reuse_unlisted_cache(label):
+        return None
+    return out_dir("multi", 1, label) / "unlisted.jsonl"
+
+
+def reuse_unlisted_cache(label):
+    """Only the unlabelled final run reuses the stored unlisted-company check; a labelled re-run (another backend) asks it again."""
+    return not label
 
 
 def main():
@@ -76,13 +92,15 @@ def main():
     ap.add_argument("--repeat", type=int, choices=(1, 2, 3), default=1, help="2 or 3: the 30 + 30 stability sample again")
     ap.add_argument("--judge", action="store_true", help="after the answers, judge every one not judged yet (PAID)")
     ap.add_argument("--judge-cap", type=float, default=0.06)
+    ap.add_argument("--label", default="", help="results/<config>_<label>: a re-run beside the stored answers, e.g. tag (the frozen backend)")
     a = ap.parse_args()
     check_settings()
     run, load = CONFIGS[a.config]
-    out = out_dir(a.config, a.repeat)
+    out = out_dir(a.config, a.repeat, a.label)
     out.mkdir(parents=True, exist_ok=True)
-    if run == e2e.MULTI and UNLISTED_CACHE.exists() and not (out / "unlisted.jsonl").exists():
-        shutil.copy(UNLISTED_CACHE, out / "unlisted.jsonl")
+    src = unlisted_source(a.config, a.label) if run in (e2e.MULTI, e2e.MULTI_ORACLE) else None
+    if src and src.exists() and src != out / "unlisted.jsonl" and not (out / "unlisted.jsonl").exists():
+        shutil.copy(src, out / "unlisted.jsonl")
     print(json.dumps(e2e.run(run, select(load(), a.config, a.repeat, a.pilot), a.mode, out, a.max_usd), indent=2))
     if a.judge:
         judge.configure(question_set(a.config), out)
