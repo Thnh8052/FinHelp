@@ -71,3 +71,5 @@ week12/
 /Review*.csv
 # cache trung gian của bộ chấm mức bám nguồn (chứa nguyên đoạn trích báo cáo)
 /versions/06_external/faithfulness/items_cache.jsonl
+# tài liệu đồ án chỉ giữ trên máy
+/main.tex
