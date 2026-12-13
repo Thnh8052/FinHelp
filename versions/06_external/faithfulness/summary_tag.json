@@ -1,0 +1,79 @@
+{
+  "total": 344,
+  "model": "gpt-6-luna",
+  "total_cost_usd": 0.3565,
+  "splits": {
+    "single": {
+      "n": 150,
+      "grounded": 89,
+      "grounded_pct": 59.33,
+      "partially_grounded": 42,
+      "partially_grounded_pct": 28.0,
+      "ungrounded": 19,
+      "ungrounded_pct": 12.67,
+      "has_contradiction": 12,
+      "has_contradiction_pct": 8.0,
+      "unsupported_types": {
+        "ungrounded_text_claim": 45,
+        "ungrounded_figure": 4,
+        "contradiction": 10,
+        "wrong_attribution_or_period": 2
+      },
+      "correct_n": 120,
+      "correct_grounded": 81,
+      "incorrect_n": 30,
+      "incorrect_grounded": 8,
+      "no_code_finding_n": 143,
+      "no_code_finding_but_ungrounded_or_partial": 55,
+      "no_code_finding_but_ungrounded": 18
+    },
+    "multi": {
+      "n": 194,
+      "grounded": 112,
+      "grounded_pct": 57.73,
+      "partially_grounded": 64,
+      "partially_grounded_pct": 32.99,
+      "ungrounded": 18,
+      "ungrounded_pct": 9.28,
+      "has_contradiction": 8,
+      "has_contradiction_pct": 4.12,
+      "unsupported_types": {
+        "ungrounded_text_claim": 60,
+        "ungrounded_figure": 9,
+        "contradiction": 7,
+        "wrong_attribution_or_period": 6
+      },
+      "correct_n": 174,
+      "correct_grounded": 107,
+      "incorrect_n": 20,
+      "incorrect_grounded": 5,
+      "no_code_finding_n": 186,
+      "no_code_finding_but_ungrounded_or_partial": 76,
+      "no_code_finding_but_ungrounded": 13
+    },
+    "all": {
+      "n": 344,
+      "grounded": 201,
+      "grounded_pct": 58.43,
+      "partially_grounded": 106,
+      "partially_grounded_pct": 30.81,
+      "ungrounded": 37,
+      "ungrounded_pct": 10.76,
+      "has_contradiction": 20,
+      "has_contradiction_pct": 5.81,
+      "unsupported_types": {
+        "ungrounded_text_claim": 105,
+        "ungrounded_figure": 13,
+        "contradiction": 17,
+        "wrong_attribution_or_period": 8
+      },
+      "correct_n": 294,
+      "correct_grounded": 188,
+      "incorrect_n": 50,
+      "incorrect_grounded": 13,
+      "no_code_finding_n": 329,
+      "no_code_finding_but_ungrounded_or_partial": 131,
+      "no_code_finding_but_ungrounded": 31
+    }
+  }
+}

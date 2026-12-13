@@ -90,8 +90,18 @@ def format_excerpts(chunks) -> str:
     return "\n\n".join(parts)
 
 
+def paths(label: str = "") -> dict:
+    """Stored audit (label "") or a labelled re-run: reads results/<config>_<label>, writes <stem>_<label> beside the stored files."""
+    sfx = f"_{label}" if label else ""
+    return {"results": lambda config: E2E / "results" / f"{config}{sfx}", "out": HERE / f"faithfulness_luna{sfx}.jsonl",
+            "summary": HERE / f"summary{sfx}.json", "readme": HERE / f"README{sfx}.md", "cache": HERE / f"items_cache{sfx}.jsonl"}
+
+
+P = paths()
+
+
 def load_items():
-    cache_path = HERE / "items_cache.jsonl"
+    cache_path = P["cache"]
     if cache_path.exists():
         cached = [json.loads(l) for l in open(cache_path, encoding="utf-8") if l.strip()]
         if len(cached) == 344:
@@ -105,14 +115,14 @@ def load_items():
         rows = {r["financebench_id"]: r for r in loader()}
         unlisted = {}
         if config == "multi":
-            ul_path = E2E / "results" / "multi" / "unlisted.jsonl"
+            ul_path = P["results"]("multi") / "unlisted.jsonl"
             if ul_path.exists():
                 for line in open(ul_path, encoding="utf-8"):
                     if line.strip():
                         r = json.loads(line)
                         unlisted[r["id"]] = r.get("unlisted", [])
-        answers = [json.loads(l) for l in open(E2E / "results" / config / "answers.jsonl", encoding="utf-8") if l.strip()]
-        grades = {j["id"]: j for j in map(json.loads, open(E2E / "results" / config / "judge_luna.jsonl", encoding="utf-8"))}
+        answers = [json.loads(l) for l in open(P["results"](config) / "answers.jsonl", encoding="utf-8") if l.strip()]
+        grades = {j["id"]: j for j in map(json.loads, open(P["results"](config) / "judge_luna.jsonl", encoding="utf-8"))}
         print(f"Building {config} requests ({len(answers)} answers)...", flush=True)
         for idx, a in enumerate(answers, 1):
             if a.get("answer_raw") is None:
@@ -257,7 +267,7 @@ def summarize(out_jsonl: Path, items: list[dict]):
             "no_code_finding_but_ungrounded": sum(1 for r in no_code_find if r["label"] == "ungrounded"),
         }
 
-    (HERE / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    P["summary"].write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # Write README.md report
     lines = [
@@ -296,7 +306,7 @@ def summarize(out_jsonl: Path, items: list[dict]):
         f"- Trong {s_all['incorrect_n']} câu được chấm **không đúng**: {s_all['incorrect_grounded']} câu vẫn bám nguồn hoàn toàn ({100*s_all['incorrect_grounded']/max(1,s_all['incorrect_n']):.1f} %, tức sai do định nghĩa/thiếu ý/thiếu ngữ cảnh chứ không bịa).",
         f"- Trong {s_all['no_code_finding_n']} câu **không có phát hiện nào** từ bước kiểm tra số bằng mã: bộ chấm văn bản phát hiện thêm {s_all['no_code_finding_but_ungrounded_or_partial']} câu thiếu bám nguồn (trong đó {s_all['no_code_finding_but_ungrounded']} câu `ungrounded`).",
     ]
-    (HERE / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    P["readme"].write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines), flush=True)
 
 
@@ -308,7 +318,10 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--cap", type=float, default=0.80)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--label", default="", help="audit the answers in results/<config>_<label> (e.g. tag), written to <stem>_<label>")
     args = ap.parse_args()
+    global P
+    P = paths(args.label)
 
     items, sha_mismatches = load_items()
     print(f"Loaded {len(items)} generated answers (sha_mismatches={sha_mismatches})", flush=True)
@@ -321,7 +334,7 @@ def main():
     if args.dry:
         return
 
-    out_jsonl = HERE / "faithfulness_luna.jsonl"
+    out_jsonl = P["out"]
     done = {}
     if out_jsonl.exists():
         for line in open(out_jsonl, encoding="utf-8"):

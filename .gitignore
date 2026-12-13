@@ -70,4 +70,4 @@ week12/
 # a review sheet of the gold set, kept on disk but out of the repository
 /Review*.csv
 # cache trung gian của bộ chấm mức bám nguồn (chứa nguyên đoạn trích báo cáo)
-/versions/06_external/faithfulness/items_cache.jsonl
+/versions/06_external/faithfulness/items_cache*.jsonl
