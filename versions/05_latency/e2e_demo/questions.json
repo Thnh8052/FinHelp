@@ -1,0 +1,40 @@
+{
+  "note": "Timing set for the end-to-end latency of 14/12 on the two demo notebooks of the dev database. 'multidoc200' and 'financebench' questions are the benchmark's own; 'timing_only' questions were written for this timing run (no gold answer, not graded).",
+  "notebooks": {
+    "nb_1cc10bc0": {"JOHNSON_JOHNSON_2017_10K": "doc_59a27c4e", "PEPSICO_2017_10K": "doc_3647e544", "COCACOLA_2019_10K": "doc_2ea0dff0"},
+    "nb_1a1e7c83": {"MCDONALDS_2023Q2_EARNINGS": "doc_681f235f", "NIKE_2021_10K": "doc_a1c550b4", "AMAZON_2018_10K": "doc_e08e3c1b"}
+  },
+  "questions": [
+    {"id": "mdg_b10_005", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b10_006", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_sup_006", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b17_001", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b17_002", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b17_003", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b17_007", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b17_008", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "mdg_b17_009", "source": "multidoc200", "notebook": "nb_1cc10bc0", "docs": "all"},
+    {"id": "t_m01", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": "all", "question": "Compare Nike's FY2021 and Amazon's FY2018 total revenue and net income. Which company had the higher net margin?"},
+    {"id": "t_m02", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": "all", "question": "What was the gross margin of Nike in FY2021 and of Amazon in FY2018?"},
+    {"id": "t_m03", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": "all", "question": "How much cash and cash equivalents did Nike hold at the end of FY2021 and Amazon at the end of FY2018?"},
+    {"id": "t_m04", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": "all", "question": "Which company had more employees: Nike at the end of FY2021 or Amazon at the end of FY2018?"},
+    {"id": "t_m05", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": "all", "question": "What were McDonald's total revenues in the second quarter of 2023 and Nike's revenues in FY2021?"},
+    {"id": "t_m06", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": "all", "question": "Compare the operating cash flow and capital expenditures of Amazon in FY2018 and Nike in FY2021."},
+    {"id": "financebench_id_04080", "source": "financebench", "notebook": "nb_1a1e7c83", "docs": ["NIKE_2021_10K"]},
+    {"id": "t_s01", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["JOHNSON_JOHNSON_2017_10K"], "question": "What were Johnson & Johnson's total sales in FY2017, and how much did they grow from FY2016?"},
+    {"id": "t_s02", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["JOHNSON_JOHNSON_2017_10K"], "question": "What was Johnson & Johnson's effective tax rate in FY2017?"},
+    {"id": "t_s03", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["JOHNSON_JOHNSON_2017_10K"], "question": "Describe Johnson & Johnson's business segments."},
+    {"id": "t_s04", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["PEPSICO_2017_10K"], "question": "What were PepsiCo's FY2017 net revenue and operating profit, and what was its operating margin?"},
+    {"id": "t_s05", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["PEPSICO_2017_10K"], "question": "How much did PepsiCo spend on capital expenditures in FY2017?"},
+    {"id": "t_s06", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["COCACOLA_2019_10K"], "question": "What were Coca-Cola's FY2019 net operating revenues and gross margin?"},
+    {"id": "t_s07", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["COCACOLA_2019_10K"], "question": "How much did Coca-Cola pay in dividends in 2019?"},
+    {"id": "t_s08", "source": "timing_only", "notebook": "nb_1cc10bc0", "docs": ["COCACOLA_2019_10K"], "question": "What risks related to water does Coca-Cola describe in its FY2019 10-K?"},
+    {"id": "t_s09", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": ["MCDONALDS_2023Q2_EARNINGS"], "question": "What was McDonald's global comparable sales growth in the second quarter of 2023?"},
+    {"id": "t_s10", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": ["MCDONALDS_2023Q2_EARNINGS"], "question": "What was McDonald's diluted earnings per share in Q2 2023 compared with Q2 2022?"},
+    {"id": "t_s11", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": ["NIKE_2021_10K"], "question": "Which geographic region contributed the most revenue to Nike in FY2021?"},
+    {"id": "t_s12", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": ["AMAZON_2018_10K"], "question": "What was AWS's operating income in FY2018, and what share of Amazon's total operating income did it represent?"},
+    {"id": "t_s13", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": ["AMAZON_2018_10K"], "question": "What was Amazon's free cash flow in FY2018?"},
+    {"id": "t_s14", "source": "timing_only", "notebook": "nb_1a1e7c83", "docs": ["AMAZON_2018_10K"], "question": "What was Amazon's current ratio at the end of FY2018?"}
+  ],
+  "warmup": {"notebook": "nb_1a1e7c83", "docs": ["NIKE_2021_10K"], "question": "What was Nike's revenue in FY2021?"}
+}
