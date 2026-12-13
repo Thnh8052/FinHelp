@@ -1,0 +1,81 @@
+{
+  "total": 344,
+  "model": "gpt-6-luna",
+  "total_cost_usd": 0.3587,
+  "splits": {
+    "single": {
+      "n": 150,
+      "grounded": 93,
+      "grounded_pct": 62.0,
+      "partially_grounded": 45,
+      "partially_grounded_pct": 30.0,
+      "ungrounded": 12,
+      "ungrounded_pct": 8.0,
+      "has_contradiction": 8,
+      "has_contradiction_pct": 5.33,
+      "unsupported_types": {
+        "ungrounded_text_claim": 43,
+        "contradiction": 7,
+        "ungrounded_figure": 2,
+        "unjustified_refusal": 1,
+        "wrong_attribution_or_period": 4
+      },
+      "correct_n": 123,
+      "correct_grounded": 83,
+      "incorrect_n": 27,
+      "incorrect_grounded": 10,
+      "no_code_finding_n": 130,
+      "no_code_finding_but_ungrounded_or_partial": 43,
+      "no_code_finding_but_ungrounded": 9
+    },
+    "multi": {
+      "n": 194,
+      "grounded": 111,
+      "grounded_pct": 57.22,
+      "partially_grounded": 70,
+      "partially_grounded_pct": 36.08,
+      "ungrounded": 13,
+      "ungrounded_pct": 6.7,
+      "has_contradiction": 10,
+      "has_contradiction_pct": 5.15,
+      "unsupported_types": {
+        "ungrounded_text_claim": 66,
+        "contradiction": 10,
+        "wrong_attribution_or_period": 4,
+        "ungrounded_figure": 3
+      },
+      "correct_n": 175,
+      "correct_grounded": 105,
+      "incorrect_n": 19,
+      "incorrect_grounded": 6,
+      "no_code_finding_n": 184,
+      "no_code_finding_but_ungrounded_or_partial": 77,
+      "no_code_finding_but_ungrounded": 11
+    },
+    "all": {
+      "n": 344,
+      "grounded": 204,
+      "grounded_pct": 59.3,
+      "partially_grounded": 115,
+      "partially_grounded_pct": 33.43,
+      "ungrounded": 25,
+      "ungrounded_pct": 7.27,
+      "has_contradiction": 18,
+      "has_contradiction_pct": 5.23,
+      "unsupported_types": {
+        "ungrounded_text_claim": 109,
+        "contradiction": 17,
+        "ungrounded_figure": 5,
+        "unjustified_refusal": 1,
+        "wrong_attribution_or_period": 8
+      },
+      "correct_n": 298,
+      "correct_grounded": 188,
+      "incorrect_n": 46,
+      "incorrect_grounded": 16,
+      "no_code_finding_n": 314,
+      "no_code_finding_but_ungrounded_or_partial": 120,
+      "no_code_finding_but_ungrounded": 20
+    }
+  }
+}
