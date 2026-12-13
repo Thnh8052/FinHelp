@@ -2,13 +2,13 @@
 
 No call was made. Prompt tokens counted with cl100k (the API's own count differs slightly).
 
-- questions: 10 (model calls 10, fixed replies without a call 0: )
+- questions: 150 (model calls 150, fixed replies without a call 0: )
 - model: deepseek-flash, prompt v5, max_tokens 1200 (raised by production to 24000)
-- prompt tokens per question: mean 172, min 156, max 192
-- estimated cost: 0.0125 USD (every input token uncached, 1000 output tokens per question, prices 0.3 / 1.2 USD per million)
+- prompt tokens per question: mean 183, min 155, max 306
+- estimated cost: 0.1882 USD (every input token uncached, 1000 output tokens per question, prices 0.3 / 1.2 USD per million)
 - questions with notes: 0
 
-## Example: financebench_id_00499 (0 excerpts, pages [])
+## Example: financebench_id_03029 (0 excerpts, pages [])
 
 ### system
 
@@ -23,6 +23,6 @@ Use "not_found" when you do not know the answer, "partial" when you know only pa
 ### user
 
 ````text
-Report: 3M | 10-K | FY2022
-Question: Is 3M a capital-intensive business based on FY2022 data?
+Report: 3M | 10-K | FY2018
+Question: What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.
 ````

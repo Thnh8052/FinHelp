@@ -2,13 +2,13 @@
 
 No call was made. Prompt tokens counted with cl100k (the API's own count differs slightly).
 
-- questions: 10 (model calls 10, fixed replies without a call 0: )
+- questions: 150 (model calls 150, fixed replies without a call 0: )
 - model: deepseek-flash, prompt v5, max_tokens 1200 (raised by production to 24000)
-- prompt tokens per question: mean 3,433, min 2,813, max 3,993
-- estimated cost: 0.0223 USD (every input token uncached, 1000 output tokens per question, prices 0.3 / 1.2 USD per million)
-- questions with notes: 8
+- prompt tokens per question: mean 3,600, min 2,351, max 4,580
+- estimated cost: 0.3420 USD (every input token uncached, 1000 output tokens per question, prices 0.3 / 1.2 USD per million)
+- questions with notes: 125
 
-## Example: financebench_id_00499 (6 excerpts, pages [39, 19, 38, 38, 28, 38])
+## Example: financebench_id_03029 (6 excerpts, pages [49, 43, 103, 83, 44, 90])
 
 ### system
 
@@ -96,105 +96,157 @@ After the answer, on a new line, write exactly one valid JSON block. The app rem
 - "not_found": nothing in the excerpts answers the question.
 - "clarify": you answered each possible reading and asked which one is meant.
 Notes for this question (translate into the question's language when explaining to the user; do NOT output these notes in English if the question is in Vietnamese):
-- The question is about these sources: 3M 10-K FY2022. Answer for them.
+- The question is about these sources: 3M 10-K FY2018. Answer for them.
 ````
 
 ### user
 
 ````text
 Excerpts from the selected reports:
---- Excerpt [1] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 39) ---
-478 
-— 
-Other — net
-1 
-31 
-Net cash provided by (used in) investing activities
+--- Excerpt [1] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 49) ---
+should not be inferred that the entire free cash flow amount is available for discretionary expenditures. The Company defines free cash flow conversion as
+free cash flow divided by net income attributable to 3M. The Company believes free cash flow and free cash flow conversion are meaningful to investors as
+they are useful measures of performance and the Company uses these measures as an indication of the strength of the company and its ability to generate
+cash. The first quarter of each year is typically 3M’s seasonal low for free cash flow and free cash flow conversion. Below find a recap of free cash flow and
+free cash flow conversion for 2018, 2017 and 2016.
+ 
+In 2018, free cash flow conversion was impacted by the $176 million measurement period adjustment to the tax expense recorded in December 2017 from
+the enactment of the TCJA, the $897 million pre-tax impact related to the resolution of the Minnesota natural resource damages (NRD), and the $381
+
+--- Excerpt [2] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 43) ---
+for 3M to access international cash positions on a continual and on-going basis and will help support U.S. capital deployments needs. For those
+international earnings still considered to be reinvested indefinitely, the Company currently has no plans or intentions to repatriate these funds for U.S.
+operations. See Note 10 for further information on earnings considered to be reinvested indefinitely.
+ 
+3M’s primary short-term liquidity needs are met through cash on hand and U.S. commercial paper issuances. 3M believes it will have continuous access to
+the commercial paper market. 3M’s commercial paper program permits the Company to have a maximum of $5 billion outstanding with a maximum
+maturity of 397 days from date of issuance. At December 31, 2018, there was approximately $435 million in commercial paper issued and outstanding.
+ 
+Total Debt:
+ 
+The strength of 3M’s capital structure and significant ongoing cash flows provide 3M proven access to capital markets. Additionally, the Company’s
+
+--- Excerpt [3] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 103) ---
+Year ended December 31, 2017
+ 
+Comprehensive Income
+ 
+Instrument and Amount Excluded
+ 
+(Millions)
+    
+Amount
+    
+Location
+    
+Amount
+ 
+Foreign currency denominated debt
+ 
 $
-(1,046) $
-(1,317)
-Investments in property, plant and equipment enable growth across many diverse markets, helping to meet product demand and increasing manufacturing efficiency. The
-Company expects 2023 capital spending to be approximately $1.5 billion to $1.8 billion as 3M continues to invest in growth, productivity and sustainability.
-3M records capital-related government grants earned as reductions to the cost of property, plant and equipment; and associated unpaid liabilities and grant proceeds receivable
-are considered non-cash changes in such balances for purposes of preparation of statement of cash flows.
-39
+(667) 
+N/A
+ 
+$
+ — 
+Foreign currency forward contracts
+ 
+ 
+(58) 
+Cost of sales
+ 
+ 
+ 7 
+Total
+ 
+$
+(725) 
+  
+$
+ 7 
+ 
+Year ended December 31, 2016
+ 
+Comprehensive Income
+ 
+Instrument and Amount Excluded
+ 
+(Millions)
+    
+Amount
+    
+Location
+    
+Amount
+ 
+Foreign currency denominated debt
+ 
+$
+215 
+N/A
+ 
+$
+ — 
+Foreign currency forward contracts
+ 
+ 
+(9) 
+Cost of sales
+ 
+ 
+(3) 
+Total
+ 
+$
+206 
+  
+$
+(3) 
+ 
+Derivatives Not Designated as Hedging Instruments:
+ 
+Derivatives not designated as hedging instruments include dedesignated foreign currency forward and option contracts that formerly were designated in
+cash flow hedging relationships (as referenced in the Cash Flow Hedges section above). In addition, 3M enters into foreign currency forward contracts to
 
---- Excerpt [2] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 19) ---
-Additional information about results of operations and financial condition for 2021 and 2020 can be found in “Management’s Discussion and Analysis of Financial Condition
-and Results of Operations” sections in 3M's Current Report on Form 8-K dated April 26, 2022 (which updated 3M's 2021 Annual Report on Form 10-K).
-OVERVIEW
-3M is a diversified global manufacturer, technology innovator and marketer of a wide variety of products and services. Effective in the first quarter of 2022, 3M made the
-following changes:
-•
-Changes in measure of segment operating performance used by 3M’s chief operating decision maker—impacting 3M’s disclosed measure of segment profit/loss
-(business segment operating income). See additional information in Note 19. 3M's disclosed disaggregated revenue was also updated as a result of the changes in
-segment reporting. See additional information in Note 2.
-•
+--- Excerpt [4] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 83) ---
+Individual amounts in the Consolidated Statement of Cash Flows exclude the impacts of acquisitions, divestitures and exchange rate impacts, which are
+presented separately.
+ 
+Transactions related to investing and financing activities with significant non-cash components are as follows:
+·
+3M sold and leased-back, under capital leases, certain recently constructed machinery and equipment in return for municipal securities with
+certain cities in the United States. In aggregate, the values totaled approximately $13 million in 2018, $13 million in 2017, and $12 million in
+2016, as of the transaction date.
+ 
+83
 
---- Excerpt [3] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 38) ---
-Table of Contents
-Cash, cash equivalents and marketable securities:
-At December 31, 2022, 3M had $3.9 billion of cash, cash equivalents and marketable securities, of which approximately $2.7 billion was held by the Company’s foreign
-subsidiaries and approximately $1.2 billion was held in the United States. These balances are invested in bank instruments and other high-quality fixed income securities. At
-December 31, 2021, 3M had $4.8 billion of cash, cash equivalents and marketable securities, of which approximately $3.1 billion was held by the Company’s foreign
-subsidiaries and $1.7 billion was held by the United States. The decrease from December 31, 2021 primarily resulted from cash flow from operations and Food Safety
-transaction-related cash consideration and earlier borrowings (see Note 3) offset by ongoing dividend payments, purchases of treasury stock, capital expenditures, and the fixed-
-rate medium-term note maturities in 2022.
+--- Excerpt [5] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 44) ---
+Table of Contents 
+Cash, Cash Equivalents and Marketable Securities:
+ 
+At December 31, 2018, 3M had $3.3 billion of cash, cash equivalents and marketable securities, of which approximately $3.1 billion was held by the
+Company’s foreign subsidiaries and approximately $160 million was held by the United States. These balances are invested in bank instruments and other
+high-quality fixed income securities. At December 31, 2017, cash, cash equivalents and marketable securities held by the Company’s foreign subsidiaries
+and by the United States totaled approximately $3.975 billion and $180 million, respectively. Specifics concerning marketable securities investments are
+provided in Note 11.
+ 
 Net Debt (non-GAAP measure):
+ 
+Net debt is not defined under U.S. GAAP and may not be computed the same as similarly titled measures used by other companies. The Company defines
 
---- Excerpt [4] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 38) ---
-Balance Sheet:
-3M’s strong balance sheet and liquidity provide the Company with significant flexibility to fund its numerous opportunities going forward. The Company will continue to invest
-in its operations to drive growth, including continual review of acquisition opportunities.
-The Company uses working capital measures that place emphasis and focus on certain working capital assets, such as accounts receivable and inventory activity.
-Working capital (non-GAAP measure):
-December 31,
-(Millions)
-2022
-2021
-Change
-Current assets
-$
-14,688 $
-15,403 $
-(715)
-Less: Current liabilities
-9,523
-9,035
-488
-Working capital (non-GAAP measure)
-$
-5,165 $
-6,368 $
-(1,203)
-Various assets and liabilities, including cash and short-term debt, can fluctuate significantly from month to month depending on short-term liquidity needs. Working capital is
-not defined under U.S. generally accepted accounting principles and may not be computed the same as similarly titled measures used by other companies. The Company defines
+--- Excerpt [6] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 90) ---
+its $330 million principal amount of 6.375% notes due 2028 and $195 million of its $750 million principal amount of 5.70% notes due 2037. The Company
+recorded an early debt extinguishment charge of approximately $96 million in the fourth quarter of 2017 within interest expense, the cash outflow for which
+is recorded within other financing activities on the statement of cash flows. This charge reflected the differential between the carrying value and the amount
+paid to acquire the tendered notes and related expenses.
+ 
+In June 2017, 3M repaid $650 million aggregate principal amount of fixed rate medium-term notes that matured.
+ 
+In September 2016, 3M repaid $1 billion aggregate principal amount of medium-term notes.
+ 
+Floating Rate Notes
+ 
+At various times, 3M has issued floating rate notes containing put provisions. 3M would be required to repurchase these securities at various prices ranging
 
---- Excerpt [5] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 28) ---
-immaterial gain.
-Net Income (Loss) Attributable to Noncontrolling Interest:
-(Millions)
-2022
-2021
-Net income (loss) attributable to noncontrolling interest
-$
-14 $
-8 
-Net income (loss) attributable to noncontrolling interest represents the elimination of the income or loss attributable to non-3M ownership interests in 3M consolidated entities.
-The primary noncontrolling interest relates to 3M India Limited, of which 3M’s effective ownership is 75 percent.
-PERFORMANCE BY BUSINESS SEGMENT
-Item 1, Business Segments, provides an overview of 3M’s business segments. In addition, disclosures relating to 3M’s business segments are provided in Note 19. Effective in
-the first quarter of 2022, the measure of segment operating performance used by 3M’s chief operating decision maker (CODM) changed and, as a result, 3M’s disclosed
-measure of segment profit/loss (business segment operating income) was updated for all comparative periods presented. The change to business segment operating income
-
---- Excerpt [6] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 38) ---
-working capital as current assets minus current liabilities. 3M believes working capital is meaningful to investors as a measure of operational efficiency and short-term financial
-health.
-Working capital decreased $1.2 billion compared with December 31, 2021. Balance changes in current assets decreased working capital by $0.7 billion, driven largely by
-decreases in cash and cash equivalents. Balance changes in current liabilities decreased working capital by $0.5 billion, primarily due to increases in short-term borrowings and
-current-portion of long-term debt offset by decreases in accrued payroll.
-Inventory increased $387 million from December 31, 2021, primarily as a result of increased underlying operating activity partially offset by foreign currency translation
-impacts. Current portion of long-term debt increased as upcoming debt maturities now considered current were partially offset by the bond maturities in 2022, while accounts
-
-Question (English: answer entirely in English from the first word, including the opening sentence, table headers, notes and short_answer): Is 3M a capital-intensive business based on FY2022 data?
+Question (English: answer entirely in English from the first word, including the opening sentence, table headers, notes and short_answer): What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.
 ````

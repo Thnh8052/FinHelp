@@ -2,13 +2,13 @@
 
 No call was made. Prompt tokens counted with cl100k (the API's own count differs slightly).
 
-- questions: 10 (model calls 10, fixed replies without a call 0: )
+- questions: 150 (model calls 150, fixed replies without a call 0: )
 - model: deepseek-flash, prompt v5, max_tokens 1200 (raised by production to 24000)
-- prompt tokens per question: mean 2,987, min 2,415, max 4,651
-- estimated cost: 0.0210 USD (every input token uncached, 1000 output tokens per question, prices 0.3 / 1.2 USD per million)
-- questions with notes: 8
+- prompt tokens per question: mean 3,052, min 2,163, max 4,963
+- estimated cost: 0.3173 USD (every input token uncached, 1000 output tokens per question, prices 0.3 / 1.2 USD per million)
+- questions with notes: 125
 
-## Example: financebench_id_00499 (3 excerpts, pages [48, 50, 52])
+## Example: financebench_id_03029 (1 excerpts, pages [60])
 
 ### system
 
@@ -96,150 +96,58 @@ After the answer, on a new line, write exactly one valid JSON block. The app rem
 - "not_found": nothing in the excerpts answers the question.
 - "clarify": you answered each possible reading and asked which one is meant.
 Notes for this question (translate into the question's language when explaining to the user; do NOT output these notes in English if the question is in Vietnamese):
-- The question is about these sources: 3M 10-K FY2022. Answer for them.
+- The question is about these sources: 3M 10-K FY2018. Answer for them.
 ````
 
 ### user
 
 ````text
 Excerpts from the selected reports:
---- Excerpt [1] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 48) ---
-###### 3M Company and Subsidiaries Consolidated Statement of Income Years ended December 31
+--- Excerpt [1] (Document: 3M | 10-K | FY2018 [3M_2018_10K], Page: 60) ---
+#### 3M Company and Subsidiaries Consolidated Statement of Cash Flow s Years ended December 31
 
-| (Millions, except per share amounts)                                | 2022     | 2021     | 2020     |
-|---------------------------------------------------------------------|----------|----------|----------|
-| Net sales                                                           | $ 34,229 | $ 35,355 | $ 32,184 |
-| Operating expenses                                                  |          |          |          |
-| Cost of sales                                                       | 19,232   | 18,795   | 16,605   |
-| Selling, general and administrative expenses                        | 9,049    | 7,197    | 6,929    |
-| Research, development and related expenses                          | 1,862    | 1,994    | 1,878    |
-| Gain on business divestitures                                       | (2,724)  | -        | (389)    |
-| Goodwill impairment expense                                         | 271      | -        | -        |
-| Total operating expenses                                            | 27,690   | 27,986   | 25,023   |
-| Operating income                                                    | 6,539    | 7,369    | 7,161    |
-| Other expense (income), net                                         | 147      | 165      | 366      |
-| Income before income taxes                                          | 6,392    | 7,204    | 6,795    |
-| Provision for income taxes                                          | 612      | 1,285    | 1,337    |
-| Income of consolidated group                                        | 5,780    | 5,919    | 5,458    |
-| Income (loss) from unconsolidated subsidiaries, net of taxes        | 11       | 10       | (5)      |
-| Net income including noncontrolling interest                        | 5,791    | 5,929    | 5,453    |
-| Less: Net income (loss) attributable to noncontrolling interest     | 14       | 8        | 4        |
-| Net income attributable to 3M                                       | $ 5,777  | $ 5,921  | $ 5,449  |
-| Weighted average 3M common shares outstanding - basic               | 566.0    | 579.0    | 577.6    |
-| Earnings per share attributable to 3M common shareholders - basic   | $ 10.21  | $ 10.23  | $ 9.43   |
-| Weighted average 3M common shares outstanding - diluted             | 567.6    | 585.3    | 582.2    |
-| Earnings per share attributable to 3M common shareholders - diluted | $ 10.18  | $ 10.12  | $ 9.36   |
-
-The accompanying Notes to Consolidated Financial Statements are an integral part of this statement.
-
---- Excerpt [2] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 50) ---
-###### 3M Company and Subsidiaries Consolidated Balance Sheet At December 31
-
-| (Dollars in millions, except per share amount)                    | 2022     | 2021     |
-|-------------------------------------------------------------------|----------|----------|
-| Assets                                                            |          |          |
-| Current assets                                                    |          |          |
-| Cash and cash equivalents                                         | $ 3,655  | $ 4,564  |
-| Marketable securities - current                                   | 238      | 201      |
-| Accounts receivable - net of allowances of $174 and $189          | 4,532    | 4,660    |
-| Inventories                                                       |          |          |
-| Finished goods                                                    | 2,497    | 2,196    |
-| Work in process                                                   | 1,606    | 1,577    |
-| Raw materials and supplies                                        | 1,269    | 1,212    |
-| Total inventories                                                 | 5,372    | 4,985    |
-| Prepaids                                                          | 435      | 654      |
-| Other current assets                                              | 456      | 339      |
-| Total current assets                                              | 14,688   | 15,403   |
-| Property, plant and equipment                                     | 25,998   | 27,213   |
-| Less: Accumulated depreciation                                    | (16,820) | (17,784) |
-| Property, plant and equipment - net                               | 9,178    | 9,429    |
-| Operating lease right of use assets                               | 829      | 858      |
-| Goodwill                                                          | 12,790   | 13,486   |
-| Intangible assets - net                                           | 4,699    | 5,288    |
-| Other assets                                                      | 4,271    | 2,608    |
-| Total assets                                                      | $ 46,455 | $ 47,072 |
-| Liabilities                                                       |          |          |
-| Current liabilities                                               |          |          |
-| Short-term borrowings and current portion of long-term debt       | $ 1,938  | $ 1,307  |
-| Accounts payable                                                  | 3,183    | 2,994    |
-| Accrued payroll                                                   | 692      | 1,020    |
-| Accrued income taxes                                              | 259      | 260      |
-| Operating lease liabilities - current                             | 261      | 263      |
-| Other current liabilities                                         | 3,190    | 3,191    |
-| Total current liabilities                                         | 9,523    | 9,035    |
-| Long-term debt                                                    | 14,001   | 16,056   |
-| Pension and postretirement benefits                               | 1,966    | 2,870    |
-| Operating lease liabilities                                       | 580      | 591      |
-| Other liabilities                                                 | 5,615    | 3,403    |
-| Total liabilities                                                 | 31,685   | 31,955   |
-| Commitments and contingencies (Note 16)                           |          |          |
-| Equity                                                            |          |          |
-| 3M Company shareholders' equity:                                  |          |          |
-| Common stock par value, $.01 par value; 944,033,056 shares issued | 9        | 9        |
-| Shares outstanding - December 31, 2022: 549,245,105               |          |          |
-| Shares outstanding - December 31, 2021: 571,845,478               |          |          |
-| Additional paid-in capital                                        | 6,691    | 6,429    |
-| Retained earnings                                                 | 47,950   | 45,821   |
-| Treasury stock, at cost:                                          | (33,255) | (30,463) |
-| Accumulated other comprehensive income (loss)                     | (6,673)  | (6,750)  |
-| Total 3M Company shareholders' equity                             | 14,722   | 15,046   |
-| Noncontrolling interest                                           | 48       | 71       |
-| Total equity                                                      | 14,770   | 15,117   |
-| Total liabilities and equity                                      | $ 46,455 | $ 47,072 |
-
-The accompanying Notes to Consolidated Financial Statements are an integral part of this statement.
-
---- Excerpt [3] (Document: 3M | 10-K | FY2022 [3M_2022_10K], Page: 52) ---
-###### 3M Company and Subsidiaries Consolidated Statement of Cash Flows Years ended December 31
-
-| (Millions)                                                                                                         | 2022    | 2021    | 2020    |
+| (Millions)                                                                                                         | 2018    | 2017    | 2016    |
 |--------------------------------------------------------------------------------------------------------------------|---------|---------|---------|
 | Cash Flows from Operating Activities                                                                               |         |         |         |
-| Net income including noncontrolling interest                                                                       | $ 5,791 | $ 5,929 | $ 5,453 |
+| Net income including noncontrolling interest                                                                       | $ 5,363 | $ 4,869 | $ 5,058 |
 | Adjustments to reconcile net income including noncontrolling interest to net cash provided by operating activities |         |         |         |
-| Depreciation and amortization                                                                                      | 1,831   | 1,915   | 1,911   |
-| Long-lived and indefinite-lived asset impairment expense                                                           | 618     | -       | 6       |
-| Goodwill impairment expense                                                                                        | 271     | -       | -       |
-| Company pension and postretirement contributions                                                                   | (158)   | (180)   | (156)   |
-| Company pension and postretirement expense                                                                         | 178     | 206     | 322     |
-| Stock-based compensation expense                                                                                   | 263     | 274     | 262     |
-| Gain on business divestitures                                                                                      | (2,724) | -       | (389)   |
-| Deferred income taxes                                                                                              | (663)   | (166)   | (165)   |
+| Depreciation and amortization                                                                                      | 1,488   | 1,544   | 1,474   |
+| Company pension and postretirement contributions                                                                   | (370)   | (967)   | (383)   |
+| Company pension and postretirement expense                                                                         | 410     | 334     | 250     |
+| Stock-based compensation expense                                                                                   | 302     | 324     | 298     |
+| Gain on sale of businesses                                                                                         | (545)   | (586)   | (111)   |
+| Deferred income taxes                                                                                              | (57)    | 107     | 7       |
 | Changes in assets and liabilities                                                                                  |         |         |         |
-| Accounts receivable                                                                                                | (105)   | (122)   | 165     |
-| Inventories                                                                                                        | (629)   | (903)   | (91)    |
-| Accounts payable                                                                                                   | 111     | 518     | 252     |
-| Accrued income taxes (current and long-term)                                                                       | (47)    | (244)   | 132     |
-| Other - net                                                                                                        | 854     | 227     | 411     |
-| Net cash provided by (used in) operating activities                                                                | 5,591   | 7,454   | 8,113   |
+| Accounts receivable                                                                                                | (305)   | (245)   | (313)   |
+| Inventories                                                                                                        | (509)   | (387)   | 57      |
+| Accounts payable                                                                                                   | 408     | 24      | 148     |
+| Accrued income taxes (current and long-term)                                                                       | 134     | 967     | 101     |
+| Other - net                                                                                                        | 120     | 256     | 76      |
+| Net cash provided by (used in) operating activities                                                                | 6,439   | 6,240   | 6,662   |
 | Cash Flows from Investing Activities                                                                               |         |         |         |
-| Purchases of property, plant and equipment (PP&E)                                                                  | (1,749) | (1,603) | (1,501) |
-| Proceeds from sale of PP&E and other assets                                                                        | 200     | 51      | 128     |
-| Acquisitions, net of cash acquired                                                                                 | -       | -       | (25)    |
-| Purchases of marketable securities and investments                                                                 | (1,250) | (2,202) | (1,579) |
-| Proceeds from maturities and sale of marketable securities and investments                                         | 1,261   | 2,406   | 1,811   |
-| Proceeds from sale of businesses, net of cash sold                                                                 | 13      | -       | 576     |
-| Cash payment from Food Safety business split-off, net of divested cash                                             | 478     | -       | -       |
-| Other - net                                                                                                        | 1       | 31      | 10      |
-| Net cash provided by (used in) investing activities                                                                | (1,046) | (1,317) | (580)   |
+| Purchases of property, plant and equipment (PP&E)                                                                  | (1,577) | (1,373) | (1,420) |
+| Proceeds from sale of PP&E and other assets                                                                        | 262     | 49      | 58      |
+| Acquisitions, net of cash acquired                                                                                 | 13      | (2,023) | (16)    |
+| Purchases of marketable securities and investments                                                                 | (1,828) | (2,152) | (1,410) |
+| Proceeds from maturities and sale of marketable securities and investments                                         | 2,497   | 1,354   | 1,247   |
+| Proceeds from sale of businesses, net of cash sold                                                                 | 846     | 1,065   | 142     |
+| Other - net                                                                                                        | 9       | (6)     | (4)     |
+| Net cash provided by (used in) investing activities                                                                | 222     | (3,086) | (1,403) |
 | Cash Flows from Financing Activities                                                                               |         |         |         |
-| Change in short-term debt - net                                                                                    | 340     | (2)     | (143)   |
-| Repayment of debt (maturities greater than 90 days)                                                                | (1,179) | (1,144) | (3,482) |
-| Proceeds from debt (maturities greater than 90 days)                                                               | 1       | 1       | 1,750   |
-| Purchases of treasury stock                                                                                        | (1,464) | (2,199) | (368)   |
-| Proceeds from issuance of treasury stock pursuant to stock option and benefit plans                                | 381     | 639     | 429     |
-| Dividends paid to shareholders                                                                                     | (3,369) | (3,420) | (3,388) |
-| Other - net                                                                                                        | (60)    | (20)    | (98)    |
-| Net cash provided by (used in) financing activities                                                                | (5,350) | (6,145) | (5,300) |
-
-| (Millions)                                                                                                         | 2022    | 2021    | 2020    |
-|--------------------------------------------------------------------------------------------------------------------|---------|---------|---------|
-| Effect of exchange rate changes on cash and cash equivalents                                                       | (104)   | (62)    | 48      |
-| Net increase (decrease) in cash and cash equivalents                                                               | (909)   | (70)    | 2,281   |
-| Cash and cash equivalents at beginning of year                                                                     | 4,564   | 4,634   | 2,353   |
-| Cash and cash equivalents at end of period                                                                         | $ 3,655 | $ 4,564 | $ 4,634 |
+| Change in short-term debt - net                                                                                    | (284)   | 578     | (797)   |
+| Repayment of debt (maturities greater than 90 days)                                                                | (1,034) | (962)   | (992)   |
+| Proceeds from debt (maturities greater than 90 days)                                                               | 2,251   | 1,987   | 2,832   |
+| Purchases of treasury stock                                                                                        | (4,870) | (2,068) | (3,753) |
+| Proceeds from issuance of treasury stock pursuant to stock option and benefit plans                                | 485     | 734     | 804     |
+| Dividends paid to shareholders                                                                                     | (3,193) | (2,803) | (2,678) |
+| Other - net                                                                                                        | (56)    | (121)   | (42)    |
+| Net cash provided by (used in) financing activities                                                                | (6,701) | (2,655) | (4,626) |
+| Effect of exchange rate changes on cash and cash equivalents                                                       | (160)   | 156     | (33)    |
+| Net increase (decrease) in cash and cash equivalents                                                               | (200)   | 655     | 600     |
+| Cash and cash equivalents at beginning of year                                                                     | 3,053   | 2,398   | 1,798   |
+| Cash and cash equivalents at end of period                                                                         | $ 2,853 | $ 3,053 | $ 2,398 |
 
 The accompanying Notes to Consolidated Financial Statements are an integral part of this statement.
 
-Question (English: answer entirely in English from the first word, including the opening sentence, table headers, notes and short_answer): Is 3M a capital-intensive business based on FY2022 data?
+Question (English: answer entirely in English from the first word, including the opening sentence, table headers, notes and short_answer): What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.
 ````

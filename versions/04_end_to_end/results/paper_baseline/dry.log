@@ -1,10 +1,10 @@
-22:44:33 | ===== END-TO-END paper_baseline | mode dry ==================================
-22:44:33 | code commit = thesis-freeze-2026-12-13-dirty | model = deepseek-flash | prompt = v5 | API calls: none
-22:44:34 | dry run: 10 questions, prompt tokens mean 3,433, estimated 0.0223 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\04_end_to_end\results\paper_baseline\dry_run.md
-22:44:34 | ===== summary ===============================================================
-22:44:34 |   questions = 10
-22:44:34 |   model_calls = 10
-22:44:34 |   fixed_replies = 0
-22:44:34 |   estimated_usd = 0.022298
-22:44:34 |   prompt_tokens_mean = 3432.7
-22:44:34 |   questions logged = 0 | elapsed = 0.8 s
+22:50:27 | ===== END-TO-END paper_baseline | mode dry ==================================
+22:50:27 | code commit = thesis-freeze-2026-12-13-1-gd083fbb-dirty | model = deepseek-flash | prompt = v5 | API calls: none
+22:50:28 | dry run: 150 questions, prompt tokens mean 3,600, estimated 0.3420 USD -> C:\Users\ThanhDz\Downloads\DATN_Finance\FinAnalyst-AI_production\.claude\worktrees\eval-baselines\versions\04_end_to_end\results\paper_baseline\dry_run.md
+22:50:28 | ===== summary ===============================================================
+22:50:28 |   questions = 150
+22:50:28 |   model_calls = 150
+22:50:28 |   fixed_replies = 0
+22:50:28 |   estimated_usd = 0.34198
+22:50:28 |   prompt_tokens_mean = 3599.6
+22:50:28 |   questions logged = 0 | elapsed = 1.7 s
