@@ -28,10 +28,18 @@ class QwenRerankerService:
     """Qwen3-Reranker-0.6B: P("yes") that a passage helps answer the question. Pairs are scored one at a time
     (variable length, 4 GB VRAM) and only the last-token logits are kept, which keeps memory flat."""
 
+    uses_windows = True
+    fuse_single_doc = True
+    supports_prescore = True
+
     _tok = None
     _model = None
     _ids = None
     _load_lock = threading.Lock()
+
+    @classmethod
+    def is_loaded(cls) -> bool:
+        return cls._model is not None
 
     @classmethod
     def _load(cls):
@@ -150,3 +158,21 @@ class QwenRerankerService:
 
 
 register_unloader("reranker", QwenRerankerService.unload)
+
+
+def use_jev() -> bool:
+    """Whether the active reranker configuration selects Jev (shared-context API) over Qwen3-Reranker-0.6B."""
+    if settings.RERANKER_BACKEND == "jev":
+        return True
+    if settings.RERANKER_BACKEND == "qwen":
+        return False
+    return bool(settings.JEV_API_KEY)
+
+
+def create_reranker():
+    """Return the configured reranker service (JevRerankerService or QwenRerankerService)."""
+    if use_jev():
+        from app.modules.retrieval.jev_reranker import JevRerankerService
+
+        return JevRerankerService()
+    return QwenRerankerService()
