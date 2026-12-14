@@ -131,16 +131,6 @@ class Settings(BaseSettings):
     RERANKER_MODEL: str = "Qwen/Qwen3-Reranker-0.6B"
     RERANKER_LOCAL_DIR: str = str(BASE_DIR / "storage" / "models" / "qwen3-reranker-0.6b")  # local safetensors copy; empty or missing = load RERANKER_MODEL from hub
     RERANK_ENABLED: bool = True
-    # Reranker backend (07_decision_rerank, 14/12): "auto" uses Jev shared-context when JEV_API_KEY is set, else Qwen3-Reranker-0.6B;
-    # set "qwen" to roll back to Qwen3 (windows + single-doc RRF fusion + prescore all re-enable automatically).
-    RERANKER_BACKEND: Literal["auto", "jev", "qwen"] = "auto"
-    JEV_API_KEY: Optional[str] = Field(default=None, repr=False)
-    JEV_MODEL: str = "jev-1.13.0"
-    JEV_BASE_URL: str = "https://api.typesafe.ai/v1/systemone"
-    JEV_GROUP_TOKENS: int = 12000
-    JEV_CONCURRENCY: int = 8
-    JEV_TIMEOUT_SECONDS: float = 15.0
-    RERANK_QWEN_FALLBACK: bool = True  # if Jev fails and Qwen is reachable (REMOTE_GPU_URL or already loaded), fall back to Qwen before first-stage order
     SUBQUERY_COUNT: int = 3
     FIRST_STAGE_LIMIT: int = 200
     RETRIEVAL_POOL_SIZE: int = 20

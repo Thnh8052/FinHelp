@@ -17,7 +17,7 @@ from app.modules.query_router.planner import PlanItem, expand_plan
 from app.modules.retrieval.fusion import fuse_with_rerank, round_robin_merge, rrf_merge
 from app.modules.retrieval.gpu import memory_report
 from app.modules.retrieval.qdrant_retriever import QdrantRetriever
-from app.modules.retrieval.reranker import create_reranker
+from app.modules.retrieval.reranker import QwenRerankerService
 from app.modules.retrieval.term_cache import TERMS
 
 
@@ -164,7 +164,7 @@ class HybridSearchService:
         self.chunk_repo = ChunkRepository(db)
         self.retriever = QdrantRetriever(qdrant)
         self.embedder = DenseEmbeddingService()
-        self.reranker = create_reranker()
+        self.reranker = QwenRerankerService()
         self._qwen: Dict[Tuple[str, str], float] = {}  # (query, chunk_id) -> P(yes), for this request (one service per request)
 
     async def _score_cached(self, query: str, chunks: List[Dict[str, Any]]) -> List[float]:
@@ -179,7 +179,7 @@ class HybridSearchService:
         """Score the question's first-stage pool while the language model is still writing the sub-queries (the GPU is idle then):
         the final pool is mostly these chunks (the question has weight 2 in the RRF), so the reranker call after the plan is short.
         Best effort: any failure only means no head start."""
-        if not settings.RERANK_ENABLED or not getattr(self.reranker, "supports_prescore", True):
+        if not settings.RERANK_ENABLED:
             return
         try:
             vectors = await self.embedder.embed_queries([question])
@@ -360,10 +360,8 @@ class HybridSearchService:
         heads = [[cid for cid in ranking[:top_n] if cid in text] for ranking in rankings]
         more = [(q, cid) for q, cid in extra if cid in text]
         pairs = list(dict.fromkeys([(item.query, cid) for item, head in zip(plan, heads) for cid in head] + more))  # one batched call for all searches
-        # TK-44: a long text chunk among the first RERANK_WINDOW_TOP_K of a search's head is also scored by windows against that search's query (extra pairs stay whole).
-        # Only used for rerankers that need windowing (Qwen3-0.6B); Jev shared scores whole chunks directly (177/187 identical to windowed, -39% pairs).
-        use_windows = settings.RERANK_WINDOWS_ENABLED and getattr(self.reranker, "uses_windows", True)
-        long_text = {c["chunk_id"] for c in hydrated if c["chunk_type"] != "table" and c["token_count"] > settings.RERANK_WINDOW_MIN_TOKENS} if use_windows else set()
+        # TK-44: a long text chunk among the first RERANK_WINDOW_TOP_K of a search's head is also scored by windows against that search's query (extra pairs stay whole)
+        long_text = {c["chunk_id"] for c in hydrated if c["chunk_type"] != "table" and c["token_count"] > settings.RERANK_WINDOW_MIN_TOKENS} if settings.RERANK_WINDOWS_ENABLED else set()
         win = {(item.query, cid): windows(text[cid], settings.RERANK_WINDOW_WORDS, settings.RERANK_WINDOW_STRIDE)
                for item, head in zip(plan, heads) for cid in head[: settings.RERANK_WINDOW_TOP_K] if cid in long_text}
         win_pairs = [(q, w) for (q, _), ws in win.items() for w in ws]
@@ -404,10 +402,7 @@ class HybridSearchService:
         if settings.RERANK_ENABLED and len(pool) > 1:
             try:
                 rerank_scores = await asyncio.wait_for(self._score_cached(question, pool), rerank_deadline(len(pool)))
-                if getattr(self.reranker, "fuse_single_doc", True):
-                    pool = fuse_with_rerank(pool, rerank_scores)
-                else:
-                    pool = [c for c, _ in sorted(zip(pool, rerank_scores), key=lambda pair: -pair[1])]
+                pool = fuse_with_rerank(pool, rerank_scores)
             except (RuntimeError, asyncio.TimeoutError) as exc:  # GPU out of memory even after the models took turns, or past the deadline
                 # An answer from the first-stage order (86.7 R@6 in the research) beats no answer.
                 _skipped_reranking(exc)
