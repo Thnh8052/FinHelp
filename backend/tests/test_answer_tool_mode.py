@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from app.core.config import settings
-from app.modules.generation import calculator, generator, llm_client
+from app.modules.generation import calculator, generator, llm_client, tool_func
 from tests.test_llm_client_transport import MSG, api, calls, sse  # noqa: F401  (fixtures)
 
 
@@ -37,15 +37,15 @@ def test_tool_messages_rewrite_the_system_message_and_add_the_calculation_lines_
 
 # ---------------------------------------------------------------- the tool
 def test_the_tool_does_arithmetic_only_and_says_so_when_it_cannot():
-    assert calculator.run_tool('{"expression": "(1,185 + 454) / 1,513"}') == {"value": 1.0832782551}
-    assert calculator.run_tool('{"expression": "12.5% * 200"}') == {"value": 25}
+    assert tool_func.run_tool('{"expression": "(1,185 + 454) / 1,513"}') == {"value": 1.0832782551}
+    assert tool_func.run_tool('{"expression": "12.5% * 200"}') == {"value": 25}
     for bad in ('{"expression": "max(1, 2)"}', '{"expression": "2015-05-31 - 2015-01-31"}', '{"expression": "__import__(\'os\')"}', "not json"):
-        assert calculator.run_tool(bad) == {"error": calculator.CANNOT}
-    assert "Arithmetic only" in calculator.TOOL["function"]["description"]
+        assert tool_func.run_tool(bad) == {"error": tool_func.CANNOT}
+    assert "Arithmetic only" in tool_func.TOOL["function"]["description"]
 
 
 def test_the_compare_tool_ranks_numbers_and_dates_and_rejects_arithmetic():
-    res = calculator.run_compare(json.dumps({"items": [
+    res = tool_func.run_compare(json.dumps({"items": [
         {"label": "investing", "value": "(3,611)"},
         {"label": "operating", "value": "4,033"},
         {"label": "financing", "value": "−4,554"},
@@ -54,10 +54,10 @@ def test_the_compare_tool_ranks_numbers_and_dates_and_rejects_arithmetic():
     assert [r["label"] for r in res["descending"]] == ["operating", "investing", "financing"]
     assert [r["value"] for r in res["descending"]] == [4033, -3611, -4554]
 
-    pct = calculator.run_compare(json.dumps({"items": [{"label": "FedEx", "value": "6.85%"}, {"label": "Amcor", "value": "3.62%"}]}))
+    pct = tool_func.run_compare(json.dumps({"items": [{"label": "FedEx", "value": "6.85%"}, {"label": "Amcor", "value": "3.62%"}]}))
     assert pct["highest"] == "FedEx" and pct["descending"][0]["value"] == "6.85%"
 
-    dates = calculator.run_compare(json.dumps({"items": [
+    dates = tool_func.run_compare(json.dumps({"items": [
         {"label": "B", "value": "2015-05-31"}, {"label": "A", "value": "2015-01-31"}, {"label": "C", "value": "2015-08-30"},
     ]}))
     assert dates["earliest"] == "A" and dates["latest"] == "C" and dates["span_days"] == 211
@@ -69,7 +69,7 @@ def test_the_compare_tool_ranks_numbers_and_dates_and_rejects_arithmetic():
         json.dumps({"items": [{"label": "A", "value": "2015-05-31"}, {"label": "B", "value": "100"}]}),
         "not json",
     ):
-        assert calculator.run_compare(bad) == {"error": calculator.CANNOT_COMPARE}
+        assert tool_func.run_compare(bad) == {"error": tool_func.CANNOT_COMPARE}
 
 
 def test_first_tool_choice_relaxes_to_auto_only_for_clearly_qualitative_questions():
@@ -124,10 +124,10 @@ async def test_a_call_with_tools_sends_them_unstreamed_and_returns_the_whole_mes
     tool_calls = _tool_reply("1 + 1")["tool_calls"]
     api.handler = lambda req: httpx.Response(200, json={"choices": [{"finish_reason": "tool_calls", "message": {"content": None, "tool_calls": tool_calls}}],
                                                        "usage": {"prompt_tokens": 9, "completion_tokens": 3}})
-    msg = await llm_client.chat_completion(MSG, thinking=False, tools=[calculator.TOOL], tool_choice="required", purpose="answer")
+    msg = await llm_client.chat_completion(MSG, thinking=False, tools=[tool_func.TOOL], tool_choice="required", purpose="answer")
     assert msg == {"content": "", "tool_calls": tool_calls}
     body = api.bodies[0]
-    assert body["tools"] == [calculator.TOOL] and body["tool_choice"] == "required" and "stream" not in body and body["thinking"] == {"type": "disabled"}
+    assert body["tools"] == [tool_func.TOOL] and body["tool_choice"] == "required" and "stream" not in body and body["thinking"] == {"type": "disabled"}
     assert calls[0]["purpose"] == "answer" and calls[0]["finish_reason"] == "tool_calls" and calls[0]["prompt_tokens"] == 9
 
 
@@ -170,7 +170,7 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
     replies += [_tool_reply("4,033 - 3,611"), {"content": "The answer [1].", "tool_calls": []}]
     shown = []
     assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "The answer [1]."
-    assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == calculator.TOOLS and s["stream"] for s in sent)
+    assert [s["tool_choice"] for s in sent] == ["required", None] and all(s["thinking"] is False and s["tools"] == tool_func.TOOLS and s["stream"] for s in sent)
     assert sent[1]["messages"][-2]["tool_calls"][0]["id"] == "t0"
     assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "t0", "content": json.dumps({"value": 422})}
     assert shown == ["The answer [1]."]
@@ -181,7 +181,7 @@ async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
     replies += [_tool_reply("1 + 1")] * calculator.MAX_TOOL_ROUNDS + [{"content": "Done.", "tool_calls": []}]
     assert await calculator.answer(MSG, purpose="answer") == "Done."
     assert len(sent) == calculator.MAX_TOOL_ROUNDS + 1 and sent[-1]["tool_choice"] == "none" and sent[-2]["tool_choice"] is None
-    assert all(s["tools"] == calculator.TOOLS for s in sent)
+    assert all(s["tools"] == tool_func.TOOLS for s in sent)
 
 
 async def test_text_written_before_a_tool_call_is_not_shown(fake):
@@ -209,7 +209,7 @@ async def test_a_streamed_call_with_tools_rebuilds_the_tool_calls_from_the_piece
             {"choices": [{"delta": {}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 5, "completion_tokens": 2}}))
     api.handler = pieces
     shown = []
-    msg = await llm_client.chat_completion(MSG, thinking=False, tools=[calculator.TOOL], stream=True, on_delta=shown.append, purpose="answer")
+    msg = await llm_client.chat_completion(MSG, thinking=False, tools=[tool_func.TOOL], stream=True, on_delta=shown.append, purpose="answer")
     assert msg == {"content": "", "tool_calls": [{"id": "t0", "type": "function", "function": {"name": "calculate", "arguments": '{"expression": "1 + 1"}'}}]}
     assert api.bodies[0]["stream"] is True and shown == [] and calls[0]["finish_reason"] == "tool_calls"
 
@@ -230,9 +230,9 @@ def test_a_vietnamese_question_gets_the_vietnamese_calculation_label():
 # ---------------------------------------------------------------- number format and currency notes (demo check 10/12: "4,346,0", "different currencies (both USD)")
 def test_a_whole_result_reaches_the_model_without_a_decimal_tail():
     # json.dumps(4346.0) is "4346.0": copied without a reasoning step it became "4,346.0", in Vietnamese "4,346,0" (Gold v2: 57 of 200 tool answers)
-    assert json.dumps(calculator.run_tool('{"expression": "10,073 - 5,727"}')) == '{"value": 4346}'
-    assert json.dumps(calculator.run_tool('{"expression": "12.5% * 200"}')) == '{"value": 25}'
-    assert json.dumps(calculator.run_tool('{"expression": "(1,185 + 454) / 1,513"}')) == '{"value": 1.0832782551}'  # a fraction keeps its precision
+    assert json.dumps(tool_func.run_tool('{"expression": "10,073 - 5,727"}')) == '{"value": 4346}'
+    assert json.dumps(tool_func.run_tool('{"expression": "12.5% * 200"}')) == '{"value": 25}'
+    assert json.dumps(tool_func.run_tool('{"expression": "(1,185 + 454) / 1,513"}')) == '{"value": 1.0832782551}'  # a fraction keeps its precision
 
 
 def test_vietnamese_tool_answers_are_told_to_write_the_tool_values_in_english_format():
