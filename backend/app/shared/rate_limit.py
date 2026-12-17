@@ -87,3 +87,13 @@ def spend_guest_allowance(request: Request, action: str, limit: int) -> None:
     key = f"guest:{action}:{client_ip(request)}"
     enforce(key, limit, DAY_SECONDS, Code.GUEST_ALLOWANCE_USED)
     limiter.record(key)
+
+
+def refund_guest_allowance(request: Request, action: str, limit: int) -> None:
+    """Give one use back: the question that spent it failed or was not charged, as a signed-in user gets it back from the quota. At most `limit` a day:
+    a refused message may still have cost a model call."""
+    ip = client_ip(request)
+    if limiter.blocked(f"guest:{action}_refund:{ip}", limit, DAY_SECONDS):
+        return
+    limiter.forget_latest(f"guest:{action}:{ip}")
+    limiter.record(f"guest:{action}_refund:{ip}")

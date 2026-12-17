@@ -227,6 +227,7 @@ class Settings(BaseSettings):
     GUEST_DAILY_NOTEBOOKS: int = 10
     GUEST_DAILY_UPLOADS: int = 10
     GUEST_DAILY_QUESTIONS: int = 30
+    GUEST_DAILY_REFUNDS: int = 30  # questions given back because they failed or were refused without a search; past them every message counts
     # Accounts one IP address may open per day (each gets its own daily questions): without it a script opened 25 accounts in a row (red-team 19/11).
     # Raise it like the guest limits for a demo where everyone registers from one network.
     REGISTRATIONS_PER_IP_DAILY: int = 10

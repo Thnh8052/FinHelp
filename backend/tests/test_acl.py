@@ -231,11 +231,38 @@ def test_a_searched_question_keeps_its_reservation(client, monkeypatch):
     assert FakeUsers.consumed == [("alice", 0, 100)]
 
 
+def _replies(charged):
+    async def reply(self, **kw):
+        return {**await _answered(self), "charged": charged}
+    return reply
+
+
 def test_guests_are_stopped_at_their_daily_questions(client, monkeypatch):
     monkeypatch.setattr(settings, "GUEST_DAILY_QUESTIONS", 2)
+    monkeypatch.setattr(chat_api.RAGWorkflowOrchestrator, "execute_query", _replies(True))
     guest = dict(notebook_id=GUEST_ID, document_ids=["d1"])
-    assert [ask(client, None, **guest).status_code for _ in range(3)] == [500, 500, 429]  # 500: Stop, past every gate
-    assert ask(client, "alice", notebook_id="nb_alice", document_ids=["d1"]).status_code == 500  # an account has its own limit
+    assert [ask(client, None, **guest).status_code for _ in range(3)] == [200, 200, 429]
+    assert ask(client, "alice", notebook_id="nb_alice", document_ids=["d1"]).status_code == 200  # an account has its own limit
+
+
+def test_a_guest_pays_only_for_a_searched_question(client, monkeypatch):
+    """17/12: a question that failed (500) or was refused without a search (charged False) used up one of the guest's questions of the day."""
+    monkeypatch.setattr(settings, "GUEST_DAILY_QUESTIONS", 1)
+    monkeypatch.setattr(settings, "GUEST_DAILY_REFUNDS", 10)
+    guest = dict(notebook_id=GUEST_ID, document_ids=["d1"])
+    assert [ask(client, None, **guest).status_code for _ in range(2)] == [500, 500]  # Stop raises
+    monkeypatch.setattr(chat_api.RAGWorkflowOrchestrator, "execute_query", _replies(False))
+    assert [ask(client, None, **guest).status_code for _ in range(2)] == [200, 200]
+    monkeypatch.setattr(chat_api.RAGWorkflowOrchestrator, "execute_query", _replies(True))
+    assert [ask(client, None, **guest).status_code for _ in range(2)] == [200, 429]
+
+
+def test_a_guest_cannot_send_refused_messages_without_end(client, monkeypatch):
+    """Each refused message may still cost a model call: only GUEST_DAILY_REFUNDS of them are given back a day."""
+    monkeypatch.setattr(settings, "GUEST_DAILY_QUESTIONS", 1)
+    monkeypatch.setattr(settings, "GUEST_DAILY_REFUNDS", 2)
+    monkeypatch.setattr(chat_api.RAGWorkflowOrchestrator, "execute_query", _replies(False))
+    assert [ask(client, None, notebook_id=GUEST_ID, document_ids=["d1"]).status_code for _ in range(4)] == [200, 200, 200, 429]
 
 
 def test_a_refused_guest_question_does_not_use_the_allowance(client, monkeypatch):

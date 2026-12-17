@@ -24,7 +24,7 @@ from pydantic import BaseModel
 from qdrant_client import AsyncQdrantClient
 
 from app.shared.deps import can_chat, get_optional_user_id, require_notebook
-from app.shared.rate_limit import spend_guest_allowance
+from app.shared.rate_limit import refund_guest_allowance, spend_guest_allowance
 from app.core.error_codes import Code, api_error
 from app.core.config import settings
 from app.core.exceptions import DomainException
@@ -172,6 +172,7 @@ class _Admitted:
     history: List[dict]
     users: UserRepository
     retry_of: Optional[MessageRecord] = None  # the answer a "search again" button asks for once more
+    request: Optional[Request] = None  # a guest's questions are counted per address: kept to give one back
 
 
 async def retried_message(chat_repo: Any, notebook_id: str, retry_of: Optional[str]) -> Optional[MessageRecord]:
@@ -272,7 +273,7 @@ async def _admit(request: Request, req: "QueryRequest", user_id: Optional[str], 
         spend_guest_allowance(request, "question", settings.GUEST_DAILY_QUESTIONS)
     elif not await users.reserve_quota(user_id):
         raise api_error(status_code=429, code=Code.QUESTION_QUOTA_USED)
-    return _Admitted(nb, chosen, mentions, orchestrator, history, users, retry_of)
+    return _Admitted(nb, chosen, mentions, orchestrator, history, users, retry_of, request)
 
 
 def follow_up_of(req: "QueryRequest", message: Optional[MessageRecord]) -> Optional[dict]:
@@ -314,6 +315,8 @@ async def _answered(adm: _Admitted, req: "QueryRequest", user_id: Optional[str])
     except BaseException:  # a cancelled answer too
         if user_id is not None:
             await adm.users.consume_quota(user_id, messages=-1)
+        else:
+            refund_guest_allowance(adm.request, "question", settings.GUEST_DAILY_REFUNDS)
         raise
     result.setdefault("trace", {})["asked"] = {"document_ids": list(adm.chosen), "mentions": list(adm.mentions)}  # what "search deeper" searches again
     if followup:
@@ -344,6 +347,8 @@ async def _record(adm: _Admitted, req: "QueryRequest", user_id: Optional[str], d
     prompt_tokens, completion_tokens = llm.get("prompt_tokens", 0), llm.get("completion_tokens", 0)
     if user_id is not None:
         await users.consume_quota(user_id, messages=0 if result.get("charged", True) else -1, tokens=prompt_tokens + completion_tokens)
+    elif not result.get("charged", True):
+        refund_guest_allowance(adm.request, "question", settings.GUEST_DAILY_REFUNDS)
     await DailyUsage(db).add(prompt_tokens + completion_tokens)  # guests' tokens count too
 
     # 5. Lưu câu trả lời của AI kèm trích dẫn và số liệu thực nghiệm vào MongoDB
