@@ -72,6 +72,70 @@ def test_the_compare_tool_ranks_numbers_and_dates_and_rejects_arithmetic():
         assert tool_func.run_compare(bad) == {"error": tool_func.CANNOT_COMPARE}
 
 
+def _compare(*items, source=""):
+    return tool_func.run_compare(json.dumps({"items": [{"label": label, "value": value} for label, value in items]}), source)
+
+
+PFIZER = ("Trillium: total consideration of $2.0 billion, net of cash acquired. Array: the total fair value of consideration transferred was $11.2 billion "
+          "($10.9 billion, net of cash acquired). Therachon: the total fair value of consideration transferred was $322 million, see pages 12, 5 and 2.")
+
+
+def test_compare_converts_figures_whose_labels_name_different_scales():
+    """14/12 trace of FinanceBench 02416: 2.0 and 11.2 (billions) were ranked below 322 (millions) as bare numbers."""
+    res = _compare(("Trillium (USD billions)", "2.0"), ("Array (USD billions)", "11.2"), ("Therachon (USD millions)", "322"))
+    assert [r["label"][:5] for r in res["descending"]] == ["Array", "Trill", "Thera"]
+    assert [r["value"] for r in res["descending"]] == ["11.2 billion", "2 billion", "322 million"]
+    vi = _compare(("A (triệu USD)", "900"), ("B (tỷ USD)", "2"), ("C (nghìn tỷ)", "1"))
+    assert [r["label"][0] for r in vi["descending"]] == ["C", "B", "A"]
+
+
+def test_compare_finds_the_scale_in_the_excerpts_when_the_model_gives_none():
+    """The same question on 14/12 with another prompt: the scale was neither in the value nor in the label, only in the excerpts."""
+    items = (("Trillium", "2.0"), ("Array", "11.2"), ("Therachon", "322"))
+    assert [r["value"] for r in _compare(*items, source=PFIZER)["descending"]] == ["11.2 billion", "2 billion", "322 million"]
+    converted = _compare(("Trillium", "2.0"), ("Array", "11.2"), ("Therachon", "0.322"), source=PFIZER)  # the model converted by itself: left alone
+    assert [r["value"] for r in converted["descending"]] == [11.2, 2, 0.322]
+
+
+def test_compare_trusts_the_excerpts_only_when_the_figure_is_always_printed_with_one_scale():
+    segments = _compare(("Boeing segments", "5"), ("MGM segments", "2"), source="Boeing has 5 segments. A $5 million charge. MGM has $2 billion of debt.")
+    assert segments["descending"] == [{"rank": 1, "label": "Boeing segments", "value": 5}, {"rank": 2, "label": "MGM segments", "value": 2}]
+    # "11.2" is not "111.2", "11.25" or "11.2%"
+    other = _compare(("A", "11.2"), ("B", "322"), source="111.2 billion, 11.25 billion, 11.2% and $322 million")
+    assert other["highest"] == "B" and other["descending"][0]["value"] == 322
+
+
+def test_compare_accepts_a_scale_written_in_the_value():
+    assert _compare(("Array", "$11.2 billion"), ("Therachon", "322 million"), ("Trillium", "2,000 million"))["descending"][1]["label"] == "Trillium"
+    assert _compare(("A", "900 triệu"), ("B", "2 tỷ"), ("C", "(3 tỷ)"))["highest"] == "B" and _compare(("A", "900 triệu"), ("B", "(3) tỷ"))["lowest"] == "B"
+    assert _compare(("A", "0"), ("B", "5 million"), ("C", "1 billion"))["lowest"] == "A"  # zero needs no scale
+
+
+def test_compare_asks_for_the_scale_instead_of_guessing():
+    assert _compare(("A", "5 million"), ("B", "7")) == {"error": tool_func.CANNOT_COMPARE_SCALE}
+    assert _compare(("A (USD billions)", "11.2"), ("B (USD millions)", "322"), ("C", "40")) == {"error": tool_func.CANNOT_COMPARE_SCALE}
+    assert _compare(("A", "11,2 tỷ"), ("B", "3 tỷ")) == {"error": tool_func.CANNOT_COMPARE}  # a decimal comma must not become 112
+
+
+def test_compare_leaves_figures_of_one_scale_as_they_were():
+    res = _compare(("Revenue FY2023 (USD millions)", "8,603"), ("Revenue FY2022 (USD millions)", "7,837"))
+    assert [r["value"] for r in res["descending"]] == [8603, 7837]
+
+
+def test_compare_reads_a_percent_sign_after_accounting_brackets():
+    res = _compare(("Computing", "(6.4)%"), ("Entertainment", "9.0%"))
+    assert res["highest"] == "Entertainment" and res["descending"][1]["value"] == "-6.4%"
+
+
+async def test_the_compare_tool_is_given_the_excerpts_of_the_question(fake):
+    call = {"id": "c1", "type": "function", "function": {"name": "compare", "arguments": json.dumps({"items": [
+        {"label": "Array", "value": "11.2"}, {"label": "Therachon", "value": "322"}]})}}
+    sent, replies = fake
+    replies += [{"content": "", "tool_calls": [call]}, {"content": "Array [1].", "tool_calls": []}]
+    await calculator.answer([{"role": "system", "content": "s"}, {"role": "user", "content": PFIZER}], purpose="answer")
+    assert json.loads(sent[1]["messages"][-1]["content"])["highest"] == "Array"
+
+
 def test_first_tool_choice_relaxes_to_auto_only_for_clearly_qualitative_questions():
     for qual in (
         "Who audited Costco and Walmart for FY2015?",

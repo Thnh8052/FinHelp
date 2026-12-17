@@ -9,6 +9,7 @@ from app.modules.generation.answer_check.calculations import evaluate
 
 CANNOT = "cannot evaluate: only numbers with + - * / and brackets; use `compare` to rank values or order dates"
 CANNOT_COMPARE = "cannot compare: pass at least 2 items with plain numbers (or % / accounting parentheses) or YYYY-MM-DD dates; call `calculate` first for arithmetic"
+CANNOT_COMPARE_SCALE = "cannot compare: the items are in different scales; write every value with its own scale, e.g. '322 million'"
 TOOL = {"type": "function", "function": {
     "name": "calculate",
     "description": "Evaluate one arithmetic expression and return its value. Numbers may have thousands commas (1,185). Operators: + - * / and "
@@ -34,8 +35,17 @@ COMPARE_TOOL = {"type": "function", "function": {
 TOOLS = [TOOL, COMPARE_TOOL]
 
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_PLAIN_NUM = re.compile(r"^(?P<neg>[-−])?\s*[$€£¥]?\s*(?P<num>\d[\d,]*(?:\.\d+)?)\s*(?P<pct>%)?$")
-_PAREN_NUM = re.compile(r"^\(\s*[$€£¥]?\s*(?P<num>\d[\d,]*(?:\.\d+)?)\s*(?P<pct>%)?\s*\)$")
+_NUM = r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"  # "11,2" (a decimal comma) is refused, never read as 112
+_PLAIN_NUM = re.compile(rf"^(?P<neg>[-−])?\s*[$€£¥]?\s*{_NUM}\s*(?P<pct>%)?$")
+_PAREN_NUM = re.compile(rf"^\(\s*[$€£¥]?\s*{_NUM}\s*(?P<pct>%)?\s*\)$")
+
+# 14/12, FinanceBench 02416: 2.0 and 11.2 (billions) were ranked below 322 (millions) as bare numbers. The tool's description asks for plain numbers, so
+# the scale is read where it is written: in the value, else in the label, else in the excerpts. Never guessed, and the text the model gets is unchanged.
+SCALES = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12}
+_SCALE_WORDS = {**{w: w for w in SCALES}, "nghìn tỷ": "trillion", "nghìn": "thousand", "ngàn": "thousand", "triệu": "million", "tỷ": "billion", "tỉ": "billion"}
+_SCALE = "(" + "|".join(_SCALE_WORDS) + ")"
+_VALUE_SCALE = re.compile(rf"^(.*\d\s*\)?)\s*{_SCALE}(\s*\))?$", re.I)
+_LABEL_SCALE = re.compile(rf"(?<!\w){_SCALE}s?(?!\w)", re.I)
 
 
 def _fmt_num(x: float) -> Any:
@@ -52,6 +62,8 @@ def _parse_compare_value(raw: Any) -> Optional[Tuple[str, Any, Any]]:
     if not isinstance(raw, str):
         return None
     s = raw.strip()
+    if s.startswith("(") and s.endswith(")%"):  # "(6.4)%" as reports print it = "(6.4%)"
+        s = s[:-2] + "%)"
     if _ISO_DATE.fullmatch(s):
         try:
             d = datetime.date.fromisoformat(s)
@@ -76,28 +88,51 @@ def _parse_compare_value(raw: Any) -> Optional[Tuple[str, Any, Any]]:
     return ("num", val, _fmt_num(val))
 
 
-def run_compare(arguments: str) -> Dict[str, Any]:
-    """Deterministic ranking / min-max / date ordering for 2+ plain values (never evaluates arithmetic)."""
+def _scale_in_source(value: Any, source: str) -> Optional[str]:
+    """The scale the excerpts print after this figure, only when every place that prints the figure gives the same one."""
+    num = re.search(_NUM, str(value))
+    if not num or not source:
+        return None
+    found = re.findall(rf"(?<![\d.,]){re.escape(num.group())}(?![\d%]|[.,]\d)(?:[\s-]*{_SCALE}(?!\w))?", source, re.I)
+    scales = {_SCALE_WORDS.get(word.lower()) for word in found}
+    return scales.pop() if len(scales) == 1 else None
+
+
+def run_compare(arguments: str, source: str = "") -> Dict[str, Any]:
+    """Deterministic ranking / min-max / date ordering for 2+ plain values (never evaluates arithmetic). Figures in different scales are converted
+    before ranking; `source`: the excerpts the model read, where a scale it left out is looked up."""
     try:
         items = json.loads(arguments).get("items")
     except (ValueError, AttributeError):
         items = None
     if not isinstance(items, list) or len(items) < 2:
         return {"error": CANNOT_COMPARE}
-    parsed = []
+    parsed, scales, written = [], [], False
     kinds = set()
     for item in items:
         if not isinstance(item, dict):
             return {"error": CANNOT_COMPARE}
         label = str(item.get("label") or "").strip()
-        got = _parse_compare_value(item.get("value"))
-        if not label or got is None:
+        value, scale = item.get("value"), None
+        with_scale = _VALUE_SCALE.match(value.strip()) if isinstance(value, str) else None
+        if with_scale:
+            value, scale, written = with_scale[1] + (with_scale[3] or ""), _SCALE_WORDS[with_scale[2].lower()], True
+        got = _parse_compare_value(value)
+        if not label or got is None or (scale and got[0] != "num"):
             return {"error": CANNOT_COMPARE}
         kind, key, disp = got
+        if kind == "num" and not scale:
+            named = {_SCALE_WORDS[w.lower()] for w in _LABEL_SCALE.findall(label)}
+            scale = named.pop() if len(named) == 1 else _scale_in_source(value, source)
         kinds.add(kind)
         parsed.append((label, key, disp))
+        scales.append(scale)
     if len(kinds) != 1:
         return {"error": CANNOT_COMPARE}
+    if written or len(set(scales) - {None}) > 1:
+        if any(s is None and key for s, (_, key, _) in zip(scales, parsed)):  # zero needs no scale
+            return {"error": CANNOT_COMPARE_SCALE}
+        parsed = [(label, key * SCALES[s], f"{disp} {s}") if s else (label, key, disp) for s, (label, key, disp) in zip(scales, parsed)]
     kind = kinds.pop()
     if kind == "date":
         ordered = sorted(parsed, key=lambda x: x[1])
@@ -143,9 +178,9 @@ def run_tool(arguments: str) -> Dict[str, Any]:
     return {"value": int(value) if value.is_integer() else value}
 
 
-def dispatch_tool(name: str, arguments: str) -> Dict[str, Any]:
+def dispatch_tool(name: str, arguments: str, source: str = "") -> Dict[str, Any]:
     if name == "calculate":
         return run_tool(arguments)
     if name == "compare":
-        return run_compare(arguments)
+        return run_compare(arguments, source)
     return {"error": f"unknown tool: {name}"}

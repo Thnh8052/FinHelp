@@ -86,6 +86,7 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
                  on_delta: Optional[Callable[[str], None]] = None, first_tool_choice: Optional[str] = "required") -> str:
     """The answer written with the tools. Each API round is one call record (purpose as given); raises what chat_completion raises."""
     msgs = list(messages)
+    source = "\n".join(str(m["content"]) for m in messages if m["role"] == "user")  # the excerpts: where `compare` looks up a scale the model left out
     for rounds in range(MAX_TOOL_ROUNDS + 1):
         offer = rounds < MAX_TOOL_ROUNDS
         listener = _Held(on_delta, hold=offer)
@@ -101,7 +102,7 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
         for call in msg["tool_calls"]:
             fn = call.get("function") or {}
             name = fn.get("name") or "calculate"
-            result = dispatch_tool(name, fn.get("arguments") or "")
+            result = dispatch_tool(name, fn.get("arguments") or "", source)
             if "error" in result:
                 logger.info(f"{name}: arguments could not be evaluated")
             msgs.append({"role": "tool", "tool_call_id": call.get("id"), "content": json.dumps(result)})
