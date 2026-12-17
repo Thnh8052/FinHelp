@@ -201,6 +201,24 @@ async def test_the_model_receives_the_selected_reports_when_the_topic_is_no_long
     assert calls[0][-1]["content"] == "Selected reports: The Coca-Cola Company FY2022; PepsiCo, Inc FY2022"  # and no old topic
 
 
+async def test_the_quarter_of_a_selected_report_reaches_the_rewrite_model(monkeypatch):
+    """17/12: two quarterly reports of one company and year were both listed as "Intel Corporation FY2023"."""
+    from app.modules.chat import orchestrator as orch_mod
+    from tests.test_input_policy import _doc
+
+    calls = []
+
+    async def rewrite(q, history):
+        calls.append(history)
+        return "Compare Intel's revenue in Q1 2023 and Q2 2023"
+
+    docs = [_doc(f"d{n}", f"q{n}.pdf", company_name="Intel Corporation", fiscal_year=2023, fiscal_quarter=n, report_type="10-Q") for n in (1, 2)]
+    orch, _ = _orchestrator(docs, monkeypatch)
+    monkeypatch.setattr(orch_mod, "rewrite_followup", rewrite)
+    await orch.execute_query("compare these two", "nb", document_ids=["d1", "d2"], history=[{"role": "assistant", "content": "a"}])
+    assert calls[0][-1]["content"] == "Selected reports: Intel Corporation FY2023 Q1; Intel Corporation FY2023 Q2"
+
+
 async def test_a_follow_up_to_a_question_of_its_own_goes_to_the_model(monkeypatch):
     """18/11: "thế còn với amazon thì sao?" after a question on what drove Costco's comparable sales became Amazon's 2015 revenue."""
     from app.modules.chat import orchestrator as orch_mod

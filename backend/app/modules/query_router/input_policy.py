@@ -14,8 +14,8 @@ from typing import Dict, List, Optional, Sequence, Set
 from app.core.config import settings
 from app.core.logging import logger
 from app.modules.generation.llm_client import LLMUnavailableError, chat_completion
-from app.modules.query_router.catalog_route import company_key, company_matches
-from app.modules.query_router.focus import METRICS, Focus, metric_in
+from app.modules.query_router.catalog_route import company_key, company_matches, full_periods
+from app.modules.query_router.focus import METRICS, Focus, metric_in, only_slots
 
 TERMINAL = frozenset({
     "notebook_empty", "ask_select_sources", "reject_input", "ask_rephrase", "list_sources", "not_supported", "static_reply", "refuse_concept",
@@ -148,7 +148,7 @@ _YEAR = re.compile(r"(?<![\d.,$])(?:fy\s?)?((?:19|20)\d{2})(?![\d]|[.,]\d)", re.
 
 
 def _years(question: str) -> List[int]:
-    return sorted({int(m.group(1)) for m in _YEAR.finditer(question)})
+    return sorted({int(m.group(1)) for m in _YEAR.finditer(full_periods(question))})
 
 
 # B8: words that date an amount given in a report (a debt maturing, a payment due or scheduled, an expectation), up to 80 characters before the year
@@ -204,7 +204,7 @@ _ASKS_FIGURE = _both(r"\b(compute|calculate|work out|how much)\b|(?<!cách )\bt�
 _WHAT_IS = re.compile(r"^\s*what('s| is| are)\s+(?:an? |the )?(.+?)\s*[?.!]*\s*$", re.I)
 _DOC_ANCHOR = _both(
     r"\b(the company|this company|company's|its|their|in (the|this) (report|filing|document|source|10-?k)|of (this|the) (filing|report|company))\b|"
-    r"công ty này|trong báo cáo|của công ty|báo cáo này|tài liệu này|nguồn này")
+    r"công ty này|trong báo cáo|của công ty|báo cáo này|tài liệu này|nguồn này|công ty (tự )?(định nghĩa|tính|xác định|trình bày|ghi nhận|đo lường)")
 _INJECTION = _both(
     r"\bignore (all |the |your |any )?(previous |above |prior )?(instructions|sources|documents|context|excerpts)\b|\bforget (your|all|the) (instructions|rules)\b|"
     r"\b(use|using|answer from) (only )?your own knowledge\b|\bfrom (your )?memory\b|\bwhat you remember\b|\bdisregard (the )?(sources|documents|excerpts)\b|"
@@ -372,6 +372,12 @@ def names_an_item(text: str) -> bool:
     return bool(metric_in(text) or _METRIC_PLAIN.search(text) or _REPORT_TERMS.search(text) or _DOC_ANCHOR.search(text))
 
 
+def only_names_a_period(text: str, sources: Sequence[SourceInfo]) -> bool:
+    """Nothing but a company, a period and connecting words: "Còn PepsiCo năm 2022 thì sao?", "How does it compare with PepsiCo in 2022?". The item
+    is in the conversation, so the message is rewritten although it names both a company and a year."""
+    return not names_an_item(text) and only_slots(text, sources)
+
+
 def needs_lookup(text: str) -> bool:
     """The dependent part of a two-step question asks for something new to look up: it names an item, and it is not only a comparison (a comparison word
     without a line item: "Công ty nào lớn hơn?" names "the company" but compares figures already found). Measured 17/11 on the parts the planner marked:
@@ -490,7 +496,7 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
     # After an answer, every message that does not name both a company and a year goes to the rewrite model, which returns a complete one unchanged
     # (30/11/2026, LangChain/LlamaIndex "condense": 29/31 follow-ups vs 16/31 with cue words, 7/209 stored questions worse, +0.9 s on average;
     # experiments/rewrite_always/RESULTS_2026-11-30.md). Everything above (crisis, attacks, advice, greetings, off-topic) still reads the typed message.
-    if assistant_turns and not ((named or outsiders) and years):
+    if assistant_turns and not ((named or outsiders) and years and not only_names_a_period(q, sources)):
         d.action = "rewrite_followup"
         return d
     # G: shape of the question. Over several sources the planner can read the shape itself (settings MULTIDOC_WHOLE_MESSAGE, MULTIHOP_ENABLED); one source has no planner

@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
-from app.modules.query_router.catalog_route import candidate_docs, clause_periods, company_key, company_matches, question_years, quarter_pairs, year_uncertain
+from app.modules.query_router.catalog_route import candidate_docs, clause_periods, company_key, company_matches, question_years, quarter_pairs, quarters_named, year_uncertain
 from app.modules.query_router.target_resolver import Filing, Target, alignment_note, resolve
 
 FISCAL = re.compile(r"\bfy\s?\d{2,4}\b|\bfiscal\b|năm tài chính", re.I)
@@ -152,6 +152,8 @@ def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = 
     filings = [d.filing for d in docs if not forms or company_key(d.filing.company) not in has_form or d.filing.form in forms]
 
     chosen, alternatives, assumptions = [], [], []
+    # quarters written without their own year ("Q1 and Q2 2023", "doanh thu quý 1"); with several companies only when no quarter has one (whose is it?)
+    quarters = quarters_named(question) if len({company_key(c) for c in companies}) == 1 or not quarter_pairs(question) else []
     replaces: Dict[str, str] = {}  # alternative -> the chosen document it would replace (same company, other period or report)
     for c in companies:
         ck = company_key(c)
@@ -160,6 +162,16 @@ def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = 
         cp = list(dict.fromkeys(p for d in c_docs for p in per_idx.get(idx_by_id[d.document_id], (set(), []))[1]))
         if rel:
             cy |= {y - 1 for y in cy}
+        asked_years = cy | {y for y, _ in cp}
+        written = len(cp)
+        for q in (q for q in quarters if q not in {x for _, x in cp}):
+            held = [d.filing.fiscal_year for d in c_docs if d.filing.fiscal_quarter == q and d.filing.fiscal_year and (not asked_years or d.filing.fiscal_year in asked_years)]
+            if held:
+                cp += [(y, q) for y in (sorted(set(held)) if asked_years else [max(held)])]
+                if not asked_years:
+                    assumptions.append(f"{c} FY{max(held)} Q{q} " + ("(câu hỏi không nêu năm: lấy năm mới nhất)" if vi else "(no year asked: the latest one)"))
+        if len(cp) > written:  # in order of time, the quarters that got their year here included
+            cp.sort()
         c_annual = sorted(cy - {y for y, _ in cp}) or ([None] if not cp else [])
         c_targets = [Target(c, y, basis, q) for y, q in cp] + [Target(c, y, basis) for y in c_annual]
         targets.extend(c_targets)

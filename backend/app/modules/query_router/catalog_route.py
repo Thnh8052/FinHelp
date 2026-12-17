@@ -27,8 +27,41 @@ def _fold(s):
     return "".join(ch for ch in s if not unicodedata.combining(ch))
 
 
+# A fiscal year in two digits: "FY22", "FY'22", "fiscal '22", "năm tài chính 22". Only after these words, and not "FY 10-K", "fiscal 52 weeks".
+_SHORT_FY = re.compile(r"(\bfy\s?['’]?|\b(?:fiscal(?:\s+year)?|năm\s+tài\s+chính)\s+['’]?)(\d{2})(?![\d%]|[.,]\d|[\s-]*(?:[kq]|months?|weeks?|tháng|tuần)\b)", re.I)
+# A figure of four digits that looks like a year: an amount ("2050 triệu USD", not "in 2022 USD"), or a count after a word that measures ("hơn 2000 nhân viên")
+_AMOUNT = re.compile(r"(?<!\d)(?:19|20)\d{2}(?=\s*(?:%|(?:triệu|tỷ|tỉ|nghìn|ngàn|million|billion|thousand|usd|vnd|đồng|dollars?)\b))", re.I)
+_YEAR_WORD = re.compile(r"(?:\b(?:in|during|since|fy|fiscal|year|năm|chính)|(?:19|20)\d{2}\s*(?:and|or|vs\.?|và|với|hay|,|-|–))\s*$", re.I)
+_COUNT = re.compile(r"(\b(?:than|over|under|about|around|approximately|nearly|almost|least|most|has|have|had|employs?|employed|hired|opened|closed|"
+                    r"hơn|trên|dưới|khoảng|gần|có|đạt|vượt|đủ|tuyển|mở|đóng)\s+)(?:19|20)\d{2}(?=\s+(?:nhân viên|người|lao động|cửa hàng|employees|people|workers|stores)\b)", re.I)
+
+
+def full_periods(text):
+    """The question as the period rules read it: two-digit fiscal years in four digits, a figure that looks like a year masked. Only the rules read
+    this text; the models get the question as typed."""
+    text = _SHORT_FY.sub(lambda m: m.group(1).rstrip("'’") + ("20" if int(m.group(2)) < 50 else "19") + m.group(2), text or "")
+    text = _COUNT.sub(r"\1####", text)
+    return _AMOUNT.sub(lambda m: m.group(0) if _YEAR_WORD.search(text[:m.start()]) else "####", text)
+
+
+_VI_Q = r"(?:[1-4]|iv|i{1,3}|một|hai|ba|tư|bốn)"
+_EN_Q = r"(?:first|second|third|fourth)"
+_QUARTERS = re.compile(
+    rf"(?<!\w)(?:(q[1-4])(?!\w)|({_EN_Q})(?=(?:\s*(?:,|and|or|to|vs\.?)\s*(?:the\s+)?{_EN_Q})*[\s-]+(?:fiscal\s+)?quarters?\b)"
+    rf"|qu[ýy]\s*({_VI_Q}(?:\s*(?:,|và|với|hay|hoặc|-)\s*{_VI_Q}(?![\w/]|\s*(?:triệu|tỷ|công ty|báo cáo)))*)(?!\w))")
+
+
+def quarters_named(text):
+    """Every quarter the text names, with or without a year, in order: "Q1 and Q2", "quý 1, 2 và 3"."""
+    out = []
+    for q, ordinal, vi in _QUARTERS.findall(text.lower()):
+        out += [QNUM[g] for g in (re.findall(_VI_Q, vi) if vi else [q or ordinal])]
+    return list(dict.fromkeys(out))
+
+
 def quarter_pairs(text):
     """Every (year, quarter) the text names, in order, each once: "Q2 2023" and "quý 2 năm 2023" are both (2023, 2)."""
+    text = full_periods(text)
     return list(dict.fromkeys((int(y), QNUM[re.sub(r"^qu[ýy]\s*", "", q)]) for q, y in QPAIR.findall(text.lower())))
 
 
@@ -325,6 +358,7 @@ YRANGE = re.compile(r"((?:19|20)\d{2})\s*(?:to|through|until|-|–|—)\s*(?:fy\
 
 def question_years(question, ranges=False):
     """Years the question names; ranges: also the years inside "2023 to 2025" / "2023-2025" (a three-year trend needs 2024)."""
+    question = full_periods(question)
     ys = {int(y) for y in YEAR.findall(question)}
     if ranges:
         for a, b in YRANGE.findall(question.lower()):
@@ -374,6 +408,7 @@ def clause_periods(question, cards_list, matched_all=None):
     Fast path skips splitting whenever fewer than two distinct companies match or no year/quarter appears. When splitting runs, only tests
     against unique matched company templates (~2-3 cards instead of all cards) to stay sub-millisecond.
     """
+    question = full_periods(question)
     global_y = question_years(question, ranges=True)
     global_qp = quarter_pairs(question)
     if matched_all is None:

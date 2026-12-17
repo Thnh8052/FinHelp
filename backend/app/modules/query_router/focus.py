@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence
 
-from app.modules.query_router.catalog_route import company_matches, question_years, words
+from app.modules.query_router.catalog_route import company_matches, full_periods, question_years, words
 
 # key: (Vietnamese label, English label, how a question writes it). The first match wins, so specific items come before the general ones.
 METRICS: Dict[str, tuple] = {
@@ -89,6 +89,15 @@ def build_focus(question: str, document_ids: Sequence[str], fiscal_years: Dict[s
 
 def _cards(sources: Sequence[Any]) -> List[Dict[str, Any]]:
     return [{"entity": s.company or s.file_name, "aliases": s.aliases, "ticker": s.ticker} for s in sources]
+
+
+_COMPARE_FILLER = frozenset("how does do did same that this these those one compare compares compared comparison against higher lower thế nào ra sao có giống khác cao hơn thấp kia này đó than con the vay thi nam so voi nao co".split())
+
+
+def only_slots(question: str, sources: Sequence[Any]) -> bool:
+    """_only_slots for a message of the chat, comparing words ("how does it compare with", "so với ... thì thế nào") included."""
+    cards = _cards(sources)
+    return _only_slots(" ".join(w for w in full_periods(question).split() if w.strip("?.,!").lower() not in _COMPARE_FILLER), cards, company_matches(question, cards))
 
 
 def _only_slots(question: str, cards: Sequence[Dict[str, Any]], matches: Dict[int, int]) -> bool:
