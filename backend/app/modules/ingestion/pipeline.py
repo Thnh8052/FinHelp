@@ -181,8 +181,11 @@ class IngestionPipeline:
     async def fail_stalled(db: AsyncIOMotorDatabase) -> int:
         """Fail the jobs that stopped moving: a document that can neither finish nor be deleted would lock its notebook for ever."""
         cutoff = datetime.now(timezone.utc) - timedelta(seconds=settings.INGESTION_STALL_SECONDS)
+        # a file waiting its turn does not move: it is only stalled when nothing else moved either (the queue itself is stuck)
+        moving = await db[collections.INGESTION_JOBS_COLLECTION].find_one({"status": {"$ne": "pending"}, "updated_at": {"$gte": cutoff}})
+        stuck = {"status": "processing"} if moving else ACTIVE_JOBS
         return await IngestionPipeline._fail_jobs(
-            db, {**ACTIVE_JOBS, "updated_at": {"$lt": cutoff}}, "No progress within INGESTION_STALL_SECONDS.",
+            db, {**stuck, "updated_at": {"$lt": cutoff}}, "No progress within INGESTION_STALL_SECONDS.",
             Code.INGESTION_STALLED,
         )
 

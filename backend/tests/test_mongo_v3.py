@@ -396,8 +396,12 @@ async def test_a_notebook_with_a_document_in_processing_cannot_be_deleted(monkey
 
 # ---------------------------------------------------------------- stalled ingestion
 class Jobs:
-    def __init__(self, stuck):
-        self.stuck, self.update = stuck, None
+    def __init__(self, stuck, moving=None):
+        self.stuck, self.moving, self.update = stuck, moving, None
+
+    async def find_one(self, query):
+        assert query["status"] == {"$ne": "pending"} and "$gte" in query["updated_at"]  # a job past its wait that moved lately, finished ones included
+        return self.moving
 
     def find(self, query, _projection):
         self.query = query
@@ -423,6 +427,17 @@ async def test_a_job_that_stopped_moving_fails_and_frees_its_file():
     assert jobs.query["updated_at"]["$lt"] < datetime.now(timezone.utc) and jobs.update["status"] == "failed"
     assert documents.query == {"document_id": {"$in": ["d1"]}}
     assert documents.update["status"] == "failed" and documents.update["file_hash"] is None and documents.update["error_message"]
+
+
+async def test_a_file_waiting_its_turn_is_not_stalled_while_another_file_moves():
+    """17/12: a file waiting longer than INGESTION_STALL_SECONDS behind many others was marked failed although the queue was working."""
+    jobs = Jobs([], moving={"document_id": "d0"})
+    assert await IngestionPipeline.fail_stalled({"ingestion_jobs": jobs, "documents": Documents()}) == 0
+    assert jobs.query["status"] == "processing"  # a started file that stopped moving still fails
+
+    jobs = Jobs(["d1"])  # nothing moved for that long: the queue itself is stuck, the waiting files are freed too
+    assert await IngestionPipeline.fail_stalled({"ingestion_jobs": jobs, "documents": Documents()}) == 1
+    assert "pending" in jobs.query["status"]["$in"]
 
 
 def test_the_quota_module_is_the_single_place_that_counts():
