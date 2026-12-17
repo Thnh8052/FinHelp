@@ -555,9 +555,10 @@ class RAGWorkflowOrchestrator:
         if decision.action == "rewrite_followup":  # any message after an answer without company + year: "And the net income?" -> a standalone question
             # the period of each selected report: a newly named company is asked about its own period, not the topic's (18/11)
             reports = "; ".join(f"{s.company} FY{s.fiscal_year}" for s in p.infos if s.company and s.fiscal_year)
-            topic = [{"role": "current topic", "content": f"{', '.join(focus.companies)}; {focus.years}; {METRICS[focus.metric][1] if focus.metric else 'no item yet'}"
-                      + (f". Selected reports: {reports}" if reports else "")}] if focus else []
-            rewritten = await rewrite_followup(query, history + topic)
+            # the topic's reports may all be unticked since: the selected ones are still sent, or "these 2 companies" could only mean the old ones (17/12)
+            about = ([f"{', '.join(focus.companies)}; {focus.years}; {METRICS[focus.metric][1] if focus.metric else 'no item yet'}"] if focus else []) + (
+                [f"Selected reports: {reports}"] if reports else [])
+            rewritten = await rewrite_followup(query, history + ([{"role": "current topic", "content": ". ".join(about)}] if about else []))
             # a complete question comes back unchanged, and a failed call searches the message as typed (most messages here stand alone)
             if rewritten and " ".join(rewritten.split()) != " ".join(query.split()):
                 p.followup = {"method": "llm", "resolved": rewritten}

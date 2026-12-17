@@ -157,6 +157,29 @@ async def test_the_model_receives_the_topic_and_the_selected_reports(monkeypatch
     assert r["trace"]["followup"]["method"] == "llm"
 
 
+@pytest.mark.parametrize("state", [{"document_ids": ["boeing"], "fiscal_years": [2018], "metric": "revenue"}, None])
+async def test_the_model_receives_the_selected_reports_when_the_topic_is_no_longer_selected(monkeypatch, state):
+    """17/12: after an answer about Boeing, Boeing is unticked and two other reports are ticked: "so sánh 2 công ty này" reached the model
+    with the old conversation only, so nothing said which two companies were meant."""
+    from app.modules.chat import orchestrator as orch_mod
+    from tests.test_input_policy import _doc
+
+    calls = []
+
+    async def rewrite(q, history):
+        calls.append(history)
+        return "So sánh doanh thu của Coca-Cola và PepsiCo năm 2022"
+
+    docs = [_doc("d1", "ko.pdf", company_name="The Coca-Cola Company", fiscal_year=2022, report_type="10-K"),
+            _doc("d2", "pep.pdf", company_name="PepsiCo, Inc", fiscal_year=2022, report_type="10-K")]
+    orch, _ = _orchestrator(docs, monkeypatch)
+    monkeypatch.setattr(orch_mod, "rewrite_followup", rewrite)
+    history = [{"role": "user", "content": "Doanh thu của Boeing năm 2018?"}, {"role": "assistant", "content": "101,127 [1]"}]
+    await orch.execute_query("so sánh 2 công ty này", "nb", document_ids=["d1", "d2"], history=history, focus_state=state)
+    assert calls[0][:-1] == history  # the conversation itself is unchanged
+    assert calls[0][-1]["content"] == "Selected reports: The Coca-Cola Company FY2022; PepsiCo, Inc FY2022"  # and no old topic
+
+
 async def test_a_follow_up_to_a_question_of_its_own_goes_to_the_model(monkeypatch):
     """18/11: "thế còn với amazon thì sao?" after a question on what drove Costco's comparable sales became Amazon's 2015 revenue."""
     from app.modules.chat import orchestrator as orch_mod
