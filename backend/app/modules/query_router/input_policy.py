@@ -610,7 +610,9 @@ async def rewrite_followup(question: str, history: Sequence[dict]) -> Optional[s
     recent = list(history[-6:])
     last_answer = max((i for i, h in enumerate(recent) if h.get("role") == "assistant"), default=-1)
     # the last answer up to 1500 characters, so its calculation (often after the first paragraph) reaches the model when the user corrects it
-    turns = "\n".join(f"{h['role']}: {str(h.get('content', ''))[:(1500 if i == last_answer else 300) if h.get('role') == 'assistant' else 400]}" for i, h in enumerate(recent))
+    # the topic line is not cut: it holds at most the five selected reports, and a cut lost the last company (17/12)
+    limits = {"assistant": 300, "current topic": None}
+    turns = "\n".join(f"{h['role']}: {str(h.get('content', ''))[:1500 if i == last_answer else limits.get(h.get('role'), 400)]}" for i, h in enumerate(recent))
     for _ in range(3):
         try:
             raw = await chat_completion([{"role": "user", "content": REWRITE_PROMPT.format(history=turns, q=question)}], max_tokens=200, json_mode=True, purpose="rewrite_followup")

@@ -157,6 +157,27 @@ async def test_the_model_receives_the_topic_and_the_selected_reports(monkeypatch
     assert r["trace"]["followup"]["method"] == "llm"
 
 
+def test_the_topic_line_reaches_the_rewrite_model_whole(monkeypatch):
+    """17/12: cut at 400 characters like an old message, the line lost the last of five long company names. It holds at most the five selected reports,
+    so it needs no limit; an old message keeps its own."""
+    import asyncio
+    from app.modules.query_router import input_policy
+    seen = []
+
+    async def chat(messages, **kwargs):
+        seen.append(messages[0]["content"])
+        return '{"question": "So sánh doanh thu của các công ty"}'
+
+    monkeypatch.setattr(input_policy, "chat_completion", chat)
+    line = "Selected reports: " + "; ".join(f"{c} FY2024" for c in (
+        "International Business Machines Corporation", "Taiwan Semiconductor Manufacturing Company Limited", "American International Group, Inc.",
+        "The Goldman Sachs Group, Inc.", "Occidental Petroleum Corporation")) + "; " + "x" * 250 + " END"
+    asyncio.run(input_policy.rewrite_followup("so sánh các công ty này", [
+        {"role": "user", "content": "u" * 900}, {"role": "assistant", "content": "a"}, {"role": "current topic", "content": line}]))
+    assert "current topic: " + line in seen[0]
+    assert "u" * 400 in seen[0] and "u" * 401 not in seen[0]
+
+
 @pytest.mark.parametrize("state", [{"document_ids": ["boeing"], "fiscal_years": [2018], "metric": "revenue"}, None])
 async def test_the_model_receives_the_selected_reports_when_the_topic_is_no_longer_selected(monkeypatch, state):
     """17/12: after an answer about Boeing, Boeing is unticked and two other reports are ticked: "so sánh 2 công ty này" reached the model
