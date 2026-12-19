@@ -452,11 +452,11 @@ CALC_LABEL_VI = ('\n- The question is in Vietnamese: write the "Calculation" lab
                  'number format (4,346; 0.76; 75.9%): a period for decimals, never a comma.')  # demo check 10/12: "0,7588615", "75,9%"
 
 
-def tool_messages(messages: List[Dict[str, str]]) -> List[Dict[str, str]]:
+def tool_messages(messages: List[Dict[str, str]], lines: str = CALC_LINES) -> List[Dict[str, str]]:
     """build_messages' messages for answer mode "tool": the system message in its NT shape, the calculation lines last (as measured)."""
     system = messages[0]["content"]
     label = CALC_LABEL_VI if LANGUAGE_VI_V5 in system else ""
-    return [dict(messages[0], content=_to_nt(system) + CALC_LINES + label), *messages[1:]]
+    return [dict(messages[0], content=_to_nt(system) + lines + label), *messages[1:]]
 
 META_OPEN, META_CLOSE = "<answer_meta>", "</answer_meta>"
 STATUSES = ("answered", "partial", "not_found", "clarify")
@@ -631,7 +631,8 @@ async def generate_answer(question: str, chunks: List[Dict[str, Any]], notes: Op
         if sink:
             events.analyzing()  # tool rounds show nothing; the user sees that the answer is being worked on
         answer = await calculator.answer(tool_messages(messages), purpose="answer", on_delta=hold_meta(sink) if sink else None,
-                                         first_tool_choice=calculator.first_tool_choice(question))
+                                         first_tool_choice=calculator.first_tool_choice(question),
+                                         closing_system=tool_messages(messages, lines="")[0]["content"])
     else:
         answer = await chat_completion(messages, max_tokens=max_tokens, on_delta=hold_meta(sink) if sink else None, stream=True, purpose="answer",
                                        on_thinking=events.analyzing if sink else None)  # a stream even for a second writing: it may write as long as the first answer

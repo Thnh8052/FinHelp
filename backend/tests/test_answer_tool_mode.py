@@ -240,12 +240,80 @@ async def test_the_first_round_must_call_the_tool_and_its_result_goes_back_to_th
     assert shown == ["The answer [1]."]
 
 
-async def test_after_the_last_tool_round_the_model_must_write_the_answer(fake):
+# 19/12: after the last tool round the API got the tools with tool_choice "none" and the model wrote its next tool call as text; 2 of 350 answers of the
+# final measurement reached the user as that markup (mdg_b08_003, mdg_sup_029). DeepSeek-V3 issue 1807: "none" skips the parser, it does not stop the call.
+LEAK = ('<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name="calculate">\n<｜｜DSML｜｜ parameter name="expression" string="true">14,224 / 13,746</｜｜DSML｜｜ parameter>\n'
+        '</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>')
+
+
+async def test_after_the_last_tool_round_the_answer_is_written_in_a_conversation_without_tools(fake):
     sent, replies = fake
-    replies += [_tool_reply("1 + 1")] * calculator.MAX_TOOL_ROUNDS + [{"content": "Done.", "tool_calls": []}]
-    assert await calculator.answer(MSG, purpose="answer") == "Done."
-    assert len(sent) == calculator.MAX_TOOL_ROUNDS + 1 and sent[-1]["tool_choice"] == "none" and sent[-2]["tool_choice"] is None
-    assert all(s["tools"] == tool_func.TOOLS for s in sent)
+    replies += [_tool_reply("1 + 1", "7 / 0")] * calculator.MAX_TOOL_ROUNDS + ["Done."]
+    asked = [{"role": "system", "content": "call the tools"}, {"role": "user", "content": "excerpts and question"}]
+    assert await calculator.answer(asked, purpose="answer", closing_system="no tools here") == "Done."
+    last = sent[-1]
+    assert len(sent) == calculator.MAX_TOOL_ROUNDS + 1 and all(s["tools"] == tool_func.TOOLS and s["tool_choice"] != "none" for s in sent[:-1])
+    assert not last.get("tools") and not last.get("tool_choice") and last["thinking"] is False and last["stream"]
+    assert last["messages"][:2] == [{"role": "system", "content": "no tools here"}, asked[1]]
+    assert all(m["role"] in ("system", "user") and not m.get("tool_calls") for m in last["messages"])
+    assert last["messages"][-1]["content"].count("1 + 1 = 2") == 1 and "7 / 0" not in last["messages"][-1]["content"]  # each result once, no failed one
+
+
+async def test_the_closing_conversation_keeps_the_question_and_every_comparison(fake):
+    sent, replies = fake
+    call = {"id": "c1", "type": "function", "function": {"name": "compare", "arguments": json.dumps({"items": [
+        {"label": "Array", "value": "11.2 billion"}, {"label": "Therachon", "value": "322 million"}]})}}
+    replies += [{"content": "", "tool_calls": [call]}] * calculator.MAX_TOOL_ROUNDS + ["Array [1]."]
+    await calculator.answer([{"role": "system", "content": "s"}, {"role": "user", "content": PFIZER}], purpose="answer")
+    closing = sent[-1]["messages"]
+    assert closing[1]["content"] == PFIZER and '"highest": "Array"' in closing[-1]["content"]
+
+
+async def test_a_tool_call_written_as_text_is_never_the_answer_nor_shown(fake):
+    """DeepSeek also leaks now and then in a round that may call the tool: that round goes to the closing conversation."""
+    sent, replies = fake
+    replies += [_tool_reply("1 + 1"), {"content": LEAK, "tool_calls": []}, "Final [1]."]
+    shown = []
+    assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "Final [1]."
+    assert "".join(shown) == "Final [1]." and not sent[-1].get("tools")
+
+
+async def test_markup_after_a_long_text_is_not_streamed_either(fake):
+    sent, replies = fake
+    replies += [{"content": "x" * (calculator.HOLD_CHARS + 100) + LEAK, "tool_calls": []}, "Final [1]."]
+    shown = []
+    assert await calculator.answer(MSG, purpose="answer", on_delta=shown.append) == "Final [1]."
+    assert calculator.TOOL_MARKUP not in "".join(shown) and "invoke" not in "".join(shown) and shown[-1] == "Final [1]."
+
+
+async def test_the_production_path_never_streams_or_returns_the_markup(fake, monkeypatch):
+    """generate_answer as the chat calls it: excerpts, streaming checks and the real loop; the model asks for a tool in every round."""
+    from app.modules.chat import events
+    sent, replies = fake
+    replies += [_tool_reply("5 - 3")] * (calculator.MAX_TOOL_ROUNDS - 1) + [{"content": LEAK, "tool_calls": []}, "Revenue rose by **2** [1].\n"]
+    shown = []
+    monkeypatch.setattr(settings, "ANSWER_MODE", "tool")
+    monkeypatch.setattr(events, "answer_sink", lambda: shown.append)
+    chunks = [{"document_id": "d1", "page": 3, "content": "Revenue was 5 in 2021 and 3 in 2020."}]
+    out = await generator.generate_answer("How much did revenue rise?", chunks)
+    assert out == "Revenue rose by **2** [1].\n" and "DSML" not in "".join(shown) and "Revenue rose" in "".join(shown)
+    assert "calculate` tool for every" not in sent[-1]["messages"][0]["content"] and "5 - 3 = 2" in sent[-1]["messages"][-1]["content"]
+
+
+async def test_a_closing_text_that_is_still_a_tool_call_is_a_failed_answer(fake):
+    sent, replies = fake
+    replies += [{"content": LEAK, "tool_calls": []}, LEAK]
+    shown = []
+    with pytest.raises(llm_client.LLMUnavailableError):
+        await calculator.answer(MSG, purpose="answer", on_delta=shown.append)
+    assert shown == []
+
+
+
+def test_the_closing_system_message_is_the_same_prompt_without_the_tool_lines():
+    for question in ("How much did net income grow in 2018?", "Lợi nhuận ròng năm 2018 tăng bao nhiêu phần trăm?"):
+        msgs = generator.build_messages("ctx", question)
+        assert generator.tool_messages(msgs, lines="")[0]["content"] == generator.tool_messages(msgs)[0]["content"].replace(generator.CALC_LINES, "")
 
 
 async def test_text_written_before_a_tool_call_is_not_shown(fake):

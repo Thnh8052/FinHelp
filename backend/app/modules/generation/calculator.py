@@ -3,8 +3,8 @@ cannot do without thinking (VT-01: 5 of 18 errors were wrong divisions) is done 
 numbers, + - * /, brackets and percents through Python's own parser, nothing the model writes is ever executed.
 
 The first round must call the tool (tool_choice "required": without it the model skipped the tool on 23 of 39 questions and wrote its own sums);
-at most MAX_TOOL_ROUNDS rounds may call it, then the model has to write. A hidden plan before the tool (VT-12f) fixed a few ambiguous questions but
-cost one more round, which came too soon for the API's cache: the owner chose this version without it (08/12, 0.0040 USD a Gold v2 question against
+at most MAX_TOOL_ROUNDS rounds may call it, then the model writes in a conversation that never had tools (`_closing`). A hidden plan
+before the tool (VT-12f) fixed a few ambiguous questions but cost one more round, which came too soon for the API's cache: the owner chose this version without it (08/12, 0.0040 USD a Gold v2 question against
 0.0071 with thinking, same answer time as with the plan). Every round is streamed: the answer's text reaches the user as it is written.
 A round that may still call the tool holds back its first HOLD_CHARS characters: text the model writes before a tool call ("Let me compute...") is
 dropped, not shown. A longer text is passed on and stays on screen even if a tool call follows; the final event carries the whole checked answer.
@@ -13,11 +13,13 @@ import json
 import re
 from typing import Any, Callable, Dict, List, Optional
 
+from app.core.error_codes import Code
 from app.core.logging import logger
-from app.modules.generation.llm_client import chat_completion
+from app.modules.generation.llm_client import LLMUnavailableError, chat_completion
 from app.modules.generation.tool_func import TOOLS, dispatch_tool
 
-MAX_TOOL_ROUNDS = 4
+MAX_TOOL_ROUNDS = 7  # the longest natural chain seen takes 5 or 6 (a cash conversion cycle, VT-13); 348 of the 350 measured answers needed 3 or fewer
+TOOL_MARKUP = "｜DSML｜"  # DeepSeek's own tool-call syntax: in a reply's text it is a call the API did not read, never an answer
 HOLD_CHARS = 200
 MAX_TOKENS = 4096  # no reasoning to pay for; a Gold v2 answer is about 700 tokens (a cut reply is asked again with twice the budget)
 
@@ -63,47 +65,68 @@ def first_tool_choice(question: str) -> Optional[str]:
 class _Held:
     """The listener of one round: passes text on once more than HOLD_CHARS arrived (or the round ends without a tool call)."""
 
-    def __init__(self, send: Optional[Callable[[str], None]], hold: bool):
-        self.send, self.buffer, self.open = send, "", not hold
+    def __init__(self, send: Optional[Callable[[str], None]]):
+        self.send, self.buffer, self.open = send, "", False
 
     def __call__(self, piece: str) -> None:
         if self.send is None:
             return
+        self.buffer += piece
+        if TOOL_MARKUP in self.buffer:  # a tool call written as text: nothing more of this round is shown
+            return
         if self.open:
             self.send(piece)
-            return
-        self.buffer += piece
-        if len(self.buffer) > HOLD_CHARS:
+        elif len(self.buffer) > HOLD_CHARS:
             self.open = True
             self.send(self.buffer)
 
-    def finish(self, called_tool: bool) -> None:
-        if self.send is not None and not self.open and self.buffer and not called_tool:
+    def finish(self, is_answer: bool) -> None:
+        if self.send is not None and not self.open and self.buffer and is_answer:
             self.send(self.buffer)
 
 
-async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: int = MAX_TOKENS,
-                 on_delta: Optional[Callable[[str], None]] = None, first_tool_choice: Optional[str] = "required") -> str:
-    """The answer written with the tools. Each API round is one call record (purpose as given); raises what chat_completion raises."""
-    msgs = list(messages)
+def _closing(messages: List[Dict[str, Any]], system: Optional[str], results: List[str]) -> List[Dict[str, Any]]:
+    """The question asked afresh, without tools, the results so far as plain text. Not tool_choice "none": the API then only stops reading tool calls,
+    the model still writes them, as text (DeepSeek-V3 issue 1807; 2 of 350 answers on 13/12). Without tools and past calls there is nothing to continue."""
+    done = "\n".join(f"- {r}" for r in dict.fromkeys(results)) or "- none"
+    note = ("Calculations already done for this question:\n" + done + "\nWrite the final answer now from the excerpts and these values. "
+            "If a figure the question needs is not in the excerpts, say so.")
+    first = [dict(messages[0], content=system)] if system is not None else messages[:1]
+    return [*first, *messages[1:], {"role": "user", "content": note}]
+
+
+async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: int = MAX_TOKENS, on_delta: Optional[Callable[[str], None]] = None,
+                 first_tool_choice: Optional[str] = "required", closing_system: Optional[str] = None) -> str:
+    """The answer written with the tools. Each API round is one call record (purpose as given); raises what chat_completion raises.
+    `closing_system`: the system message without the tool lines, for the closing conversation."""
+    msgs, results = list(messages), []
     source = "\n".join(str(m["content"]) for m in messages if m["role"] == "user")  # the excerpts: where `compare` looks up a scale the model left out
-    for rounds in range(MAX_TOOL_ROUNDS + 1):
-        offer = rounds < MAX_TOOL_ROUNDS
-        listener = _Held(on_delta, hold=offer)
-        # every round sends the same tools (the round that may not call one says "none"), so every round's prompt starts the same way
+    for rounds in range(MAX_TOOL_ROUNDS):
+        listener = _Held(on_delta)
         msg = await chat_completion(msgs, max_tokens=max_tokens, thinking=False, purpose=purpose, tools=TOOLS,
-                                    tool_choice=(first_tool_choice if rounds == 0 else None) if offer else "none", stream=True, on_delta=listener)
+                                    tool_choice=first_tool_choice if rounds == 0 else None, stream=True, on_delta=listener)
         if isinstance(msg, str):
             msg = {"content": msg, "tool_calls": []}
-        listener.finish(bool(msg["tool_calls"]))
+        leaked = TOOL_MARKUP in msg["content"]
+        listener.finish(not msg["tool_calls"] and not leaked)
         if not msg["tool_calls"]:
+            if leaked:
+                break
             return msg["content"]
         msgs.append({"role": "assistant", "content": msg["content"], "tool_calls": msg["tool_calls"]})
         for call in msg["tool_calls"]:
             fn = call.get("function") or {}
-            name = fn.get("name") or "calculate"
-            result = dispatch_tool(name, fn.get("arguments") or "", source)
+            name, arguments = fn.get("name") or "calculate", fn.get("arguments") or ""
+            result = dispatch_tool(name, arguments, source)
             if "error" in result:
                 logger.info(f"{name}: arguments could not be evaluated")
+            else:
+                results.append(f"{json.loads(arguments)['expression']} = {result['value']}" if name == "calculate" else f"{name}: {json.dumps(result, ensure_ascii=False)}")
             msgs.append({"role": "tool", "tool_call_id": call.get("id"), "content": json.dumps(result)})
-    return ""  # not reached: the last round may not call the tool
+    logger.info(f"tool rounds over after {len(results)} results: the answer is written without tools")
+    listener = _Held(on_delta)
+    text = await chat_completion(_closing(messages, closing_system, results), max_tokens=max_tokens, thinking=False, purpose=purpose, stream=True, on_delta=listener)
+    if TOOL_MARKUP in text:
+        raise LLMUnavailableError(Code.LLM_UNAVAILABLE)  # the user gets "try again", never the markup
+    listener.finish(True)
+    return text
