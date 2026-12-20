@@ -113,6 +113,7 @@ export interface TranslationSchema {
     faqSubtitle: string;
     faq1Q: string;
     faq1A: string;
+    faq1LimitOne: string;
     faq1Limit: string;
     faq2Q: string;
     faq2A: string;
@@ -237,6 +238,7 @@ export interface TranslationSchema {
     filesCount: string;
     dropzoneActive: string;
     dropzoneIdle: string;
+    dropzoneSubtextOne: string;
     dropzoneSubtext: string;
     selectAll: string;
     activeCounter: string;

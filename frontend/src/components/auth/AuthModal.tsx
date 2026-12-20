@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { authService } from "../../services/auth";
@@ -37,6 +37,14 @@ const AuthDialog: React.FC<AuthModalProps> = ({ onClose, initialTab = "signin" }
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,11 +97,17 @@ const AuthDialog: React.FC<AuthModalProps> = ({ onClose, initialTab = "signin" }
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="auth-card" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="auth-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="auth-header">
           <div>
-            <h2 className="auth-title">
+            <h2 id="auth-modal-title" className="auth-title">
               {tab === "signin" && t.auth.signInTitle}
               {tab === "signup" && t.auth.createAccountTitle}
               {tab === "forgot" && t.auth.resetPasswordTitle}
@@ -107,7 +121,7 @@ const AuthDialog: React.FC<AuthModalProps> = ({ onClose, initialTab = "signin" }
           <div className="auth-header-actions">
             <ThemeToggle />
             <LanguageToggle size="sm" />
-            <button onClick={onClose} className="auth-close-btn" aria-label={t.common.close}>
+            <button type="button" onClick={onClose} className="auth-close-btn" aria-label={t.common.close}>
               <CloseIcon size={16} />
             </button>
           </div>

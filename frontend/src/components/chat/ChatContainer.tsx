@@ -238,11 +238,18 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
   useEffect(() => {
     const stream = streamRef.current;
     if (!stream) return;
+    let rafId = 0;
     const observer = new ResizeObserver(() => {
-      if (pinnedRef.current) stream.scrollTop = stream.scrollHeight;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (pinnedRef.current) stream.scrollTop = stream.scrollHeight;
+      });
     });
     observer.observe(stream);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   // The question box grows with its text up to the CSS max-height (min-height and max-height live in chat.css), then scrolls
@@ -263,13 +270,18 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
     const el = textareaRef.current;
     if (!el) return;
     let width = el.clientWidth;
+    let rafId = 0;
     const observer = new ResizeObserver(() => {
       if (el.clientWidth === width) return; // only a change of width wraps the text differently; a change of height is our own
       width = el.clientWidth;
-      autoResizeTextarea();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => autoResizeTextarea());
     });
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   const handleSubmit = (e?: React.FormEvent) => {

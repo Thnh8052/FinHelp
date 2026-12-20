@@ -3,6 +3,7 @@
   width: 100%;
   max-width: 900px;
   padding: 28px 0 8px;
+  container-type: inline-size;
 }
 
 .start-eyebrow {
@@ -41,7 +42,7 @@
 .start-step {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -53,9 +54,20 @@
 .start-step:not(:last-child)::after {
   content: "";
   flex: 1;
+  min-width: 12px;
   height: 1px;
-  margin: 0 28px;
+  margin: 0 clamp(8px, 2cqi, 24px);
   background-color: var(--border-medium);
+}
+
+@container (max-width: 480px) {
+  .start-step:not(.current) .start-step-label {
+    display: none;
+  }
+
+  .start-step:not(:last-child)::after {
+    margin: 0 12px;
+  }
 }
 
 .start-step-dot {

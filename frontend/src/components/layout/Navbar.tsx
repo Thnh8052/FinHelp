@@ -92,7 +92,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         ) : (
           // The guest's sign-in lives in the sidebar card; with the sidebar closed this button keeps it one click away
           !isSidebarOpen && (
-            <button type="button" onClick={onOpenAuthModal} className="navbar-login-btn">
+            <button
+              type="button"
+              onClick={onOpenAuthModal}
+              className="navbar-login-btn"
+              aria-label={t.common.signIn}
+              title={t.common.signIn}
+            >
               <UserIcon size={12} />
               <span>{t.common.signIn}</span>
             </button>

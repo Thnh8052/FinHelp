@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 
 /* The brand mark looks the same in both themes, so these colours are fixed on purpose (the marker keeps `npm run test:theme` quiet). */
 const BRAND = {
@@ -34,6 +34,10 @@ export const FinHelpLogo: React.FC<FinHelpLogoProps> = ({
     xl: { icon: 52, font: "text-[26px]", gap: "gap-4" },
   };
 
+  const uid = useId();
+  const blueGradId = `${uid}-blue`;
+  const sparkGradId = `${uid}-spark`;
+  const glassGradId = `${uid}-glass`;
   const currentSize = sizeMap[size] || sizeMap.md;
 
   const Tag = onClick ? "button" : "div";
@@ -55,28 +59,28 @@ export const FinHelpLogo: React.FC<FinHelpLogoProps> = ({
       >
         <defs>
           {/* Main Gradient */}
-          <linearGradient id="fhBlueCyanGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+          <linearGradient id={blueGradId} x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
             <stop stopColor={BRAND.blue1} />
             <stop offset="0.6" stopColor={BRAND.blue2} />
             <stop offset="1" stopColor={BRAND.sky} />
           </linearGradient>
 
           {/* Accent Glow */}
-          <linearGradient id="fhSparkGrad" x1="25" y1="6" x2="35" y2="16" gradientUnits="userSpaceOnUse">
+          <linearGradient id={sparkGradId} x1="25" y1="6" x2="35" y2="16" gradientUnits="userSpaceOnUse">
             <stop stopColor={BRAND.sparkLight} />
             <stop offset="1" stopColor={BRAND.sparkDark} />
           </linearGradient>
 
           {/* Glass Overlay */}
-          <linearGradient id="fhGlassOverlay" x1="0" y1="0" x2="40" y2="20" gradientUnits="userSpaceOnUse">
+          <linearGradient id={glassGradId} x1="0" y1="0" x2="40" y2="20" gradientUnits="userSpaceOnUse">
             <stop stopColor="white" stopOpacity="0.25" />
             <stop offset="1" stopColor="white" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
         {/* Squircle Background */}
-        <rect width="40" height="40" rx="11" fill="url(#fhBlueCyanGrad)" />
-        <rect width="40" height="40" rx="11" fill="url(#fhGlassOverlay)" stroke={BRAND.rim} strokeWidth="1" />
+        <rect width="40" height="40" rx="11" fill={`url(#${blueGradId})`} />
+        <rect width="40" height="40" rx="11" fill={`url(#${glassGradId})`} stroke={BRAND.rim} strokeWidth="1" />
 
         {/* Ascending Financial Columns (Balance / Income Bars) */}
         <path
@@ -106,7 +110,7 @@ export const FinHelpLogo: React.FC<FinHelpLogoProps> = ({
         {/* AI Insight Sparkle (✦) at the Summit */}
         <path
           d="M30 6.5L30.8 9.5L34 10.3L30.8 11.1L30 14L29.2 11.1L26 10.3L29.2 9.5L30 6.5Z"
-          fill="url(#fhSparkGrad)"
+          fill={`url(#${sparkGradId})`}
         />
       </svg>
 

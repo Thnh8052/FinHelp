@@ -883,7 +883,8 @@
   }
 
   .lp-preview {
-    height: 340px;
+    height: auto;
+    min-height: 340px;
     margin-top: 32px;
   }
 

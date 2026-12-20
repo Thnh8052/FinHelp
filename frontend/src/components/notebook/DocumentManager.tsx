@@ -137,7 +137,9 @@ export const DocumentManager: React.FC<DocumentManagerProps> = ({
             {isBusy ? t.workspace.placeholderProcessing : t.sourcesDrawer.dropzoneIdle}
           </p>
           <p className="doc-dropzone-subtext">
-            {t.sourcesDrawer.dropzoneSubtext.replace("{docs}", String(maxSources)).replace("{mb}", String(maxFileSizeMb))}
+            {(maxSources === 1 ? t.sourcesDrawer.dropzoneSubtextOne : t.sourcesDrawer.dropzoneSubtext)
+              .replace("{docs}", String(maxSources))
+              .replace("{mb}", String(maxFileSizeMb))}
           </p>
         </div>
       </div>

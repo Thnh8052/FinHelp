@@ -60,7 +60,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   ];
   // The guest limits are the account's real quota (read from the backend), never a number written here
   const guestLimit = guestQuota
-    ? l.faq1Limit.replace("{docs}", String(guestQuota.max_upload_documents)).replace("{mb}", String(guestQuota.max_file_size_mb))
+    ? (guestQuota.max_upload_documents === 1 ? l.faq1LimitOne : l.faq1Limit)
+        .replace("{docs}", String(guestQuota.max_upload_documents))
+        .replace("{mb}", String(guestQuota.max_file_size_mb))
     : "";
   const faqs = [
     { q: l.faq1Q, a: l.faq1A + guestLimit },
