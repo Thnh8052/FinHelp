@@ -1,17 +1,17 @@
 /* =========================================================================
-   FinHelp landing page.
-   The floating navbar and the page shell (kept as it was; only colours became tokens).
-   The sections of the homepage are in landing-sections.css.
+   FinHelp landing page shell & sticky edge-to-edge header.
+   Zero !important overrides, explicit transitions, token-only colours.
    ========================================================================= */
 
 .fh-landing-root {
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
   background-color: var(--bg-app);
   color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   position: relative;
   box-sizing: border-box;
@@ -21,187 +21,127 @@
   box-sizing: border-box;
 }
 
-.fh-grid-pattern {
-  background-size: 32px 32px;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--text-primary) 2%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--text-primary) 2%, transparent) 1px, transparent 1px);
-}
-
 .fh-hero-glow {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 960px;
-  height: 520px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent-primary) 18%, transparent) 0%, color-mix(in srgb, var(--accent-text) 4%, transparent) 50%, transparent 70%);
+  width: min(1120px, 100%);
+  height: 540px;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 0%,
+    color-mix(in srgb, var(--accent-primary) 20%, transparent) 0%,
+    color-mix(in srgb, var(--accent-text) 5%, transparent) 48%,
+    transparent 75%
+  );
   pointer-events: none;
   z-index: 0;
 }
 
-.fh-container {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.fh-navbar-floating-wrapper {
+/* Sticky top bar: seamless & borderless at y = 0, clean frosted separation once scrolled */
+.fh-navbar {
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 50;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 0 16px;
-  pointer-events: none;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.fh-navbar-floating {
-  pointer-events: auto;
-  width: 100%;
-  max-width: 1120px;
-  height: 58px;
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--bg-input) 88%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
-  box-shadow: 0 16px 36px -10px color-mix(in srgb, var(--shadow-ink) 65%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-primary) 4%, transparent);
+.fh-navbar.scrolled {
+  background-color: color-mix(in srgb, var(--bg-app) 88%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 8px 24px -16px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+}
+
+.fh-navbar-inner {
+  width: min(1200px, calc(100% - 48px));
+  height: 64px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px 0 20px;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 16px;
 }
 
 .fh-nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }
 
 .fh-nav-link {
   color: var(--text-muted);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: 8px;
-  transition: all 0.2s ease;
   white-space: nowrap;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fh-nav-link:hover {
   color: var(--text-primary);
-  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  background-color: var(--bg-hover);
 }
 
 .fh-navbar-actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .fh-btn-primary {
-  background-color: var(--accent-primary) !important;
-  color: var(--on-accent) !important;
-  padding: 8px 18px !important;
-  border-radius: 9999px !important;
-  font-weight: 600 !important;
-  font-size: 13.5px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-primary) 40%, transparent) !important;
-  border: 1px solid color-mix(in srgb, var(--text-primary) 20%, transparent) !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  white-space: nowrap !important;
+  background-color: var(--accent-primary);
+  color: var(--on-accent);
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fh-btn-primary:hover {
-  background-color: var(--accent-hover) !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 50%, transparent) !important;
-}
-
-.fh-btn-secondary {
-  background-color: var(--bg-sunken) !important;
-  color: var(--text-secondary) !important;
-  padding: 8px 18px !important;
-  border-radius: 9999px !important;
-  font-weight: 500 !important;
-  font-size: 13.5px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border: 1px solid var(--border-strong) !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  white-space: nowrap !important;
-}
-
-.fh-btn-secondary:hover {
-  background-color: var(--bg-elevated) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-strong) !important;
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .fh-btn-text {
-  background: transparent !important;
-  border: none !important;
-  color: var(--text-secondary) !important;
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
-  padding: 6px 12px !important;
-  cursor: pointer !important;
-  transition: color 0.2s ease !important;
-  white-space: nowrap !important;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fh-btn-text:hover {
-  color: var(--text-primary) !important;
-}
-
-.fh-btn-api-map {
-  background: color-mix(in srgb, var(--accent-primary) 10%, transparent) !important;
-  border: 1px solid color-mix(in srgb, var(--accent-strong) 30%, transparent) !important;
-  color: var(--accent-text) !important;
-  padding: 5px 12px !important;
-  border-radius: 9999px !important;
-  font-family: 'JetBrains Mono', monospace !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  white-space: nowrap !important;
-}
-
-.fh-btn-api-map:hover {
-  background: color-mix(in srgb, var(--accent-primary) 20%, transparent) !important;
-  border-color: var(--accent-text) !important;
-}
-
-.fh-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.fh-status-dot.online {
-  background-color: var(--positive);
-}
-
-.fh-status-dot.connecting {
-  background-color: var(--warn-solid);
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
 }
 
 @media (max-width: 960px) {
@@ -211,55 +151,53 @@
 }
 
 @media (max-width: 768px) {
-  .fh-landing-root {
-    overflow-x: hidden;
-    width: 100vw;
-    max-width: 100vw;
-  }
-
-  .fh-hero-glow {
-    width: 100vw;
-    max-width: 100vw;
-  }
-
-  .fh-container {
-    padding: 0 14px;
+  .fh-navbar-inner {
     width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
+    height: 56px;
+    padding: 0 12px;
+    gap: 8px;
   }
 
-  .fh-navbar-floating-wrapper {
-    top: 8px;
-    padding: 0 8px;
-    width: 100%;
-    max-width: 100vw;
-    box-sizing: border-box;
+  .fh-navbar-actions {
+    gap: 6px;
   }
 
-  .fh-navbar-floating {
-    height: 48px;
-    padding: 0 8px 0 12px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
+  .fh-navbar-actions .theme-toggle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .fh-btn-text {
+    height: 30px;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+
+  .fh-btn-primary {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 395px) {
+  .fh-navbar-inner {
+    padding: 0 10px;
+    gap: 4px;
   }
 
   .fh-navbar-actions {
     gap: 4px;
-    flex-shrink: 0;
-  }
-
-  .fh-btn-api-map {
-    display: none !important;
-  }
-
-  .fh-btn-primary {
-    padding: 6px 12px !important;
-    font-size: 11.5px !important;
   }
 
   .fh-btn-text {
-    display: none !important;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+
+  .fh-btn-primary {
+    padding: 0 9px;
+    font-size: 12px;
   }
 }

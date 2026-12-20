@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { ArrowRight, Check, FileText, Minus, Plus, TrendingUp, TriangleAlert } from "lucide-react";
 import { FinHelpLogo } from "../../components/common/FinHelpLogo";
 import { useAuth } from "../../context/AuthContext";
@@ -24,29 +24,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const { guestQuota } = useAuth();
   const l = t.landing;
   const rootRef = useRef<HTMLDivElement>(null);
-
-  // System Status Check (Simple Operational Indicator)
-  const [systemStatus, setSystemStatus] = useState<"checking" | "online" | "offline">("checking");
-
-  useEffect(() => {
-    let isMounted = true;
-    const checkHealth = async () => {
-      try {
-        const res = await fetch("/health", { signal: AbortSignal.timeout(3000) });
-        if (res.ok) {
-          if (isMounted) setSystemStatus("online");
-          return;
-        }
-      } catch {
-        // Offline or proxy error
-      }
-      if (isMounted) setSystemStatus("offline");
-    };
-    checkHealth();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const [scrolled, setScrolled] = useState(false);
 
   const steps = [
     { n: "01", title: l.step1Title, text: l.step1Text },
@@ -71,99 +49,87 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     { q: l.faq4Q, a: l.faq4A },
   ];
 
-  const startButtons = (
+  const primaryCta = (
     <div className="lp-ctas">
       <button type="button" onClick={onEnterApp} className="lp-btn primary lg">
         {l.getStartedCta}
         <ArrowRight size={16} aria-hidden />
       </button>
-      <a href="#how-it-works" className="lp-btn outline lg">
-        {l.exploreFeaturesCta}
-      </a>
     </div>
   );
 
   return (
-    <div className="fh-landing-root" ref={rootRef}>
-      {/* Background radial glow */}
-      <div className="fh-hero-glow" />
+    <div
+      className="fh-landing-root"
+      ref={rootRef}
+      onScroll={(e) => {
+        const next = e.currentTarget.scrollTop > 12;
+        if (next !== scrolled) setScrolled(next);
+      }}
+    >
+      {/* Background radial glow bleeding to y = 0 behind borderless header */}
+      <div className="fh-hero-glow" aria-hidden="true" />
 
       {/* ========================================================================= */}
-      {/* 1. PERMANENT FLOATING PILL NAVBAR (ChatGPT Sites Style)                   */}
+      {/* 1. STICKY EDGE-TO-EDGE HEADER (borderless at rest, frosted on scroll)     */}
       {/* ========================================================================= */}
-      <div className="fh-navbar-floating-wrapper">
-        <header className="fh-navbar-floating">
-          {/* Logo with clean emblem and generous spacing */}
+      <header className={`fh-navbar ${scrolled ? "scrolled" : ""}`}>
+        <div className="fh-navbar-inner">
           <FinHelpLogo
             size="sm"
-            onClick={() => rootRef.current?.scrollTo({ top: 0, behavior: "smooth" })} // the landing page scrolls inside this box, not the window
+            onClick={() => rootRef.current?.scrollTo({ top: 0, behavior: "smooth" })}
             label={t.common.backToTop}
           />
 
-          {/* Direct Nav Links with Balanced Spacing (SaaS Minimalist Layout) */}
-          <nav className="fh-nav-links">
-            <a href="#features" className="fh-nav-link">
-              {t.nav.features}
-            </a>
+          <nav className="fh-nav-links" aria-label="FinHelp">
             <a href="#how-it-works" className="fh-nav-link">
               {t.nav.howItWorks}
+            </a>
+            <a href="#features" className="fh-nav-link">
+              {t.nav.features}
             </a>
             <a href="#trust" className="fh-nav-link">
               {t.nav.trust}
             </a>
           </nav>
 
-          {/* Right Actions: Live Status, Language Switcher & Auth CTAs */}
           <div className="fh-navbar-actions">
-            {/* Live Platform Operational Status */}
-            <div
-              className="fh-btn-api-map"
-              title={l.platformStatus}
-            >
-              <span className={`fh-status-dot ${systemStatus === "online" ? "online" : "connecting"}`} />
-              <span>
-                {systemStatus === "online" ? t.common.systemActive : t.common.systemConnecting}
-              </span>
-            </div>
-
-            {/* Theme and language switches */}
             <ThemeToggle />
             <LanguageToggle size="sm" />
 
             {isAuthenticated ? (
-              <button onClick={onEnterApp} className="fh-btn-primary">
+              <button type="button" onClick={onEnterApp} className="fh-btn-primary">
                 <span>{t.common.openWorkspace}</span>
                 <IconArrowRight size={14} />
               </button>
             ) : (
               <>
-                <button onClick={() => onOpenAuth("login")} className="fh-btn-text">
+                <button type="button" onClick={() => onOpenAuth("login")} className="fh-btn-text">
                   {t.common.signIn}
                 </button>
-                <button onClick={onEnterApp} className="fh-btn-primary">
+                <button type="button" onClick={onEnterApp} className="fh-btn-primary">
                   {t.common.getStarted}
                 </button>
               </>
             )}
           </div>
-        </header>
-      </div>
+        </div>
+      </header>
 
       <main>
         {/* ======================================================================= */}
-        {/* 2. HERO + PRODUCT PREVIEW                                               */}
+        {/* 2. HERO + PRODUCT STAGE                                                 */}
         {/* ======================================================================= */}
         <section className="lp-hero">
-          <span className="lp-pill">{l.badge}</span>
           <h1 className="lp-hero-title">
-            {l.heroTitle1}
-            <em>{l.heroTitle2}</em>
+            {l.heroTitle1}{" "}
+            <span className="lp-hero-accent">{l.heroTitle2}</span>
           </h1>
           <p className="lp-hero-lead">{l.heroSubtitle}</p>
-          {startButtons}
+          {primaryCta}
           <p className="lp-fine">{l.heroFine}</p>
 
-          {/* A picture of the product, not the product: example data, hidden from screen readers (the sections below say the same in words) */}
+          {/* A picture of the product, not the product: example data, hidden from screen readers */}
           <div className="lp-preview" aria-hidden="true">
             <div className="lp-pv-side">
               <div className="lp-pv-brand">
@@ -203,16 +169,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <tbody>
                       <tr>
                         <td><strong>{l.demoCompanyA}</strong></td>
-                        <td>$14,200M</td>
-                        <td>$17,902M</td>
-                        <td className="pos">+26.1%</td>
+                        <td className="num">$14,200M</td>
+                        <td className="num">$17,902M</td>
+                        <td className="num pos">+26.1%</td>
                         <td className="ref">{l.page45Ref}</td>
                       </tr>
                       <tr>
                         <td><strong>{l.demoCompanyB}</strong></td>
-                        <td>$28,500M</td>
-                        <td>$30,120M</td>
-                        <td className="pos">+5.7%</td>
+                        <td className="num">$28,500M</td>
+                        <td className="num">$30,120M</td>
+                        <td className="num pos">+5.7%</td>
                         <td className="ref">{l.page32Ref}</td>
                       </tr>
                     </tbody>
@@ -263,7 +229,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ======================================================================= */}
         <section id="features" className="lp-sec alt">
           <div className="lp-wrap">
-            <p className="lp-eyebrow">{l.featuresTag}</p>
             <div className="lp-cap-head">
               <h2 className="lp-h2">{l.featuresTitle}</h2>
               <p className="lp-sub">{l.featuresSubtitle}</p>
@@ -278,17 +243,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <p>{l.cap1Text}</p>
                   </div>
                 </div>
-                <div className="lp-cap-pane">
-                  <p className="lp-cap-label">{l.cap1Label}</p>
-                  <div className="lp-bar">
-                    <span>{l.demoCompanyA}</span>
-                    <span className="lp-bar-track"><i style={{ width: "100%" }} /></span>
-                    <b>26.1%</b>
+                <div className="lp-cap-pane lp-cap-pane-chart">
+                  <div>
+                    <div className="lp-cap-bar-head">
+                      <p className="lp-cap-label">{l.cap1Label}</p>
+                      <span className="lp-cap-scope">{l.previewScope}</span>
+                    </div>
+                    <div className="lp-bar">
+                      <span>{l.demoCompanyA}</span>
+                      <span className="lp-bar-track"><i style={{ width: "100%" }} /></span>
+                      <b>+26.1%</b>
+                    </div>
+                    <div className="lp-bar">
+                      <span>{l.demoCompanyB}</span>
+                      <span className="lp-bar-track"><i className="light" style={{ width: "22%" }} /></span>
+                      <b className="muted">+5.7%</b>
+                    </div>
                   </div>
-                  <div className="lp-bar">
-                    <span>{l.demoCompanyB}</span>
-                    <span className="lp-bar-track"><i className="light" style={{ width: "22%" }} /></span>
-                    <b className="muted">5.7%</b>
+                  <div className="lp-bar-meta">
+                    <span>{l.demoCompanyA}: $17,902M <em className="ref">{l.page45Ref}</em></span>
+                    <span>{l.demoCompanyB}: $30,120M <em className="ref">{l.page32Ref}</em></span>
                   </div>
                 </div>
                 <p className="lp-cap-foot">{l.cap1Foot}</p>
@@ -328,7 +302,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section id="trust" className="lp-band">
           <div className="lp-wrap lp-band-grid">
             <div>
-              <p className="lp-eyebrow on-band">{l.trustTag}</p>
               <h2 className="lp-band-title">{l.trustTitle}</h2>
               <p className="lp-band-text">{l.trustSubtitle}</p>
             </div>
@@ -377,7 +350,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="lp-wrap">
             <h2 className="lp-cta-title">{l.finalCtaTitle}</h2>
             <p className="lp-cta-sub">{l.finalCtaSubtitle}</p>
-            {startButtons}
+            {primaryCta}
             <p className="lp-fine">{l.finalCtaNote}</p>
           </div>
         </section>
