@@ -15,8 +15,10 @@ interface ChatHistoryListProps {
   onRenameNotebook: (notebookId: string, title: string) => Promise<boolean>;
   onDeleteNotebook: (notebookId: string) => void;
   onNavigateHome?: () => void;
-  /** "Document library": there is no page for it, so it opens the Sources drawer (where the uploaded reports are managed). */
+  /** "Document library" toggles the Sources drawer (where the uploaded reports are managed). */
   onOpenLibrary: () => void;
+  onCloseLibrary?: () => void;
+  isSourcesOpen?: boolean;
   onOpenAuth: () => void;
   isGuest?: boolean;
 }
@@ -33,6 +35,8 @@ export const ChatHistoryList: React.FC<ChatHistoryListProps> = ({
   onDeleteNotebook,
   onNavigateHome,
   onOpenLibrary,
+  onCloseLibrary,
+  isSourcesOpen = false,
   onOpenAuth,
   isGuest = false,
 }) => {
@@ -99,11 +103,21 @@ export const ChatHistoryList: React.FC<ChatHistoryListProps> = ({
       </label>
 
       <div className="history-section-title">{t.sidebar.navWorkspace}</div>
-      <div className="history-nav active" aria-current="page">
+      <button
+        type="button"
+        className={`history-nav ${!isSourcesOpen ? "active" : ""}`}
+        aria-current={!isSourcesOpen ? "page" : undefined}
+        onClick={() => isSourcesOpen && onCloseLibrary?.()}
+      >
         <MessageSquare size={16} aria-hidden />
         {t.sidebar.navAnalyses}
-      </div>
-      <button type="button" className="history-nav" onClick={onOpenLibrary}>
+      </button>
+      <button
+        type="button"
+        className={`history-nav ${isSourcesOpen ? "active" : ""}`}
+        aria-pressed={isSourcesOpen}
+        onClick={onOpenLibrary}
+      >
         <FileText size={16} aria-hidden />
         {t.sidebar.navLibrary}
       </button>
@@ -121,6 +135,8 @@ export const ChatHistoryList: React.FC<ChatHistoryListProps> = ({
           filteredNotebooks.map((session) => {
             const isActive = session.notebook_id === activeNotebookId;
             const isHovered = hoveredId === session.notebook_id;
+            const fallbackTitle = isGuest ? t.workspace.guestTrialSession : t.sidebar.untitledSession;
+            const displayTitle = session.title || fallbackTitle;
 
             return (
               <div
@@ -155,9 +171,9 @@ export const ChatHistoryList: React.FC<ChatHistoryListProps> = ({
                       ) : (
                         <p
                           className="history-card-title"
-                          title={session.title || t.sidebar.untitledSession}
+                          title={displayTitle}
                         >
-                          {session.title || t.sidebar.untitledSession}
+                          {displayTitle}
                         </p>
                       )}
                       <p className="history-card-sub">

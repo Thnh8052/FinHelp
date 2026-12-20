@@ -661,7 +661,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
           )}
 
           {/* Composer: the question on top, the reports it is asked about underneath */}
-          <form onSubmit={handleSubmit} className={`chat-input-form ${isProcessing ? "is-processing" : ""}`}>
+          <form onSubmit={handleSubmit} className={`chat-input-form ${isProcessing ? "is-processing" : ""} ${showStart && !hasSources ? "is-empty-start" : ""}`}>
             <div className="chat-input-row">
               <textarea
                 ref={textareaRef}

@@ -65,7 +65,6 @@ export const StartScreen: React.FC<StartScreenProps> = ({
 
   return (
     <div className="start-screen">
-      <p className="start-eyebrow">{t.start.eyebrow}</p>
       <h2 className="start-title">{t.start.title}</h2>
       <p className="start-lead">{t.start.lead}</p>
 
@@ -82,7 +81,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         })}
       </ol>
 
-      <section className="start-upload">
+      <section className={hasFiles ? "start-upload" : "start-upload-bare"}>
         <input
           ref={inputRef}
           type="file"

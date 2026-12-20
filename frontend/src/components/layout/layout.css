@@ -1,9 +1,9 @@
 /* Layout: the top bar of the work area (Navbar) and the shell (SplitLayout) */
 
-/* Sizes from the Figma frames: sidebar 232, top bar 80, source preview 448 */
+/* Workspace shell sizing: sidebar 248, top bar 64, source preview 448 */
 .split-layout {
-  --header-h: 80px;
-  --sidebar-w: 232px;
+  --header-h: 64px;
+  --sidebar-w: 248px;
   --pdf-w: 448px;
   display: flex;
   height: 100vh;
@@ -54,7 +54,7 @@
   margin: 0;
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -318,7 +318,7 @@
 
 @media (max-width: 768px) {
   .split-layout {
-    --header-h: 64px;
+    --header-h: 56px;
   }
 
   .navbar {

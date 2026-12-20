@@ -2,41 +2,33 @@
 .start-screen {
   width: 100%;
   max-width: 900px;
-  padding: 28px 0 8px;
+  padding: 12px 0 8px;
   container-type: inline-size;
 }
 
-.start-eyebrow {
-  margin: 0;
-  color: var(--accent-text);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .start-title {
-  margin: 14px 0 8px;
-  font-size: 36px;
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .start-lead {
   margin: 0;
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 /* Three steps joined by a line; the current one is filled */
 .start-steps {
   display: flex;
   align-items: center;
-  margin: 32px 0 26px;
+  margin: 18px 0 18px;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .start-step {
@@ -98,12 +90,16 @@
   color: var(--text-secondary);
 }
 
-/* The card that holds the reports and the drop zone */
+/* The card that holds uploaded reports; when empty, the dropzone itself is the single clean surface (no card-in-card nesting) */
 .start-upload {
-  padding: 20px;
+  padding: 16px;
   border: 1px solid var(--border-medium);
-  border-radius: 16px;
+  border-radius: 14px;
   background-color: var(--bg-card);
+}
+
+.start-upload-bare {
+  padding: 0;
 }
 
 .start-drop {
@@ -111,12 +107,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 244px;
+  min-height: 172px;
   padding: 20px;
   border: 1.5px dashed var(--accent-soft-border);
-  border-radius: 12px;
+  border-radius: 14px;
+  background-color: var(--bg-card);
   text-align: center;
-  transition: background-color var(--transition), border-color var(--transition);
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .start-drop:hover,
@@ -129,24 +126,25 @@
 .start-drop-tile {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 16px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: 12px;
   background-color: var(--accent-soft);
   color: var(--accent-text);
 }
 
 .start-drop-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .start-drop-sub {
-  margin: 4px 0 16px;
+  margin: 4px 0 12px;
   color: var(--text-muted);
+  font-size: 13.5px;
 }
 
 .start-drop-limits {
@@ -311,47 +309,51 @@
 .start-under {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 14px 4px 0;
+  gap: 7px;
+  margin: 10px 2px 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 /* Example questions */
 .start-questions-title {
-  margin: 44px 0 0;
-  font-size: 20px;
-  font-weight: 700;
+  margin: 22px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .start-questions-sub {
-  margin: 4px 0 18px;
+  margin: 2px 0 12px;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .start-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 24px;
+  gap: 14px;
 }
 
 .start-q {
   position: relative;
   display: block;
-  min-height: 158px;
-  padding: 18px;
+  min-height: 112px;
+  padding: 14px 16px;
   border: 1px solid var(--border-medium);
   border-radius: 12px;
   background-color: var(--bg-card);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition);
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .start-q:hover {
   border-color: var(--accent-soft-border);
   background-color: var(--bg-card-hover);
+  transform: translateY(-1px);
 }
 
 .start-q-icon {
@@ -360,26 +362,33 @@
 
 .start-q-arrow {
   position: absolute;
-  top: 19px;
-  right: 18px;
+  top: 15px;
+  right: 16px;
   color: var(--text-muted);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.start-q:hover .start-q-arrow {
+  color: var(--accent-text);
+  transform: translateX(2px);
 }
 
 .start-q b {
   display: block;
-  margin: 18px 0 8px;
-  font-size: 14.5px;
+  margin: 10px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .start-q span {
   display: block;
   color: var(--text-muted);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .start-fine {
-  margin: 34px 0 0;
+  margin: 16px 0 0;
   color: var(--text-dim);
   font-size: 12px;
 }
@@ -390,7 +399,7 @@
   }
 
   .start-title {
-    font-size: 26px;
+    font-size: 22px;
   }
 
   .start-steps {
@@ -411,15 +420,16 @@
   }
 
   .start-drop {
-    min-height: 220px;
+    min-height: 164px;
+    padding: 18px 14px;
   }
 
   .start-drop-title {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .start-grid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .start-q {

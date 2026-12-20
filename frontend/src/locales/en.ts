@@ -127,7 +127,7 @@ export const en: TranslationSchema = {
     platformStatus: "FinHelp Platform Status",
   },
   workspace: {
-    guestTrialSession: "Guest Trial Session",
+    guestTrialSession: "Guest trial",
     reportsSelectedOne: "{n} report selected",
     reportsSelectedMany: "{n} reports selected",
     scopeChipOne: "{n} report in scope",
@@ -137,7 +137,7 @@ export const en: TranslationSchema = {
     sourceRefsMany: "{n} source references",
     copyAnswer: "Copy answer",
     noFilingsSelected: "No filings selected",
-    chooseFilingsBtn: "Choose Filings to Analyze",
+    chooseFilingsBtn: "Choose filings to analyze",
     suggestionsLabel: "Suggestions:",
     suggestion1: "Compare Total Revenue across the latest fiscal periods",
     suggestion2: "What is the Operating Margin and YoY expansion?",
@@ -207,7 +207,7 @@ export const en: TranslationSchema = {
     renameFailed: "Could not rename the notebook.",
   },
   sidebar: {
-    newAnalysis: "New Analysis",
+    newAnalysis: "New analysis",
     historyTitle: "Recent analyses",
     navWorkspace: "Workspace",
     navAnalyses: "Analyses",
@@ -229,8 +229,8 @@ export const en: TranslationSchema = {
     statusSaved: "Saved",
   },
   sourcesDrawer: {
-    title: "Session Filings",
-    filesCount: "Files",
+    title: "Session filings",
+    filesCount: "files",
     dropzoneActive: "Drop PDF filings to upload",
     dropzoneIdle: "Drop PDF filings or click to upload",
     dropzoneSubtextOne: "1 PDF report, up to {mb} MB",

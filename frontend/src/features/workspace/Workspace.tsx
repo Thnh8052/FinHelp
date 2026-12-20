@@ -58,10 +58,11 @@ export const Workspace: React.FC<WorkspaceProps> = ({
     setIsSourcesOpen(open);
     if (open && oneAtATime()) setIsSplitViewOpen(false);
   };
-  // "Document library" has no page of its own: it opens the drawer where the reports are managed (on a phone the sidebar drawer gives way)
-  const openLibrary = () => {
-    setSourcesOpen(true);
-    if (window.matchMedia("(max-width: 768px)").matches) setIsSidebarOpen(false);
+  // "Document library" toggles the right-hand Sources drawer (on a phone the sidebar drawer steps aside)
+  const toggleLibrary = () => {
+    const next = !isSourcesOpen;
+    setSourcesOpen(next);
+    if (next && window.matchMedia("(max-width: 768px)").matches) setIsSidebarOpen(false);
   };
 
   const unconfirmedDocs = docs.documents.filter(needsCatalogConfirmation);
@@ -120,7 +121,9 @@ export const Workspace: React.FC<WorkspaceProps> = ({
             onRenameNotebook={renameNotebook}
             onDeleteNotebook={deleteNotebook}
             onNavigateHome={onNavigateHome}
-            onOpenLibrary={openLibrary}
+            onOpenLibrary={toggleLibrary}
+            onCloseLibrary={() => setSourcesOpen(false)}
+            isSourcesOpen={isSourcesOpen}
             onOpenAuth={() => setAuthModalOpen(true)}
             isGuest={!isAuthenticated}
           />

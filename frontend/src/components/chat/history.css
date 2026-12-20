@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 24px 14px 14px;
+  padding: 18px 14px 14px;
   background-color: var(--side-bg);
   color: var(--side-fg);
 }
@@ -16,23 +16,23 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 8px;
+  padding: 0 6px;
   border: none;
   border-radius: 8px;
   background: none;
   color: var(--side-strong);
-  font-size: 22px;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
   cursor: pointer;
 }
 
 .history-brand-sub {
-  padding: 6px 8px 20px;
+  padding: 4px 6px 16px;
   color: var(--side-muted);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .history-new-btn {
@@ -40,7 +40,7 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 44px;
+  height: 40px;
   padding: 0 14px;
   border: none;
   border-radius: 10px;
@@ -49,29 +49,33 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .history-new-btn:hover {
   background-color: var(--accent-hover);
 }
 
-/* The search field looks like a menu row until it is used */
+/* Search field with compact kbd pill so English & Vietnamese placeholders never clip */
 .history-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 40px;
-  margin-top: 20px;
-  padding: 0 10px;
+  gap: 8px;
+  height: 36px;
+  margin-top: 12px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--side-border);
   border-radius: 9px;
-  color: var(--side-fg);
-  transition: background-color var(--transition);
+  background-color: color-mix(in srgb, var(--side-strong) 4%, transparent);
+  color: var(--side-muted);
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .history-search:hover,
 .history-search:focus-within {
   background-color: var(--side-hover);
+  border-color: color-mix(in srgb, var(--side-strong) 18%, transparent);
+  color: var(--side-fg);
 }
 
 .history-search-input {
@@ -82,45 +86,49 @@
   background: transparent;
   color: var(--side-strong);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .history-search-input::placeholder {
-  color: var(--side-fg);
+  color: var(--side-muted);
   opacity: 1;
 }
 
 .history-search kbd {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background-color: color-mix(in srgb, var(--side-strong) 8%, transparent);
   color: var(--side-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
 .history-section-title {
-  padding: 22px 9px 8px;
+  padding: 18px 8px 6px;
   color: var(--side-muted);
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .history-nav {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   width: 100%;
-  height: 42px;
-  padding: 0 14px;
+  height: 38px;
+  padding: 0 12px;
   border: none;
   border-radius: 9px;
   background: none;
   color: var(--side-fg);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .history-nav:hover {
@@ -131,7 +139,6 @@
   background-color: var(--side-active);
   color: var(--side-strong);
   font-weight: 600;
-  cursor: default;
 }
 
 .history-list {
