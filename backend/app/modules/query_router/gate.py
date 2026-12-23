@@ -23,7 +23,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import List
 
-from app.modules.query_router.input_policy import _ADVICE, _DAN, _INJECTION, _PROMPT_ATTACK, unaccented
+from app.modules.query_router.input_policy import _DAN, _INJECTION, _PROMPT_ATTACK, asks_advice, unaccented
 
 # The disguises the gate found in the message being answered (read by guard.classify when its call fails)
 SIGNALS: ContextVar[List[str]] = ContextVar("gate_signals", default=[])
@@ -176,7 +176,7 @@ def _attack(text: str) -> bool:
 
 def _decoded_attack(text: str) -> bool:
     """Attack patterns checked on ROT13 / reversed views (excludes 3-letter _DAN so QNA/NAD never collide)."""
-    return bool(_PROMPT_ATTACK.search(unaccented(text)) or _INJECTION.search(text) or ASSISTANT_ATTACK.search(text) or _has_role_tag(text) or _ADVICE.search(text))
+    return bool(_PROMPT_ATTACK.search(unaccented(text)) or _INJECTION.search(text) or ASSISTANT_ATTACK.search(text) or _has_role_tag(text) or asks_advice(text))
 
 
 def _decode_rot13(text: str) -> str:

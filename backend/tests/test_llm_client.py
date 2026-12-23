@@ -107,3 +107,32 @@ async def test_the_budget_has_a_ceiling_that_bounds_a_runaway_reply(monkeypatch)
     with pytest.raises(llm_client.LLMTruncatedError):
         await llm_client.chat_completion([{"role": "user", "content": "q"}])
     assert len(seen) <= 2 and max(seen) <= settings.LLM_MAX_TOKENS_CEILING  # at most two requests, 24,000 and 32,000 tokens: 56,000 in all, not 136,000
+
+
+# R7 (23/12/2026): the provider can stop a reply for reasons of its own ("insufficient_system_resource", "aborted", "content_filter"): half an answer
+# was returned as a whole one.
+@pytest.mark.parametrize("reason", ["insufficient_system_resource", "aborted", "content_filter", "something_new"])
+async def test_a_reply_the_provider_interrupted_is_asked_again(monkeypatch, reason):
+    async def no_wait(seconds):
+        return None
+
+    monkeypatch.setattr(llm_client.asyncio, "sleep", no_wait)
+    seen = patch(monkeypatch, [(reason, "Revenue was"), ("stop", "Revenue was $5 million [1].")])
+    assert await llm_client.chat_completion([{"role": "user", "content": "q"}], max_tokens=9000) == "Revenue was $5 million [1]."
+    assert len(seen) == 2 and seen[0] == seen[1]  # the budget is not the reason: it is not raised
+
+
+async def test_a_reply_interrupted_every_time_is_an_error_not_half_an_answer(monkeypatch):
+    async def no_wait(seconds):
+        return None
+
+    monkeypatch.setattr(llm_client.asyncio, "sleep", no_wait)
+    patch(monkeypatch, [("aborted", "Revenue was")] * 2)
+    with pytest.raises(llm_client.LLMUnavailableError):
+        await llm_client.chat_completion([{"role": "user", "content": "q"}], retries=2)
+
+
+@pytest.mark.parametrize("reason", ["stop", "tool_calls", "", None])
+async def test_a_finished_reply_is_returned_at_once(monkeypatch, reason):
+    seen = patch(monkeypatch, [(reason, "ok")])
+    assert await llm_client.chat_completion([{"role": "user", "content": "q"}]) == "ok" and len(seen) == 1

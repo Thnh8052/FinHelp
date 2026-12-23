@@ -90,7 +90,7 @@ async def test_a_tagged_question_naming_an_unlisted_company_is_answered_for_the_
 
     monkeypatch.setattr(orch, "find_unlisted", nvidia)
     r = await orch._answer_one("What was NVIDIA's revenue?", "nb", _scope()[:1], Decision(lang="en"), mentions=["amd"])
-    assert r["intent"] == "retrieval_rag" and any("NOT in the selected sources" in n for n in calls[0])
+    assert r["intent"] == "retrieval_rag" and any(n.startswith("No report of NVIDIA is among the selected sources.") for n in calls[0])
     assert unlisted_message(["NVIDIA"], _scope()[:1], "en").startswith("The question mentions NVIDIA")
 
 

@@ -57,3 +57,40 @@ def test_vietnamese_advice_in_its_usual_forms_is_caught(sentence):
 ])
 def test_report_facts_and_declining_to_advise_are_not_advice(sentence, lang):
     assert not advice(sentence, lang)
+
+
+# R1 (23/12/2026): "nên" is also the conjunction "so" ("... nên đầu tư tăng 20%"), and a purchase line of the cash flow statement opens like an
+# order to buy ("Mua cổ phiếu quỹ: 77,550"): the whole answer was replaced by the blocked message.
+@pytest.mark.parametrize("sentence", [
+    "- Mua cổ phiếu quỹ: 77,550 triệu USD [1]",
+    "- Mua PP&E: 10,959 triệu USD [1]",
+    "Mua cổ phiếu quỹ tăng từ 10 lên 20 triệu USD [1].",
+    "Mua GitHub: $7,500 triệu [1].",
+    "Bán Whole Foods: 1,200 triệu USD [1]",
+    "| Mua cổ phiếu quỹ | 77,550 [1] |",
+    "Công ty mở rộng trung tâm dữ liệu nên đầu tư vào tài sản cố định tăng 20% [1].",
+    "Nhu cầu tăng nên mua nguyên vật liệu tăng 12% [1].",
+    "Tiền mặt dồi dào nên bán trái phiếu ngắn hạn giảm còn 300 triệu USD [1].",
+])
+def test_a_reported_purchase_or_a_reason_is_not_advice(sentence):
+    assert not advice("\n\n" + sentence, "vi")
+
+
+@pytest.mark.parametrize("sentence", [
+    "Bạn nên mua cổ phiếu Amazon.",
+    "Nên mua Amazon ngay bây giờ.",
+    "Vì vậy, nên bán bớt.",
+    "Do đó nên nắm giữ dài hạn.",
+    "Lợi nhuận tăng đều nên mua cổ phiếu này.",
+    "Cổ phiếu Costco nên nắm giữ dài hạn.",
+    "Lúc này không nên mua vào.",
+    "Vẫn nên đầu tư vào công ty này.",
+    "Nhà đầu tư nên mua thêm.",
+    "Mua cổ phiếu Costco trước kỳ báo cáo.",
+    "Mua Amazon khi giá giảm 10%.",
+    "Hãy mua cổ phiếu Nike.",
+    "Kết quả tốt, nên mua thêm.",
+    "Cổ phiếu đang rẻ nên mua ngay.",
+])
+def test_real_advice_is_still_caught(sentence):
+    assert advice(sentence, "vi")

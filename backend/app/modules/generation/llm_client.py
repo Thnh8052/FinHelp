@@ -73,6 +73,9 @@ def _drop(piece: str) -> None:
     """The listener of a stream that nobody shows piece by piece."""
 
 
+FINISHED = (None, "", "stop", "tool_calls")  # the finish reasons of a whole reply ("length" is handled apart: a larger budget)
+
+
 async def _streamed(client: httpx.AsyncClient, url: str, headers: Dict, payload: Dict, on_delta: Callable[[str], None],
                     on_thinking: Optional[Callable[[], None]] = None, timeout: Optional[httpx.Timeout] = None,
                     note: Optional[Dict] = None) -> Tuple[int, str, Optional[str]]:
@@ -271,13 +274,17 @@ async def _complete(messages: List[Dict[str, str]], max_tokens: int, json_mode: 
                     logger.warning(f"LLM reply still cut at max_tokens={payload['max_tokens']}, the ceiling: no usable result")
                     note["status"] = "truncated"
                     raise LLMTruncatedError(Code.LLM_UNAVAILABLE)  # not the empty or half text: no caller may take it for an answer
-                note["status"] = "ok"
-                return content
-            if status < 500 and status not in RETRYABLE_STATUS:
+                if finish in FINISHED:
+                    note["status"] = "ok"
+                    return content
+                # the provider stopped the reply ("insufficient_system_resource", "aborted", "content_filter"): half an answer, asked again like a failed call (R7)
+                logger.warning(f"LLM call attempt {attempt}/{retries}: reply interrupted ({finish})")
+            elif status < 500 and status not in RETRYABLE_STATUS:
                 # Auth / bad-request errors do not heal by retrying.
                 note["status"] = "rejected"
                 raise LLMUnavailableError(Code.LLM_REJECTED, status=status)
-            logger.warning(f"LLM call attempt {attempt}/{retries}: HTTP {status}")
+            else:
+                logger.warning(f"LLM call attempt {attempt}/{retries}: HTTP {status}")
         except (httpx.HTTPError, json.JSONDecodeError) as exc:
             logger.warning(f"LLM call attempt {attempt}/{retries} failed: {type(exc).__name__}")
         if attempt < retries:

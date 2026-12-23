@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
-from app.modules.query_router.catalog_route import candidate_docs, clause_periods, company_key, company_matches, question_years, quarter_pairs, quarters_named, year_uncertain
+from app.modules.query_router.catalog_route import candidate_docs, clause_periods, company_key, company_matches, name_report_quarters, question_years, quarter_pairs, quarters_named, year_uncertain
 from app.modules.query_router.target_resolver import Filing, Target, alignment_note, resolve
 
 FISCAL = re.compile(r"\bfy\s?\d{2,4}\b|\bfiscal\b|năm tài chính", re.I)
@@ -138,6 +138,7 @@ def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = 
     if empty_docs and candidate_docs(question, [d.document_id for d in empty_docs], {d.document_id: d.card for d in empty_docs}):
         return TargetDecision()
 
+    question = name_report_quarters(question, [d.filing for d in named])
     by_id = {d.document_id: d for d in docs}
     basis = "fiscal" if FISCAL.search(question) else ("calendar" if CALENDAR.search(question) else "unspecified")
     cards_list = [d.card for d in docs]

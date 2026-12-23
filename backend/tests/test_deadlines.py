@@ -140,3 +140,43 @@ async def test_nothing_degraded_on_the_normal_path(monkeypatch):
 
 def _unused():
     return types  # keep the import for the fakes' SimpleNamespace in test_no_gate
+
+
+# R2, R6 (23/12/2026)
+async def test_with_the_remote_reranker_a_failure_never_loads_torch(monkeypatch):
+    """The memory report describes this machine's card and imports torch (seconds, or an ImportError where it is not installed): useless when the worker is remote."""
+    from app.modules.retrieval import hybrid_search
+
+    def loaded():
+        raise AssertionError("torch loaded")
+
+    monkeypatch.setattr(hybrid_search, "memory_report", loaded)
+    monkeypatch.setattr(settings, "REMOTE_GPU_URL", "http://gpu.test")
+    monkeypatch.setattr(settings, "RERANK_ENABLED", True)
+    monkeypatch.setattr(settings, "RERANK_DEADLINE_SECONDS", 0.05)
+    monkeypatch.setattr(settings, "RERANK_SECONDS_PER_PAIR", 0.0)
+    svc = HybridSearchService.__new__(HybridSearchService)
+    svc.embedder, svc.retriever, svc.chunk_repo, svc.reranker = _Embedder(), _Retriever(BY_DOCUMENT), _Chunks(TEXT, BY_DOCUMENT), _SlowReranker(2.0)
+    svc._qwen = {}
+
+    async def search_vectors(vectors, notebook_id, document_id=None, limit=5, per_vector_documents=None):
+        return [[{"chunk_id": "a1", "score": 0.9}, {"chunk_id": "a2", "score": 0.8}] for _ in vectors]
+
+    svc.retriever.search_vectors = search_vectors
+    assert [c["chunk_id"] for c in await svc.retrieve_research("q", [], "nb", "d1")] == ["a1", "a2"]
+
+
+async def test_the_head_start_of_the_reranker_has_a_deadline_too(monkeypatch):
+    monkeypatch.setattr(settings, "RERANK_ENABLED", True)
+    monkeypatch.setattr(settings, "RERANK_DEADLINE_SECONDS", 0.05)
+    monkeypatch.setattr(settings, "RERANK_SECONDS_PER_PAIR", 0.0)
+    svc = HybridSearchService.__new__(HybridSearchService)
+    svc.embedder, svc.retriever, svc.chunk_repo, svc.reranker = _Embedder(), _Retriever(BY_DOCUMENT), _Chunks(TEXT, BY_DOCUMENT), _SlowReranker(2.0)
+    svc._qwen = {}
+
+    async def search_vectors(vectors, notebook_id, document_id=None, limit=5, per_vector_documents=None):
+        return [[{"chunk_id": "a1", "score": 0.9}] for _ in vectors]
+
+    svc.retriever.search_vectors = search_vectors
+    await asyncio.wait_for(svc.prescore("q", "nb", "d1"), 1.0)  # best effort: it gives up, and the search goes on without the head start
+    assert svc._qwen == {}

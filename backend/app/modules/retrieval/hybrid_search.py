@@ -184,7 +184,8 @@ class HybridSearchService:
         try:
             vectors = await self.embedder.embed_queries([question])
             hits = (await self.retriever.search_vectors(vectors, notebook_id, document_id, settings.RETRIEVAL_POOL_SIZE))[0]
-            await self._score_cached(question, await self._hydrate([h["chunk_id"] for h in hits if h.get("chunk_id")], {}))
+            chunks = await self._hydrate([h["chunk_id"] for h in hits if h.get("chunk_id")], {})
+            await asyncio.wait_for(self._score_cached(question, chunks), rerank_deadline(len(chunks)))  # the search waits for this call: a hung worker must not hold it (R6)
         except Exception as exc:
             logger.warning(f"Prescore skipped: {type(exc).__name__}: {str(exc)[:120]}")
 
@@ -406,5 +407,6 @@ class HybridSearchService:
             except (RuntimeError, asyncio.TimeoutError) as exc:  # GPU out of memory even after the models took turns, or past the deadline
                 # An answer from the first-stage order (86.7 R@6 in the research) beats no answer.
                 _skipped_reranking(exc)
-                logger.warning(memory_report())
+                if not settings.REMOTE_GPU_URL:  # it describes this machine's card, and imports torch (R2)
+                    logger.warning(memory_report())
         return pool[: settings.RETRIEVAL_TOP_K]

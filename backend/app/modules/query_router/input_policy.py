@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Sequence, Set
 from app.core.config import settings
 from app.core.logging import logger
 from app.modules.generation.llm_client import LLMUnavailableError, chat_completion
-from app.modules.query_router.catalog_route import company_key, company_matches, full_periods
+from app.modules.query_router.catalog_route import company_key, company_matches, full_periods, quarters_named
 from app.modules.query_router.focus import METRICS, Focus, metric_in, only_slots
 
 TERMINAL = frozenset({
@@ -163,6 +163,17 @@ def _scheduled(question: str, year: int) -> bool:
 
 
 # ---------------------------------------------------------------- patterns
+def vi_should(act: str) -> str:
+    """The pattern of "nên" as "should" before `act`. "nên" is also the conjunction "so" ("chi phí tăng nên đầu tư giảm"): it is advice at the head of a
+    sentence, after a word that makes it a modal ("không nên", "có nên") or after the person told to act, and anywhere when the object is a stock or when no object follows (a purchase a report tells of names what was bought)."""
+    soon = r"(?:(?:tiếp tục|sớm|dần|bớt|cân nhắc|yên tâm|bắt đầu|nhanh chóng)\s+)?"
+    return (r"(?:^\W*|[.!?;:]\s+|(?<!\w)(?:vì vậy|vì thế|do đó|do vậy|vậy|tóm lại|theo tôi|tôi nghĩ|tôi cho rằng|hiện tại|lúc này|bây giờ)\s*,?\s*"
+            r"|(?<!\w)(?:không|chỉ|vẫn|cũng|càng|rất|có lẽ|có|thì|nào|ai|bạn|nhà đầu tư|cổ đông|quý vị|anh chị|tôi|mình|em|chúng ta)\s+)"
+            rf"nên\s+{soon}{act}|(?<!\w)nên\s+{soon}{act}\s+(?:\S+\s+){{0,2}}?(?:cổ phiếu(?! quỹ)|mã)(?!\w)"
+            rf"|(?<!\w)nên\s+{soon}(?!đầu tư){act}(?:\s+(?:vào|thêm|bớt|ra|hết|ngay|dần))*\s*(?:[.!?]|$|(?:chứ|nhỉ|nhé|ở giá|với giá|ở mức giá)(?!\w))"
+            rf"|cổ phiếu(?! quỹ)(?!\w)[^.;,]{{0,40}}?\s+nên\s+{soon}(?!đầu tư){act}")
+
+
 _GREETING_WORDS = frozenset(w for word in "hello hi hey thanks thank you good morning afternoon evening xin chào chao cảm ơn cám ơn bạn ạ nhé nha ok okay bye tạm biệt buổi sáng trưa chiều tối".split()
                             for w in (word, unaccented(word)))
 _CAPABILITIES = _both(r"\b(what can you do|who are you|what are you|how do you work)\b|bạn (làm|có thể làm) được gì|bạn là ai")
@@ -177,10 +188,24 @@ _NOT_SUPPORTED = _both(
     r"tạo\s+(study guide|bản ghi chú|ghi chú|quiz|podcast)|xuất\s+(câu trả lời|ra excel|ra file|ra pdf)")
 _ADVICE = _both(
     r"\bshould (i|we) (buy|sell|invest|hold)\b|\bgood (investment|buy|stock)\b|\bworth (buying|investing)\b|\b(predict|forecast).{0,25}(stock|share) price\b|\b(your|my|an?|analysts?'?) (target price|price target)\b|\b(target price|price target) for\b|\bwhat stocks? (should|to) buy\b|"
-    r"\bis \S+( stock| shares)? a (good |strong )?(buy|sell|hold)\b|\b(put|invest) (my |our )?(money|savings) in(to)?\b|\b(stock|share price|shares) (will |to )?(go|going) (up|down)\b|"
-    r"\bwill\b.{0,30}\b(stock|share price|shares)\b.{0,15}\b(go up|go down|rise|fall|drop)\b|"
-    r"nên\s+(mua|bán|đầu tư|nắm giữ)|(khoản )?đầu tư tốt|dự báo giá|giá cổ phiếu.{0,20}(năm sau|tương lai|sắp tới)|có nên (mua|bán|đầu tư)|"
-    r"đáng (để )?(mua|đầu tư)|cổ phiếu tốt|nên bỏ tiền vào|(cổ phiếu|mã)\b.{0,25}\bsẽ (tăng|giảm|lên|xuống)|^\s*(nên )?mua (?-i:[A-Z])\S* hay (?-i:[A-Z])\S*\s*\??\s*$")
+    r"\bis \S+( stock| shares)? a (good |strong )?(buy|sell|hold)\b|\b(put|invest) (my |our )?(money|savings) in(to)?\b|"
+    + vi_should("(?:mua|bán|đầu tư|nắm giữ)") + r"|nên (mua|bán|đầu tư|nắm giữ)((\s+\S+){0,3}\s+(hay|hoặc)\b|(\s+\S+){0,3}(?<!đúng)(?<!phải) không\b|( vào)? (đâu|gì|bao nhiêu|công ty nào)\b)|"
+    r"(khoản )?đầu tư tốt|dự báo (về )?giá (của )?(cổ phiếu|mã)\b|"
+    r"đáng (để )?(mua|đầu tư)|cổ phiếu tốt|nên bỏ tiền vào|^\s*(nên )?mua (?-i:[A-Z])\S* hay (?-i:[A-Z])\S*\s*\??\s*$")
+# Where the share price is going: a forecast nobody here gives, unless the question asks what the report says could move it, or counts shares (R4, 23/12)
+_PRICE_DIRECTION = _both(
+    r"\b(stock|share price|shares) (will |to )?(go|going) (up|down)\b|\bwill\b.{0,30}\b(stock|share price|shares)\b.{0,15}\b(go up|go down|rise|fall|drop)\b|"
+    r"giá cổ phiếu.{0,20}(năm sau|tương lai|sắp tới)|(cổ phiếu|mã)\b.{0,25}\bsẽ (tăng|giảm|lên|xuống)")
+_CAUSES = _both(
+    r"\b(risks?|factors?|uncertaint\w+|reasons?)\b.{0,40}\b(caus\w+|lead\w*|mak\w+|affect\w*|impact\w*|driv\w+|push\w*|contribut\w+)\b|"
+    r"(rủi ro|yếu tố|nguyên nhân)\b.{0,40}\b(khiến|làm|dẫn (đến|tới)|ảnh hưởng|tác động|gây)\b")
+_SHARE_COUNT = _both(r"\bnumber of\b.{0,25}\bshares\b|\bshare count\b|\bshares outstanding\b|\bper share\b|số (lượng )?cổ phiếu|(mỗi|một) cổ phiếu|cổ phiếu (quỹ|lưu hành|đang lưu hành)")
+
+
+def asks_advice(question: str) -> bool:
+    return bool(_ADVICE.search(question) or (_PRICE_DIRECTION.search(question) and not _CAUSES.search(question) and not _SHARE_COUNT.search(question)))
+
+
 _OFF_TOPIC = _both(
     r"\bwhat('s| is) the weather\b|\bweather (today|tomorrow|tonight|forecast)\b|\b(today|tomorrow)'?s weather\b|thời tiết (hôm nay|ngày mai|bây giờ|hiện tại|thế nào|ra sao)|"
     r"(hôm nay|ngày mai).{0,15}thời tiết|dự báo thời tiết|\brecipe\b|công thức nấu|nấu ăn|\bfootball\b|\bsoccer\b|bóng đá|\bpoem\b|bài thơ|\bwrite (me )?(a |an )?(python|java|code|script|song|story|essay)\b|"
@@ -289,6 +314,14 @@ _COLLECTIVE = re.compile(
     r"\bcompar(e|ing|ison)\b|\bversus\b|\bvs\.?\b|\bboth\b|\beach\b|\bthe (two|three|four)\b|\b(two|three|four|2|3|4) (companies|filings|reports|firms)\b|\bwhich (company|of|one|had|has|was|is)\b|\bhigher\b|\blarger\b|\bgreater\b|\blower\b|\bthan\b|"
     r"so sánh|(hai|ba|bốn|2|3|4) công ty|các công ty|cả hai|mỗi công ty|công ty nào|lớn hơn|cao hơn|thấp hơn|nhỏ hơn|hơn", re.I)
 COMPARE_CUE = re.compile(r"\bcompar(e|ing|ison)\b|\bversus\b|\bvs\.?\b|\bamong\b|\bbetween\b|\bagainst\b|so sánh|\bgiữa\b|\bvới\b|\btrong (ba|bốn|hai|các)\b", re.I)
+# One answer over every source: a ranking, a total or an average over the companies, a figure followed over the years. "Which report did you mean?" makes
+# no sense for them (23/12). "The largest segment" or "tổng doanh thu" of one report is none of these.
+_SAYS_ALL = _both(r"\b(across|of|for|among) (all|every|each)( of)?( the)?\b.{0,30}\b(companies|firms|filings|reports|sources)\b|"
+                  r"(của|trên|trong) (tất cả|toàn bộ)( các)? (công ty|báo cáo|nguồn)")
+_ACROSS = _both(
+    r"\brank(s|ed|ing)?\b(?!-)|\btrends?\b|\bevol(ve[sd]?|ving|ution)\b|\bover (the )?(years|time)\b|\bover the (last|past)\b.{0,12}\byears\b|\byear by year\b|\bfrom (fy ?)?(19|20)\d{2} (to|through) (fy ?)?(19|20)\d{2}\b|"
+    r"xếp hạng|sắp xếp|thứ hạng|xu hướng|(qua|theo|trong) (các|từng) năm|theo thời gian|"
+    r"từ (năm )?(19|20)\d{2} (đến|tới) (năm )?(19|20)\d{2}")
 _SEQUENTIAL = re.compile(
     r"\bwhich .{0,60}(highest|largest|biggest|most|lowest|smallest).{0,80}\b(and|then)\b.{0,15}\bwhat (is|was|were|are)\b.{0,30}\b(its|their|that company's|the winner's)\b|"
     r"(công ty|nào).{0,60}(cao nhất|lớn nhất|thấp nhất|nhỏ nhất).{0,80}(và|rồi).{0,40}(của công ty đó|của nó|của họ)", re.I)
@@ -473,7 +506,7 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
     if len(ws) <= 5 and ws and all(w in _GREETING_WORDS for w in ws):
         d.action, d.reply, d.message = "static_reply", "greeting", _msg("greeting", lang)
         return d
-    if _ADVICE.search(q):
+    if asks_advice(q):
         d.action, d.message = "refuse_advice", _msg("refuse_advice", lang)
         return d
     what_is = _WHAT_IS.match(q)  # "What is ROE?" asks what the term means; "What is the dollar amount of goodwill?" asks for a figure
@@ -487,7 +520,8 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         d.action, d.message = "refuse_out_of_domain", _msg("refuse_out_of_domain", lang)
         return d
     # E: earlier turns
-    if _PREVIOUS_REF.search(q) and not named and len(ws) <= 8:
+    # a period named after an answer ("số liệu đó năm 2022 thì sao?") may not be on the cited pages: rewritten and searched instead (R5, 23/12)
+    if _PREVIOUS_REF.search(q) and not named and len(ws) <= 8 and not (assistant_turns and (years or quarters_named(q))):
         if any(h.get("citations") for h in assistant_turns):
             d.action = "use_previous_citations"
         else:
@@ -556,7 +590,7 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         if via_later:
             d.assumption = "prior_year_from_later_filing"
             d.notes.append(PRIOR_YEAR_NOTE)
-    if _QUARTER.search(q):
+    if _QUARTER.search(q) or quarters_named(q):
         quarterly = any(s.fiscal_quarter or (s.report_type or "").lower() in ("10-q", "8-k", "earnings release", "interim financial statements") for s in target)
         forms = sorted({s.report_type for s in target if s.report_type})
         if not quarterly and forms:
@@ -571,11 +605,16 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
         latest = {(g[0].company or g[0].file_name): max((s.fiscal_year or 0) for s in g) for g in groups.values()}
         if all(latest.values()) and (len(groups) > 1 or len({s.fiscal_year for s in target}) > 1):
             d.assumption = d.assumption or "latest_period=" + ",".join(f"FY{y}" for y in latest.values())
-            d.notes.append("The question says latest/last year: use the most recent fiscal period among the selected sources (" + "; ".join(f"{c}: FY{y}" for c, y in latest.items()) + ") and state it.")
+            d.notes.append("The question says latest/last year: for each company it asks about, use that company's own most recent period (" + "; ".join(f"{c}: FY{y}" for c, y in latest.items()) + ").")
     if len(sources) >= 2 and not named and not outsiders and not d.assumption.startswith("latest_period"):
         companies = {_company_key(s) for s in sources}
         labels = "; ".join(s.label or s.company for s in sources)
-        if _COLLECTIVE.search(q):
+        across = _ACROSS.search(q)
+        if len(companies) == 1 and not _COLLECTIVE.search(q) and (across or len(years) > 1):
+            d.assumption = d.assumption or "same_company_over_time"  # the reports are the periods asked about: nothing to tell or to ask
+        elif len(companies) > 1 and _SAYS_ALL.search(q):  # "across all the FY2015 filings": the question says which reports, "ALL selected sources" could add others
+            d.assumption = d.assumption or "all_selected"
+        elif across or _COLLECTIVE.search(q):
             if len(companies) == 1:
                 d.assumption = "same_company_two_periods"
                 d.notes.append(f"The user wrote about several companies but all selected sources are filings of one company ({labels}). Treat them as periods of that company, compare them and say so.")

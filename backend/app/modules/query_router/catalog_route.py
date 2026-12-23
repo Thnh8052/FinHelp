@@ -36,9 +36,25 @@ _COUNT = re.compile(r"(\b(?:than|over|under|about|around|approximately|nearly|al
                     r"hơn|trên|dưới|khoảng|gần|có|đạt|vượt|đủ|tuyển|mở|đóng)\s+)(?:19|20)\d{2}(?=\s+(?:nhân viên|người|lao động|cửa hàng|employees|people|workers|stores)\b)", re.I)
 
 
+# Other ways to write a quarter (R3, 23/12), read as "Q2" / "Q2 2023": "2nd quarter", "2Q23", "Q2'23", "Q2FY23", "second-quarter", "quí 2", "quý thứ hai"
+_SHORT_YEAR = r"['’]?(\d{2})(?![\d%]|[.,]\d|\s*%)"
+_Q_FORMS = [
+    (re.compile(r"\b([1-4])\s?(?:st|nd|rd|th)[\s-]+(?:fiscal\s+)?quarter\b", re.I), r"Q\1"),
+    (re.compile(rf"\b([1-4])Q{_SHORT_YEAR}", re.I), r"Q\1 20\2"),
+    (re.compile(r"\b([1-4])Q(?=\W|(?:19|20)\d{2}|fy|$)", re.I), r"Q\1 "),
+    (re.compile(r"\bQ([1-4])\s?['’](\d{2})(?!\d)", re.I), r"Q\1 20\2"),
+    (re.compile(r"\bQ([1-4])(?=fy)", re.I), r"Q\1 "),
+    (re.compile(r"\b(first|second|third|fourth)-(?=quarter\b)", re.I), r"\1 "),
+    (re.compile(r"\bqu[íi]\s+(?=(?:th[ứu]\s+)?(?:[1-4]|iv|i{1,3}|một|nhất|hai|ba|tư|bốn)(?!\w))", re.I), "quý "),
+    *((re.compile(rf"\bqu[ýy]\s+th[ứu]\s+(?:{names})(?!\w)", re.I), f"quý {n}") for n, names in ((1, "1|nh[ấa]t"), (2, "2|hai"), (3, "3|ba"), (4, "4|t[ưu]"))),
+]
+
+
 def full_periods(text):
-    """The question as the period rules read it: two-digit fiscal years in four digits, a figure that looks like a year masked. Only the rules read
-    this text; the models get the question as typed."""
+    """The question as the period rules read it: quarters in one form, two-digit fiscal years in four digits, a figure that looks like a year masked.
+    Only the rules read this text; the models get the question as typed."""
+    for form, plain in _Q_FORMS:
+        text = form.sub(plain, text or "")
     text = _SHORT_FY.sub(lambda m: m.group(1).rstrip("'’") + ("20" if int(m.group(2)) < 50 else "19") + m.group(2), text or "")
     text = _COUNT.sub(r"\1####", text)
     return _AMOUNT.sub(lambda m: m.group(0) if _YEAR_WORD.search(text[:m.start()]) else "####", text)
@@ -54,7 +70,7 @@ _QUARTERS = re.compile(
 def quarters_named(text):
     """Every quarter the text names, with or without a year, in order: "Q1 and Q2", "quý 1, 2 và 3"."""
     out = []
-    for q, ordinal, vi in _QUARTERS.findall(text.lower()):
+    for q, ordinal, vi in _QUARTERS.findall(full_periods(text).lower()):
         out += [QNUM[g] for g in (re.findall(_VI_Q, vi) if vi else [q or ordinal])]
     return list(dict.fromkeys(out))
 
@@ -63,6 +79,43 @@ def quarter_pairs(text):
     """Every (year, quarter) the text names, in order, each once: "Q2 2023" and "quý 2 năm 2023" are both (2023, 2)."""
     text = full_periods(text)
     return list(dict.fromkeys((int(y), QNUM[re.sub(r"^qu[ýy]\s*", "", q)]) for q, y in QPAIR.findall(text.lower())))
+
+
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+_MONTH = "(?P<month>" + "|".join(rf"{m[:3]}(?:{m[3:]})?" if m[3:] else m for m in _MONTHS) + r")\.?"
+_LENGTH = r"(?:quarter|half|period|(?:three|six|nine|thirteen|twenty[- ]six|thirty[- ]nine|3|6|9|13|26|39)\s+(?:months?|weeks?))"
+_VI_LENGTH = r"(?:quý|kỳ|(?:ba|sáu|chín|3|6|9)\s+tháng)"
+_ENDED = [re.compile(p, re.I) for p in (
+    rf"\b{_LENGTH}\s+(?:that\s+)?end(?:ed|ing)\s+(?:on\s+)?{_MONTH}\s*(?P<day>\d{{1,2}})?(?:st|nd|rd|th)?\s*,?\s+(?P<year>(?:19|20)\d{{2}})(?!\d)",
+    rf"\b{_LENGTH}\s+(?:that\s+)?end(?:ed|ing)\s+(?:on\s+)?(?P<day>\d{{1,2}})(?:st|nd|rd|th)?\s+{_MONTH}\s*,?\s+(?P<year>(?:19|20)\d{{2}})(?!\d)",
+    rf"(?<!\w){_VI_LENGTH}\s+kết thúc\s+(?:vào\s+)?(?:(?:ngày\s+)?(?P<day>\d{{1,2}})\s*(?:/|-|tháng)\s*|tháng\s+)(?P<month>\d{{1,2}})\s*(?:/|-|năm)\s*(?P<year>(?:19|20)\d{{2}})(?!\d)")]
+_FIRST_MONTHS = [(re.compile(p, re.I), q) for p, q in (
+    (r"\bfirst\s+(?:half|six\s+months|6\s+months)\s+of\s+(?:the\s+)?((?:fiscal\s+)?(?:year\s+)?(?:fy\s?)?)((?:19|20)\d{2})(?!\d)", 2),
+    (r"\bfirst\s+(?:nine|9)\s+months\s+of\s+(?:the\s+)?((?:fiscal\s+)?(?:year\s+)?(?:fy\s?)?)((?:19|20)\d{2})(?!\d)", 3),
+    (r"(?<!\w)(?:(?:sáu|6)\s+tháng\s+đầu|n[ửu]a\s+đầu)\s+(?:của\s+)?((?:năm\s+)?(?:tài chính\s+)?)((?:19|20)\d{2})(?!\d)", 2),
+    (r"(?<!\w)(?:chín|9)\s+tháng\s+đầu\s+(?:của\s+)?((?:năm\s+)?(?:tài chính\s+)?)((?:19|20)\d{2})(?!\d)", 3),
+    (r"\b(?:h1|1h)\s?((?:fy\s?)?)((?:19|20)\d{2})(?!\d)", 2))]
+
+
+def name_report_quarters(text, filings):
+    """The question with a period end ("the quarter ended June 30, 2023") or the first months of a year ("6 tháng đầu năm 2023") written as the quarter of
+    the report that prints them, when `filings` has it. Only to CHOOSE the report: a six-month figure is that report's year-to-date column, not its
+    quarter, so nothing else may read this text. The date decides, not the calendar (NIKE's quarter ended November 30, 2023 is its Q2 of fiscal 2024)."""
+    quarterly = [f for f in filings if f.fiscal_quarter and f.fiscal_year]
+
+    def by_end(m):
+        month, day = m["month"].lower(), m["day"]
+        month = int(month) if month.isdigit() else next(n for n, name in enumerate(_MONTHS, 1) if name.startswith(month))
+        end = f"{m['year']}-{month:02d}" + (f"-{int(day):02d}" if day else "")
+        pairs = {(f.fiscal_quarter, f.fiscal_year) for f in quarterly if (f.period_end or "").startswith(end)}
+        return "Q{} {}".format(*pairs.pop()) if len(pairs) == 1 else m.group(0)
+
+    text = re.sub(r"\b(h1|1h)['’]?(\d{2})(?!\d)", r"\1 20\2", text or "", flags=re.I)
+    for ended in _ENDED:
+        text = ended.sub(by_end, text)
+    for first, q in _FIRST_MONTHS:
+        text = first.sub(lambda m, q=q: f"Q{q} {m.group(1)}{m.group(2)}" if any((f.fiscal_quarter, f.fiscal_year) == (q, int(m.group(2))) for f in quarterly) else m.group(0), text)
+    return text
 
 
 # Ordinary words of a financial question: never a company name on their own

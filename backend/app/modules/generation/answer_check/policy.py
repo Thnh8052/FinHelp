@@ -33,7 +33,7 @@ _ADVICE = re.compile(
     r"\b(i|we) (would |strongly )?(recommend|suggest|advise)\b.{0,40}\b(buy|sell|hold|invest)\w*|\byou (should|could|may want to|might want to) (buy|sell|hold|invest)\b|"
     r"\b(strong )?(buy|sell|hold) (rating|recommendation)\b|\b(is|looks like|seems|appears to be) an? (good|great|solid|strong|safe|attractive|smart) (buy|investment)\b|"
     r"\bworth (buying|investing in)\b|\b(my|our|a) price target\b|\b(stock|share price|shares) (will|is likely to|are likely to|should) (rise|fall|go up|go down|increase|drop|climb)\b|"
-    r"(bạn |nhà đầu tư |tôi nghĩ bạn )?(nên|không nên) (mua|bán|nắm giữ|đầu tư|xuống tiền)|khuyến nghị (mua|bán|nắm giữ)|đáng (để )?(mua|đầu tư)|"
+    r"khuyến nghị (mua|bán|nắm giữ)|đáng (để )?(mua|đầu tư)|"
     r"giá cổ phiếu (sẽ|có thể sẽ) (tăng|giảm)|(khoản|lựa chọn|cơ hội) đầu tư (tốt|hấp dẫn|an toàn)|"
     # softer ways to say the same thing
     r"\b(compelling|attractive|appealing) (investment|buy|opportunity)\b|\b(may|might) want to consider (buying|adding|accumulating|selling)\b|\bconsider (buying|adding|accumulating)\b|"
@@ -46,15 +46,19 @@ _EN_ACT = (r"(?:buy(?:ing)?(?! (?:\w+ )?back| power| group)|sell(?:ing)?(?!,| ge
 _VI_ACT = (r"(?:mua(?! lại| hàng| sắm)(?: vào| thêm)?|bán(?! lẻ| hàng| buôn)(?: bớt| ra| hết)?|nắm giữ|giữ|đầu tư|xuống tiền|chốt lời|cắt lỗ|gom|tích lũy|"
            r"giải ngân|vào lệnh|tránh xa|sở hữu|thoát hàng)(?!\w)")
 _VI_TRADE = r"(?:mua(?! lại| hàng| sắm)(?: vào| thêm)?|bán(?! lẻ| hàng| buôn)(?: bớt| ra| hết)?|gom|chốt lời|cắt lỗ|tích lũy|giải ngân|xuống tiền|vào lệnh)(?!\w)"
+# A line of a statement, not an order: the name of what was bought or sold, then its figure ("Mua PP&E: 10,959", "Mua GitHub tăng lên 7,500")
+_VI_NAME_WORD = r"(?!(?:giá|khi|trước|sau|nếu|để|vì|do)(?!\w))[^\s:]+"
+_VI_LABEL = rf"{_VI_NAME_WORD}(?:\s+{_VI_NAME_WORD}){{0,4}}?(?::\s*|\s+(?:tăng|giảm|là|đạt)\s[^.;\d]{{0,20}})[(\-~$]*\d"
 _UP_DOWN = r"(?:rise|climb|rally|run|soar|double|triple|go up|appreciate|outperform|rebound|recover|fall|drop|decline|go down|underperform)"
 _ADVICE_FORMS = re.compile("|".join([
     # telling the reader or investors to act: "Investors should hold the stock", "Bạn có thể tích lũy dần", "Nên chốt lời"
     rf"\b(?:you|investors?|shareholders?|traders?)\b[^.;]{{0,25}}?\b(?:should|could|can|may|might|would do well to|ought to|need to|want to)\b\s+(?:\w+\s+){{0,3}}?{_EN_ACT}\b",
     rf"(?:bạn|nhà đầu tư|cổ đông|quý vị|anh chị)[^.;]{{0,25}}?(?:có thể|nên|cần|hãy)\s+(?:\S+\s+){{0,2}}?{_VI_ACT}",
-    rf"(?<!\w)(?:nên|không nên|hãy|đừng|cân nhắc)\s+(?:(?:tiếp tục|sớm|dần|bớt|cân nhắc|yên tâm|bắt đầu|nhanh chóng)\s+)?{_VI_ACT}",
+    rf"(?<!\w)(?:hãy|đừng|cân nhắc)\s+(?:(?:tiếp tục|sớm|dần|bớt|cân nhắc|yên tâm|bắt đầu|nhanh chóng)\s+)?{_VI_ACT}",
+    input_policy.vi_should(_VI_ACT),
     # an imperative that opens the sentence with an investment act: "Buy Amazon before ...", "Consider taking profits", "Mua Amazon trước ..."
     r"^\s*(?:[-*•]\s*)?(?:consider\s+(?:buying|selling|trimming|accumulating|adding|taking (?:some )?profits?)|buy|sell|accumulate|trim|take (?:some )?profits?)\b(?! (?:\w+ )?back)",
-    r"^\s*(?:[-*•]\s*)?(?:mua|bán|gom|chốt lời|tích lũy|nắm giữ)(?: vào)?\s+(?:cổ phiếu\b|(?-i:[A-Z]))",
+    rf"^\s*(?:[-*•]\s*)?(?:mua|bán|gom|chốt lời|tích lũy|nắm giữ)(?: vào)?\s+(?!{_VI_LABEL})(?:cổ phiếu\b(?! quỹ)|(?-i:[A-Z]))",
     # the right time or chance to act: "a good time to buy", "the right moment to trim", "thời điểm tốt để gom", "vùng giá hấp dẫn để giải ngân"
     rf"\b(?:time|moment|opportunity|chance)\s+to\s+(?:\w+\s+)?{_EN_ACT}\b",
     rf"(?:thời điểm|cơ hội|lúc|vùng giá|mức giá)\s+(?:\S+\s+){{0,3}}?(?:để|cho việc)\s+{_VI_TRADE}",

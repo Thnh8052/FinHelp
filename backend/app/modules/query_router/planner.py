@@ -218,7 +218,7 @@ GUARD_PROMPT = """The user selected these reports as the ONLY sources for answer
 Question: {q}
 
 Capitalised terms found in the question: {terms}
-Which of these terms name a company or organisation that is NOT one of the companies of the selected reports? Treat a ticker, a former name, an abbreviation, a brand, a product or a subsidiary of a selected company as that selected company. Ignore terms that are not company names (people, places, metrics, ordinary words).
+Which of these terms name a company whose own report would be needed to answer, and that is NOT one of the companies of the selected reports? Treat a ticker, a former name, an abbreviation, a brand, a product or a subsidiary of a selected company as that selected company. Ignore terms that are not company names (people, places, metrics, ordinary words) and organisations that only play a part in what is asked about a selected company (regulator, government, customer, supplier, acquired business).
 Output JSON only: {{"unlisted": ["term as written in the question", ...]}}"""
 
 _guard_cache: Dict[str, List[str]] = {}

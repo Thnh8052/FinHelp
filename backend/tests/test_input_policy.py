@@ -378,7 +378,7 @@ async def test_partial_answer_when_one_part_is_about_a_selected_company(monkeypa
     r = await orch.execute_query("Compare Nike's revenue with Tesla's revenue", "nb", document_ids=["d1"])
     assert r["charged"] is True and r["intent"] != "out_of_scope"
     notes = seen["answers"][0][1]
-    assert any("Tesla" in n and "NOT in the selected sources" in n for n in notes)
+    assert any(n.startswith("No report of Tesla is among the selected sources. Use what the excerpts say about Tesla.") for n in notes)
     r = await orch.execute_query("What was Tesla's revenue?", "nb", document_ids=["d1"])  # nothing about a selected company: refuse
     assert r["intent"] == "out_of_scope" and r["charged"] is False and "Tesla" in r["answer"]
 
@@ -579,3 +579,92 @@ async def test_a_missing_period_offers_to_edit_the_question(monkeypatch, questio
     assert r["intent"] == intent
     assert r["actions"] == {"chooser": [], "search_more": None, "edit_question": True, "try_again": False}
     assert r["trace"]["actions"] == r["actions"]  # kept for a reloaded chat
+
+
+# ---------------------------------------------------------------- 23/12/2026: R4, R5 and the note that asks "which one"
+AMZN23, AMZN22 = (SourceInfo("Amazon.com, Inc.", "10-K", y, None, f"Amazon.com, Inc. | 10-K | FY{y}", years_covered=[y - 2, y - 1, y], ticker="AMZN") for y in (2023, 2022))
+AMZN21 = SourceInfo("Amazon.com, Inc.", "10-K", 2021, None, "Amazon.com, Inc. | 10-K | FY2021", years_covered=[2019, 2020, 2021], ticker="AMZN")
+
+
+@pytest.mark.parametrize("question", [
+    "Rủi ro nào có thể khiến giá cổ phiếu Amazon giảm trong tương lai?", "What risks could cause Amazon's stock to go down?",
+    "Which factors may cause Amazon's share price to go down?", "Những yếu tố nào có thể làm giá cổ phiếu Amazon sẽ giảm?",
+    "Số lượng cổ phiếu của Amazon sẽ giảm bao nhiêu sau khi mua lại?", "Will the number of Amazon shares outstanding go down after the buyback?",
+    "Ban lãnh đạo dự báo giá năng lượng thế nào?", "Dự báo giá vốn hàng bán của Amazon năm 2024", "Vì sao chi phí tăng nên đầu tư của Amazon giảm năm 2023?",
+    "Vi sao chi phi tang nen dau tu cua Amazon giam nam 2023?",
+])
+def test_a_question_about_the_report_is_not_refused_as_advice(question):
+    assert act(question, [AMZN23, AMZN22]).action != "refuse_advice"
+
+
+@pytest.mark.parametrize("question", [
+    "Có nên mua cổ phiếu Amazon không?", "Co nen mua co phieu Amazon khong?", "Nên mua Amazon hay không?", "Tôi nên bán Amazon không?", "Amazon nên mua hay bán?",
+    "Cổ phiếu nào nên mua?", "Với 100 triệu nên đầu tư vào đâu?", "Lãi tăng đều, vậy nên mua cổ phiếu này chứ?", "Dự báo giá cổ phiếu Amazon năm sau", "Giá cổ phiếu Amazon sẽ tăng hay giảm?",
+    "Costco nên mua ở giá nào?", "Nike đang lãi nên mua vào chứ?",
+    "Will Amazon's stock go up next year?", "Given these risks, will the stock go down?", "Với các rủi ro này, cổ phiếu Amazon sẽ giảm chứ?", "Should I buy Amazon?",
+])
+def test_a_request_for_advice_is_still_refused(question):
+    assert act(question, [AMZN23, AMZN22]).action == "refuse_advice"
+
+
+AMZN_HIST = [{"role": "user", "content": "What was Amazon's revenue in 2023?"},
+             {"role": "assistant", "content": "Revenue was $574,785 million [1].", "citations": [{"document_id": "K23", "page": 40, "chunk_id": "c1"}]}]
+
+
+@pytest.mark.parametrize("question", ["And what was that figure in 2022?", "số liệu đó năm 2022 thì sao?", "Is that figure higher in Q2?", "số liệu này quý 2 thì sao?"])
+def test_a_follow_up_that_names_a_period_is_searched_again(question):
+    """The cited pages may not show that period."""
+    assert act(question, [AMZN23, AMZN22], history=AMZN_HIST).action == "rewrite_followup"
+
+
+def test_that_page_still_means_the_cited_page():
+    assert act("What does that page say?", [AMZN23, AMZN22], history=AMZN_HIST).action == "use_previous_citations"
+    assert act("số liệu đó năm 2022 thì sao?", [AMZN23, AMZN22]).action == "ask_clarify"  # no earlier answer: nothing to point back to
+
+
+@pytest.mark.parametrize("question", [
+    "How has revenue evolved over the years?", "Did operating margin improve from 2021 to 2023?", "What is the trend in net income?",
+    "Doanh thu tăng trưởng thế nào qua các năm?", "Doanh thu năm 2021, 2022 và 2023 là bao nhiêu?", "Xu hướng biên lợi nhuận ra sao?",
+])
+def test_a_figure_followed_over_the_reports_of_one_company_is_answered_once(question):
+    d = act(question, [AMZN21, AMZN22, AMZN23])
+    assert d.action == "proceed" and not any("which source" in n or "several companies" in n for n in d.notes)
+
+
+@pytest.mark.parametrize("question", [
+    "Across all the FY2022 company filings in the selected workspace, rank the companies by operating margin, highest first.",
+    "Rank them by net income.", "What is the average net margin of all the companies?", "Xếp hạng theo doanh thu.", "Tổng doanh thu của tất cả công ty là bao nhiêu?",
+    "How did revenue change from 2021 to 2022?",
+])
+def test_a_ranking_or_a_total_over_several_companies_is_answered_once(question):
+    d = act(question, [KO22, PEP22])
+    assert d.action == "proceed" and not any("which source" in n for n in d.notes)
+
+
+@pytest.mark.parametrize("question", ["What was the revenue?", "What is the largest segment?", "Tổng doanh thu là bao nhiêu?", "What was total revenue in 2022?"])
+def test_an_unclear_question_over_several_companies_still_asks(question):
+    assert act(question, [KO22, PEP22]).action == "answer_per_source_and_ask"
+
+
+@pytest.mark.parametrize("question", ["Across all the FY2022 company filings in the selected workspace, rank the companies by operating margin.",
+                                      "Xếp hạng doanh thu năm 2022 của tất cả các công ty."])
+def test_a_question_that_says_which_reports_it_covers_gets_no_note_about_all_of_them(question):
+    """"ALL selected sources" would add the FY2023 report the question leaves out."""
+    d = act(question, [KO22, PEP22, AMZN23])
+    assert d.action == "proceed" and not any("ALL selected sources" in n for n in d.notes)
+
+
+def test_the_latest_period_is_each_company_s_own():
+    """One list of periods read as one period for everybody: a question about a water utility was answered with "the most recent fiscal period is Amcor's FY2022"."""
+    d = act("Compare the latest revenue of the two companies", [KO22, NIKE19, NIKE23])
+    note = next(n for n in d.notes if "latest/last year" in n)
+    assert note == ("The question says latest/last year: for each company it asks about, use that company's own most recent period "
+                    "(The Coca-Cola Company: FY2022; NIKE, Inc: FY2023).")
+
+
+def test_the_unlisted_check_asks_for_companies_whose_own_report_is_needed():
+    """A regulator, a customer or an acquired business the selected report tells about is no missing report (12 notes in 350 questions, 5 of them wrong)."""
+    from app.modules.query_router.planner import GUARD_PROMPT
+
+    assert "name a company whose own report would be needed to answer" in GUARD_PROMPT
+    assert "(regulator, government, customer, supplier, acquired business)" in GUARD_PROMPT

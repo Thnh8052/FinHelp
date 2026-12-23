@@ -226,8 +226,9 @@ class RAGWorkflowOrchestrator:
         if unlisted:
             infos = [source_info(d) for d in scope]
             if mentions or mentioned_sources(query, infos) or COMPARE_CUE.search(query):  # part of the question is about the selected sources (or tagged): answer that part
-                notes.append(f"The question also asks about {', '.join(unlisted)}, which is NOT in the selected sources. Answer only for the selected sources, then state clearly "
-                             f"that {', '.join(unlisted)} cannot be covered because no source for it was selected, so any comparison with it is impossible.")
+                them = ", ".join(unlisted)
+                notes.append(f"No report of {them} is among the selected sources. Use what the excerpts say about {them}. If the question needs figures from "
+                             f"{them}'s own report, say that they are missing for that reason.")
             else:
                 search.cancel()
                 refusal = terminal("out_of_scope", unlisted_message(unlisted, scope, decision.lang), {"unlisted_companies": unlisted})
