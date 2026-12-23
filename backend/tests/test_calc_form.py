@@ -42,6 +42,13 @@ def test_a_missing_figure_the_formula_does_not_use_is_only_noted():
     assert reply["value"] == 2 and "c" in reply["note"]
 
 
+def test_the_reply_asks_to_explain_a_gap_once_and_keeps_it_in_the_conclusion():
+    for expression, key in (("a / b", "error"), ("a / 2", "note")):
+        said = run_form(_call(expression, a="4", b="missing"))[0][key]
+        assert "explain this gap once, in the opening sentence" in said and "in the conclusion, only say in a few words what it leaves open" in said
+        assert "tell the user which" not in said
+
+
 @pytest.mark.parametrize("arguments, word", [
     (json.dumps({"expression": "1 + 1"}), "inputs"), ("not json", "inputs"), (json.dumps({"inputs": [], "expression": "1"}), "inputs"),
     (_call("a / b", a="4"), "b"),                          # used, not listed

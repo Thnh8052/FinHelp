@@ -28,6 +28,8 @@ FORM_TOOL = {"type": "function", "function": {
 
 # asked for a year that is not over, the model wrote "missing" and stopped, with nine months printed for both years (21/12, approved by the owner)
 SHORTER = " If the documents print the same measure for a shorter period in both years, calculate that and state its length."
+# "tell the user which figure is missing" made the answer say it again and again: 12 of 27 answers against 6 (prompt_v6/RULE_LOI_DAN.md)
+ONCE = "explain this gap once, in the opening sentence; in the conclusion, only say in a few words what it leaves open."
 MAX_EXPRESSION = 2000
 _OPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b, ast.Div: lambda a, b: a / b}
 
@@ -76,7 +78,7 @@ def run_form(arguments: str) -> Tuple[Dict[str, Any], Optional[str]]:
     listed = re.compile(rf"(?<!\w)(?:{'|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True))})(?!\w)")
     said = f"{', '.join(missing)} {'is' if len(missing) == 1 else 'are'} missing from the documents"
     if set(missing) & set(listed.findall(expression)):
-        return {"error": f"not calculated: {said}. Calculate the parts whose figures are given, and tell the user which figure is missing." + SHORTER}, None
+        return {"error": f"not calculated: {said}. Calculate the parts whose figures are given. In the answer, " + ONCE + SHORTER}, None
     text = listed.sub(lambda m: f"v{names.index(m.group())}_", expression)
     unlisted = [w for w in dict.fromkeys(re.findall(r"[^\W\d]\w*", re.sub(r"\bv\d+_(?!\w)", " ", text)))]
     if unlisted and re.fullmatch(r"[\w\s.,+\-*/()×÷−]*", text) and "__" not in text and "." not in re.sub(r"\d\.\d", "", text):
@@ -90,5 +92,5 @@ def run_form(arguments: str) -> Tuple[Dict[str, Any], Optional[str]]:
         return {"error": "cannot evaluate: only the listed names and numbers with + - * / and brackets; no division by zero"}, None
     reply: Dict[str, Any] = {"value": _fmt_num(float(value))}
     if missing:  # listed, not used by this formula: the result stands, the gap is still said
-        reply["note"] = f"{said}: tell the user which figure is missing." + SHORTER
+        reply["note"] = f"{said}: in the answer, " + ONCE + SHORTER
     return reply, listed.sub(lambda m: printed[m.group()], expression)

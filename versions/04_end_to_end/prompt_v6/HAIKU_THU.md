@@ -659,3 +659,15 @@ Luật: `RULE_350_LAN_2.md`. Đề `haiku/items/full2`, trả lời `haiku/answe
 
 ## 38. DeepSeek: prompt v6 không có và có C2 (23/12, 200 câu, 0.663 USD)
 C2 tốt hơn: 12 câu khó 10 so với 5; 88 câu tính toán 83 so với 80; không câu hỏng nào. Chi tiết và giới hạn: `RULE_C2_DEEPSEEK.md`. Chủ dự án đã duyệt bật C2 đi kèm prompt v6 (23/12).
+
+## 39. Trình bày của DeepSeek với prompt v6 + C2: đọc trọn 100 bài (23/12)
+Mục 38 chủ yếu chấm đúng/sai. Đọc lại trọn bài: định dạng ổn (0 bảng hỏng, 0 chữ đậm hỏng, 0 dòng máy), 1 bài không có nút nguồn (04103), 3 bài nói "excerpt".
+Lỗi lặp lại, dù quy tắc 16 và 18 đã cấm: kết luận nói hai lần 9 bài (00288 00566 00822 01487 01009 01474 00669 00720 fb_expert_005); báo thiếu số từ 3 lần trở lên 11 bài; lưu ý thừa về ngày kết thúc năm tài chính 8 bài; thông tin không ai hỏi khoảng 8 bài (nặng nhất 00720, 453 từ); đoạn văn từ 110 từ 8 bài; chữ đậm từ 25 từ 8 bài. Khoảng 40/100 bài dính ít nhất một lỗi, đa số nhẹ.
+Nội dung, ngoài đáp án: 00917 nói khấu hao Xilinx "một mình giải thích" mức giảm 3.3 điểm biên gộp (thật ra tác động 6.1 điểm); 00216 nói hệ số thanh toán nhanh không có ý nghĩa vì tài liệu thiếu số; số hiện ra không khớp do làm tròn: 01484, mdg_b03_010.
+Haiku chỉ lặp kết quả 11/350: Haiku không đại diện cho DeepSeek cả ở phần trình bày.
+
+## 40. Thay một câu của quy tắc 16 để bớt lặp (DeepSeek, 45 câu, 24/12)
+Không đạt theo luật viết trước: câu lặp giảm 45 %, cần 50 %, và một câu từ đúng thành sai. Giữ câu cũ, mã không đổi. Chi tiết: `RULE_LAP_Y.md`.
+
+## 41. Đổi lời dặn của máy tính C2 khi thiếu số (DeepSeek, 9 câu x 3 lượt x 2 bên, 24/12)
+Đạt vừa đúng ngưỡng: bài lặp 12 xuống 6 trên 27, bài tốt 25 = 25. Chi tiết và một lỗi mới ở 04103: `RULE_LOI_DAN.md`.
