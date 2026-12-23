@@ -141,3 +141,25 @@ def test_a_pilot_can_name_its_questions():
     for wrong in ("0499", "nothing"):  # two matches, no match: a paid run never guesses
         with pytest.raises(SystemExit):
             v.pick(items, wrong)
+
+
+def test_each_prompt_is_asked_with_its_own_calculator(tmp_path, monkeypatch):
+    monkeypatch.setattr(v, "RESULTS", tmp_path)
+    monkeypatch.setattr(v.settings, "GENERATION_PROMPT", "v5")
+    seen = []
+
+    async def model(msgs, **kw):
+        await asyncio.sleep(0)
+        if msgs[-1]["role"] == "tool":
+            return "x" + META
+        form = "inputs" in json.dumps(kw["tools"])
+        seen.append((v.generator.SYSTEM_V6 in msgs[0]["content"], form))
+        args = {"inputs": [{"name": "a", "value": "4"}], "expression": "a / 2"} if form else {"expression": "4 / 2"}
+        return {"content": "", "tool_calls": [{"id": "1", "function": {"name": "calculate", "arguments": json.dumps(args)}}]}
+
+    monkeypatch.setattr(v.calculator, "chat_completion", model)
+    items = [item(n) for n in range(45)]
+    asyncio.run(v.run_live(items, 1, 9.0))
+    assert len(seen) == 90 and all(new == form for new, form in seen)
+    assert all(len(r["tool_trace"]) == 1 and r["tool_trace"][0]["result"] == {"value": 2} for arm in v.ARMS for r in v.load(1, arm).values())
+    assert v.todo(items, 1) == [] and v.settings.GENERATION_PROMPT == "v5"

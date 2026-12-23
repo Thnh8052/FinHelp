@@ -18,3 +18,10 @@ Số từ, câu bám nguồn hoàn toàn, câu có mâu thuẫn, khối JSON h�
 
 ## Câu chưa ai xem
 Câu chưa từng dùng ở VT-14 đến VT-16 chỉ được đếm trong tổng. Báo cáo không in mã, không đưa vào phần đọc tay, để 20 câu kín vẫn còn dùng được.
+
+## Sửa ngày 23/12, sau khi bật C2, TRƯỚC khi có câu trả lời nào của phép đo này
+- **So gì:** bản mới = prompt v6 + máy tính C2; bản cũ = prompt v5 + máy tính thường, như người dùng đang chạy. Đoạn trích, ghi chú, mô hình như nhau. Kết quả nói về cả gói, không tách riêng phần của prompt và phần của C2.
+- **Cách chạy:** hai bên thay phiên theo từng khối 20 câu, không cùng lúc, vì prompt là một công tắc chung cho cả chương trình. Lượt chính thức đầu tiên lưu ở `results/run2` (`run1` là 23 câu thử của bản prompt cũ hơn).
+- **Chấm:** đúng/sai bằng `gpt-6-luna` cho cả 688 câu; sau đó đọc tay với đáp án và đoạn trích mọi câu bộ chấm cho sai, và mọi câu hai bên lệch nhau. Báo cả điểm máy và điểm sau khi đọc tay; ngưỡng đạt ở trên tính theo điểm máy. Chấm bám nguồn: chưa chạy, hỏi chủ dự án nếu cần.
+- **20 câu kín:** hết kín từ khi Haiku chạy đủ 350 câu, nên mục "Câu chưa ai xem" không còn áp dụng. Cả 350 câu đã được dùng khi sửa prompt, nên điểm của bản mới có thể hơi cao so với câu hỏi mới hoàn toàn.
+- **Từng lượt một:** dừng và báo sau mỗi lượt.

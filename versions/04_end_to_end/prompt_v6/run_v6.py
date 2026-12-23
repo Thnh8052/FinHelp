@@ -1,7 +1,7 @@
 """Prompt v6 against v5 on the 350 questions (RULE.md, written before the run). One change: the prompt.
 
   python run_v6.py <main folder> dry                          calls and cost, 0 calls
-  python run_v6.py <main folder> live  --run 1 --max-usd 1.0  DeepSeek answers, both prompts interleaved, PAID, resumable
+  python run_v6.py <main folder> live  --run 1 --max-usd 1.0  DeepSeek answers, the prompts take turns, PAID, resumable
   python run_v6.py <main folder> judge --run 1 --max-usd 0.9  gpt-6-luna: right or wrong, and grounding, PAID, resumable
   python run_v6.py <main folder> report                       the rule applied to every finished run, 0 calls
 
@@ -31,6 +31,7 @@ OFFICIAL = {"fb": E2E / "results" / "single_tag", "gold": E2E / "results" / "mul
 UNLISTED = HERE.parent / "fix_trials" / "results" / "unlisted_trial2.jsonl"  # the unlisted-company check with its wording of 23/12
 OLD_SEEN = ("experiments/vt15_answer_quality", "versions/05_latency/vt14_concise_answer")
 ARMS, RESULTS = ("v5", "v6"), HERE / "results"
+BLOCK = 20  # questions one prompt answers before the other: prompt and calculator are one setting for the whole process, and v6 has its own calculator (C2)
 
 sys.path[:0] = [str(CODE), str(E2E), str(VERSIONS)]
 _cwd = os.getcwd()
@@ -39,7 +40,7 @@ try:
     from app.core.config import settings  # noqa: E402
     from app.modules.generation import calculator, generator, llm_client  # noqa: E402
     from app.modules.generation.answer_check import policy, review  # noqa: E402
-    _dispatch = calculator.dispatch_tool  # before e2e: importing it swaps in a two-argument tracer of its own
+    _dispatch, _form = calculator.dispatch_tool, calculator.run_form  # before e2e: importing it swaps in a two-argument tracer of its own
     import e2e  # noqa: E402
     import judge as judge_mod  # noqa: E402
 finally:
@@ -55,7 +56,14 @@ def _traced(name, arguments, source=""):
     return result
 
 
-calculator.dispatch_tool = _traced
+def _traced_form(arguments):
+    reply, filled = _form(arguments)
+    if _TRACE.get() is not None:
+        _TRACE.get().append({"name": "calculate", "arguments": arguments, "result": reply, "filled": filled})
+    return reply, filled
+
+
+calculator.dispatch_tool, calculator.run_form = _traced, _traced_form
 assert (settings.GENERATION_PROMPT, settings.ANSWER_MODE, settings.OUTPUT_POLICY_ENABLED) == ("v5", "tool", True)
 assert all(Path(m.__file__).is_relative_to(CODE) for n, m in list(sys.modules.items()) if n.startswith("app.") and getattr(m, "__file__", None)), "not this checkout's backend"
 
@@ -102,11 +110,15 @@ def fixed(item):
     return not item["req"]["v5"]["messages"]
 
 
+def tools(arm):
+    return [calculator.FORM_TOOL, calculator.COMPARE_TOOL] if arm == "v6" and settings.CALC_FORM else calculator.TOOLS
+
+
 def sent(item, arm):
     """(messages, system of the closing conversation, key)."""
     base = item["req"][arm]["messages"]
     msgs, closing = generator.tool_messages(base), generator.tool_messages(base, tools=False)[0]["content"]
-    return msgs, closing, hashlib.sha256(json.dumps([settings.DEFAULT_LLM_MODEL, msgs, closing, calculator.TOOLS], ensure_ascii=False).encode("utf-8")).hexdigest()
+    return msgs, closing, hashlib.sha256(json.dumps([settings.DEFAULT_LLM_MODEL, msgs, closing, tools(arm)], ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 # ------------------------------------------------------------------ answers
@@ -187,7 +199,15 @@ async def run_live(items, run, max_usd, concurrency=8, limit=None):
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             return rec
 
-    recs = await asyncio.gather(*(one(i, a) for i, a in todo(items, run)[:limit]))
+    left, recs = todo(items, run)[:limit], []
+    order = {i["id"]: n // BLOCK for n, i in enumerate(items)}
+    try:
+        for block in range(len(items) // BLOCK + 1):
+            for arm in ARMS if block % 2 == 0 else ARMS[::-1]:
+                settings.GENERATION_PROMPT = arm
+                recs += await asyncio.gather(*(one(i, a) for i, a in left if a == arm and order[i["id"]] == block))
+    finally:
+        settings.GENERATION_PROMPT = "v5"
     print(f"written {sum(bool(r and r['answer_raw'] is not None) for r in recs)}, failed {sum(bool(r and r['error']) for r in recs)}, not asked (cap, or 5 failures in a row) {sum(r is None for r in recs)} "
           f"| first errors {[(r['id'], r.get('error') or r.get('finish_error')) for r in recs if r and (r.get('error') or r.get('finish_error'))][:3]} | spent {spent:.4f} USD of {max_usd}")
 
@@ -316,8 +336,6 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.mode in ("live", "judge") and args.max_usd <= 0:
         sys.exit("--max-usd is needed: this mode is paid")
-    if args.mode == "live" and settings.CALC_FORM:  # the prompt is one setting for the process: asked side by side, v6 would get v5's calculator
-        sys.exit("v6 now has its own calculator (CALC_FORM): write the two sides in turns, as run_c2.py does, before running this again")
     loaded = load_items()
     if args.ids:
         loaded = pick(loaded, args.ids)

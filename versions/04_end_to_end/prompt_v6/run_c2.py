@@ -18,17 +18,6 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results" / "c2"
 OFF, ON = "v6_now", "v6_form"
 BLOCK = 20  # questions written by one side before the other side's turn: the switch is one setting for the whole process
-_form = v.calculator.run_form
-
-
-def _traced(arguments):
-    reply, filled = _form(arguments)
-    if v._TRACE.get() is not None:
-        v._TRACE.get().append({"name": "calculate", "arguments": arguments, "result": reply, "filled": filled})
-    return reply, filled
-
-
-v.calculator.run_form = _traced
 
 
 def tools(arm):
