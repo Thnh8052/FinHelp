@@ -2,7 +2,7 @@
 1. They were not in the trace: nobody could tell afterwards what the model had been told.
 2. An assumption shown above the answer (the "understood" line) was also asked of the answer: "State the assumption in one short sentence at the
    start", next to the input policy's "... and say so" for the same year, so answers opened by repeating the line above them (3 of 3 dev samples).
-   A part of a message with several questions has no understood line: it still states its assumption.
+   Since 23/12 no assumption is written at all, neither shown nor in a note: about half were false or needless, and two answers obeyed them.
 3. The notes named a report by its machine label "Amazon.com, Inc. | 10-K | FY2019 (ended 2019-12-31)", and answers copied it word for word."""
 from app.modules.query_router.input_policy import PRIOR_YEAR_NOTE
 from app.modules.query_router.target_scope import decide_targets
@@ -20,7 +20,7 @@ def _notes(seen, n=0):
 # ------------------------------------------------------------------ 1. the notes are in the trace
 async def test_the_notes_sent_with_the_answer_are_in_the_trace(monkeypatch):
     orch, seen = _orchestrator(NIKE_BOTH, monkeypatch)
-    r = await orch.execute_query("What was Nike's revenue?", "nb", document_ids=["d1", "d2"])
+    r = await orch.execute_query("What was Nike's revenue in the latest year?", "nb", document_ids=["d1", "d2"])
     assert _notes(seen) and r["trace"]["notes"] == _notes(seen)
 
 
@@ -32,22 +32,24 @@ async def test_each_part_of_a_message_with_several_questions_keeps_its_notes(mon
 
 
 # ------------------------------------------------------------------ 2. what the understood line shows is not asked again
-async def test_an_assumption_shown_above_the_answer_is_given_to_the_model_but_not_asked_again(monkeypatch):
+async def test_a_year_of_a_later_report_is_neither_assumed_aloud_nor_asked_of_the_answer(monkeypatch):
     for question in ("What was Nike's revenue in 2018?", "Doanh thu của Nike năm 2018 là bao nhiêu?"):
         orch, seen = _orchestrator(NIKE19, monkeypatch)
         r = await orch.execute_query(question, "nb", document_ids=["d1"])
         notes = _notes(seen)
-        assert "2018" in r["understood"]  # the line above the answer says where FY2018 comes from
-        assert PRIOR_YEAR_NOTE not in notes and not any("State the assumption" in n for n in notes)
-        said = [n for n in notes if "FY2018" in n and "do not repeat" in n]
-        assert len(said) == 1  # the model still knows the assumption, once
+        assert "Assumed" not in r["understood"] and "Giả định" not in r["understood"] and "NIKE, Inc 10-K FY2019" in r["understood"]
+        assert notes == []
 
 
-async def test_a_part_without_an_understood_line_still_states_its_assumption(monkeypatch):
+def test_the_note_on_prior_years_asks_for_no_sentence_in_the_answer():
+    assert "comparative columns" in PRIOR_YEAR_NOTE and "say so" not in PRIOR_YEAR_NOTE  # an answer opened with "... as the note asks" (23/12)
+
+
+async def test_a_part_without_an_understood_line_states_no_assumption_either(monkeypatch):
     orch, seen = _orchestrator(NIKE19, monkeypatch)
     r = await orch.execute_query("What was Nike's revenue in 2018? What was Nike's net income in FY2019?", "nb", document_ids=["d1"])
     assert "understood" not in r or not r["understood"]
-    assert any("State the assumption" in n and "FY2018" in n for n in _notes(seen, 0))
+    assert _notes(seen, 0) == [PRIOR_YEAR_NOTE]
 
 
 def test_a_gap_of_the_tagged_files_shown_above_the_answer_is_not_said_again():

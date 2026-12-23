@@ -366,17 +366,28 @@ def test_planned_ceilings_chunks_follow_the_documents_and_tokens_are_one_bounded
     assert settings.MULTIDOC_PLANNED_MAX_TOKENS == 13000
 
 
-def test_allocate_planned_limits_the_question_search_only_and_stops_at_both_ceilings():
+def test_allocate_planned_gives_every_search_the_same_rule_and_stops_at_both_ceilings():
     from app.modules.retrieval.hybrid_search import allocate_planned
 
     sub = (["a", "b", "c", "d", "e"], {c: 0.9 for c in "abcde"})
     question = (["q1", "q2", "q3", "q4"], {"q1": 0.9, "q2": 0.9, "q3": 0.9, "q4": 0.9})
     tokens = {c: 100 for c in "abcde"} | {f"q{i}": 100 for i in range(1, 5)}
-    assert allocate_planned([sub, question], tokens, 100, 10 ** 6) == ["a", "q1", "b", "q2", "c", "q3", "d", "e"]  # q4 is the fourth of the question search
+    # 23/12/2026: no search over all the reports any more, so the last search (the question in the last report) keeps its fourth chunk like the others
+    assert allocate_planned([sub, question], tokens, 100, 10 ** 6) == ["a", "q1", "b", "q2", "c", "q3", "d", "q4", "e"]
     assert allocate_planned([sub, question], tokens, 3, 10 ** 6) == ["a", "q1", "b"]
     assert allocate_planned([sub, question], tokens, 100, 250) == ["a", "q1"]
     assert allocate_planned([sub, question], {"a": 900}, 100, 250) == ["a"]  # the first chunk always fits, and nothing fits after it
-    assert allocate_planned([sub, ([], {})], tokens, 100, 10 ** 6) == list("abcde")  # the question search found nothing
+    assert allocate_planned([sub, ([], {})], tokens, 100, 10 ** 6) == list("abcde")  # a search found nothing
+
+
+def test_allocate_planned_limits_the_question_search_over_all_reports_when_it_is_on(monkeypatch):
+    from app.modules.retrieval.hybrid_search import allocate_planned
+
+    monkeypatch.setattr(settings, "MULTIDOC_QUESTION_LANE_ALL", True)  # the measured versions v2-v4 (versions/02_multi_doc)
+    sub = (["a", "b", "c", "d", "e"], {c: 0.9 for c in "abcde"})
+    question = (["q1", "q2", "q3", "q4"], {"q1": 0.9, "q2": 0.9, "q3": 0.9, "q4": 0.9})
+    tokens = {c: 100 for c in "abcde"} | {f"q{i}": 100 for i in range(1, 5)}
+    assert allocate_planned([sub, question], tokens, 100, 10 ** 6) == ["a", "q1", "b", "q2", "c", "q3", "d", "e"]  # q4 is the fourth of the question search
 
 
 async def test_retrieve_planned_searches_each_document_and_adds_the_question_last(monkeypatch):
@@ -386,7 +397,7 @@ async def test_retrieve_planned_searches_each_document_and_adds_the_question_las
     text = {"a1": "revenue a", "a2": "revenue aa", "a3": "other", "b1": "revenue b", "b2": "assets", "c1": "never"}
     best_for_question = {"a3": 0.9, "b2": 0.9}
     # the mechanism before TK-49 (the TK-49 parts have their own tests in test_tk49_selection.py)
-    for name, value in (("MULTIDOC_QUESTION_LANE_PER_DOC", False), ("MULTIDOC_REL_THRESHOLD", 0.5), ("RERANK_WINDOWS_ENABLED", False)):
+    for name, value in (("MULTIDOC_QUESTION_LANE_PER_DOC", False), ("MULTIDOC_QUESTION_LANE_ALL", True), ("MULTIDOC_REL_THRESHOLD", 0.5), ("RERANK_WINDOWS_ENABLED", False)):
         monkeypatch.setattr(settings, name, value)
     svc = _planned(monkeypatch, by_document, text, lambda q, t: {"revenue a": 0.9, "revenue aa": 0.1, "revenue b": 0.9}.get(t, 0.05) if q == "revenue" else best_for_question.get({v: k for k, v in text.items()}[t], 0.1))
     chunks = await svc.retrieve_planned("the question", [PlanItem("revenue", ["d1", "d2"])], "nb", ["d1", "d2", "d3"])
@@ -402,11 +413,11 @@ async def test_retrieve_planned_has_no_cap_of_8_but_a_guard_and_survives_the_rer
     text = {c: c for c, _ in by_document["d1"]}
     svc = _planned(monkeypatch, by_document, text, lambda q, t: 0.9)
     await svc.retrieve_planned("q", [PlanItem(f"item {i}", ["d1"]) for i in range(12)], "nb", ["d1"])
-    assert len(svc.retriever.per_vector) == 14  # 12 searches + the question in d1 (TK-49) + the question over the planned documents
+    assert len(svc.retriever.per_vector) == 13  # 12 searches + the question in d1 (TK-49)
 
     monkeypatch.setattr(settings, "MULTIDOC_SEARCH_GUARD", 3)
     await svc.retrieve_planned("q", [PlanItem(f"item {i}", ["d1"]) for i in range(12)], "nb", ["d1"])
-    assert len(svc.retriever.per_vector) == 4  # the guard keeps the first 3 searches (the question's own search in d1 comes after them) + the question
+    assert len(svc.retriever.per_vector) == 3  # the guard keeps the first 3 searches (the question's own search in d1 comes after them)
 
     async def boom(pairs):
         raise RuntimeError("CUDA out of memory")

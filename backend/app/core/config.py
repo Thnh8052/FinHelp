@@ -140,8 +140,8 @@ class Settings(BaseSettings):
     MULTIDOC_ENABLED: bool = True
     # With a plan, Q13af (experiments/scripts/multi_doc_planner, dev compl 90.2, test 89.3 on the gold workspaces, no safety net): one search per
     # (query, document), 0.7 z(dense) + 0.3 z(BM25) over every chunk of its document -> top 20 -> Qwen3 order of the first 15 -> chunks >= 50% of
-    # the search's best Qwen score; one more search with the question (dense over the planned documents, first MULTIDOC_QUESTION_POOL, Qwen3 by the
-    # question, >= 50%, first MULTIDOC_QUESTION_KEEP) -> round robin. Chunks: max(MULTIDOC_MIN_CHUNKS, MULTIDOC_CHUNKS_PER_FILE x documents).
+    # the search's best Qwen score -> round robin. MULTIDOC_QUESTION_LANE_ALL adds a search with the question (dense over all the planned documents, first
+    # MULTIDOC_QUESTION_POOL, first MULTIDOC_QUESTION_KEEP after Qwen3). Chunks: max(MULTIDOC_MIN_CHUNKS, MULTIDOC_CHUNKS_PER_FILE x documents).
     # Tokens: MULTIDOC_PLANNED_MAX_TOKENS, one cap (15/11: it was a formula growing with the searches, 8,192 + 1,024 per extra slot, no upper limit; measured on 192 questions the same
     # evidence is complete with 12,288 as with the formula, tokens sent 6,455 against 6,424 on average, at most 12,119; 8,192 loses 5 questions).
     # Without a plan (R5, R4, V1 retry): the same first stage (dense + BM25 since 15/11; it was z(BGE-M3 lexical weights) in place of z(BM25)), no question search, 10 chunks / 8,192 tokens.
@@ -165,6 +165,9 @@ class Settings(BaseSettings):
     MULTIDOC_MAX_CHUNKS: int = 10
     MULTIDOC_MIN_CHUNKS: int = 60
     MULTIDOC_CHUNKS_PER_FILE: int = 4
+    # Off by the owner 23/12/2026: 511 of the 532 chunks it kept were already found by another search, and without it the evidence is complete in 170 of 187 questions
+    # instead of 169 (+1/-0). Kept as a switch so that the measured versions v2-v4 (versions/02_multi_doc) can still be replayed.
+    MULTIDOC_QUESTION_LANE_ALL: bool = False
     MULTIDOC_QUESTION_POOL: int = 15
     MULTIDOC_QUESTION_KEEP: int = 3
     MULTIDOC_QUESTION_LANE_PER_DOC: bool = True
@@ -265,12 +268,17 @@ class Settings(BaseSettings):
     # it stays off until measured on questions it was not designed with.
     # "v5" (the default since 19/11, owner): v4.1's three fixes, rules for interim periods, amounts dated after the period end, report names and
     # statuses; measured equal to v4 on 64 questions with tidier tables (docs/VERSION_4/PROMPT_V5_DRAFT_2026-11-19.md section 5). v4 stays selectable.
+    # "v6" (23/12, owner): the shorter prompt, off until it is measured against v5.
     GENERATION_PROMPT: str = "v5"
     # How the answer is written (VT-12, 08/12): "tool" (the default since 08/12, owner) = thinking off, SYSTEM_V5_NT and the `calculate` tool
     # (generation/calculator.py); "think" = the model thinks first. Checked on 370 questions: 329 right against 332 with thinking (Gold v2 180/181,
     # FinanceBench 130/132 graded blind, Vietnamese 19/19), answer-call p95 6.3-7.0 s against 13.4-20.0 s, cheaper on every set. Set "think" to go
     # back; a per-question choice (a question classifier) can later pass the mode to generate_answer instead.
     ANSWER_MODE: Literal["think", "tool"] = "tool"
+    # C2 (generation/calc_form.py): the calculator as a form, each figure listed by name or as "missing". Used with prompt v6 only; the other prompts keep the
+    # plain calculator. 23/12, DeepSeek, 100 questions (versions/04_end_to_end/prompt_v6/RULE_C2_DEEPSEEK.md): good answers on 12 questions with a missing figure
+    # 5 -> 10, right answers on 88 other calculations 80 -> 83.
+    CALC_FORM: bool = True
     # The answer is checked before it is shown (generation/answer_check/policy.py): advice, leaked instructions, internal names, foul language.
     OUTPUT_POLICY_ENABLED: bool = True
     # The guard (query_router/guard.py): one short language-model call per message, beside the search, gives the message one label; a message

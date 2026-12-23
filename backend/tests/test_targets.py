@@ -23,10 +23,11 @@ def test_clear_comparison_targets_one_file_per_company():
     assert "NVIDIA Corporation | 10-K | FY2025" in t.understood and not t.alternatives
 
 
-def test_no_year_takes_the_latest_and_says_so_without_blocking():
+def test_no_year_lists_every_report_of_the_company_and_states_no_assumption():
+    # 23/12: "Assumed: ... (no year asked: the latest period)" was false or needless in about half of the lines that carried it
     t = decide_targets("What was AMD's gross margin?", FIVE, None, vi=True)
     assert t.document_ids == ["amd25"] and t.alternatives == [{"document_id": "amd24", "label": AMD24.label, "document_ids": ["amd24"]}]
-    assert "Giả định" in t.understood and any("tag the right file" in n for n in t.notes)
+    assert t.understood == f"Tôi hiểu câu hỏi về: {AMD24.label}; {AMD25.label}." and not t.notes
 
 
 def test_an_alternative_swaps_only_its_own_company_and_asking_with_it_keeps_the_others():
@@ -61,7 +62,7 @@ def test_duplicate_reports_take_the_latest_period_and_list_the_other():
 
 def test_a_year_only_in_a_later_report_uses_its_comparative_column():
     t = decide_targets("AMD revenue in fiscal 2023", [AMD24, NV25], None, vi=False)
-    assert t.document_ids == ["amd24"] and "comparative column" in t.understood
+    assert t.document_ids == ["amd24"] and t.from_later and t.understood == f"I understood the question as about: {AMD24.label}."
 
 
 def test_no_company_named_leaves_the_choice_to_the_planner():
@@ -165,4 +166,34 @@ def test_one_year_shared_by_both_companies_still_applies_to_both():
                   ("Năm 2017, biên lợi nhuận gộp của Coca-Cola hay PepsiCo cao hơn?", True)):
         t = decide_targets(q, [ko19, pep17, pep19], None, vi=vi)
         assert sorted(t.document_ids) == ["ko19", "pep17"], q
-        assert "FY2017" in t.understood and ("comparative column" in t.understood or "cột so sánh" in t.understood), (q, t.understood)
+        assert t.from_later and "comparative column" not in t.understood and "cột so sánh" not in t.understood, (q, t.understood)
+
+
+# ---------------------------------------------------------------- 23/12: the notes and the shown line never narrow a question to part of its reports
+COST15, COST19 = doc("cost15", "Costco Wholesale Corporation", 2015, "COST"), doc("cost19", "Costco Wholesale Corporation", 2019, "COST")
+WMT15 = doc("wmt15", "WAL-MART STORES, INC.", 2015, "WMT")
+
+
+def test_a_question_about_every_filing_is_not_said_to_be_about_the_latest_one():
+    # gold v2: the answer ranked two of the three filings because a note named only the latest Costco report
+    WMT15.card["aliases"] = ["Walmart"]
+    for q, vi in (("Across the Costco and Walmart filings in the workspace, rank each filing by net sales from highest to lowest.", False),
+                  ("Xếp hạng từng báo cáo của Costco và Walmart theo doanh thu thuần từ cao xuống thấp.", True)):
+        t = decide_targets(q, [COST15, COST19, WMT15], None, vi=vi)
+        assert all(d.label in t.understood for d in (COST15, COST19, WMT15)), t.understood
+        assert not t.notes and "Assumed" not in t.understood and "Giả định" not in t.understood
+
+
+def test_a_named_company_whose_year_matches_no_report_is_still_in_the_shown_line():
+    # gold v2: "expected for 2020" is in Lockheed's FY2019 report; a note without Lockheed made the answer say that it had no such report
+    lmt19 = doc("lmt19", "Lockheed Martin Corporation", 2019, "LMT")
+    for q, vi in (("What revenue did AMD report in FY2025, and what pension benefit did Lockheed Martin expect for 2020?", False),
+                  ("Doanh thu của AMD năm 2025 là bao nhiêu, và Lockheed Martin dự kiến lợi ích lương hưu bao nhiêu cho năm 2020?", True)):
+        t = decide_targets(q, [AMD25, lmt19], None, vi=vi)
+        assert t.document_ids == ["amd25"] and lmt19.label in t.understood and not t.notes, t.understood
+
+
+def test_a_report_selected_twice_is_named_once_in_the_shown_line():
+    dup = doc("amd25b", "Advanced Micro Devices, Inc.", 2025, "AMD", end="2026-01-02")
+    t = decide_targets("AMD revenue fiscal 2025", [AMD25, dup, NV25], None, vi=False)
+    assert t.document_ids == ["amd25b"] and t.understood == f"I understood the question as about: {AMD25.label}."

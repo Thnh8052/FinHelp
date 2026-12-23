@@ -20,14 +20,15 @@ TOOL = {"type": "function", "function": {
 COMPARE_TOOL = {"type": "function", "function": {
     "name": "compare",
     "description": "Rank two or more already-known numbers or ISO dates (YYYY-MM-DD) and identify the highest/lowest (or earliest/latest). "
-                   "Pass plain numbers (thousands commas, accounting parentheses like (3,611), or % allowed) or YYYY-MM-DD dates only — "
+                   "Pass numbers as printed (thousands commas, accounting parentheses like (3,611), or % allowed), each with its scale when the scales "
+                   "differ (322 million), or YYYY-MM-DD dates — "
                    "never arithmetic expressions (call `calculate` first if a figure must be computed).",
     "parameters": {"type": "object", "properties": {
         "items": {"type": "array", "minItems": 2, "items": {
             "type": "object",
             "properties": {
                 "label": {"type": "string", "description": "Short name of the entity, period, or line item"},
-                "value": {"type": "string", "description": "Plain number (e.g. '4,033', '(3,611)', '6.85%') or ISO date 'YYYY-MM-DD'"},
+                "value": {"type": "string", "description": "Number as printed (e.g. '4,033', '(3,611)', '6.85%', '322 million') or ISO date 'YYYY-MM-DD'"},
             },
             "required": ["label", "value"],
         }}
@@ -39,8 +40,8 @@ _NUM = r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"  # "11,2" (a decim
 _PLAIN_NUM = re.compile(rf"^(?P<neg>[-−])?\s*[$€£¥]?\s*{_NUM}\s*(?P<pct>%)?$")
 _PAREN_NUM = re.compile(rf"^\(\s*[$€£¥]?\s*{_NUM}\s*(?P<pct>%)?\s*\)$")
 
-# 14/12, FinanceBench 02416: 2.0 and 11.2 (billions) were ranked below 322 (millions) as bare numbers. The tool's description asks for plain numbers, so
-# the scale is read where it is written: in the value, else in the label, else in the excerpts. Never guessed, and the text the model gets is unchanged.
+# 14/12, FinanceBench 02416: 2.0 and 11.2 (billions) were ranked below 322 (millions) as bare numbers. The tool's description asks for the scale
+# since 23/12, but a model may leave it out, so the scale is read where it is written: in the value, else in the label, else in the excerpts. Never guessed, and the text the model gets is unchanged.
 SCALES = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12}
 _SCALE_WORDS = {**{w: w for w in SCALES}, "nghìn tỷ": "trillion", "nghìn": "thousand", "ngàn": "thousand", "triệu": "million", "tỷ": "billion", "tỉ": "billion"}
 _SCALE = "(" + "|".join(_SCALE_WORDS) + ")"

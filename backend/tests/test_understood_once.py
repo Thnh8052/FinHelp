@@ -24,17 +24,16 @@ def test_without_files_the_line_is_the_question_alone_and_without_a_rewrite_noth
 
 
 # ------------------------------------------------------------------ the closing hint only when another file can be chosen
-def test_a_year_from_the_comparative_column_states_the_assumption_without_the_tag_hint():
+def test_a_year_from_the_comparative_column_adds_no_note_and_no_tag_hint():
     t = decide_targets("What was AMD's revenue in 2024?", [AMD25, NV25], None, vi=False)
     assert t.document_ids == ["amd25"] and not t.alternatives
-    assert any("comparative column" in n for n in t.notes)  # the assumption is still stated
-    assert not any("tag the right file" in n for n in t.notes)  # no other AMD file exists to tag
+    assert not t.notes  # 23/12: the header of each excerpt names its report; the prompt says a prior-year column is a valid source
 
 
-def test_the_hint_stays_when_another_file_matches():
+def test_the_other_file_is_offered_by_the_chooser_not_by_a_closing_sentence():
     amd24 = doc("amd24", "Advanced Micro Devices, Inc.", 2024, "AMD")
     t = decide_targets("What was AMD's gross margin?", [amd24, AMD25, NV25], None, vi=False)
-    assert t.alternatives and any("tag the right file" in n for n in t.notes)
+    assert t.alternatives and not t.notes
 
 
 # ------------------------------------------------------------------ the answer itself does not repeat the line

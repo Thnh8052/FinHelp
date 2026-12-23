@@ -128,10 +128,11 @@ def _near_best(ranking: List[str], scores: Dict[str, float]) -> List[str]:
 
 
 def allocate_planned(lanes: Sequence[Tuple[List[str], Dict[str, float]]], tokens: Dict[str, int], max_chunks: int, max_tokens: int) -> List[str]:
-    """The chunks of a question with a plan: each search keeps the chunks near its best, the last one (the search with the question) at most
-    MULTIDOC_QUESTION_KEEP of them, then round robin up to the two ceilings (the first chunk always fits)."""
+    """The chunks of a question with a plan: each search keeps the chunks near its best, then round robin up to the two ceilings (the first chunk
+    always fits). With MULTIDOC_QUESTION_LANE_ALL the last search (the question over all the reports) keeps at most MULTIDOC_QUESTION_KEEP."""
     kept = [_near_best(r, sc) for r, sc in lanes]
-    kept[-1] = kept[-1][: settings.MULTIDOC_QUESTION_KEEP]
+    if settings.MULTIDOC_QUESTION_LANE_ALL:
+        kept[-1] = kept[-1][: settings.MULTIDOC_QUESTION_KEEP]
     out: List[str] = []
     used = 0
     for cid in round_robin_merge(kept, max_chunks):
@@ -238,7 +239,7 @@ class HybridSearchService:
     async def retrieve_planned(self, question: str, plan: List[PlanItem], notebook_id: str, scope_document_ids: List[str], *,
                                exclude: Optional[set] = None) -> List[Dict[str, Any]]:
         """Q13af, the path of a question with a plan (settings, MULTIDOC_*): one search per (query, document) by dense + BM25, one more with the
-        question by dense over the planned documents, Qwen3 orders each by its own query, then allocate_planned. Only the documents the plan searches
+        question in each planned document, Qwen3 orders each by its own query, then allocate_planned. Only the documents the plan searches
         are looked at (the evidence gate L15 is gone, TRIED TK-55). `exclude`: chunks a "search deeper" click leaves out (already sent): they are
         removed from every candidate list before the reranker, so the same pipeline brings up the next ones."""
         t0 = time.perf_counter()
@@ -250,7 +251,7 @@ class HybridSearchService:
             logger.warning(f"Plan with {len(searches)} searches: only the first {settings.MULTIDOC_SEARCH_GUARD} run")
             searches = searches[: settings.MULTIDOC_SEARCH_GUARD]
         documents = list(dict.fromkeys(d for s in searches for d in s.document_ids))
-        items = searches + [PlanItem(question, documents)]
+        items = searches + ([PlanItem(question, documents)] if settings.MULTIDOC_QUESTION_LANE_ALL else [])
         vectors = await self.embedder.embed_queries([item.query for item in items])
         t = part_done("embed", t0)
         ranked = await self.retriever.search_vectors(
@@ -265,7 +266,8 @@ class HybridSearchService:
             for h in hits:
                 scores[h["chunk_id"]] = max(h["score"], scores.get(h["chunk_id"], float("-inf")))
         rankings = [dense_bm25_order(hits, s.query, counts)[: settings.MULTIDOC_PER_ITEM_LIMIT] for hits, s in zip(ranked, searches)]
-        rankings.append([h["chunk_id"] for h in ranked[-1] if h.get("chunk_id") and h["chunk_id"] not in (exclude or ())][: settings.MULTIDOC_QUESTION_POOL])
+        if settings.MULTIDOC_QUESTION_LANE_ALL:
+            rankings.append([h["chunk_id"] for h in ranked[-1] if h.get("chunk_id") and h["chunk_id"] not in (exclude or ())][: settings.MULTIDOC_QUESTION_POOL])
         if exclude:
             rankings = [[c for c in r if c not in exclude] for r in rankings]
         t = part_done("bm25", t)

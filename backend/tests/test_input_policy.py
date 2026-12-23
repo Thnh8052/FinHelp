@@ -188,6 +188,7 @@ def test_latest_period_and_quarters():
     assert act("What is the current ratio?", [NIKE23]).assumption == ""  # "current" is not a request for the latest period
     d = act("What was Nike's second quarter revenue?", [NIKE23])
     assert d.action == "proceed" and d.assumption == "quarter_requested_annual_sources"
+    assert d.notes[-1].endswith("otherwise say that it was not found in the selected annual reports.")  # only some pages were read: never "the report does not"
     assert act("What did the latest 10-Q report for Nike's net income?", [NIKE23]).action == "form_unavailable"
     q = SourceInfo("NIKE, Inc", "10-Q", 2023, 2, "")
     assert act("What was Nike's second quarter revenue?", [q]).assumption == ""

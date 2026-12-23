@@ -5,7 +5,9 @@
    what it could not cover.
 2. Otherwise the companies the question names (catalog names: entity, aliases, initials, ticker; catalog_route.names) and its years
    go through target_resolver.resolve. Several documents for one target -> a default by rule (latest period; resolve already
-   prefers the 10-K), stated in `understood`, with the other documents as `alternatives`. Never a blocking question.
+   prefers the 10-K) as a hint for the search, with the other documents as `alternatives`. Never a blocking question. `understood` lists every
+   report the question can be about and the model gets no note about the choice: until 23/12 both stated the default as an assumption, false or
+   needless in about half of the questions, and answers left out a report that their excerpts held.
 3. No company named: no decision here (the planner chooses among the selected documents).
 """
 import re
@@ -85,7 +87,7 @@ def merge_understood(asked: str, understood: str, vi: bool) -> str:
 
 
 def _understood(docs: Sequence[ScopeDoc], vi: bool, extra: str = "") -> str:
-    return understood_line([d.label for d in docs], vi, extra)
+    return understood_line(list(dict.fromkeys(d.label for d in docs)), vi, extra)  # a report selected twice is named once
 
 
 def _hint(vi: bool) -> str:
@@ -152,7 +154,7 @@ def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = 
     has_form = {company_key(d.filing.company) for d in docs if d.filing.form in forms}
     filings = [d.filing for d in docs if not forms or company_key(d.filing.company) not in has_form or d.filing.form in forms]
 
-    chosen, alternatives, assumptions = [], [], []
+    chosen, alternatives, about, from_later = [], [], [], False  # about: every report the question can be about, for the shown line
     # quarters written without their own year ("Q1 and Q2 2023", "doanh thu quý 1"); with several companies only when no quarter has one (whose is it?)
     quarters = quarters_named(question) if len({company_key(c) for c in companies}) == 1 or not quarter_pairs(question) else []
     replaces: Dict[str, str] = {}  # alternative -> the chosen document it would replace (same company, other period or report)
@@ -164,13 +166,13 @@ def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = 
         if rel:
             cy |= {y - 1 for y in cy}
         asked_years = cy | {y for y, _ in cp}
-        written = len(cp)
+        written, undated = len(cp), []
         for q in (q for q in quarters if q not in {x for _, x in cp}):
             held = [d.filing.fiscal_year for d in c_docs if d.filing.fiscal_quarter == q and d.filing.fiscal_year and (not asked_years or d.filing.fiscal_year in asked_years)]
             if held:
                 cp += [(y, q) for y in (sorted(set(held)) if asked_years else [max(held)])]
                 if not asked_years:
-                    assumptions.append(f"{c} FY{max(held)} Q{q} " + ("(câu hỏi không nêu năm: lấy năm mới nhất)" if vi else "(no year asked: the latest one)"))
+                    undated.append(q)
         if len(cp) > written:  # in order of time, the quarters that got their year here included
             cp.sort()
         c_annual = sorted(cy - {y for y, _ in cp}) or ([None] if not cp else [])
@@ -187,41 +189,34 @@ def from_names(question: str, docs: Sequence[ScopeDoc], vi: bool, shown: bool = 
             if not ids and r.target.year and r.target.quarter is None:  # no report of that year: the earliest later report of the company that shows it (comparative column)
                 later = sorted((d for d in c_docs if r.target.year in d.years_covered), key=lambda d: d.filing.fiscal_year or 0)
                 if later:
-                    ids = [later[0].document_id]
-                    assumptions.append(f"FY{r.target.year} " + (f"lấy từ cột so sánh của {later[0].label}" if vi else f"from the comparative column of {later[0].label}"))
-            if not ids:
-                continue  # period missing: input_policy refuses years no source covers; the answer says what it lacks
+                    ids, from_later = [later[0].document_id], True
+            if not ids:  # period missing: input_policy refuses years no source covers; the answer says what it lacks
+                about += c_docs
+                continue
             if len(ids) > 1:
                 ids.sort(key=lambda i: (year_uncertain(by_id[i].card), by_id[i].filing.fiscal_year or 0, by_id[i].filing.period_end or ""), reverse=True)
                 alternatives += [i for i in ids[1:] if i not in alternatives]
                 replaces.update({i: ids[0] for i in ids[1:] if i not in replaces})
-                assumptions.append(f"{by_id[ids[0]].label} " + ("(mới nhất trong các file khớp)" if vi else "(the latest of the matching files)"))
             elif r.rule == "no year: latest filing" and len(c_docs) > 1:
-                assumptions.append(f"{by_id[ids[0]].label} " + ("(câu hỏi không nêu năm: lấy kỳ mới nhất)" if vi else "(no year asked: the latest period)"))
                 others = [d.document_id for d in c_docs if d.document_id != ids[0]]
                 alternatives += others
                 replaces.update({i: ids[0] for i in others if i not in replaces})
+                about += c_docs
+            about += [by_id[i] for i in ids] + [d for d in c_docs if r.target.quarter in undated and d.filing.fiscal_quarter == r.target.quarter]
             if ids[0] not in chosen:
                 chosen.append(ids[0])
     if not chosen:
         return TargetDecision()
-    out = TargetDecision(chosen, rule="resolved", from_later=any("FY" in a and ("comparative column" in a or "cột so sánh" in a) for a in assumptions),
+    out = TargetDecision(chosen, rule="resolved", from_later=from_later,
                          alternatives=[{"document_id": i, "label": by_id[i].label,
                                         "document_ids": list(dict.fromkeys(i if c == replaces.get(i) else c for c in chosen))}
                                        for i in alternatives if i not in chosen])
     note = alignment_note(matched_resolutions, filings, vi)
-    extra = " ".join(x for x in (("Giả định: " if vi else "Assumed: ") + "; ".join(assumptions) + "." if assumptions else "", note) if x)
-    out.understood = _understood([by_id[i] for i in chosen], vi, extra)
-    out.notes.append(f"The question is about these sources: {'; '.join(by_id[i].label for i in chosen)}. Answer for them.")
-    if shown and (assumptions or note):  # the understood line says it: the model is told, not asked to say it again
-        out.notes.append(SHOWN + " ".join(x for x in ("Assumed: " + "; ".join(assumptions) + "." if assumptions else "", note) if x))
-    else:  # no line above the answer (a part of a message with several questions): the answer says it
-        if assumptions:
-            out.notes.append("State the assumption in one short sentence at the start: " + "; ".join(assumptions) + ".")
-        if note:
-            out.notes.append("Say how the fiscal years were aligned: " + note)
-    if assumptions and out.alternatives:  # "tag the right file" only when another file can be tagged; not for a year read from the comparative column of the only report (D5)
-        out.notes.append(_hint(vi))
+    order = {company_key(c): n for n, c in enumerate(companies)}  # by company as named, then in order of time
+    about = sorted({d.document_id: d for d in about}.values(), key=lambda d: (order[company_key(d.filing.company)], d.filing.period_end or str(d.filing.fiscal_year or "")))
+    out.understood = _understood(about, vi, note)
+    if note:  # shown above the answer: the model is told, not asked to say it again; a part of a message with several questions has no such line
+        out.notes.append((SHOWN if shown else "Say how the fiscal years were aligned: ") + note)
     return out
 
 

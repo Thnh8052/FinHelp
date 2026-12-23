@@ -15,7 +15,7 @@ def test_the_defaults_are_tk49():
     assert settings.MULTIDOC_REL_THRESHOLD == 0.2
     assert settings.MULTIDOC_PLANNED_MAX_TOKENS == 13000  # the gate and its GATE_MAX_TOKENS are gone (TK-55)
     assert settings.MULTIDOC_MIN_CHUNKS == 60  # the token budget decides, not a chunk count (TK-46)
-    assert settings.MULTIDOC_QUESTION_LANE_PER_DOC is True
+    assert settings.MULTIDOC_QUESTION_LANE_PER_DOC is True and settings.MULTIDOC_QUESTION_LANE_ALL is False
     assert settings.MULTIDOC_TOKEN_UNIT == "cl100k" and settings.EXCERPT_HEADER_TOKENS == 25
     assert settings.RERANK_WINDOWS_ENABLED is True
     assert (settings.RERANK_WINDOW_MIN_TOKENS, settings.RERANK_WINDOW_WORDS, settings.RERANK_WINDOW_STRIDE) == (600, 200, 150)  # 600: TK-56
@@ -46,11 +46,11 @@ async def test_every_planned_document_gets_a_search_with_the_question(monkeypatc
     text = {"a1": "revenue a", "a2": "other a", "b1": "revenue b", "c1": "never"}
     svc = _planned(monkeypatch, by_document, text, lambda q, t: 0.9)
     await svc.retrieve_planned("the question", [PlanItem("revenue", ["d1", "d2"])], "nb", ["d1", "d2", "d3"])
-    # the plan's searches, then the question in each planned document, then the question over all of them (kept to MULTIDOC_QUESTION_KEEP)
-    assert svc.retriever.per_vector == [["d1"], ["d2"], ["d1"], ["d2"], ["d1", "d2"]]
-    monkeypatch.setattr(settings, "MULTIDOC_QUESTION_LANE_PER_DOC", False)
+    # the plan's searches, then the question in each planned document; no search with the question over all of them (owner, 23/12/2026)
+    assert svc.retriever.per_vector == [["d1"], ["d2"], ["d1"], ["d2"]]
+    monkeypatch.setattr(settings, "MULTIDOC_QUESTION_LANE_ALL", True)
     await svc.retrieve_planned("the question", [PlanItem("revenue", ["d1", "d2"])], "nb", ["d1", "d2", "d3"])
-    assert svc.retriever.per_vector == [["d1"], ["d2"], ["d1", "d2"]]
+    assert svc.retriever.per_vector == [["d1"], ["d2"], ["d1"], ["d2"], ["d1", "d2"]]
 
 
 async def test_a_plan_search_with_the_question_is_not_repeated(monkeypatch):
@@ -58,7 +58,7 @@ async def test_a_plan_search_with_the_question_is_not_repeated(monkeypatch):
     by_document = {"d1": [("a1", 0.9)], "d2": [("b1", 0.9)]}
     svc = _planned(monkeypatch, by_document, {"a1": "x", "b1": "y"}, lambda q, t: 0.9)
     await svc.retrieve_planned("Q?", [PlanItem("revenue", ["d1", "d2"]), PlanItem("Q?", ["d2"])], "nb", ["d1", "d2"])  # R5 already searched d2 with the question
-    assert svc.retriever.per_vector == [["d1"], ["d2"], ["d2"], ["d1"], ["d1", "d2"]]
+    assert svc.retriever.per_vector == [["d1"], ["d2"], ["d2"], ["d1"]]
 
 
 class _TypedChunks(_PlannedChunks):

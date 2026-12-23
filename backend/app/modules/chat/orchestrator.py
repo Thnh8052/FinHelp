@@ -35,7 +35,7 @@ from app.modules.generation.generator import STRUCTURED_PROMPTS, generate_answer
 from app.modules.generation.replies import CHECK_SOURCES, DEGRADED_NOTE, EMPTY_PLAN_ANSWER, NO_DATA_ANSWER, RETRY_APOLOGY, excerpt_preview, sources_message, terminal, unlisted_message, unread_note
 from app.modules.chat.retrieval_step import EMPTY_PLAN, RetrievalResult, retrieve_for_scope, search_with_retry
 from app.modules.chat.scope import catalog_entry, document_label, readable_label, scope_doc, source_info
-from app.modules.generation.answer_check.citations import cited_numbers
+from app.modules.generation.answer_check.citations import cited_numbers, repoint
 from app.modules.retrieval.hybrid_search import HybridSearchService, excerpt_tokens
 
 
@@ -194,7 +194,7 @@ class RAGWorkflowOrchestrator:
         (a refusal that follows replaces it: its final event carries no understanding). `shown`: the answer gets the understood line above it, so
         what that line says is not asked of the answer again (a part of a message with several questions has none)."""
         targets: TargetDecision = decide_targets(query, [scope_doc(d) for d in scope], mentions, decision.lang == "vi", shown)
-        # the later report a year comes from is in the understood line and in the targets' note: the input policy's "... and say so" would make three
+        # the shown line names the later report a year comes from: no note on it (the prompt says a prior-year column is a valid source)
         # sources the user tagged or ticked are their choice: no "named no company ... answer each, then ask which one" beside "answer for them" (S5, 26/11)
         notes = [n for n in decision.notes if not (shown and targets.from_later and n == PRIOR_YEAR_NOTE)
                  and not (targets.rule == "mentions" and n.startswith(PER_SOURCE_PREFIX))] + targets.notes
@@ -717,7 +717,7 @@ class RAGWorkflowOrchestrator:
         seconds = round(time.perf_counter() - t0, 2)
         if isinstance(answer, Unfinished) or not chunks:
             return answer, {"findings": [], "outcome": "accepted", "trace": {"first": [], "outcome": "accepted"}, "seconds_first": seconds}
-        answer = policy.clean(answer, chunks)
+        answer = repoint(policy.clean(answer, chunks), chunks)
         found = review.run_checks(answer, chunks, docs, lang, policy_checks=settings.OUTPUT_POLICY_ENABLED, figures=figures)
         if review.has_hard(found):
             shown, outcome = policy.blocked(lang, settings.GENERATION_PROMPT in STRUCTURED_PROMPTS), "blocked"

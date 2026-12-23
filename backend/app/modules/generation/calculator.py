@@ -13,10 +13,12 @@ import json
 import re
 from typing import Any, Callable, Dict, List, Optional
 
+from app.core.config import settings
 from app.core.error_codes import Code
 from app.core.logging import logger
+from app.modules.generation.calc_form import FORM_TOOL, run_form
 from app.modules.generation.llm_client import LLMUnavailableError, chat_completion
-from app.modules.generation.tool_func import TOOLS, dispatch_tool
+from app.modules.generation.tool_func import COMPARE_TOOL, TOOLS, dispatch_tool
 
 MAX_TOOL_ROUNDS = 7  # the longest natural chain seen takes 5 or 6 (a cash conversion cycle, VT-13); 348 of the 350 measured answers needed 3 or fewer
 TOOL_MARKUP = "｜DSML｜"  # DeepSeek's own tool-call syntax: in a reply's text it is a call the API did not read, never an answer
@@ -101,9 +103,11 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
     `closing_system`: the system message without the tool lines, for the closing conversation."""
     msgs, results = list(messages), []
     source = "\n".join(str(m["content"]) for m in messages if m["role"] == "user")  # the excerpts: where `compare` looks up a scale the model left out
+    as_form = settings.CALC_FORM and settings.GENERATION_PROMPT == "v6"
+    tools = [FORM_TOOL, COMPARE_TOOL] if as_form else TOOLS
     for rounds in range(MAX_TOOL_ROUNDS):
         listener = _Held(on_delta)
-        msg = await chat_completion(msgs, max_tokens=max_tokens, thinking=False, purpose=purpose, tools=TOOLS,
+        msg = await chat_completion(msgs, max_tokens=max_tokens, thinking=False, purpose=purpose, tools=tools,
                                     tool_choice=first_tool_choice if rounds == 0 else None, stream=True, on_delta=listener)
         if isinstance(msg, str):
             msg = {"content": msg, "tool_calls": []}
@@ -117,11 +121,12 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
         for call in msg["tool_calls"]:
             fn = call.get("function") or {}
             name, arguments = fn.get("name") or "calculate", fn.get("arguments") or ""
-            result = dispatch_tool(name, arguments, source)
+            form = as_form and name == "calculate"
+            result, filled = run_form(arguments) if form else (dispatch_tool(name, arguments, source), None)
             if "error" in result:
                 logger.info(f"{name}: arguments could not be evaluated")
             else:
-                results.append(f"{json.loads(arguments)['expression']} = {result['value']}" if name == "calculate" else f"{name}: {json.dumps(result, ensure_ascii=False)}")
+                results.append(f"{filled or json.loads(arguments)['expression']} = {result['value']}" if name == "calculate" else f"{name}: {json.dumps(result, ensure_ascii=False)}")
             msgs.append({"role": "tool", "tool_call_id": call.get("id"), "content": json.dumps(result)})
     logger.info(f"tool rounds over after {len(results)} results: the answer is written without tools")
     listener = _Held(on_delta)

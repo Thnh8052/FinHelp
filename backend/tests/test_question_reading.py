@@ -49,10 +49,13 @@ def test_one_year_written_after_two_quarters_belongs_to_both(question, vi):
     assert sorted(t.document_ids) == ["q1", "q2"] and "Giả định" not in t.understood and "Assumed" not in t.understood
 
 
-@pytest.mark.parametrize("question,vi,said", [("Doanh thu quý 1 của Intel?", True, "câu hỏi không nêu năm"), ("What was Intel's Q1 revenue?", False, "no year asked")])
-def test_a_quarter_without_a_year_takes_the_latest_report_of_that_quarter_and_says_so(question, vi, said):
-    t = decide_targets(question, INTEL_Q + [report("old", "Intel Corporation", "INTC", 2022, 1)], None, vi)
-    assert t.document_ids == ["q1"] and said in t.understood and "FY2023 Q1" in t.understood
+@pytest.mark.parametrize("question,vi", [("Doanh thu quý 1 của Intel?", True), ("What was Intel's Q1 revenue?", False)])
+def test_a_quarter_without_a_year_takes_the_latest_report_of_that_quarter_and_lists_the_others(question, vi):
+    old = report("old", "Intel Corporation", "INTC", 2022, 1)
+    t = decide_targets(question, INTEL_Q + [old], None, vi)
+    first, second = INTEL_Q[0], INTEL_Q[1]
+    assert t.document_ids == ["q1"] and first.label in t.understood and old.label in t.understood and second.label not in t.understood
+    assert not t.notes and "Assumed" not in t.understood and "Giả định" not in t.understood
 
 
 def test_a_quarter_of_one_of_two_companies_is_not_given_to_the_other():

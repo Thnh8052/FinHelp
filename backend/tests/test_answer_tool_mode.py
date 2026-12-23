@@ -111,6 +111,14 @@ def test_compare_accepts_a_scale_written_in_the_value():
     assert _compare(("A", "0"), ("B", "5 million"), ("C", "1 billion"))["lowest"] == "A"  # zero needs no scale
 
 
+def test_compare_tells_the_model_to_write_the_scale():
+    # "Pass plain numbers" and the error "write every value with its own scale" said opposite things: 2.0 (billion) was ranked below 322 (million)
+    text = tool_func.COMPARE_TOOL["function"]["description"]
+    assert "each with its scale when the scales differ (322 million)" in text and "plain numbers" not in text
+    value = tool_func.COMPARE_TOOL["function"]["parameters"]["properties"]["items"]["items"]["properties"]["value"]["description"]
+    assert value == "Number as printed (e.g. '4,033', '(3,611)', '6.85%', '322 million') or ISO date 'YYYY-MM-DD'"
+
+
 def test_compare_asks_for_the_scale_instead_of_guessing():
     assert _compare(("A", "5 million"), ("B", "7")) == {"error": tool_func.CANNOT_COMPARE_SCALE}
     assert _compare(("A (USD billions)", "11.2"), ("B (USD millions)", "322"), ("C", "40")) == {"error": tool_func.CANNOT_COMPARE_SCALE}
@@ -313,7 +321,7 @@ async def test_a_closing_text_that_is_still_a_tool_call_is_a_failed_answer(fake)
 def test_the_closing_system_message_is_the_same_prompt_without_the_tool_lines():
     for question in ("How much did net income grow in 2018?", "Lợi nhuận ròng năm 2018 tăng bao nhiêu phần trăm?"):
         msgs = generator.build_messages("ctx", question)
-        assert generator.tool_messages(msgs, lines="")[0]["content"] == generator.tool_messages(msgs)[0]["content"].replace(generator.CALC_LINES, "")
+        assert generator.tool_messages(msgs, tools=False)[0]["content"] == generator.tool_messages(msgs)[0]["content"].replace(generator.CALC_LINES, "")
 
 
 async def test_text_written_before_a_tool_call_is_not_shown(fake):
