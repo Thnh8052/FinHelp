@@ -6,7 +6,9 @@ import type { AdminDocument, OwnerType } from "./types";
 
 /* ---------- formatting ---------- */
 
+/** Dates follow the language of the page; figures are written the English way (1,250.5) in both, like the answers. */
 const localeOf = (lang: string) => (lang === "vi" ? "vi-VN" : "en-US");
+const NUMBERS = "en-US";
 
 /** The backend writes UTC dates without a zone: read them as UTC. */
 export const parseUtc = (value: string) => new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(value) ? value : `${value}Z`);
@@ -15,11 +17,11 @@ export function useFormat() {
   const { lang } = useLanguage();
   const locale = localeOf(lang);
   return {
-    number: (n: number) => n.toLocaleString(locale),
-    compact: (n: number) => new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(n),
+    number: (n: number) => n.toLocaleString(NUMBERS),
+    compact: (n: number) => new Intl.NumberFormat(NUMBERS, { notation: "compact", maximumFractionDigits: 1 }).format(n),
     /** dollars; small amounts keep enough digits to be told apart (a guard call costs a fraction of a cent) */
-    usd: (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: n > 0 && n < 0.1 ? 4 : 2 }).format(n),
-    seconds: (ms: number) => (ms / 1000).toLocaleString(locale, { maximumFractionDigits: 1 }),
+    usd: (n: number) => new Intl.NumberFormat(NUMBERS, { style: "currency", currency: "USD", maximumFractionDigits: n > 0 && n < 0.1 ? 4 : 2 }).format(n),
+    seconds: (ms: number) => (ms / 1000).toLocaleString(NUMBERS, { maximumFractionDigits: 1 }),
     dateTime: (value: string | null) =>
       value ? parseUtc(value).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—",
     date: (value: string | null) => (value ? parseUtc(value).toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" }) : "—"),
@@ -84,10 +86,10 @@ export const KpiCard: React.FC<KpiCardProps> = ({ label, value, icon: Icon, sub,
         </span>
       </div>
       <div className="flex flex-wrap items-baseline gap-2">
-        <span className="font-mono text-[26px] font-semibold leading-none tracking-tight text-fg">{value}</span>
+        <span className="font-heading text-[26px] font-bold leading-none tracking-tight tabular-nums text-fg">{value}</span>
         {change !== null && (
           <span
-            className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-xs font-medium ${
+            className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ${
               up ? "bg-positive-soft text-positive" : "bg-negative-soft text-negative"
             }`}
           >
@@ -180,7 +182,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
           }`}
         >
           {o.label}
-          {o.count !== undefined && <span className="font-mono text-[11px] text-dim">{o.count}</span>}
+          {o.count !== undefined && <span className="text-xs tabular-nums text-dim">{o.count}</span>}
         </button>
       ))}
     </div>
@@ -198,9 +200,9 @@ export const Table: React.FC<{ caption: string; head: string[]; children: React.
     <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">
       <caption className="sr-only">{caption}</caption>
       <thead>
-        <tr className="border-b border-line text-xs uppercase tracking-wide text-dim">
+        <tr className="border-b border-line text-xs text-muted">
           {head.map((h, i) => (
-            <th key={h} scope="col" className={`whitespace-nowrap px-5 py-2.5 font-medium ${alignRight.includes(i) ? "text-right" : ""}`}>
+            <th key={h} scope="col" className={`whitespace-nowrap px-5 py-2.5 font-semibold ${alignRight.includes(i) ? "text-right" : ""}`}>
               {h}
             </th>
           ))}

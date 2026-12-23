@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { ApiError } from "../services/api";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import { ApiError, onAccessRefused } from "../services/api";
 import { authService } from "../services/auth";
 import { GuestQuota, UserProfile } from "../types/auth";
 
@@ -12,10 +12,14 @@ interface AuthContextType {
   isLoading: boolean;
   /** The first check of a session kept in this browser is running (sessionGate.ts). */
   checkingSession: boolean;
+  /** The session ended while the page was open. The page stays as it was until the reader signs in again or goes on as a guest. */
+  sessionEnded: boolean;
   login: (identifier: string, pass: string) => Promise<void>;
   register: (email: string, username: string, pass: string, fullName?: string) => Promise<void>;
   continueAsGuest: () => Promise<void>;
   logout: () => Promise<void>;
+  /** The reader does not sign in again after the session ended: from now on they are a guest. Does nothing while the session is alive. */
+  leaveEndedSession: () => void;
   refreshUser: () => Promise<void>;
 }
 
@@ -28,6 +32,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [guestQuota, setGuestQuota] = useState<GuestQuota | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [checkingSession, setCheckingSession] = useState<boolean>(true);
+
+  const [sessionEnded, setSessionEnded] = useState(false);
+  const ended = useRef(false);  // the same mark, readable at once inside a request
+  const signedIn = useRef(false);
+  signedIn.current = user !== null;
+
+  const markEnded = (over: boolean) => {
+    ended.current = over;
+    setSessionEnded(over);
+  };
+
+  // A request was refused for lack of access: is the session over? Asked once for all the requests refused at the same moment.
+  useEffect(() => {
+    let asking: Promise<boolean> | null = null;
+    const ask = async () => {
+      try {
+        await authService.getMe();
+        return false;
+      } catch (err) {
+        if (!(err instanceof ApiError) || err.status !== 401 || !signedIn.current) return false;
+        authService.forgetSession();
+        markEnded(true);
+        return true;
+      } finally {
+        asking = null;
+      }
+    };
+    onAccessRefused(async () => ended.current || (signedIn.current && (asking ??= ask())));
+    return () => onAccessRefused(null);
+  }, []);
 
   const fetchProfile = async () => {
     try {
@@ -79,6 +113,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     try {
       await authService.login(identifier, pass);
+      markEnded(false);
       setHasSession(true);
       await fetchProfile();
     } finally {
@@ -95,6 +130,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     try {
       await authService.register(email, username, pass, fullName);
+      markEnded(false);
       setHasSession(true);
       await fetchProfile();
     } finally {
@@ -102,11 +138,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const logout = async () => {
-    await authService.logout();  // before the page reloads its data as a guest: the cookie must be gone by then
+  const becomeGuest = () => {
+    markEnded(false);
     setHasSession(false);
     setUser(null);
     setIsGuest(true);
+  };
+
+  const logout = async () => {
+    await authService.logout();  // before the page reloads its data as a guest: the cookie must be gone by then
+    becomeGuest();
+  };
+
+  const leaveEndedSession = () => {
+    if (ended.current) becomeGuest();
   };
 
   const continueAsGuest = () => logout();
@@ -127,10 +172,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         guestQuota,
         isLoading,
         checkingSession,
+        sessionEnded,
         login,
         register,
         continueAsGuest,
         logout,
+        leaveEndedSession,
         refreshUser,
       }}
     >

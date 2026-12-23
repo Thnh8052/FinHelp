@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { ApiError, errorText, signInHelps } from "../services/api";
 import { documentService } from "../services/documents";
@@ -17,6 +17,8 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
   const [selectedDocIds, setSelectedDocIds] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const shown = useRef(notebookId);  // the chat on screen now: what a request of another chat brings back must not touch its list
+  shown.current = notebookId;
 
   /** Thay cả danh sách (lúc tải notebook): tài liệu đầu tiên được xem, mọi tài liệu đã xử lý xong được chọn (tối đa số tài liệu cho phép). */
   const load = (docs: DocumentRecord[]) => {
@@ -33,7 +35,8 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
 
   const reload = async () => {
     try {
-      setDocuments(await documentService.list(notebookId));  // keeps the selection
+      const docs = await documentService.list(notebookId);
+      if (shown.current === notebookId) setDocuments(docs);  // keeps the selection
     } catch {
       /* giữ danh sách hiện có */
     }
@@ -44,9 +47,11 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
   useEffect(() => {
     if (!processingKey) return;
     const watching = processingKey.split(",");
+    let live = true;
     const timer = setInterval(async () => {
       try {
         const docs = await documentService.list(notebookId);
+        if (!live) return;  // another chat was opened while this answer was on its way
         setDocuments(docs);
         let anyReady = false;
         for (const id of watching) {
@@ -65,7 +70,10 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
         /* Network retry */
       }
     }, 3000);
-    return () => clearInterval(timer);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
   }, [processingKey, notebookId, showToast, maxSources]);
 
   // Trong lúc đang gửi tệp lên, F5 hoặc đóng tab sẽ làm mất tệp: nhờ trình duyệt cảnh báo trước
@@ -123,6 +131,7 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
 
     setIsUploading(true);
     let successCount = 0;
+    let connectionLost = false;
     try {
       for (const file of filesToUpload) {
         try {
@@ -136,7 +145,7 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
             status: "pending",
             created_at: new Date().toISOString(),
           };
-          setDocuments((prev) => [newDoc, ...prev]);
+          if (shown.current === notebookId) setDocuments((prev) => [newDoc, ...prev]);
           successCount++;
         } catch (fileErr) {
           if (fileErr instanceof ApiError) {
@@ -153,9 +162,13 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
             } else {
               problems.push({ message: detail, level: "error", file: file.name });
             }
+          } else {
+            connectionLost = true;
+            problems.push({ message: `${t.toasts.uploadFailed.replace("{name}", file.name)} ${t.workspace.connectionFailed}`, level: "error", file: file.name });
           }
         }
       }
+      if (connectionLost) await reload();  // the file may have arrived although its reply did not
       if (!showProblems() && successCount > 0) {
         showToast(t.toasts.uploaded.replace("{n}", String(successCount)), "success");
       }
@@ -168,7 +181,7 @@ export function useDocuments(notebookId: string, maxSources: number, maxFileSize
     setIsDeleting(true);
     try {
       await documentService.remove(documentId);
-      setDocuments((previous) => {
+      if (shown.current === notebookId) setDocuments((previous) => {
         const remaining = previous.filter((document) => document.document_id !== documentId);
         setActiveDocId((activeId) => activeId === documentId ? remaining[0]?.document_id ?? null : activeId);
         return remaining;

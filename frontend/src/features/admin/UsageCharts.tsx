@@ -26,7 +26,7 @@ const ChartTooltip: React.FC<TooltipProps<number, string> & { names: Record<stri
         <div key={String(item.dataKey)} className="flex items-center gap-2 text-fg-2">
           <span className="size-2 rounded-sm" style={{ background: item.color }} aria-hidden />
           <span className="flex-1">{names[String(item.dataKey)]}</span>
-          <span className="font-mono text-fg">{fmt.number(Number(item.value))}</span>
+          <span className="tabular-nums font-medium text-fg">{fmt.number(Number(item.value))}</span>
         </div>
       ))}
     </div>
@@ -74,15 +74,15 @@ export const UsageCharts: React.FC<{ series: DayUsage[]; tokensOnly?: boolean }>
         <div className="max-h-80 overflow-auto">
           <table className="w-full text-[13px]">
             <caption className="sr-only">{c.title}</caption>
-            <thead className="sticky top-0 bg-card text-xs uppercase tracking-wide text-dim">
+            <thead className="sticky top-0 bg-card text-xs text-muted">
               <tr>
-                <th scope="col" className="py-2 text-left font-medium">{c.date}</th>
-                {!tokensOnly && <th scope="col" className="py-2 text-right font-medium">{c.questions}</th>}
-                <th scope="col" className="py-2 text-right font-medium">{c.prompt}</th>
-                <th scope="col" className="py-2 text-right font-medium">{c.completion}</th>
+                <th scope="col" className="py-2 text-left font-semibold">{c.date}</th>
+                {!tokensOnly && <th scope="col" className="py-2 text-right font-semibold">{c.questions}</th>}
+                <th scope="col" className="py-2 text-right font-semibold">{c.prompt}</th>
+                <th scope="col" className="py-2 text-right font-semibold">{c.completion}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line font-mono text-fg-2">
+            <tbody className="divide-y divide-line tabular-nums text-fg-2">
               {rows.map((r) => (
                 <tr key={r.date}>
                   <td className="py-1.5">{r.label}</td>

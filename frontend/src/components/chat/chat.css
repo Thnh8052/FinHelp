@@ -75,6 +75,31 @@
 
 
 /* D7: a long chat shows its newest page; this button brings the page before it */
+/* The chat is being opened (shown after a moment, so a quick one does not flash), or could not be */
+.chat-open-state {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 0;
+  animation: chat-open-in 0.2s ease-out 0.25s backwards;
+}
+
+.chat-open-state.is-failed {
+  align-items: center;
+  color: var(--text-secondary);
+  text-align: center;
+  animation: none;
+}
+
+@keyframes chat-open-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .chat-load-older {
   align-self: center;
   padding: 6px 14px;
@@ -120,8 +145,6 @@
 .chat-sender-label {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-dim);
 }
 
@@ -727,8 +750,6 @@
 .chat-citations-title {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-dim);
 }
 
@@ -992,6 +1013,11 @@ button.chat-scope-chip:hover {
   color: var(--text-muted);
 }
 
+/* on the blue tint of the highlighted button the muted grey is too light */
+.chat-answer-btn.is-prominent .chat-answer-cost {
+  color: var(--text-secondary);
+}
+
 .chat-answer-cost::before {
   content: "·";
   margin-right: 6px;
@@ -1128,6 +1154,7 @@ button.chat-scope-chip:hover {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
   min-width: 0;
   overflow: hidden;
 }
@@ -1146,13 +1173,11 @@ button.chat-scope-chip:hover {
   gap: 6px;
   min-width: 0;
   overflow: hidden;
-  max-width: 420px;
 }
 
 .chat-source-tag {
   flex: 0 1 auto;
   min-width: 0;
-  max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 12px;
@@ -1162,6 +1187,11 @@ button.chat-scope-chip:hover {
   border: 1px solid var(--border-medium);
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+/* "+1": two characters, never shortened */
+.chat-source-tag.is-more {
+  flex: none;
 }
 
 .chat-manage-sources-btn {
@@ -1226,6 +1256,7 @@ button.chat-scope-chip:hover {
 
 /* Financial Table Container */
 .table-responsive-container {
+  container-type: inline-size;
   margin: 16px 0;
   overflow-x: auto;
   border-radius: 10px;
@@ -1277,8 +1308,6 @@ button.chat-scope-chip:hover {
   color: var(--text-muted);
   font-weight: 600;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   border-right: 1px solid color-mix(in srgb, var(--border-strong) 40%, transparent);
   vertical-align: middle;
   line-height: 1.4;
@@ -1365,6 +1394,13 @@ button.chat-scope-chip:hover {
   min-width: 148px;
 }
 
+/* A column of sentences squeezed to 104px made rows taller than a phone screen: in a narrow frame it gets a readable width and the frame scrolls sideways */
+@container (max-width: 640px) {
+  .financial-td.cell-long {
+    min-width: 260px;
+  }
+}
+
 /* Giữ số liệu và citation pill luôn gọn gàng cùng hàng; tên công ty và chữ khác được xuống dòng để bảng không tràn */
 .financial-td.cell-num {
   white-space: nowrap;
@@ -1413,7 +1449,7 @@ button.chat-scope-chip:hover {
   margin: 0 2px;
   font-size: 12px;
   font-weight: 600;
-  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
   color: var(--accent-text);
   background: color-mix(in srgb, var(--accent-text) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-text) 35%, transparent);
@@ -1455,6 +1491,15 @@ button.chat-scope-chip:hover {
   color: var(--text-secondary);
 }
 
+/* Tailwind's reset removes the markers */
+.markdown-unordered-list {
+  list-style: disc;
+}
+
+.markdown-ordered-list {
+  list-style: decimal;
+}
+
 .markdown-list-item {
   line-height: 1.55;
   font-size: 13px;
@@ -1482,6 +1527,19 @@ button.chat-scope-chip:hover {
   background-color: color-mix(in srgb, var(--accent-strong) 5%, transparent);
   color: var(--text-muted);
   font-style: italic;
+}
+
+/* The text of an answer in the chat: 15px, and lines near 80 characters (they ran to about 130). A table keeps the whole width of the card.
+   Only here: the admin pages show answers in the shared, smaller size above. */
+.chat-message-bubble.assistant .markdown-prose,
+.chat-message-bubble.assistant .markdown-list-item {
+  font-size: 15px;
+}
+
+.chat-message-bubble.assistant .markdown-paragraph,
+.chat-message-bubble.assistant .markdown-unordered-list,
+.chat-message-bubble.assistant .markdown-ordered-list {
+  max-width: 640px;
 }
 
 /* A wide formula scrolls on its own instead of widening the chat */

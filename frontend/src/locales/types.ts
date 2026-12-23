@@ -24,6 +24,9 @@ export interface TranslationSchema {
     loading: string;
     error: string;
     retry: string;
+    pageErrorTitle: string;
+    pageErrorText: string;
+    reloadPage: string;
     language: string;
     languageSelection: string;
     switchToLight: string;
@@ -145,6 +148,7 @@ export interface TranslationSchema {
     suggestion1: string;
     suggestion2: string;
     suggestion3: string;
+    questionLabel: string;
     placeholderWithDocs: string;
     placeholderNoDocs: string;
     placeholderProcessing: string;
@@ -165,6 +169,9 @@ export interface TranslationSchema {
     reportWrongHint: string;
     reportSent: string;
     connectionFailed: string;
+    connectionLostWaiting: string;
+    openingChat: string;
+    openFailed: string;
     youLabel: string;
     aiLabel: string;
     confirmMetadataNotice: string;
@@ -790,6 +797,7 @@ export interface TranslationSchema {
     document_same_name: string;
     guest_document_limit: string;
     notebook_document_limit: string;
+    daily_upload_limit: string;
     content_duplicate_processing: string;
     content_duplicate: string;
     content_duplicate_any: string;

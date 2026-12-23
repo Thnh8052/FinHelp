@@ -1,10 +1,11 @@
-import React, { Suspense, lazy, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, useNavigate, Navigate } from "react-router-dom";
 import { LandingPage } from "./features/landing/LandingPage";
 import { Workspace } from "./features/workspace/Workspace";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RegisterPage } from "./features/auth/RegisterPage";
 import { ResetPasswordPage } from "./features/auth/ResetPasswordPage";
+import { AppErrorBoundary, PageLoading } from "./components/common/PageStatus";
 import { AuthModal } from "./components/auth/AuthModal";
 import { useAuth } from "./context/AuthContext";
 import { waitsForSession } from "./context/sessionGate";
@@ -17,18 +18,21 @@ const AppHome: React.FC<{ onNavigateHome: () => void }> = ({ onNavigateHome }) =
   const { user, hasSession, checkingSession } = useAuth();
   // The session is still being checked. Not while a sign-in runs: the sign-in box stays to show a wrong password, also after a first check
   // that failed on the network or the server, which keeps the session flag with no user (auth flow test 19/11, sessionGate.ts)
-  if (waitsForSession({ hasSession, user, checkingSession })) return null;
+  if (waitsForSession({ hasSession, user, checkingSession })) return <PageLoading />;
   return <Workspace onNavigateHome={onNavigateHome} />;
 };
 
 /** /admin is for the admin role only: a visitor goes to sign in, a member to the chat. The backend refuses every admin request anyway. */
 const AdminRoute: React.FC = () => {
-  const { user, hasSession, isLoading } = useAuth();
-  if (hasSession && !user && isLoading) return null; // the session is still being checked
+  const { user, hasSession, isLoading, sessionEnded, leaveEndedSession } = useAuth();
+  useEffect(() => {
+    if (sessionEnded) leaveEndedSession(); // no admin page works without a session: to the sign-in page
+  }, [sessionEnded]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when it ends
+  if (hasSession && !user && isLoading) return <PageLoading />; // the session is still being checked
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== "admin") return <Navigate to="/app" replace />;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading />}>
       <AdminRoutes />
     </Suspense>
   );
@@ -92,7 +96,9 @@ const AppRoutes: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AppErrorBoundary>
+        <AppRoutes />
+      </AppErrorBoundary>
     </BrowserRouter>
   );
 };

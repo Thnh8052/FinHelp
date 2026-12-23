@@ -14,6 +14,9 @@ import { useToast } from "./useToast";
 
 const REFRESH_WHILE_PROCESSING_MS = 5000;
 
+/** Whether the open chat can be shown: an empty chat, one still loading and one that could not be loaded must not look the same. */
+export type OpenState = "loading" | "ready" | "failed";
+
 /** Một bước tải có thể hỏng mà không chặn các bước sau (null khi hỏng). */
 const attempt = <T,>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
 
@@ -29,7 +32,10 @@ export function useWorkspace(onLoginRequired: () => void) {
   const navigate = useNavigate();
   const [notebooks, setNotebooks] = useState<Notebook[]>([]);
   const [notebookId, setNotebookId] = useState("");
-  const opening = useRef("");
+  const [openState, setOpenState] = useState<OpenState>("loading");
+  const [openAttempt, setOpenAttempt] = useState(0);
+  const retryOpen = () => setOpenAttempt((n) => n + 1);
+  const shownFor = useRef<string | null>(null);  // whose chats are on screen: a user id, "" for a guest, null before the first load
   // Documents per notebook = sources per question; the backend's numbers (/auth/me, /auth/guest-quota), never a copy of them
   const maxSources = (isAuthenticated ? user?.quota.max_upload_documents : guestQuota?.max_upload_documents) ?? 1;
 
@@ -55,19 +61,26 @@ export function useWorkspace(onLoginRequired: () => void) {
     return () => clearInterval(timer);
   }, [isProcessing]);
 
-  const openNotebook = async (notebook: Notebook) => {
-    const id = notebook.notebook_id;
-    opening.current = id;
+  /** The chat's name is marked in the list at once; its files and messages follow (openNotebook). */
+  const showNotebook = (id: string) => {
+    if (id === notebookId) return;
     setNotebookId(id);
     docs.reset();  // the messages need no reset: each chat has its own list, the open one is shown
-    const [documents, messages] = await Promise.all([attempt(documentService.list(id)), attempt(chatService.getMessages(id, { limit: MESSAGE_PAGE }))]);  // the newest page (D7)
-    if (opening.current !== id) return;  // the user already opened another chat
-    if (documents) docs.load(documents);
-    if (messages) chat.showMessages(id, messages);
+  };
+
+  /** `live`: false once another chat was asked for; what comes back after that is dropped. */
+  const openNotebook = async (id: string, live: () => boolean) => {
+    showNotebook(id);
+    const [documents, messages] = await Promise.all([documentService.list(id), chatService.getMessages(id, { limit: MESSAGE_PAGE })]);  // the newest page (D7)
+    if (!live()) return;
+    docs.load(documents);
+    chat.showMessages(id, messages);
+    setOpenState("ready");
   };
 
   const selectNotebook = (id: string) => {
-    if (id !== notebookId) navigate(`/app/${id}`);
+    if (id !== (isAuthenticated ? routeNotebookId : notebookId)) navigate(`/app/${id}`);
+    else if (openState === "failed") retryOpen();
   };
 
   const newChat = async () => {
@@ -106,18 +119,34 @@ export function useWorkspace(onLoginRequired: () => void) {
 
   useEffect(() => {
     if (isAuthLoading) return;  // until the token is checked a member looks like a guest and would open a guest notebook
+    let current = true;
+    const live = () => current;
+
+    // Signed in, signed out or another account: nothing of the reader before stays on screen, also when the load below fails
+    const reader = isAuthenticated ? user?.user_id ?? "" : "";
+    const sameReader = shownFor.current === reader;
+    if (shownFor.current !== null && !sameReader) {
+      setNotebooks([]);
+      setNotebookId("");
+      docs.reset();
+      chat.reset();
+    }
+    shownFor.current = reader;
+    // the same chat read again (after signing in again): it stays on screen meanwhile
+    if (!(sameReader && openState === "ready" && notebookId && (!isAuthenticated || routeNotebookId === notebookId))) setOpenState("loading");
 
     const loadMemberData = async () => {
-      const list = await attempt(notebookService.list());
-      if (!list) return;
+      if (routeNotebookId) showNotebook(routeNotebookId);
+      const list = await notebookService.list();
+      if (!live()) return;
       setNotebooks(list);
       if (!routeNotebookId) {  // /app: continue the latest chat (the list is newest first), or start the first one
-        navigate(`/app/${(list[0] ?? (await emptyOrNewNotebook())).notebook_id}`, { replace: true });
+        const latest = list[0] ?? (await emptyOrNewNotebook());
+        if (live()) navigate(`/app/${latest.notebook_id}`, { replace: true });
         return;
       }
-      const notebook = list.find((n) => n.notebook_id === routeNotebookId);
-      if (notebook) {
-        await openNotebook(notebook);
+      if (list.some((n) => n.notebook_id === routeNotebookId)) {
+        await openNotebook(routeNotebookId, live);
       } else {
         showToast(t.toasts.sessionMissing, "warning");
         navigate("/app", { replace: true });
@@ -130,24 +159,30 @@ export function useWorkspace(onLoginRequired: () => void) {
         return;
       }
       const notebook = await guestNotebook();
+      if (!live()) return;
       if (!notebook) {
-        docs.reset();  // no notebook: the list of the empty id is shown, which has nothing in it
+        setOpenState("failed");
         return;
       }
       setNotebooks([notebook]);
-      await openNotebook(notebook);
+      await openNotebook(notebook.notebook_id, live);
     };
 
     const load = isAuthenticated ? loadMemberData : loadGuestData;
     load().catch((err) => {
+      if (!live()) return;
+      setOpenState("failed");
       if (err instanceof ApiError && err.status === 429) showToast(errorText(err, t, t.errors.too_many_attempts), "warning");
       else console.warn("Unable to load workspace data:", err);
     });
+    return () => {
+      current = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated, isAuthLoading, routeNotebookId]);
+  }, [isAuthenticated, isAuthLoading, user?.user_id, routeNotebookId, openAttempt]);
 
   return {
     toast, showToast, closeToast, notebookTitle, isAuthenticated, maxSources, maxFileSizeMb, docs, chat,
-    notebooks, notebookId, selectNotebook, newChat, renameNotebook, deleteNotebook,
+    openState, retryOpen, notebooks, notebookId, selectNotebook, newChat, renameNotebook, deleteNotebook,
   };
 }

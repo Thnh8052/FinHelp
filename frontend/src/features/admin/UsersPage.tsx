@@ -54,8 +54,8 @@ export const UsersPage: React.FC = () => {
                   {x.is_active ? u.active : u.inactive}
                 </span>
               </td>
-              <td className="px-5 py-3 text-right font-mono text-fg-2">{fmt.number(x.notebooks)}</td>
-              <td className="px-5 py-3 text-right font-mono text-fg-2">{fmt.number(x.total_tokens)}</td>
+              <td className="px-5 py-3 text-right tabular-nums text-fg-2">{fmt.number(x.notebooks)}</td>
+              <td className="px-5 py-3 text-right tabular-nums text-fg-2">{fmt.number(x.total_tokens)}</td>
               <td className="whitespace-nowrap px-5 py-3 text-muted">{fmt.date(x.created_at)}</td>
               <td className="whitespace-nowrap px-5 py-3 text-muted">{x.last_login_at ? fmt.dateTime(x.last_login_at) : u.never}</td>
             </tr>

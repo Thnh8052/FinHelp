@@ -3,7 +3,8 @@
 //
 //   node scripts/test-cell-tone.mjs
 import assert from "node:assert/strict";
-import { cellTone, isLongHeader, isNumericCell } from "../src/components/chat/cellTone.ts";
+import { readFileSync } from "node:fs";
+import { cellTone, isLongHeader, isLongText, isNumericCell } from "../src/components/chat/cellTone.ts";
 
 let failed = 0;
 const check = (name, fn) => {
@@ -63,6 +64,18 @@ check("C8: a long header title gets a wide column, a short one keeps the narrow 
 });
 check("the length of a header is counted without the spaces around it", () => {
   assert.equal(isLongHeader("   FY2018   "), false);
+});
+
+// ---------------------------------------------------------------- cells of prose in a narrow frame
+check("a cell that holds a sentence is long; a name, a period or a figure with many citations is not", () => {
+  assert.equal(isLongText("Delaware; the principal executive offices are at One Coca-Cola Plaza, Atlanta [1]"), true);
+  for (const cell of ["Costco Wholesale Corporation", "FY2019 10-K (year ended 2019-12-31)", "177,866 [1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17]"]) assert.equal(isLongText(cell), false, cell);
+});
+check("a long cell is widened only where the frame is narrow (a phone, or the chat beside an open source)", () => {
+  const css = readFileSync(new URL("../src/components/chat/chat.css", import.meta.url), "utf8");
+  assert.match(css, /\.table-responsive-container \{[^}]*container-type: inline-size/);
+  assert.match(css, /@container \(max-width: 640px\) \{\s*\.financial-td\.cell-long \{\s*min-width: 260px/);
+  assert.equal(css.match(/cell-long/g).length, 1);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall passed");

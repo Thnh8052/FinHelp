@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { LanguageToggle } from "../common/LanguageToggle";
@@ -26,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { t } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
+  const chipRef = useRef<HTMLDivElement>(null);
 
   // Get initials for avatar (e.g. "VT" for Vũ Thành)
   const getInitials = (name?: string | null) => {
@@ -70,6 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {user ? (
           <div
+            ref={chipRef}
             onClick={() => setDropdownOpen(!dropdownOpen)}
             className="navbar-user-chip"
             title={user.full_name || user.username}
@@ -107,7 +109,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           isOpen={dropdownOpen}
           onClose={() => setDropdownOpen(false)}
           onOpenAuthModal={onOpenAuthModal}
-          onChangePassword={() => setPasswordOpen(true)}
+          onChangePassword={() => {
+            chipRef.current?.focus(); // the menu item is gone when the dialog closes: the focus comes back here
+            setPasswordOpen(true);
+          }}
         />
         <ChangePasswordDialog isOpen={passwordOpen} onClose={() => setPasswordOpen(false)} />
       </div>

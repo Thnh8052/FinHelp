@@ -17,14 +17,15 @@ export const RegisterPage: React.FC = () => {
   return (
     <div className="auth-page-wrapper">
       <div className="auth-page-card">
-        <div className="auth-page-tools">
-          <ThemeToggle />
-          <LanguageToggle size="sm" />
+        <div className="auth-page-topbar">
+          <Link to="/" className="auth-page-brand">
+            <FinHelpLogo size="md" />
+          </Link>
+          <div className="auth-page-tools">
+            <ThemeToggle />
+            <LanguageToggle size="sm" />
+          </div>
         </div>
-
-        <Link to="/" className="auth-page-brand">
-          <FinHelpLogo size="md" />
-        </Link>
 
         <div className="auth-page-header">
           <h1 className="auth-page-title">{t.auth.createAccountTitle}</h1>

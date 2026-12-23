@@ -37,7 +37,6 @@
   border-radius: 3px;
   background-color: color-mix(in srgb, var(--accent-strong) 15%, transparent);
   color: var(--accent-strong);
-  text-transform: uppercase;
 }
 
 .source-close-btn {
@@ -89,7 +88,7 @@
   border: 1px solid color-mix(in srgb, var(--accent-strong) 30%, transparent);
   padding: 2px 8px;
   border-radius: 4px;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .source-row-title {
@@ -131,7 +130,7 @@
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
   margin-top: 4px;
 }
 
@@ -215,7 +214,7 @@
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .doc-upload-label:hover {
@@ -363,7 +362,7 @@
   background-color: color-mix(in srgb, var(--accent-primary) 20%, transparent);
   color: var(--accent-text);
   border: 1px solid color-mix(in srgb, var(--accent-strong) 30%, transparent);
-  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 .doc-drawer-close-btn {
@@ -378,7 +377,7 @@
   border: none;
   color: var(--text-dim);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .doc-drawer-close-btn:hover {
@@ -401,7 +400,7 @@
   text-align: center;
   background-color: var(--bg-sunken);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .doc-drawer-dropzone:hover,
@@ -468,7 +467,7 @@
 }
 
 .doc-active-counter {
-  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--positive);
   font-weight: 600;
@@ -503,7 +502,7 @@
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   padding: 10px;
-  transition: all 0.2s ease;
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-ink) 20%, transparent);
 }
 
@@ -552,10 +551,10 @@
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 4px;
-  background-color: color-mix(in srgb, var(--positive) 15%, transparent);
+  background-color: var(--positive-bg);
   color: var(--positive-text);
   border: 1px solid color-mix(in srgb, var(--positive) 30%, transparent);
-  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -593,7 +592,7 @@
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 4px;
-  transition: all 0.15s ease;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .doc-btn-open-pdf:hover {
@@ -618,7 +617,7 @@
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 4px;
-  transition: all 0.15s ease;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .doc-subaction-btn:hover {
@@ -930,7 +929,7 @@
   background-color: var(--bg-elevated);
   border: 1px solid color-mix(in srgb, var(--accent-strong) 40%, transparent);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--shadow-ink) 30%, transparent);
-  transition: all 0.3s ease;
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
   flex-shrink: 0;
 }
 

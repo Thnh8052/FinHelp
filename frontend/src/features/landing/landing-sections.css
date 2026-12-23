@@ -119,10 +119,6 @@
   text-wrap: balance;
 }
 
-.lp-hero-accent {
-  color: var(--accent-strong);
-}
-
 .lp-hero-lead {
   max-width: 560px;
   margin: 0 auto 28px;
@@ -366,9 +362,9 @@
 .lp-pv-row.mark {
   margin: 6px -6px;
   padding: 8px 10px;
-  border-left: 3px solid var(--accent-primary);
+  border-left: 3px solid var(--highlight-edge);
   border-radius: 0 6px 6px 0;
-  background-color: color-mix(in srgb, var(--accent-primary) 14%, var(--paper));
+  background-color: color-mix(in srgb, var(--highlight-ink) 40%, var(--paper)); /* the marker of the source viewer */
   font-weight: 700;
 }
 
@@ -873,6 +869,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
+  }
+
+  .lp-cap-head .lp-sub {
+    margin-top: 10px;
   }
 
   .lp-caps,

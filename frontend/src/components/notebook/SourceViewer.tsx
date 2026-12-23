@@ -104,6 +104,8 @@ export const SourceViewer: React.FC<SourceViewerProps> = ({
     setPdfDoc(null);
     setPdfFailed(false);
     setPageView(null);
+    setCurrentPage(1); // the page number of the report before means nothing here; a citation of this report sets its own page below
+    setPageDraft(null);
     pageText.current = new Map();
     Promise.all([documentService.getFile(documentId), loadPdfJs()])
       .then(async ([blob, pdfjs]) => {

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
+import { useAuth } from "../../context/AuthContext";
 import { Navbar } from "../../components/layout/Navbar";
 import { SplitLayout } from "../../components/layout/SplitLayout";
 import { DocumentManager } from "../../components/notebook/DocumentManager";
@@ -34,8 +35,13 @@ export const Workspace: React.FC<WorkspaceProps> = ({
   // Catalog edit modal for documents
   const [catalogDocId, setCatalogDocId] = useState<string | null>(null);
   const { t } = useLanguage();
+  const { sessionEnded, leaveEndedSession } = useAuth();
+  // The session ended while the page was open: sign in again over the page as it is; closing the dialog means going on as a guest
+  useEffect(() => {
+    if (sessionEnded) setAuthModalOpen(true);
+  }, [sessionEnded]);
 
-  const { toast, showToast, closeToast, notebookTitle, isAuthenticated, maxSources, maxFileSizeMb, docs, chat, notebooks, notebookId, selectNotebook, newChat, renameNotebook, deleteNotebook } = useWorkspace(
+  const { toast, showToast, closeToast, notebookTitle, isAuthenticated, maxSources, maxFileSizeMb, docs, chat, openState, retryOpen, notebooks, notebookId, selectNotebook, newChat, renameNotebook, deleteNotebook } = useWorkspace(
     () => setAuthModalOpen(true)
   );
 
@@ -158,6 +164,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({
               isSourcesOpen={isSourcesOpen}
               documentNames={Object.fromEntries(docs.documents.map((d) => [d.document_id, d.file_name]))}
               chatKey={notebookId}
+              openState={openState}
+              onRetryOpen={retryOpen}
               startScreen={(pickQuestion) => (
                 <StartScreen
                   documents={docs.documents}
@@ -221,7 +229,14 @@ export const Workspace: React.FC<WorkspaceProps> = ({
       />
 
       {/* Auth Modal (Đăng nhập / Đăng ký / Quên mật khẩu) */}
-      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      <AuthModal
+        isOpen={authModalOpen}
+        notice={sessionEnded ? t.errors.session_expired : undefined}
+        onClose={() => {
+          setAuthModalOpen(false);
+          leaveEndedSession();  // nothing to leave after signing in again
+        }}
+      />
     </div>
   );
 };

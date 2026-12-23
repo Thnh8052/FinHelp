@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate, useOutletContext, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Coins, FileText, LayoutDashboard, ListChecks, LogOut, Menu, MessagesSquare, RefreshCw, ShieldCheck, Users, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { apiRequest, errorText } from "../../services/api";
+import { Modal } from "../../components/common/Dialog";
 import { LanguageToggle } from "../../components/common/LanguageToggle";
 import { ThemeToggle } from "../../components/common/ThemeToggle";
 import { FinHelpLogo } from "../../components/common/FinHelpLogo";
@@ -49,15 +50,26 @@ export const AdminLayout: React.FC = () => {
   const [params, setParams] = useSearchParams();
   const userFilter = params.get("user") ?? ""; // in the address, so it stays when the admin moves between pages
 
+  const asked = useRef(0); // only the newest request may draw: a slow answer for the window before must not land under the new one
+  const shownFor = useRef("");
+  const users = useRef<AdminOverview["users"]>([]); // the filter keeps its names while no numbers can be shown
+  if (data) users.current = data.users;
   const load = useCallback(async () => {
+    const mine = ++asked.current;
+    const path = `/auth/admin/overview?days=${days}${userFilter ? `&user=${encodeURIComponent(userFilter)}` : ""}`;
     setLoading(true);
     setError(null);
     try {
-      setData(await apiRequest<AdminOverview>(`/auth/admin/overview?days=${days}${userFilter ? `&user=${encodeURIComponent(userFilter)}` : ""}`));
+      const overview = await apiRequest<AdminOverview>(path);
+      if (mine !== asked.current) return;
+      setData(overview);
+      shownFor.current = path;
     } catch (err) {
+      if (mine !== asked.current) return;
+      if (shownFor.current !== path) setData(null); // the numbers on screen belong to another window or user
       setError(errorText(err, t, p.loadFailed));
     } finally {
-      setLoading(false);
+      if (mine === asked.current) setLoading(false);
     }
   }, [days, userFilter, t, p.loadFailed]);
 
@@ -68,9 +80,11 @@ export const AdminLayout: React.FC = () => {
   useEffect(() => setMenuOpen(false), [location.pathname]);
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // a wide screen shows the fixed menu and hides this one: left open but hidden, it would block the whole page
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const close = () => setMenuOpen(false);
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
   }, [menuOpen]);
 
   const current = NAV.find((n) => (n.to === "/admin" ? location.pathname === "/admin" : location.pathname.startsWith(n.to))) ?? NAV[0];
@@ -87,23 +101,31 @@ export const AdminLayout: React.FC = () => {
       return next;
     });
 
-  /** In the phone drawer the close button takes the place of the Admin tag. */
+  /** In the phone drawer the close button takes the place of the Admin tag. Uses navy sidebar tokens in both themes, matching Workspace. */
   const sidebar = (inDrawer: boolean) => (
-    <nav aria-label={p.nav.label} className="flex h-full flex-col">
-      <div className="flex h-16 items-center justify-between gap-2 border-b border-line px-4">
-        <FinHelpLogo size="sm" onClick={() => navigate("/")} label={t.common.homePage} />
+    <nav aria-label={p.nav.label} className="flex h-full flex-col bg-side-bg text-side-fg">
+      <div className="flex h-16 items-center justify-between gap-2 border-b border-side-border px-4">
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          aria-label={t.common.homePage}
+          className="inline-flex items-center gap-2.5 rounded-lg bg-transparent p-0 text-side-strong transition-opacity hover:opacity-90"
+        >
+          <FinHelpLogo size="sm" showText={false} />
+          <span className="font-heading text-[18px] font-bold tracking-tight">FinHelp</span>
+        </button>
         {inDrawer ? (
           <button
             type="button"
-            autoFocus
+            data-autofocus
             onClick={() => setMenuOpen(false)}
             aria-label={p.nav.closeMenu}
-            className="flex size-9 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-fg"
+            className="flex size-9 items-center justify-center rounded-md text-side-muted hover:bg-side-hover hover:text-side-strong"
           >
             <X size={18} aria-hidden />
           </button>
         ) : (
-        <span className="inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent/15 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-accent-text">
+        <span className="inline-flex items-center gap-1 rounded-md border border-side-border bg-side-active px-2 py-0.5 text-xs font-medium text-side-fg">
           <ShieldCheck size={12} aria-hidden />
           Admin
         </span>
@@ -117,7 +139,7 @@ export const AdminLayout: React.FC = () => {
               end={to === "/admin"}
               className={({ isActive }) =>
                 `group flex h-10 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium transition-colors ${
-                  isActive ? "bg-accent/15 text-fg ring-1 ring-accent/30" : "text-muted hover:bg-hover hover:text-fg"
+                  isActive ? "bg-side-active text-side-strong font-semibold" : "text-side-fg hover:bg-side-hover hover:text-side-strong"
                 }`
               }
             >
@@ -125,7 +147,7 @@ export const AdminLayout: React.FC = () => {
               <span className="flex-1 truncate">{p.nav[key]}</span>
               {!!badges[key] && (
                 <span
-                  className="rounded-full bg-warn/15 px-1.5 font-mono text-[11px] font-semibold text-warn-text"
+                  className="rounded-full bg-accent px-1.5 text-xs font-semibold tabular-nums text-on-accent"
                   aria-label={fill(p.nav.needsAttention, { n: badges[key]! })}
                 >
                   {badges[key]}
@@ -135,22 +157,22 @@ export const AdminLayout: React.FC = () => {
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-1 border-t border-line p-3">
+      <div className="flex flex-col gap-1 border-t border-side-border p-3">
         <button
           type="button"
           onClick={() => navigate("/app")}
-          className="flex h-10 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium text-muted transition-colors hover:bg-hover hover:text-fg"
+          className="flex h-10 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium text-side-fg transition-colors hover:bg-side-hover hover:text-side-strong"
         >
           <ArrowLeft size={17} aria-hidden />
           {p.nav.backToChat}
         </button>
-        <div className="mt-1 flex items-center gap-3 rounded-lg bg-hover px-3 py-2.5">
+        <div className="mt-1 flex items-center gap-3 rounded-lg bg-side-card px-3 py-2.5">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold uppercase text-on-accent">
             {(user?.username ?? "A").slice(0, 1)}
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <div className="truncate text-[13px] font-semibold text-fg">{user?.full_name || user?.username}</div>
-            <div className="truncate text-xs text-dim">{user?.email}</div>
+            <div className="truncate text-[13px] font-semibold text-side-strong">{user?.full_name || user?.username}</div>
+            <div className="truncate text-xs text-side-muted">{user?.email}</div>
           </div>
           <button
             type="button"
@@ -160,7 +182,7 @@ export const AdminLayout: React.FC = () => {
             }}
             aria-label={t.common.signOut}
             title={t.common.signOut}
-            className="flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-negative-text"
+            className="flex size-8 items-center justify-center rounded-md text-side-muted hover:bg-side-hover hover:text-side-danger"
           >
             <LogOut size={15} aria-hidden />
           </button>
@@ -171,13 +193,13 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="flex h-full bg-app text-fg">
-      <aside className="hidden w-64 shrink-0 border-r border-line bg-panel lg:block">{sidebar(false)}</aside>
+      <aside className="hidden w-64 shrink-0 border-r border-side-border bg-side-bg lg:block">{sidebar(false)}</aside>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={p.nav.label}>
-          <button type="button" aria-label={p.nav.closeMenu} className="absolute inset-0 bg-scrim" onClick={() => setMenuOpen(false)} />
-          <aside className="relative h-full w-72 max-w-[85vw] border-r border-line bg-panel">{sidebar(true)}</aside>
-        </div>
+        <Modal label={p.nav.label} onClose={() => setMenuOpen(false)}
+               className="h-full max-h-none w-full max-w-none overflow-hidden bg-scrim text-fg backdrop:bg-transparent lg:hidden">
+          <aside className="relative h-full w-72 max-w-[85vw] border-r border-side-border bg-side-bg">{sidebar(true)}</aside>
+        </Modal>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -191,7 +213,7 @@ export const AdminLayout: React.FC = () => {
             <Menu size={18} aria-hidden />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-lg font-semibold tracking-tight text-fg">{p.nav[current.key]}</h1>
+            <h1 className="font-heading truncate text-lg font-bold tracking-tight text-fg">{p.nav[current.key]}</h1>
             <p className="truncate text-[13px] text-muted">{p.subtitles[current.key]}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -205,7 +227,7 @@ export const AdminLayout: React.FC = () => {
               >
                 <option value="">{p.userAll}</option>
                 <option value="guests">{p.userGuests}</option>
-                {(data?.users ?? []).map((u) => (
+                {users.current.map((u) => (
                   <option key={u.user_id} value={u.user_id}>
                     {u.username}
                   </option>

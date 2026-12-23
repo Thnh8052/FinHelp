@@ -28,6 +28,9 @@ interface ChatContainerProps {
   documentNames?: Record<string, string>;
   /** Which chat this is (the notebook id): the question box keeps one unsent draft per chat. */
   chatKey?: string;
+  /** An empty chat, one still loading and one that could not be loaded must not look the same. */
+  openState?: "loading" | "ready" | "failed";
+  onRetryOpen?: () => void;
   /** What a chat with no question yet shows. It is given the way to put an example question into the question box. */
   startScreen: (pickQuestion: (question: string) => void) => React.ReactNode;
   /** Chưa chọn tài liệu nguồn: không cho gửi (hệ thống không tự đoán phạm vi). */
@@ -56,6 +59,8 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
   isSourcesOpen = false,
   documentNames = {},
   chatKey = "",
+  openState = "ready",
+  onRetryOpen,
   startScreen,
   hasSources = true,
   isProcessing = false,
@@ -66,7 +71,8 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
 }) => {
   const { t } = useLanguage();
   const [input, setInput] = useState("");
-  const [mentions, setMentions] = useState<string[]>([]);
+  const [tagged, setMentions] = useState<string[]>([]);
+  const mentions = tagged.filter((id) => mentionOptions.some((o) => o.document_id === id)); // a report no longer selected (or deleted) loses its tag
   // Unsent text per chat: leaving a chat stores what was typed, entering one shows its own draft (or an empty box). Tags (@) belong to the chat they were made in.
   const drafts = useRef(new Map<string, string>());
   const shownChat = useRef(chatKey);
@@ -117,7 +123,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
     setMentions(picked(mentions, o.document_id, mentionOptions));
     setInput(input.replace(/@[^\s@]*$/, ""));
   };
-  const labelOf = (id: string) => mentionOptions.find((o) => o.document_id === id)?.label || id;
+  const labelOf = (id: string) => mentionOptions.find((o) => o.document_id === id)?.label;
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const streamRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef(true); // the list is scrolled to its end: it stays there when the box under it grows
@@ -334,7 +340,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
   );
 
   // A chat with no question yet shows the start screen instead of the scope bar and the suggestions
-  const showStart = messages.length === 0 && !isLoading;
+  const showStart = messages.length === 0 && !isLoading && openState === "ready";
   // An example question goes into the question box; the box takes it even while it is still locked (no report yet), and it is asked once a report is ready
   const pickQuestion = (question: string) => {
     setInput(question);
@@ -355,7 +361,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
   return (
     <div className="chat-container">
       {/* Scope bar: how many reports the questions are asked about, which ones, and the way to change them. The start screen says it itself. */}
-      {!showStart && <div className="chat-header">
+      {!showStart && openState === "ready" && <div className="chat-header">
         <div className="chat-header-sources">
           <FileTextIcon size={16} color="var(--accent-text)" />
           <span className="chat-sources-label">{scopeText}</span>
@@ -367,7 +373,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
               </span>
             ))}
             {mentionOptions.length > 2 && (
-              <span className="chat-source-tag" title={mentionOptions.slice(2).map((o) => o.label).join("\n")}>
+              <span className="chat-source-tag is-more" title={mentionOptions.slice(2).map((o) => o.label).join("\n")}>
                 +{mentionOptions.length - 2}
               </span>
             )}
@@ -397,6 +403,25 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
         }}
       >
         {showStart && startScreen(pickQuestion)}
+        {openState === "loading" && messages.length === 0 && (
+          <div className="chat-open-state">
+            <p className="chat-loading-status" role="status">
+              <span className="chat-spinner" aria-hidden />
+              {t.workspace.openingChat}
+            </p>
+            <div className="chat-skeleton" aria-hidden>
+              <i /><i /><i />
+            </div>
+          </div>
+        )}
+        {openState === "failed" && (
+          <div className="chat-open-state is-failed" role="alert">
+            <p>{t.workspace.openFailed}</p>
+            <button type="button" className="chat-load-older" onClick={onRetryOpen}>
+              {t.common.retry}
+            </button>
+          </div>
+        )}
         <div className="chat-messages-column">
           {hasOlder && onLoadOlder && (
             <button type="button" className="chat-load-older" onClick={loadOlderHere} disabled={isLoadingOlder}>
@@ -579,7 +604,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
       <div className="chat-input-wrapper">
         <div className="chat-input-column">
           {/* Quick suggestions when input is empty */}
-          {!showStart && messages.length <= 3 && (
+          {!showStart && openState === "ready" && messages.length <= 3 && (
             <div className="chat-sample-prompts">
               <span className="chat-prompts-label">{t.workspace.suggestionsLabel}</span>
 
@@ -665,6 +690,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
             <div className="chat-input-row">
               <textarea
                 ref={textareaRef}
+                aria-label={t.workspace.questionLabel}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onInput={autoResizeTextarea}

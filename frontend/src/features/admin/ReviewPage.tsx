@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, ListChecks, Wrench, RotateCcw } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { apiRequest, errorText } from "../../services/api";
@@ -25,15 +25,24 @@ export const ReviewPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const asked = useRef(0); // only the newest request may draw: a slow answer for the filter before must not land under the new one
+  const shownFor = useRef("");
   const load = useCallback(async () => {
+    const mine = ++asked.current;
+    const path = reviewPath({ days, user, label, status });
     setLoading(true);
     setError(null);
     try {
-      setQueue(await apiRequest<ReviewQueue>(reviewPath({ days, user, label, status })));
+      const next = await apiRequest<ReviewQueue>(path);
+      if (mine !== asked.current) return;
+      setQueue(next);
+      shownFor.current = path;
     } catch (err) {
+      if (mine !== asked.current) return;
+      if (shownFor.current !== path) setQueue(null); // the answers on screen belong to another filter
       setError(errorText(err, t, t.adminPanel.loadFailed));
     } finally {
-      setLoading(false);
+      if (mine === asked.current) setLoading(false);
     }
   }, [days, user, label, status, t]);
 
@@ -59,7 +68,7 @@ export const ReviewPage: React.FC = () => {
       }`}
     >
       {text}
-      {count != null && <span className="font-mono text-[11px] text-dim">{count}</span>}
+      {count != null && <span className="text-xs tabular-nums text-dim">{count}</span>}
     </button>
   );
 
@@ -95,7 +104,7 @@ export const ReviewPage: React.FC = () => {
             <ReviewEntry key={`${item.message_id}-${item.review?.status ?? "open"}`} item={item} onDecide={decide} />
           ))}
         </ul>
-      ) : (
+      ) : !queue ? null : (
         <EmptyState title={status === "reviewed" ? r.emptyReviewed : r.empty} hint={status === "reviewed" ? undefined : r.emptyHint} icon={ListChecks} />
       )}
     </Card>

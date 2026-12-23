@@ -15,15 +15,41 @@ export const putMessages = (all: MessagesByChat, chatId: string, update: ChatMes
   [chatId]: typeof update === "function" ? update(messagesOf(all, chatId)) : update,
 });
 
+/** Written by this page only (useChat): the server gives a stored message its own id. */
+const isLocal = (m: ChatMessage): boolean => /^msg_(user|asst|err)_/.test(m.message_id);
+
+/** Where the failed questions at the end of a list start: each one and the note under it, which the server never stored. */
+const unsavedFrom = (messages: ChatMessage[]): number => {
+  let at = messages.length;
+  while (at >= 2 && messages[at - 1].message_id.startsWith("msg_err_") && messages[at - 2].role === "user" && isLocal(messages[at - 2])) at -= 2;
+  return at;
+};
+
+/** The server's newest answer is one this page does not know, and it answers `question`: it was finished after the page lost sight of it. */
+export const storedMeanwhile = (known: ChatMessage[], fromServer: ChatMessage[], question: string): boolean => {
+  const [asked, answer] = fromServer.slice(-2);
+  return answer?.role === "assistant" && asked.role === "user" && asked.content.trim() === question.trim() && !known.some((m) => m.message_id === answer.message_id);
+};
+
+/** The server's messages of a chat, with what only this page has: a question that failed, or an answer that finished while the list was on its way. */
+const withLocal = (shown: ChatMessage[], fromServer: ChatMessage[]): ChatMessage[] => {
+  const last = shown[shown.length - 1];
+  if (last?.role === "assistant" && !isLocal(last) && !fromServer.some((m) => m.message_id === last.message_id)) return shown;
+  const from = unsavedFrom(shown);
+  const failed = shown.slice(from);
+  const kept = failed.filter((_, i) => !storedMeanwhile(shown.slice(0, from), fromServer, failed[i - (i % 2)].content));
+  return kept.length ? [...fromServer, ...kept] : fromServer;
+};
+
 /**
- * A chat was opened and the server sent its messages. Only the chats whose answer is still being written keep their list besides it: the
- * server stores a question and its answer when the answer is complete, so until then the list on screen is the only place they exist.
- * Every other chat is shown from the server again the next time it is opened.
+ * A chat was opened and the server sent its messages. Two kinds of chats keep their list besides it, because the list on screen is the only
+ * place where their last messages exist: a chat whose answer is still being written (question and answer are stored together, at the end) and
+ * a chat that ends in a failed question. Every other chat is shown from the server again the next time it is opened.
  */
 export const loadedMessages = (all: MessagesByChat, chatId: string, fromServer: ChatMessage[], answering: StageByChat): MessagesByChat => {
   const kept: MessagesByChat = {};
-  for (const id of Object.keys(answering)) if (id in all) kept[id] = all[id];
-  return { ...kept, [chatId]: chatId in answering ? messagesOf(all, chatId) : fromServer };
+  for (const id of Object.keys(all)) if (id in answering || unsavedFrom(all[id]) < all[id].length) kept[id] = all[id];
+  return { ...kept, [chatId]: chatId in answering ? messagesOf(all, chatId) : withLocal(messagesOf(all, chatId), fromServer) };
 };
 
 /** D7: a page of older messages goes before the ones a chat shows (one already shown is not repeated). Only for a chat whose list is kept. */

@@ -41,7 +41,7 @@ export const AnswerList: React.FC<{ answers: AdminAnswer[]; emptyTitle: string; 
             </div>
           </details>
           <AnswerStepsPanel messageId={item.message_id} />
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs tabular-nums text-muted">
             <span className="inline-flex items-center gap-1">
               <Coins size={12} aria-hidden />
               {fill(a.tokens, { n: fmt.number(item.tokens) })}

@@ -1,7 +1,7 @@
 /* StartScreen: a chat with no question yet (Figma frame 02). Colours are tokens only: it follows the theme. */
 .start-screen {
   width: 100%;
-  max-width: 900px;
+  max-width: 960px; /* as .chat-input-column: the panel lines up with the question box */
   padding: 12px 0 8px;
   container-type: inline-size;
 }

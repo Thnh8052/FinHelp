@@ -51,10 +51,10 @@ export const TokensPage: React.FC = () => {
               {data.by_model.map((m) => (
                 <tr key={m.model ?? "none"}>
                   <td className={`px-5 py-3 text-fg ${m.model ? "font-mono" : "text-muted"}`}>{m.model ?? k.noModel}</td>
-                  <td className="px-5 py-3 text-right font-mono text-fg-2">{fmt.number(m.questions)}</td>
-                  <td className="px-5 py-3 text-right font-mono text-fg-2">{fmt.number(m.tokens)}</td>
-                  <td className="px-5 py-3 text-right font-mono text-muted">{share(m.tokens)}</td>
-                  <td className="px-5 py-3 text-right font-mono text-fg-2">{m.cost_usd != null ? fmt.usd(m.cost_usd) : "—"}</td>
+                  <td className="px-5 py-3 text-right tabular-nums text-fg-2">{fmt.number(m.questions)}</td>
+                  <td className="px-5 py-3 text-right tabular-nums text-fg-2">{fmt.number(m.tokens)}</td>
+                  <td className="px-5 py-3 text-right tabular-nums text-muted">{share(m.tokens)}</td>
+                  <td className="px-5 py-3 text-right tabular-nums text-fg-2">{m.cost_usd != null ? fmt.usd(m.cost_usd) : "—"}</td>
                 </tr>
               ))}
             </Table>
@@ -70,11 +70,11 @@ export const TokensPage: React.FC = () => {
                 const pct = Math.max(2, Math.round((u.tokens / topUsers[0].tokens) * 100));
                 return (
                   <li key={u.username ?? "guests"} className="flex items-center gap-4 px-5 py-3">
-                    <span className="w-5 font-mono text-xs text-dim">{i + 1}</span>
+                    <span className="w-5 text-xs tabular-nums text-dim">{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-3">
                         <span className="truncate text-[13px] font-medium text-fg">{u.username ? `@${u.username}` : p.guest}</span>
-                        <span className="font-mono text-xs text-fg-2">
+                        <span className="text-xs tabular-nums text-fg-2">
                           {fmt.number(u.tokens)}
                           {u.cost_usd != null && <span className="ml-2 text-muted">{fmt.usd(u.cost_usd)}</span>}
                         </span>
@@ -100,14 +100,14 @@ export const TokensPage: React.FC = () => {
             {data.by_purpose.map((r) => (
               <tr key={r.purpose}>
                 <td className="px-5 py-3 text-fg">{p.steps.purposes[r.purpose] ?? r.purpose}</td>
-                <td className="px-5 py-3 text-right font-mono text-fg-2">
+                <td className="px-5 py-3 text-right tabular-nums text-fg-2">
                   {fmt.number(r.calls)}
                   {r.failed > 0 && <span className="ml-1 text-xs text-muted">{` (${fill(k.failed, { n: r.failed })})`}</span>}
                 </td>
-                <td className="px-5 py-3 text-right font-mono text-fg-2">{`${fmt.number(r.seconds_p50)} / ${fmt.number(r.seconds_p90)}`}</td>
-                <td className="px-5 py-3 text-right font-mono text-fg-2">{fmt.number(r.tokens)}</td>
-                <td className="px-5 py-3 text-right font-mono text-muted">{`${Math.round(r.share * 100)}%`}</td>
-                <td className="px-5 py-3 text-right font-mono text-fg-2">{r.cost_usd != null ? fmt.usd(r.cost_usd) : "—"}</td>
+                <td className="px-5 py-3 text-right tabular-nums text-fg-2">{`${fmt.number(r.seconds_p50)} / ${fmt.number(r.seconds_p90)}`}</td>
+                <td className="px-5 py-3 text-right tabular-nums text-fg-2">{fmt.number(r.tokens)}</td>
+                <td className="px-5 py-3 text-right tabular-nums text-muted">{`${Math.round(r.share * 100)}%`}</td>
+                <td className="px-5 py-3 text-right tabular-nums text-fg-2">{r.cost_usd != null ? fmt.usd(r.cost_usd) : "—"}</td>
               </tr>
             ))}
           </Table>

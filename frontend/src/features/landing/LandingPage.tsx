@@ -123,7 +123,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="lp-hero">
           <h1 className="lp-hero-title">
             {l.heroTitle1}{" "}
-            <span className="lp-hero-accent">{l.heroTitle2}</span>
+            <span>{l.heroTitle2}</span>
           </h1>
           <p className="lp-hero-lead">{l.heroSubtitle}</p>
           {primaryCta}

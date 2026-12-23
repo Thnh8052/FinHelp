@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Dialog } from "../common/Dialog";
 import { CloseIcon } from "../common/Icons";
 import { useLanguage } from "../../context/LanguageContext";
 import type { TranslationSchema } from "../../locales/types";
@@ -106,145 +107,143 @@ export const CatalogForm: React.FC<CatalogFormProps> = ({ documentId, onClose, o
   const candidates = data?.metadata.name_candidates || [];
 
   return (
-    <div className="modal-backdrop" onClick={onClose} onKeyDown={(e) => e.key === "Escape" && onClose()}>
-      <div className="auth-card" role="dialog" aria-modal="true" aria-labelledby="catalog-title" onClick={(e) => e.stopPropagation()}>
-        <div className="auth-header">
-          <div>
-            <h2 className="auth-title" id="catalog-title">
-              {c.title}
-            </h2>
-            <p className="auth-subtitle">{data ? data.file_name : t.common.loading}</p>
-          </div>
-          <button type="button" onClick={onClose} className="auth-close-btn" aria-label={t.common.close}>
-            <CloseIcon size={16} />
-          </button>
+    <Dialog labelledBy="catalog-title" onClose={onClose} step={data ? "form" : "loading"}>
+      <div className="auth-header">
+        <div>
+          <h2 className="auth-title" id="catalog-title">
+            {c.title}
+          </h2>
+          <p className="auth-subtitle">{data ? data.file_name : t.common.loading}</p>
         </div>
-
-        <p className="auth-intro">{c.purpose}</p>
-        {error && (
-          <div className="auth-alert-error" role="alert">
-            {error}
-          </div>
-        )}
-        {data?.needs_confirmation && <div className="auth-alert-warning">{c.confirmNotice}</div>}
-
-        {data && (
-          <div className="auth-body">
-            <form onSubmit={handleSubmit} className="auth-form">
-              <fieldset className="auth-fieldset">
-                <legend className="auth-legend">{c.companySection}</legend>
-                <div className="auth-field">
-                  <label className="auth-label" htmlFor="catalog-company">
-                    {c.companyName} <span className="auth-required">*</span>
-                    {check("entity")}
-                  </label>
-                  <select id="catalog-company" className={flagged("entity")} value={choice} onChange={(e) => setChoice(e.target.value)}
-                          aria-describedby="catalog-company-hint">
-                    {candidates.map((x) => (
-                      <option key={x.name} value={x.name}>
-                        {x.name}
-                        {x.pages.length ? ` ${c.pageRef.replace("{pages}", x.pages.join(", "))}` : ""}
-                      </option>
-                    ))}
-                    <option value={OTHER}>{c.otherCompany}</option>
-                  </select>
-                  {choice === OTHER && (
-                    <input className="auth-input" value={typedName} onChange={(e) => setTypedName(e.target.value)} maxLength={120}
-                           placeholder={c.exampleCompany} aria-label={c.companyName} required style={{ marginTop: 6 }} />
-                  )}
-                  <p id="catalog-company-hint" className="auth-field-hint">
-                    {c.companyHint}
-                  </p>
-                </div>
-
-                <div className="auth-field-row">
-                  <div className="auth-field auth-field-col">
-                    <label className="auth-label" htmlFor="catalog-ticker">
-                      {c.ticker}
-                    </label>
-                    <input id="catalog-ticker" className="auth-input" value={ticker} onChange={(e) => setTicker(e.target.value.toUpperCase())} maxLength={10}
-                           pattern="[A-Z0-9.\-]{1,10}" placeholder={c.exampleTicker} aria-describedby="catalog-ticker-hint" />
-                  </div>
-                  <div className="auth-field auth-field-col">
-                    <label className="auth-label" htmlFor="catalog-aliases">
-                      {c.aliases}
-                    </label>
-                    <input id="catalog-aliases" className="auth-input" value={aliases} onChange={(e) => setAliases(e.target.value)} maxLength={320}
-                           placeholder={c.exampleAlias} aria-describedby="catalog-aliases-hint" />
-                  </div>
-                </div>
-                <p id="catalog-ticker-hint" className="auth-field-hint">
-                  {c.tickerHint}
-                </p>
-                <p id="catalog-aliases-hint" className="auth-field-hint">
-                  {c.aliasesHint}
-                </p>
-              </fieldset>
-
-              <fieldset className="auth-fieldset">
-                <legend className="auth-legend">{c.periodSection}</legend>
-                <div className="auth-field">
-                  <label className="auth-label" htmlFor="catalog-report-type">
-                    {c.reportType}
-                  </label>
-                  <select id="catalog-report-type" className="auth-input" value={reportType} onChange={(e) => setReportType(e.target.value)}>
-                    {data.report_types.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="auth-field-row">
-                  <div className="auth-field auth-field-col">
-                    <label className="auth-label" htmlFor="catalog-year">
-                      {c.fiscalYear} <span className="auth-required">*</span>
-                      {check(yearField)}
-                    </label>
-                    <input id="catalog-year" className={flagged(yearField)} type="number" min={1990} max={new Date().getFullYear() + 1}
-                           value={fiscalYear} onChange={(e) => setFiscalYear(e.target.value)} required aria-describedby="catalog-period-hint" />
-                  </div>
-                  <div className="auth-field auth-field-col">
-                    <label className="auth-label" htmlFor="catalog-quarter">
-                      {c.quarter}
-                    </label>
-                    <select id="catalog-quarter" className="auth-input" value={quarter} onChange={(e) => setQuarter(e.target.value)}>
-                      <option value="">{c.fullYear}</option>
-                      {[1, 2, 3, 4].map((q) => (
-                        <option key={q} value={q}>
-                          Q{q}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="auth-field">
-                  <label className="auth-label" htmlFor="catalog-period-end">
-                    {c.periodEnd}
-                    {check("period_end")}
-                  </label>
-                  <input id="catalog-period-end" className={flagged("period_end")} type="date" value={periodEnd} onChange={(e) => setPeriodEnd(e.target.value)}
-                         aria-describedby="catalog-period-hint" />
-                  <p id="catalog-period-hint" className="auth-field-hint">
-                    {c.periodHint}
-                  </p>
-                </div>
-              </fieldset>
-
-              <div className="auth-actions">
-                <button type="button" className="auth-secondary-btn" onClick={onClose}>
-                  {t.common.cancel}
-                </button>
-                <button type="submit" className="auth-submit-btn" disabled={saving}>
-                  {saving ? c.saving : c.confirm}
-                </button>
-              </div>
-            </form>
-          </div>
-        )}
+        <button type="button" onClick={onClose} className="auth-close-btn" aria-label={t.common.close}>
+          <CloseIcon size={16} />
+        </button>
       </div>
-    </div>
+
+      <p className="auth-intro">{c.purpose}</p>
+      {error && (
+        <div className="auth-alert-error" role="alert">
+          {error}
+        </div>
+      )}
+      {data?.needs_confirmation && <div className="auth-alert-warning">{c.confirmNotice}</div>}
+
+      {data && (
+        <div className="auth-body">
+          <form onSubmit={handleSubmit} className="auth-form">
+            <fieldset className="auth-fieldset">
+              <legend className="auth-legend">{c.companySection}</legend>
+              <div className="auth-field">
+                <label className="auth-label" htmlFor="catalog-company">
+                  {c.companyName} <span className="auth-required">*</span>
+                  {check("entity")}
+                </label>
+                <select id="catalog-company" className={flagged("entity")} value={choice} onChange={(e) => setChoice(e.target.value)}
+                        aria-describedby="catalog-company-hint">
+                  {candidates.map((x) => (
+                    <option key={x.name} value={x.name}>
+                      {x.name}
+                      {x.pages.length ? ` ${c.pageRef.replace("{pages}", x.pages.join(", "))}` : ""}
+                    </option>
+                  ))}
+                  <option value={OTHER}>{c.otherCompany}</option>
+                </select>
+                {choice === OTHER && (
+                  <input className="auth-input" value={typedName} onChange={(e) => setTypedName(e.target.value)} maxLength={120}
+                         placeholder={c.exampleCompany} aria-label={c.companyName} required style={{ marginTop: 6 }} />
+                )}
+                <p id="catalog-company-hint" className="auth-field-hint">
+                  {c.companyHint}
+                </p>
+              </div>
+
+              <div className="auth-field-row">
+                <div className="auth-field auth-field-col">
+                  <label className="auth-label" htmlFor="catalog-ticker">
+                    {c.ticker}
+                  </label>
+                  <input id="catalog-ticker" className="auth-input" value={ticker} onChange={(e) => setTicker(e.target.value.toUpperCase())} maxLength={10}
+                         pattern="[A-Z0-9.\-]{1,10}" placeholder={c.exampleTicker} aria-describedby="catalog-ticker-hint" />
+                </div>
+                <div className="auth-field auth-field-col">
+                  <label className="auth-label" htmlFor="catalog-aliases">
+                    {c.aliases}
+                  </label>
+                  <input id="catalog-aliases" className="auth-input" value={aliases} onChange={(e) => setAliases(e.target.value)} maxLength={320}
+                         placeholder={c.exampleAlias} aria-describedby="catalog-aliases-hint" />
+                </div>
+              </div>
+              <p id="catalog-ticker-hint" className="auth-field-hint">
+                {c.tickerHint}
+              </p>
+              <p id="catalog-aliases-hint" className="auth-field-hint">
+                {c.aliasesHint}
+              </p>
+            </fieldset>
+
+            <fieldset className="auth-fieldset">
+              <legend className="auth-legend">{c.periodSection}</legend>
+              <div className="auth-field">
+                <label className="auth-label" htmlFor="catalog-report-type">
+                  {c.reportType}
+                </label>
+                <select id="catalog-report-type" className="auth-input" value={reportType} onChange={(e) => setReportType(e.target.value)}>
+                  {data.report_types.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="auth-field-row">
+                <div className="auth-field auth-field-col">
+                  <label className="auth-label" htmlFor="catalog-year">
+                    {c.fiscalYear} <span className="auth-required">*</span>
+                    {check(yearField)}
+                  </label>
+                  <input id="catalog-year" className={flagged(yearField)} type="number" min={1990} max={new Date().getFullYear() + 1}
+                         value={fiscalYear} onChange={(e) => setFiscalYear(e.target.value)} required aria-describedby="catalog-period-hint" />
+                </div>
+                <div className="auth-field auth-field-col">
+                  <label className="auth-label" htmlFor="catalog-quarter">
+                    {c.quarter}
+                  </label>
+                  <select id="catalog-quarter" className="auth-input" value={quarter} onChange={(e) => setQuarter(e.target.value)}>
+                    <option value="">{c.fullYear}</option>
+                    {[1, 2, 3, 4].map((q) => (
+                      <option key={q} value={q}>
+                        Q{q}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="auth-field">
+                <label className="auth-label" htmlFor="catalog-period-end">
+                  {c.periodEnd}
+                  {check("period_end")}
+                </label>
+                <input id="catalog-period-end" className={flagged("period_end")} type="date" value={periodEnd} onChange={(e) => setPeriodEnd(e.target.value)}
+                       aria-describedby="catalog-period-hint" />
+                <p id="catalog-period-hint" className="auth-field-hint">
+                  {c.periodHint}
+                </p>
+              </div>
+            </fieldset>
+
+            <div className="auth-actions">
+              <button type="button" className="auth-secondary-btn" onClick={onClose}>
+                {t.common.cancel}
+              </button>
+              <button type="submit" className="auth-submit-btn" disabled={saving}>
+                {saving ? c.saving : c.confirm}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </Dialog>
   );
 };

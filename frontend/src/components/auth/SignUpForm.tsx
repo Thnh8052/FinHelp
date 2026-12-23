@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Check, Eye, EyeOff } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { errorText } from "../../services/api";
+import { PasswordInput } from "./PasswordInput";
 import { passwordChecks, signUpProblems } from "./signUpRules";
 import type { SignUpField, SignUpProblem } from "./signUpRules";
 import "./auth.css";
@@ -21,7 +22,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({ idPrefix, onSubmit }) =>
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [problems, setProblems] = useState<Partial<Record<SignUpField, SignUpProblem>>>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -121,15 +121,15 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({ idPrefix, onSubmit }) =>
         <label className="auth-label" htmlFor={id("password")}>
           {a.password} <span className="auth-required">*</span>
         </label>
-        <div className="auth-password-wrap">
-          <input id={id("password")} autoComplete="new-password" type={showPassword ? "text" : "password"} value={password}
-                 onChange={(e) => setPassword(e.target.value)} className="auth-input" aria-required="true" aria-invalid={!!problems.password}
-                 aria-describedby={described("password", true)} />
-          <button type="button" className="auth-password-toggle" onClick={() => setShowPassword((v) => !v)} aria-pressed={showPassword}
-                  aria-label={showPassword ? a.hidePassword : a.showPassword} aria-controls={id("password")}>
-            {showPassword ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
-          </button>
-        </div>
+        <PasswordInput
+          id={id("password")}
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          aria-required="true"
+          aria-invalid={!!problems.password}
+          aria-describedby={described("password", true)}
+        />
         <p id={id("password-hint")} className={`auth-checklist${length ? " met" : ""}`}>
           <Check size={13} aria-hidden style={{ opacity: length ? 1 : 0.35 }} />
           {a.passwordRuleLength}

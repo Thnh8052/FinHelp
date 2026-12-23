@@ -44,10 +44,10 @@ export const AnswerStepsPanel: React.FC<{ messageId: string }> = ({ messageId })
                 return (
                   <li key={step.step}>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className={`rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ${TONE[outcomeTone(step.outcome)]}`}>{s.outcomes[step.outcome]}</span>
+                      <span className={`rounded-md px-1.5 py-0.5 text-xs font-medium ${TONE[outcomeTone(step.outcome)]}`}>{s.outcomes[step.outcome]}</span>
                       <span className="font-medium text-fg">{s.names[step.step]}</span>
                       {step.code && <span>{codeText(s.codes, step.step, step.code)}</span>}
-                      {step.seconds != null && <span className="ml-auto font-mono text-xs text-dim">{step.seconds} s</span>}
+                      {step.seconds != null && <span className="ml-auto text-xs tabular-nums text-dim">{step.seconds} s</span>}
                     </div>
                     {facts.length > 0 && (
                       <dl className="mt-0.5 grid gap-0.5 pl-1 text-muted">
@@ -70,7 +70,7 @@ export const AnswerStepsPanel: React.FC<{ messageId: string }> = ({ messageId })
             {data.calls.length > 0 && (
               <div className="mt-2">
                 <p className="font-medium text-fg">{s.calls}</p>
-                <ul className="mt-0.5 grid gap-0.5 font-mono text-xs text-muted">
+                <ul className="mt-0.5 grid gap-0.5 text-xs tabular-nums text-muted">
                   {data.calls.map((c, i) => (
                     <li key={i}>
                       {fill(s.callLine, { purpose: s.purposes[c.purpose] ?? c.purpose, s: c.seconds ?? "-", status: c.status ?? "-" })}

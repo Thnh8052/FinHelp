@@ -6,6 +6,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { LanguageToggle } from "../../components/common/LanguageToggle";
 import { ThemeToggle } from "../../components/common/ThemeToggle";
 import { FinHelpLogo } from "../../components/common/FinHelpLogo";
+import { PasswordInput } from "../../components/auth/PasswordInput";
 import "./auth-pages.css";
 
 export const ResetPasswordPage: React.FC = () => {
@@ -81,16 +82,15 @@ export const ResetPasswordPage: React.FC = () => {
   return (
     <div className="auth-page-wrapper">
       <div className="auth-page-card">
-        {/* Language Switcher in top-right */}
-        <div className="auth-page-tools">
-          <ThemeToggle />
-          <LanguageToggle size="sm" />
+        <div className="auth-page-topbar">
+          <Link to="/" className="auth-page-brand">
+            <FinHelpLogo size="md" />
+          </Link>
+          <div className="auth-page-tools">
+            <ThemeToggle />
+            <LanguageToggle size="sm" />
+          </div>
         </div>
-
-        {/* Brand */}
-        <Link to="/" className="auth-page-brand">
-          <FinHelpLogo size="md" />
-        </Link>
 
         {/* Header */}
         <div className="auth-page-header">
@@ -156,37 +156,32 @@ export const ResetPasswordPage: React.FC = () => {
                 maxLength={6}
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value)}
-                placeholder="123456"
                 className="auth-page-input auth-page-input-mono"
               />
             </div>
 
             <div className="auth-page-field">
               <label className="auth-page-label" htmlFor="reset-new-password">{t.auth.newPassword}</label>
-              <input
+              <PasswordInput
                 id="reset-new-password"
                 autoComplete="new-password"
-                type="password"
                 required
                 minLength={8}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="••••••••"
                 className="auth-page-input"
               />
             </div>
 
             <div className="auth-page-field">
               <label className="auth-page-label" htmlFor="reset-confirm-password">{t.auth.confirmNewPassword}</label>
-              <input
+              <PasswordInput
                 id="reset-confirm-password"
                 autoComplete="new-password"
-                type="password"
                 required
                 minLength={8}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="••••••••"
                 className="auth-page-input"
               />
             </div>

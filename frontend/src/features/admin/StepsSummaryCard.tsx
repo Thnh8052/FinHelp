@@ -56,10 +56,10 @@ export const StepsSummaryCard: React.FC = () => {
                   <th className="py-1 text-right font-medium">{s.p90}</th>
                 </tr>
               </thead>
-              <tbody className="font-mono">
+              <tbody className="tabular-nums">
                 {rows.map((r) => (
                   <tr key={r.step} className="border-t border-line">
-                    <td className="py-1 font-sans text-fg">{names.names[r.step]}</td>
+                    <td className="py-1 text-fg">{names.names[r.step]}</td>
                     <td className="py-1 text-right">{r.stopped || "–"}</td>
                     <td className="py-1 text-right">{r.p50 ?? "–"}</td>
                     <td className="py-1 text-right">{r.p90 ?? "–"}</td>
@@ -74,7 +74,7 @@ export const StepsSummaryCard: React.FC = () => {
               <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                 {guardLabels.map(([label, n]) => (
                   <li key={label}>
-                    {codeText(names.codes, "guard", label)} <span className="font-mono text-dim">{n}</span>
+                    {codeText(names.codes, "guard", label)} <span className="tabular-nums text-dim">{n}</span>
                   </li>
                 ))}
               </ul>
@@ -86,7 +86,7 @@ export const StepsSummaryCard: React.FC = () => {
                 <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                   {Object.entries(data.degraded).map(([code, n]) => (
                     <li key={code}>
-                      {names.codes.reasons[code] ?? code} <span className="font-mono text-dim">{n}</span>
+                      {names.codes.reasons[code] ?? code} <span className="tabular-nums text-dim">{n}</span>
                     </li>
                   ))}
                 </ul>

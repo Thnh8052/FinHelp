@@ -33,7 +33,7 @@ const ServiceHealth: React.FC<{ services: AdminOverview["services"] }> = ({ serv
         >
           <span className={`size-2 rounded-full ${ms != null ? "bg-positive" : "bg-negative"}`} aria-hidden />
           <span className="font-medium">{h.names[name as keyof typeof h.names] ?? name}</span>
-          <span className={ms != null ? "font-mono text-muted" : "text-negative-text"}>
+          <span className={ms != null ? "tabular-nums text-muted" : "text-negative-text"}>
             {ms != null ? fill(h.up, { ms: Math.round(ms) }) : h.down}
           </span>
         </li>

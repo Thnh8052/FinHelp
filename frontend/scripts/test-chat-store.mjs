@@ -3,7 +3,7 @@
 //
 //   node scripts/test-chat-store.mjs
 import assert from "node:assert/strict";
-import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, olderMessages, pageCursor, putMessages, startAnswering, resendOf, withoutFailed } from "../src/hooks/chatStore.ts";
+import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, olderMessages, pageCursor, putMessages, startAnswering, resendOf, storedMeanwhile, withoutFailed } from "../src/hooks/chatStore.ts";
 
 let failed = 0;
 const check = (name, fn) => {
@@ -151,6 +151,33 @@ check("try again repeats a failed typed question as typed, with its @ tags", () 
 check("try again repeats a failed click as the same click (search deeper stays deeper, on the same answer)", () => {
   const note = { ...msg("msg_err_1", "a", "assistant"), query: "Revenue 2023?", failed: { mentions: [], retryOf: "msg_42", mode: "deeper" } };
   assert.deepEqual(resendOf(note), ["Revenue 2023?", [], "msg_42", "deeper"]);
+});
+
+// ---------------------------------------------------------------- a question the server never stored, and an answer it stored while the page was not looking
+const err = (id, nb, question = "Q?") => ({ ...msg(id, nb, "assistant", "busy"), query: question, failed: {} });
+check("a question that failed in A is still there after opening B and coming back (the server never stored it)", () => {
+  const q = msg("msg_user_2", "a", "user", "Q?");
+  const a = [msg("msg_1f", "a"), msg("msg_2f", "a", "assistant"), q, err("msg_err_2", "a")];
+  const inB = loadedMessages({ a }, "b", [msg("msg_b1", "b")], {});
+  assert.deepEqual(messagesOf(inB, "a").map((m) => m.message_id), ["msg_1f", "msg_2f", "msg_user_2", "msg_err_2"]);
+  const back = loadedMessages(inB, "a", [msg("msg_1f", "a"), msg("msg_2f", "a", "assistant")], {});
+  assert.deepEqual(messagesOf(back, "a").map((m) => m.message_id), ["msg_1f", "msg_2f", "msg_user_2", "msg_err_2"]);
+});
+check("a failed question the server did answer in the end is shown once, with its answer", () => {
+  const a = [msg("msg_user_2", "a", "user", "Q?"), err("msg_err_2", "a")];
+  const server = [msg("msg_1f", "a", "user", "Q?"), msg("msg_2f", "a", "assistant", "42")];
+  assert.deepEqual(loadedMessages({ a }, "a", server, {}).a, server);
+});
+check("an answer that finished while the older list was on its way stays on screen", () => {
+  const a = [msg("msg_user_2", "a", "user", "Q?"), msg("msg_9f", "a", "assistant", "42")];
+  assert.equal(loadedMessages({ a }, "a", [], {}).a, a);
+});
+check("the answer to this question was stored meanwhile: only a new one, and only to this question", () => {
+  const known = [msg("msg_1f", "a", "user", "Q?"), msg("msg_2f", "a", "assistant")];
+  assert.equal(storedMeanwhile(known, known, "Q?"), false);  // the same question asked before is not this one
+  assert.equal(storedMeanwhile(known, [...known, msg("msg_3f", "a", "user", "Q?"), msg("msg_4f", "a", "assistant")], " Q? "), true);
+  assert.equal(storedMeanwhile(known, [...known, msg("msg_3f", "a", "user", "other"), msg("msg_4f", "a", "assistant")], "Q?"), false);
+  assert.equal(storedMeanwhile([], [], "Q?"), false);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall passed");

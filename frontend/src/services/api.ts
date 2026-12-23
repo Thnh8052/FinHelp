@@ -62,6 +62,14 @@ export function processingErrorText(code: string, t: TranslationSchema): string 
   return sentence(t, code, {}) ?? sentence(t, "ingestion_unexpected", {}) ?? "";
 }
 
+/** Refusals that a signed-in page gets when its session is over: the cookie is gone, so the server sees a stranger. */
+const MAYBE_SESSION_OVER = new Set(["login_required", "session_expired", "notebook_forbidden"]);
+let sessionIsOver: (() => Promise<boolean>) | null = null;
+/** Who can tell whether the session is over (AuthContext); asked when a request is refused for one of the reasons above. */
+export const onAccessRefused = (check: (() => Promise<boolean>) | null): void => {
+  sessionIsOver = check;
+};
+
 /** The response of a request that succeeded; a refusal throws ApiError (its code names the sentence). */
 export async function send(endpoint: string, options: RequestInit = {}): Promise<Response> {
   const headers: HeadersInit = {
@@ -81,6 +89,9 @@ export async function send(endpoint: string, options: RequestInit = {}): Promise
     const errorData = await response.json().catch(() => ({}));
     // The backend names the error by code (and each refused field by its own code); the sentences come from the locales
     const body = errorData.detail && typeof errorData.detail === "object" ? errorData.detail : {};
+    if (sessionIsOver && endpoint !== "/auth/me" && MAYBE_SESSION_OVER.has(body.code) && (await sessionIsOver())) {
+      throw new ApiError(401, "session_expired");  // "no access" would be a riddle to someone who still sees their own name on the page
+    }
     throw new ApiError(response.status, typeof body.code === "string" ? body.code : undefined, body.params ?? {}, body.fields ?? []);
   }
 

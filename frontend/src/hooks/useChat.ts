@@ -3,8 +3,12 @@ import { useLanguage } from "../context/LanguageContext";
 import { ApiError, errorText, signInHelps } from "../services/api";
 import { chatService } from "../services/chat";
 import { AskMode, ChatMessage, ChatStage, ClickKind } from "../types/chat";
-import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, MessagesByChat, olderMessages, pageCursor, putMessages, startAnswering, StageByChat, resendOf, withoutFailed } from "./chatStore";
+import { doneAnswering, hasOlderPage, loadedMessages, MESSAGE_PAGE, messagesOf, moveStage, MessagesByChat, olderMessages, pageCursor, putMessages, startAnswering, StageByChat, resendOf, storedMeanwhile, withoutFailed } from "./chatStore";
 import { ShowToast } from "./useToast";
+
+/** After the connection dropped: how often and how long the page looks for the answer the server went on writing. */
+const LOOK_AGAIN_MS = 3000;
+const LOOK_UNTIL_MS = 60000;
 
 interface ChatOptions {
   notebookId: string;
@@ -35,6 +39,21 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
     setAnswering(answeringRef.current);
   };
   const putIn = (chatId: string, update: ChatMessage[] | ((prev: ChatMessage[]) => ChatMessage[])) => setByChat((all) => putMessages(all, chatId, update));
+
+  /** Someone else is at this browser now (signed in or out): nothing of the chats before may stay on screen. */
+  const reset = () => {
+    setByChat({});
+    setOlderIn({});
+  };
+
+  /** The chat as the server has it, when it holds the answer to `question` that this page never got; false when it does not (yet). */
+  const showStored = async (chatId: string, known: ChatMessage[], question: string): Promise<boolean> => {
+    const page = await chatService.getMessages(chatId, { limit: MESSAGE_PAGE }).catch(() => null);
+    if (!page || !storedMeanwhile(known, page, question)) return false;
+    putIn(chatId, page);
+    setOlderIn((o) => ({ ...o, [chatId]: hasOlderPage(page, MESSAGE_PAGE) }));
+    return true;
+  };
 
   /** The messages the server has for a chat that was just opened: its newest page (D7: a long chat is read MESSAGE_PAGE messages at a time). */
   const showMessages = (chatId: string, fromServer: ChatMessage[]) => {
@@ -69,6 +88,13 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
     // "Try again" under "the system is busy": that note exists only on this page, so the question is sent again as new, its failed copy removed
     const failedBefore = retryOf ? messages.find((m) => m.message_id === retryOf && m.failed) : undefined;
     if (failedBefore) {
+      if (failedBefore.failed?.lost) {  // the answer may be there by now: asking again would cost a second question
+        const chatId = notebookId;
+        markAnswering((marks) => startAnswering(marks, chatId));
+        const found = await showStored(chatId, withoutFailed(messages, failedBefore.message_id), failedBefore.query ?? "");
+        markAnswering((marks) => doneAnswering(marks, chatId));
+        if (found) return;
+      }
       putIn(notebookId, (prev) => withoutFailed(prev, failedBefore.message_id));
       return sendMessage(...resendOf(failedBefore));
     }
@@ -87,9 +113,11 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
       created_at: new Date().toISOString(),
     });
     // a system error or a lost connection: the note offers "Try again" (a refusal such as a quota does not, asking again would not help)
-    const errorNote = (content: string): ChatMessage => ({
-      ...assistantNote("msg_err", content), query: queryText, failed: { mentions, retryOf, mode }, actions: { try_again: true },
+    const errorNote = (content: string, lost = false): ChatMessage => ({
+      ...assistantNote("msg_err", content), query: queryText, failed: { mentions, retryOf, mode, lost }, actions: { try_again: true },
     });
+    const known = messages;  // before this question: what the server adds to them is its answer
+    let accepted = false;  // the server began to answer: it goes on and stores the answer even when this page loses the connection
     // a question asked again by a button is marked as such (on the question, while waiting, on its answer, on the answer clicked)
     const click: ClickKind | undefined = retryOf ? mode ?? "chooser" : undefined;
     const clickMark = click ? { click } : {};
@@ -147,7 +175,10 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
           ...(retryOf && mode ? { [mode]: true } : {}),
         },
         {
-          onStage: (s: ChatStage) => markAnswering((marks) => moveStage(marks, chatId, s)),
+          onStage: (s: ChatStage) => {
+            accepted = true;
+            markAnswering((marks) => moveStage(marks, chatId, s));
+          },
           onUnderstood: (understood, alternatives) => upsert({ understood, alternatives: alternatives || [] }),
           onDelta: (text) => {
             pending += text;
@@ -186,10 +217,18 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
         } else {
           showToast(detail, "error");
         }
-        put((prev) => [...prev, err.status >= 500 ? errorNote(`⚠️ ${detail}`) : assistantNote("msg_err", `⚠️ ${detail}`)]);
+        // after signing in again the same question can be sent from here
+        put((prev) => [...prev, err.status >= 500 || err.code === "session_expired" ? errorNote(`⚠️ ${detail}`) : assistantNote("msg_err", `⚠️ ${detail}`)]);
       } else {
+        if (accepted) {
+          showToast(t.workspace.connectionLostWaiting, "warning");
+          for (const until = Date.now() + LOOK_UNTIL_MS; Date.now() < until; ) {
+            await new Promise((resolve) => setTimeout(resolve, LOOK_AGAIN_MS));
+            if (await showStored(chatId, known, queryText)) return;
+          }
+        }
         showToast(t.workspace.connectionFailed, "error");
-        put((prev) => [...prev, errorNote(`⚠️ ${t.workspace.connectionFailed}`)]);
+        put((prev) => [...prev, errorNote(`⚠️ ${t.workspace.connectionFailed}`, accepted)]);
       }
     } finally {
       markAnswering((marks) => doneAnswering(marks, chatId));
@@ -211,5 +250,5 @@ export function useChat({ notebookId, selectedDocIds, maxSources, showToast, onL
     }
   };
 
-  return { messages, showMessages, isLoading, stage, sendMessage, flagAnswer, hasOlder, loadingOlder, loadOlder };
+  return { messages, showMessages, reset, isLoading, stage, sendMessage, flagAnswer, hasOlder, loadingOlder, loadOlder };
 }

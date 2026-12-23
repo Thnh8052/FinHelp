@@ -9,6 +9,9 @@ const EMPTY_CELL = /^(?:[—–−-]|n\/a)$/i;
 /** A header title this long needs a wider column: squeezed into a narrow one it becomes a tall strip of short lines. */
 export const isLongHeader = (title: string): boolean => title.trim().length > 24;
 
+/** A cell with a sentence in it, citations not counted: in a narrow frame it needs a wider column, or its row gets taller than the screen. */
+export const isLongText = (text: string): boolean => text.replace(/\[\d+\]/g, "").trim().length > 60;
+
 export const isNumericCell =(text: string): boolean => NUMERIC_CELL.test(text.trim());
 
 /**

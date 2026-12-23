@@ -144,6 +144,9 @@ export const ChatHistoryList: React.FC<ChatHistoryListProps> = ({
                 onClick={() => onSelectNotebook(session.notebook_id)}
                 onMouseEnter={() => setHoveredId(session.notebook_id)}
                 onMouseLeave={() => setHoveredId(null)}
+                // with the keyboard the rename and delete buttons show up like under the mouse
+                onFocus={() => setHoveredId(session.notebook_id)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHoveredId(null)}
                 className={`history-card ${isActive ? "active" : ""}`}
               >
                 <div className="history-card-inner">
@@ -169,12 +172,14 @@ export const ChatHistoryList: React.FC<ChatHistoryListProps> = ({
                           }}
                         />
                       ) : (
-                        <p
-                          className="history-card-title"
+                        <button
+                          type="button"
+                          className="history-card-title" // its click is the card's
+                          aria-current={isActive ? "page" : undefined}
                           title={displayTitle}
                         >
                           {displayTitle}
-                        </p>
+                        </button>
                       )}
                       <p className="history-card-sub">
                         <span>{((session.document_count ?? 0) === 1 ? t.hub.fileOne : t.hub.fileMany).replace("{n}", String(session.document_count ?? 0))}</span>

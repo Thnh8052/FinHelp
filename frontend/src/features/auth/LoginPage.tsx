@@ -5,6 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { LanguageToggle } from "../../components/common/LanguageToggle";
 import { ThemeToggle } from "../../components/common/ThemeToggle";
 import { FinHelpLogo } from "../../components/common/FinHelpLogo";
+import { PasswordInput } from "../../components/auth/PasswordInput";
 import "./auth-pages.css";
 import { errorText } from "../../services/api";
 
@@ -44,16 +45,15 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="auth-page-wrapper">
       <div className="auth-page-card">
-        {/* Language Switcher in top-right */}
-        <div className="auth-page-tools">
-          <ThemeToggle />
-          <LanguageToggle size="sm" />
+        <div className="auth-page-topbar">
+          <Link to="/" className="auth-page-brand">
+            <FinHelpLogo size="md" />
+          </Link>
+          <div className="auth-page-tools">
+            <ThemeToggle />
+            <LanguageToggle size="sm" />
+          </div>
         </div>
-
-        {/* Brand */}
-        <Link to="/" className="auth-page-brand">
-          <FinHelpLogo size="md" />
-        </Link>
 
         {/* Header */}
         <div className="auth-page-header">
@@ -92,14 +92,12 @@ export const LoginPage: React.FC = () => {
                 {t.auth.forgotPassword}
               </Link>
             </div>
-            <input
+            <PasswordInput
               id="login-password"
               autoComplete="current-password"
-              type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
               className="auth-page-input"
             />
           </div>

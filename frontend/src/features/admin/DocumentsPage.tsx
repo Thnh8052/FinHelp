@@ -30,14 +30,14 @@ export const DocumentsTable: React.FC<{ documents: AdminDocument[]; emptyText: s
             <td className="whitespace-nowrap px-5 py-3">
               <OwnerLabel ownerType={doc.owner_type} username={doc.username} />
             </td>
-            <td className="px-5 py-3 text-right font-mono text-fg-2">{fmt.number(doc.page_count)}</td>
+            <td className="px-5 py-3 text-right tabular-nums text-fg-2">{fmt.number(doc.page_count)}</td>
             <td className="min-w-[180px] px-5 py-3">
               <StatusBadge status={doc.status} />
               {active && (
                 <div className="mt-2">
-                  <div className="mb-1 flex justify-between text-[11px] text-dim">
+                  <div className="mb-1 flex justify-between text-xs text-dim">
                     <span>{stage}</span>
-                    <span className="font-mono">{doc.progress_percent ?? 0}%</span>
+                    <span className="tabular-nums">{doc.progress_percent ?? 0}%</span>
                   </div>
                   <div
                     className="h-1 overflow-hidden rounded-full bg-elevated"
@@ -70,7 +70,7 @@ export const DocumentsTable: React.FC<{ documents: AdminDocument[]; emptyText: s
                 </p>
               )}
             </td>
-            <td className="whitespace-nowrap px-5 py-3 text-right font-mono text-fg-2">
+            <td className="whitespace-nowrap px-5 py-3 text-right tabular-nums text-fg-2">
               {doc.work_s != null
                 ? doc.wait_s && doc.wait_s >= 1
                   ? fill(d.waitWork, { wait: fmt.number(Math.round(doc.wait_s)), work: fmt.number(Math.round(doc.work_s)) })

@@ -38,7 +38,7 @@ const QualityTooltip: React.FC<TooltipProps<number, string> & { names: Record<st
         <div key={String(item.dataKey)} className="flex items-center gap-2 text-fg-2">
           <span className="size-2 rounded-sm" style={{ background: item.color }} aria-hidden />
           <span className="flex-1">{names[String(item.dataKey)]}</span>
-          <span className="font-mono text-fg">{fmt.number(Number(item.value))}</span>
+          <span className="tabular-nums font-medium text-fg">{fmt.number(Number(item.value))}</span>
         </div>
       ))}
     </div>
@@ -82,18 +82,18 @@ export const QualityChart: React.FC<{ quality: DayQuality[] }> = ({ quality }) =
         <div className="max-h-80 overflow-auto">
           <table className="w-full text-[13px]">
             <caption className="sr-only">{q.title}</caption>
-            <thead className="sticky top-0 bg-card text-xs uppercase tracking-wide text-dim">
+            <thead className="sticky top-0 bg-card text-xs text-muted">
               <tr>
-                <th scope="col" className="py-2 text-left font-medium">{c.date}</th>
-                <th scope="col" className="py-2 text-right font-medium">{q.answers}</th>
+                <th scope="col" className="py-2 text-left font-semibold">{c.date}</th>
+                <th scope="col" className="py-2 text-right font-semibold">{q.answers}</th>
                 {order.map((k) => (
-                  <th key={k} scope="col" className="py-2 text-right font-medium">{names[k]}</th>
+                  <th key={k} scope="col" className="py-2 text-right font-semibold">{names[k]}</th>
                 ))}
-                <th scope="col" className="py-2 text-right font-medium">{q.needsFix}</th>
-                <th scope="col" className="py-2 text-right font-medium">{q.reviewedOk}</th>
+                <th scope="col" className="py-2 text-right font-semibold">{q.needsFix}</th>
+                <th scope="col" className="py-2 text-right font-semibold">{q.reviewedOk}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line font-mono text-fg-2">
+            <tbody className="divide-y divide-line tabular-nums text-fg-2">
               {rows.map((r) => (
                 <tr key={r.date}>
                   <td className="py-1.5">{r.label}</td>

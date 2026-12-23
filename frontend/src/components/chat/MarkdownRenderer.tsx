@@ -6,7 +6,8 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import { CitationItem } from "../../types/chat";
 import { citedFigures } from "../notebook/locateExcerpt";
-import { cellTone, isLongHeader, isNumericCell } from "./cellTone";
+import { cellTone, isLongHeader, isLongText, isNumericCell } from "./cellTone";
+import { normalizeMath } from "./mathText";
 import { useLanguage } from "../../context/LanguageContext";
 
 // A single $ stays plain text: answers are full of amounts such as "$1,234 and $5,678", which must never be read as a formula.
@@ -15,17 +16,6 @@ const REHYPE_PLUGINS = [[rehypeKatex, { strict: "ignore" }]] as React.ComponentP
 
 // A table header: title, an optional unit in brackets, then citations: "Prior fiscal year (USD million) [2][5]"
 const HEADER_TEXT = /^(.*?)\s*(\([^)]*\))?\s*((?:\[\d+\]\s*)*)$/;
-
-const LOOKS_LIKE_MATH =/\\[a-zA-Z]|[=^]/;
-const inlineMath = (body: string) => `$$${body.trim()}$$`;
-const blockMath = (body: string) => `\n\n$$\n${body.trim()}\n$$\n\n`;
-
-/** Bring the other ways of writing a formula to $$...$$; `\[1\]` and plain amounts have no LaTeX command or operator and are left alone. */
-const normalizeMath = (text: string): string =>
-  text
-    .replace(/\\\[([\s\S]+?)\\\]/g, (all, body: string) => (LOOKS_LIKE_MATH.test(body) ? blockMath(body) : all))
-    .replace(/\\\(([\s\S]+?)\\\)/g, (all, body: string) => (LOOKS_LIKE_MATH.test(body) ? inlineMath(body) : all))
-    .replace(/(?<![$\w])\$(?!\$)([^$\n]*\\[a-zA-Z][^$\n]*)\$(?!\$)/g, (_all, body: string) => inlineMath(body));
 
 interface MarkdownRendererProps {
   content: string;
@@ -163,6 +153,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
 
             let cellClass = "financial-td";
             if (isNumericCell(plainText)) cellClass += " cell-num"; // figures stay on one line with their citation; names and sentences wrap
+            if (isLongText(plainText)) cellClass += " cell-long";
             if (tone) cellClass += tone === "empty" ? " cell-empty" : ` delta-${tone}`; // only a signed figure is coloured (cellTone.ts)
 
             return (

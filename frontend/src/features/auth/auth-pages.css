@@ -1,39 +1,44 @@
 /* Standalone Auth Pages (sign in, register, reset password): tokens only, so they follow the theme */
 
 .auth-page-wrapper {
-  min-height: 100vh;
+  height: 100%; /* html and body do not scroll, so the page scrolls here */
+  overflow-y: auto;
   width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
   background: radial-gradient(900px 420px at 50% -10%, var(--hero-glow), transparent 70%), var(--bg-app);
   padding: 24px 16px;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-primary);
 }
 
 .auth-page-card {
   position: relative;
+  margin: auto; /* centres the card, and keeps its top reachable when the window is shorter */
   width: 100%;
   max-width: 440px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-medium);
   border-radius: 18px;
-  padding: 36px 32px 30px;
+  padding: 28px 32px 30px;
   box-shadow: var(--shadow);
   box-sizing: border-box;
 }
 
-/* Theme and language switches, top right of the card */
+/* Brand and theme/language tools aligned on one horizontal baseline */
+.auth-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
 .auth-page-tools {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 10;
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .auth-page-tools .theme-toggle {
@@ -44,23 +49,22 @@
 .auth-page-brand {
   display: inline-flex;
   align-items: center;
-  margin-bottom: 24px;
   cursor: pointer;
   text-decoration: none;
   color: var(--text-primary);
 }
-
 
 .auth-page-header {
   margin-bottom: 24px;
 }
 
 .auth-page-title {
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
-  line-height: 32px;
+  line-height: 1.25;
   margin: 0 0 6px 0;
 }
 
@@ -120,9 +124,10 @@
 }
 
 .auth-page-input-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 18px;
-  letter-spacing: 4px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
   text-align: center;
 }
 
@@ -219,11 +224,19 @@
 .auth-page-text-btn {
   background: none;
   border: none;
-  color: var(--text-dim);
+  color: var(--accent-text);
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   text-align: center;
-  padding: 4px 0;
+  padding: 6px 0;
+  border-radius: 6px;
+  transition: color var(--transition);
+}
+
+.auth-page-text-btn:hover {
+  color: var(--accent-text-soft);
+  text-decoration: underline;
 }
 
 /* Mobile responsive */
@@ -235,6 +248,7 @@
   }
 
   .auth-page-card {
+    margin: 0 auto;
     border: none;
     box-shadow: none;
     border-radius: 0;
