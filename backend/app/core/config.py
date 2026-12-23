@@ -228,10 +228,11 @@ class Settings(BaseSettings):
     GUEST_DAILY_UPLOADS: int = 10
     GUEST_DAILY_QUESTIONS: int = 30
     GUEST_DAILY_REFUNDS: int = 30  # questions given back because they failed or were refused without a search; past them every message counts
+    USER_DAILY_UPLOADS: int = 20  # files a signed-in account may upload in 24 hours (owner 23/12); the admin has no such limit
     # Accounts one IP address may open per day (each gets its own daily questions): without it a script opened 25 accounts in a row (red-team 19/11).
     # Raise it like the guest limits for a demo where everyone registers from one network.
     REGISTRATIONS_PER_IP_DAILY: int = 10
-    # Direct reverse-proxy hops whose X-Forwarded-For / X-Real-IP headers may be trusted for per-client rate limiting (empty = always use socket host).
+    # Direct reverse-proxy hops whose X-Forwarded-For / X-Real-IP headers may be trusted for per-client rate limiting (empty = always use socket host). With several proxies in a row, list them all.
     TRUSTED_PROXY_IPS: List[str] = []
     # Maximum pages allowed on PDF upload so compact multi-thousand-page PDFs cannot stall ingestion workers.
     MAX_PDF_PAGES: int = 800

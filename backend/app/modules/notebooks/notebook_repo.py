@@ -28,7 +28,7 @@ class NotebookRepository(BaseRepository):
 
     async def get_by_owner(self, owner_id: str) -> List[NotebookRecord]:
         """The owner's notebooks, the most recently used first."""
-        docs = await self.find_many({"owner_id": owner_id}, sort_by=[("updated_at", -1)])
+        docs = await self.find_many({"owner_id": owner_id}, sort_by=[("updated_at", -1)], limit=0)
         return [NotebookRecord(**doc) for doc in docs]
 
     async def save_notebook(self, notebook: NotebookRecord) -> str:

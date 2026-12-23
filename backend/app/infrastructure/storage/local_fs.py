@@ -1,10 +1,23 @@
 import asyncio
+import os
+import re
 import shutil
 from pathlib import Path
 from typing import Optional
 from fastapi import UploadFile
 from app.core.config import settings
 from app.core.logging import logger
+
+
+MAX_NAME_BYTES = 120  # of the uploaded name, in the stored one: with the folders it stays under the 260 characters of a Windows path
+
+
+def stored_pdf_name(document_id: str, filename: str) -> str:
+    """Name a PDF is stored under: "<document_id>_<uploaded name>", without the characters a disk refuses and cut when it is too long."""
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", Path(filename).name)
+    if len(name.encode()) > MAX_NAME_BYTES:
+        name = name[:-4].encode()[:MAX_NAME_BYTES - 4].decode(errors="ignore").rstrip() + name[-4:]  # [-4:] is ".pdf": the upload accepts nothing else
+    return f"{document_id}_{name}"
 
 
 class StorageService:
@@ -53,7 +66,7 @@ class StorageService:
     def _save_pdf(self, notebook_id: str, document_id: str, file: UploadFile) -> Path:
         dest_folder = self.pdf_dir / notebook_id
         dest_folder.mkdir(parents=True, exist_ok=True)
-        dest_path = dest_folder / f"{document_id}_{Path(file.filename).name}"
+        dest_path = dest_folder / stored_pdf_name(document_id, file.filename)
 
         with open(dest_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
@@ -78,23 +91,30 @@ class StorageService:
 
     def get_pdf_path(self, notebook_id: str, document_id: str, filename: str) -> Path:
         """Return the local path to the PDF. If missing locally, pull from R2 on demand (blocking: call it through asyncio.to_thread)."""
-        dest_path = self.pdf_dir / notebook_id / f"{document_id}_{Path(filename).name}"
+        folder = self.pdf_dir / notebook_id
+        # The second name is the one long names had before 22/12/2026 (only when it differs)
+        paths = [folder / name for name in dict.fromkeys((stored_pdf_name(document_id, filename), f"{document_id}_{Path(filename).name}"))]
+        for path in paths:
+            if os.path.isfile(path):
+                return path
 
         # If file is not present locally and R2 is enabled, pull from R2
-        if not dest_path.is_file() and self.backend == "r2" and self.s3_client:
-            s3_key = f"pdfs/{notebook_id}/{dest_path.name}"
-            try:
-                dest_path.parent.mkdir(parents=True, exist_ok=True)
-                logger.info(f"Pulling PDF from R2 to local cache: {s3_key} -> {dest_path}")
-                self.s3_client.download_file(
-                    Bucket=settings.R2_BUCKET_NAME,
-                    Key=s3_key,
-                    Filename=str(dest_path),
-                )
-            except Exception as e:
-                logger.warning(f"Could not download PDF from R2: {e}")
+        if self.backend == "r2" and self.s3_client:
+            for path in paths:
+                s3_key = f"pdfs/{notebook_id}/{path.name}"
+                try:
+                    folder.mkdir(parents=True, exist_ok=True)
+                    logger.info(f"Pulling PDF from R2 to local cache: {s3_key} -> {path}")
+                    self.s3_client.download_file(
+                        Bucket=settings.R2_BUCKET_NAME,
+                        Key=s3_key,
+                        Filename=str(path),
+                    )
+                    return path
+                except Exception as e:
+                    logger.warning(f"Could not download PDF from R2: {e}")
 
-        return dest_path
+        return paths[0]
 
     def delete_notebook_folder(self, notebook_id: str) -> None:
         """Remove the notebook's PDF folder once its documents are gone."""
@@ -103,7 +123,7 @@ class StorageService:
     def get_public_pdf_url(self, notebook_id: str, document_id: str, filename: str) -> Optional[str]:
         """Return the public Cloudflare CDN URL for direct browser viewing (0$ egress)."""
         if self.backend == "r2" and settings.R2_PUBLIC_DOMAIN:
-            clean_name = f"{document_id}_{Path(filename).name}"
+            clean_name = stored_pdf_name(document_id, filename)
             return f"{settings.R2_PUBLIC_DOMAIN.rstrip('/')}/pdfs/{notebook_id}/{clean_name}"
         return None
 
@@ -174,10 +194,13 @@ class StorageService:
                     if "Contents" in page:
                         delete_objects = [{"Key": obj["Key"]} for obj in page["Contents"]]
                         if delete_objects:
-                            self.s3_client.delete_objects(
+                            result = self.s3_client.delete_objects(
                                 Bucket=settings.R2_BUCKET_NAME,
                                 Delete={"Objects": delete_objects},
                             )
+                            if result.get("Errors"):  # this call reports a refused file in its answer, it does not raise
+                                raise OSError(f"{len(result['Errors'])} artifact file(s) not deleted from R2")
                 logger.info(f"Cleaned artifacts from R2 for document {document_id}")
             except Exception as e:
                 logger.warning(f"Error deleting files from Cloudflare R2 for document {document_id}: {e}")
+                raise  # the caller keeps the record, so the deletion can be tried again: "deleted" must not be said while the PDF is still there

@@ -117,7 +117,7 @@ async def test_the_pdf_response_accepts_vietnamese_names_and_can_be_cached(monke
 
     assert response.headers["content-disposition"].startswith("inline; filename*=utf-8''")
     assert "max-age" in response.headers["cache-control"]
-    assert response.headers["vary"] == "Authorization"  # the address is the same for everyone: a signed-out browser must not reopen it from its cache
+    assert response.headers["vary"] == "Authorization, Cookie"  # the address is the same for everyone: a signed-out browser must not reopen it from its cache
 
 
 async def test_guest_deletes_its_own_document(monkeypatch):

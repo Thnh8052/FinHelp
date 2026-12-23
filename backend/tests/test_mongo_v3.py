@@ -415,6 +415,9 @@ class Documents:
     def __init__(self):
         self.update = None
 
+    def find(self, query, _projection):  # documents in progress without a job: none here (tests/test_bug_hunt_22_12.py has them)
+        return Cursor([])
+
     async def update_many(self, query, update):
         self.query, self.update = query, update["$set"]
 

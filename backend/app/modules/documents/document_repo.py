@@ -42,7 +42,7 @@ class DocumentRepository(BaseRepository):
 
     async def get_by_notebook(self, notebook_id: str) -> List[DocumentRecord]:
         """The documents of a notebook, newest first, each company under one spelling (one_spelling_per_company)."""
-        docs = await self.find_many({"notebook_id": notebook_id}, sort_by=[("created_at", -1)])
+        docs = await self.find_many({"notebook_id": notebook_id}, sort_by=[("created_at", -1)], limit=0)
         return one_spelling_per_company([DocumentRecord(**doc) for doc in docs])
 
     async def counts_by_notebook(self, notebook_ids: List[str]) -> Dict[str, Dict[str, int]]:

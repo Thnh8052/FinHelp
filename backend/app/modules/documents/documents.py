@@ -26,7 +26,7 @@ from pymongo.errors import DuplicateKeyError
 from qdrant_client import AsyncQdrantClient
 
 from app.shared.deps import get_optional_user_id, require_notebook
-from app.shared.rate_limit import spend_guest_allowance
+from app.shared.rate_limit import DAY_SECONDS, enforce, limiter, spend_guest_allowance
 from app.core.config import settings
 from app.core.error_codes import Code, api_error
 from app.core.logging import logger
@@ -133,8 +133,17 @@ def _compute_sha256(file_path: Path) -> str:
     return hasher.hexdigest()
 
 
-async def _check_upload(db: AsyncIOMotorDatabase, file: UploadFile, user_id: Optional[str]) -> None:
-    """Refuse a file before it reaches storage: larger than the caller's limit, not a PDF, password-locked, or above MAX_PDF_PAGES."""
+async def _discard_upload(storage: StorageService, notebook_id: str, document_id: str, saved_path: Path) -> None:
+    """Remove a refused upload from the disk and from the bucket; the refusal is answered even when that fails."""
+    try:
+        await storage.delete_document_files(notebook_id, document_id, saved_path.relative_to(settings.STORAGE_LOCAL_DIR).as_posix())
+    except Exception as exc:
+        logger.warning(f"Refused upload {document_id} was not removed completely: {type(exc).__name__}: {exc}")
+
+
+async def _check_upload(db: AsyncIOMotorDatabase, file: UploadFile, user_id: Optional[str]) -> Optional[str]:
+    """Refuse a file before it reaches storage: larger than the caller's limit, not a PDF, password-locked, or above MAX_PDF_PAGES.
+    Returns the caller's role (None: a guest)."""
     role = None
     if user_id is not None:
         user = await UserRepository(db).get_by_id(user_id)
@@ -164,6 +173,7 @@ async def _check_upload(db: AsyncIOMotorDatabase, file: UploadFile, user_id: Opt
         raise api_error(status_code=400, code=Code.PDF_PASSWORD_PROTECTED)
     if issue == "pages":
         raise api_error(status_code=422, code=Code.PDF_TOO_MANY_PAGES, max_pages=settings.MAX_PDF_PAGES)
+    return role
 
 
 def _inspect_pdf_input(data: bytes, max_pages: int) -> str:
@@ -224,11 +234,15 @@ async def upload_pdf(
         if len(existing_docs) >= settings.MAX_SELECTED_DOCS_USER:
             raise api_error(status_code=403, code=Code.NOTEBOOK_DOCUMENT_LIMIT, max=settings.MAX_SELECTED_DOCS_USER)
 
-    await _check_upload(db, file, user_id)
+    role = await _check_upload(db, file, user_id)
 
-    # 1. Chỉ tính hạn mức ngày của khách khi tệp thật sự hợp lệ và chuẩn bị lưu xử lý
+    # 1. Chỉ tính hạn mức ngày khi tệp thật sự hợp lệ và chuẩn bị lưu xử lý
+    uploads_today = f"upload:{user_id}"
     if user_id is None:
         spend_guest_allowance(request, "upload", settings.GUEST_DAILY_UPLOADS)
+    elif role != "admin":
+        enforce(uploads_today, settings.USER_DAILY_UPLOADS, DAY_SECONDS, Code.DAILY_UPLOAD_LIMIT, max=settings.USER_DAILY_UPLOADS)
+        limiter.record(uploads_today)  # given back when the content turns out to be here already
 
     storage = StorageService()
     doc_id = f"doc_{uuid.uuid4().hex[:8]}"
@@ -241,12 +255,8 @@ async def upload_pdf(
     # 2.1. Kiểm tra trùng lặp nội dung tệp bằng mã băm SHA-256 (Content Hash Deduplication)
     for d in existing_docs:
         if d.file_hash and d.file_hash == file_hash:
-            # Xóa file tạm vừa ghi vì nội dung đã tồn tại
-            try:
-                saved_path.unlink(missing_ok=True)
-            except Exception:
-                pass
-
+            await _discard_upload(storage, notebook_id, doc_id, saved_path)  # nội dung đã tồn tại
+            limiter.forget_latest(uploads_today)
             if d.status in ACTIVE_STATUSES:
                 raise api_error(status_code=409, code=Code.CONTENT_DUPLICATE_PROCESSING, name=d.file_name)
             raise api_error(status_code=409, code=Code.CONTENT_DUPLICATE, name=d.file_name)
@@ -263,7 +273,8 @@ async def upload_pdf(
     try:
         await doc_repo.save_document(doc_record)
     except DuplicateKeyError:  # two uploads of the same content raced past the check above
-        saved_path.unlink(missing_ok=True)
+        await _discard_upload(storage, notebook_id, doc_id, saved_path)
+        limiter.forget_latest(uploads_today)
         raise api_error(status_code=409, code=Code.CONTENT_DUPLICATE_ANY)
 
     # 4. Tạo bản ghi IngestionJobRecord theo dõi tiến độ
@@ -394,5 +405,5 @@ async def get_document_file(
         filename=doc.file_name,  # encoded by Starlette: a raw header fails on Vietnamese names such as "tổng hợp"
         content_disposition_type="inline",
         # A document's PDF never changes: reuse it instead of downloading it again, but only for the same sign-in (the address is the same for everyone)
-        headers={"Cache-Control": "private, max-age=3600", "Vary": "Authorization"},
+        headers={"Cache-Control": "private, max-age=3600", "Vary": "Authorization, Cookie"},
     )

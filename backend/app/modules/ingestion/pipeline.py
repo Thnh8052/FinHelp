@@ -40,6 +40,7 @@ UPSERT_BATCH = 64
 REMOTE_PARALLEL_FILES = 2  # the remote worker runs one Docling process per GPU (Kaggle T4 x2); it queues anything beyond its GPUs
 WORKER_ID = socket.gethostname()
 ACTIVE_JOBS = {"status": {"$in": ["pending", "processing"]}}
+MAX_SPAN_COMPARISONS = 20_000  # approximate comparisons of hidden text per document (about 3 s); past it only exact matches are looked for
 
 
 def flag_instruction_like(chunks) -> None:
@@ -58,9 +59,10 @@ def _digits(text: str) -> str:
     return "".join(ch for ch in text if ch.isdigit())
 
 
-def _span_in_chunk(span: str, content: str) -> bool:
+def _span_in_chunk(span: str, content: str, budget: Optional[List[int]] = None) -> bool:
     """Whether normalized alphanumeric `span` appears in `content`. Exact match handles soft hyphens, ligatures, punctuation,
-    markdown formatting and spacing; for longer spans (>= 12 chars), also tolerates a 1-2 char parser mismatch when digits match."""
+    markdown formatting and spacing; for longer spans (>= 12 chars), also tolerates a 1-2 char parser mismatch when digits match.
+    `budget` holds the approximate comparisons left."""
     if span in content:
         return True
     n = len(span)
@@ -89,7 +91,14 @@ def _span_in_chunk(span: str, content: str) -> bool:
                 w0 = max(0, aligned + delta)
                 w1 = min(len(content), w0 + n)
                 win = content[w0:w1]
-                if SequenceMatcher(None, span, win).ratio() >= 0.90 and (not span_digits or span_digits in _digits(win)):
+                if span_digits and span_digits not in _digits(win):
+                    continue
+                if budget is not None:
+                    if budget[0] <= 0:
+                        return False
+                    budget[0] -= 1
+                matcher = SequenceMatcher(None, span, win)
+                if matcher.quick_ratio() >= 0.90 and matcher.ratio() >= 0.90:  # quick_ratio is never below ratio
                     return True
     return False
 
@@ -97,13 +106,20 @@ def _span_in_chunk(span: str, content: str) -> bool:
 def flag_hidden_text(chunks, hidden: Dict[int, List[str]]) -> None:
     """Adds "hidden_text" to the chunks of a page with hidden text (hidden_text.py) that hold some of it: the hidden spans of 4 letters or more found in the
     chunk must make 10 letters together; case, whitespace, soft hyphens, punctuation and single-character parser differences do not lose the flag."""
+    normalized = {page: {n for n in map(_norm_alnum, spans) if len(n) >= 4} for page, spans in hidden.items()}
+    budget = [MAX_SPAN_COMPARISONS]
     for chunk in chunks:
         page_spans = hidden.get(chunk.page)
         if not page_spans or "hidden_text" in chunk.flags:
             continue
         content = _norm_alnum(chunk.content)
-        spans = {_norm_alnum(s) for s in page_spans}
-        if sum(len(s) for s in spans if len(s) >= 4 and _span_in_chunk(s, content)) >= HIDDEN_MIN_LETTERS:
+        exact = {s for s in normalized[chunk.page] if s in content}  # the fast look first: it settles nearly every chunk that holds hidden text
+        letters_found = sum(map(len, exact))
+        for span in sorted(normalized[chunk.page] - exact):
+            if letters_found >= HIDDEN_MIN_LETTERS:
+                break
+            letters_found += len(span) if _span_in_chunk(span, content, budget) else 0
+        if letters_found >= HIDDEN_MIN_LETTERS:
             chunk.flags = [*chunk.flags, "hidden_text"]
 
 
@@ -172,10 +188,11 @@ class IngestionPipeline:
     async def fail_interrupted(db: AsyncIOMotorDatabase) -> int:
         """Ingestion runs inside the API process, so a restart kills it mid-way. Mark such documents/jobs failed at
         startup instead of leaving them 'processing' forever (the UI would poll them for ever)."""
-        return await IngestionPipeline._fail_jobs(
+        failed = await IngestionPipeline._fail_jobs(
             db, ACTIVE_JOBS, "Interrupted by a server restart.",
             Code.INGESTION_INTERRUPTED,
         )
+        return failed + await IngestionPipeline._fail_without_job(db, ACTIVE_JOBS, Code.INGESTION_INTERRUPTED)
 
     @staticmethod
     async def fail_stalled(db: AsyncIOMotorDatabase) -> int:
@@ -184,10 +201,27 @@ class IngestionPipeline:
         # a file waiting its turn does not move: it is only stalled when nothing else moved either (the queue itself is stuck)
         moving = await db[collections.INGESTION_JOBS_COLLECTION].find_one({"status": {"$ne": "pending"}, "updated_at": {"$gte": cutoff}})
         stuck = {"status": "processing"} if moving else ACTIVE_JOBS
-        return await IngestionPipeline._fail_jobs(
+        failed = await IngestionPipeline._fail_jobs(
             db, {**stuck, "updated_at": {"$lt": cutoff}}, "No progress within INGESTION_STALL_SECONDS.",
             Code.INGESTION_STALLED,
         )
+        return failed + await IngestionPipeline._fail_without_job(db, {**ACTIVE_JOBS, "updated_at": {"$lt": cutoff}}, Code.INGESTION_STALLED)
+
+    @staticmethod
+    async def _fail_without_job(db: AsyncIOMotorDatabase, query: Dict[str, Any], message: str) -> int:
+        """Fail the documents still "in progress" that no job works on (the server stopped between the two records, or the job ended first): nothing else
+        would ever free them."""
+        waiting = [d["document_id"] async for d in db[collections.DOCUMENTS_COLLECTION].find(query, {"document_id": 1})]
+        if not waiting:
+            return 0
+        at_work = {j["document_id"] async for j in db[collections.INGESTION_JOBS_COLLECTION].find({**ACTIVE_JOBS, "document_id": {"$in": waiting}}, {"document_id": 1})}
+        lost = [d for d in waiting if d not in at_work]
+        if lost:
+            await db[collections.DOCUMENTS_COLLECTION].update_many(
+                {**ACTIVE_JOBS, "document_id": {"$in": lost}},  # still in progress: it may have become ready meanwhile
+                {"$set": {"status": "failed", "file_hash": None, "error_message": message, "updated_at": datetime.now(timezone.utc)}},
+            )
+        return len(lost)
 
     @staticmethod
     async def _fail_jobs(db: AsyncIOMotorDatabase, query: Dict[str, Any], error_log: str, message: str) -> int:
@@ -325,6 +359,14 @@ class IngestionPipeline:
             logger.warning(f"Document catalog not extracted for {job.document_id}: {type(exc).__name__}: {str(exc)[:120]}")
         job.timings["catalog"] = round(time.perf_counter() - t0, 2)
 
+    async def _given_up(self, job: _Job) -> bool:
+        """Whether the job was failed (fail_stalled) or its document deleted while it was working: what it would write now, nobody would ever remove."""
+        record = await self.job_repo.get_by_id(job.job_id)
+        if record is not None and record.status != "failed":
+            return False
+        logger.warning(f"Ingestion job {job.job_id} was given up meanwhile: its result is dropped")
+        return True
+
     async def _index(self, job: _Job) -> None:
         """Phase 2: embeddings (BGE-M3 loaded once for the batch), MongoDB + Qdrant, completion."""
         try:
@@ -346,7 +388,9 @@ class IngestionPipeline:
                 chunk.sparse_weights = weights
             flag_instruction_like(chunks)  # indirect prompt injection: kept as content, flagged for the trace and the answer prompt
             if job.hidden_text is not None:
-                flag_hidden_text(chunks, await job.hidden_text)  # text the page does not show: kept, flagged the same way
+                await asyncio.to_thread(flag_hidden_text, chunks, await job.hidden_text)  # text the page does not show: kept, flagged the same way
+            if await self._given_up(job):
+                return
             # 4. Persist: MongoDB is the source of truth for text, Qdrant only holds vectors + filters
             t0 = time.perf_counter()
             await self.chunk_repo.save_chunks(chunks)
@@ -372,6 +416,9 @@ class IngestionPipeline:
                 )
             job.timings["persist"] = round(time.perf_counter() - t0, 2)
             job.timings["total"] = round(time.perf_counter() - job.queued, 2)
+            if await self._given_up(job):
+                await self._cleanup(document_id)
+                return
             # 5. Complete (the document last: `ready` is what unlocks the chat)
             await self.job_repo.finish(job_id, len(chunks), job.timings)
             await self.doc_repo.update_one(

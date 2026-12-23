@@ -14,6 +14,7 @@ import asyncio
 import base64
 import json
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -27,10 +28,12 @@ from app.modules.retrieval.gpu import GPU_LOCK, release_models
 
 YEAR = re.compile(r"(?<!\d)(?:19[5-9]\d|20\d\d)(?!\d)")  # not \b: "FY2023" has no word boundary before the year
 QUARTER = {"q1": 1, "q2": 2, "q3": 3, "q4": 4, "first quarter": 1, "second quarter": 2, "third quarter": 3, "fourth quarter": 4}
+VI_QUARTER = re.compile(r"\b(?:qu[ýí]|qúy)\s*(iv|i{1,3}|[1-4]|một|hai|ba|bốn|tư)(?!\w)")  # "Quý 2 năm 2025", "Quý II/2025"
+VI_QUARTER_NUMBER = {"1": 1, "2": 2, "3": 3, "4": 4, "i": 1, "ii": 2, "iii": 3, "iv": 4, "một": 1, "hai": 2, "ba": 3, "bốn": 4, "tư": 4}
 # An interim report's longest year-to-date column names its quarter (labels often say only "Quarterly period ended ...")
-YTD = [(re.compile(r"(?:nine[ -]months?|thirty[ -]nine[ -]weeks?)(?: period)? ended"), 3),
-       (re.compile(r"(?:six[ -]months?|twenty[ -]six[ -]weeks?|half[ -]year)(?: period)? ended"), 2),
-       (re.compile(r"(?:three[ -]months?|thirteen[ -]weeks?)(?: period)? ended"), 1)]
+YTD = [(re.compile(r"(?:nine[ -]months?|thirty[ -]nine[ -]weeks?)(?: period)? ended|(?<!\w)(?:chín|0?9)\s+tháng\s+kết\s+thúc"), 3),
+       (re.compile(r"(?:six[ -]months?|twenty[ -]six[ -]weeks?|half[ -]year)(?: period)? ended|(?<!\w)(?:sáu|0?6)\s+tháng\s+kết\s+thúc"), 2),
+       (re.compile(r"(?:three[ -]months?|thirteen[ -]weeks?)(?: period)? ended|(?<!\w)(?:ba|0?3)\s+tháng\s+kết\s+thúc"), 1)]
 INTERIM = ("interim financial statements", "10-Q")
 DOC_TYPES = ["annual financial statements", "interim financial statements", "annual report and accounts", "micro/abridged accounts",
              "MD&A", "10-K", "10-Q", "earnings release", "other"]
@@ -77,11 +80,13 @@ def fiscal_label(label: Any, period_end: str = "") -> tuple:
     year, if it describes the period ("Quarterly period ended ..."), or if a full-year label cannot name a year ending on period_end:
     a year ending July-December is named by its end year, one ending January-June by its end year or the year before (Walmart
     FY2024 ends 2024-01-31). Quarter labels are not checked (Salesforce Q2 fiscal 2024 ends 2023-07-31)."""
-    s = str(label or "").lower()
+    s = unicodedata.normalize("NFC", str(label or "")).lower()
     y = YEAR.search(s)
     if re.search(r"\bend(?:ed|ing)\b", s):
         return None, None
     q = next((n for k, n in QUARTER.items() if re.search(rf"(?<![a-z0-9]){k}(?![a-z0-9])", s)), None)
+    if q is None and (vi := VI_QUARTER.search(s)):
+        q = VI_QUARTER_NUMBER[vi[1]]
     m = re.fullmatch(r"(\d{4})-(\d{2})-\d{2}", str(period_end or ""))
     if y and m and q is None and int(y[0]) not in ({int(m[1])} if int(m[2]) >= 7 else {int(m[1]), int(m[1]) - 1}):
         return None, None
@@ -131,7 +136,7 @@ def interim_quarter(pages: Dict[int, str]) -> Optional[int]:
     """Quarter of an interim report from its year-to-date columns: nine months (39 weeks) -> 3, six months (26 weeks) -> 2, three
     months (13 weeks) only -> 1. Right on the 6 SEC 10-Qs whose label gives no quarter (Apple, Corning, Netflix, PayPal, Salesforce,
     Foot Locker)."""
-    text = " ".join(pages.values()).lower()
+    text = unicodedata.normalize("NFC", " ".join(pages.values())).lower()
     return next((q for pattern, q in YTD if pattern.search(text)), None)
 
 

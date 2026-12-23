@@ -49,7 +49,7 @@ def summarize(traces: Iterable[Optional[Dict[str, Any]]]) -> Dict[str, Any]:
         more = ((t or {}).get("actions") or {}).get("search_more")
         offered += 1 if more else 0
         prominent += 1 if more and more.get("prominent") else 0
-        clicks += 1 if (t or {}).get("click") else 0
+        clicks += 1 if (t or {}).get("click") == "deeper" else 0  # the other buttons ("again", "everywhere", "chooser") are not this one
     return {
         "questions": questions,
         "answered": answered,

@@ -48,6 +48,7 @@ class Code:
     DOCUMENT_SAME_NAME = "document_same_name"
     GUEST_DOCUMENT_LIMIT = "guest_document_limit"
     NOTEBOOK_DOCUMENT_LIMIT = "notebook_document_limit"
+    DAILY_UPLOAD_LIMIT = "daily_upload_limit"
     CONTENT_DUPLICATE_PROCESSING = "content_duplicate_processing"
     CONTENT_DUPLICATE = "content_duplicate"
     CONTENT_DUPLICATE_ANY = "content_duplicate_any"

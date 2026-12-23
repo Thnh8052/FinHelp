@@ -384,9 +384,13 @@ async def change_password(
     current_user: UserRecord = Depends(get_current_user),
     db: AsyncIOMotorDatabase = Depends(get_database),
 ):
-    """Change password for the authenticated user."""
+    """Change password for the authenticated user. Wrong current passwords are limited as at login: an open session must not be a way to guess the password."""
+    tries = f"change-password:{current_user.user_id}"
+    enforce(tries, LOGIN_FAILS_PER_ACCOUNT, RATE_WINDOW)
+    limiter.record(tries)  # before the check, as in _authenticate: guesses sent together would all pass the limit
     if not await asyncio.to_thread(verify_password, req.old_password, current_user.hashed_password):
         raise api_error(status_code=400, code=Code.WRONG_CURRENT_PASSWORD)
+    limiter.clear(tries)
 
     repo = UserRepository(db)
     new_hash = await asyncio.to_thread(get_password_hash, req.new_password)

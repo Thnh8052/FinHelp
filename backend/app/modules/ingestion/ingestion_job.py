@@ -15,7 +15,7 @@ class IngestionJobRecord(BaseSchema):
     progress_percent: int = 0
     extracted_chunks_count: int = 0
     error_log: Optional[str] = None
-    timings: Dict[str, float] = Field(default_factory=dict)  # seconds: queue_wait, parse (docling_start_s / convert_s / postprocess_s), catalog, chunk, embed_load, embed, persist, total
+    timings: Dict[str, Any] = Field(default_factory=dict)  # counts of the page readings too (ocr_rejected is a dict); seconds: queue_wait, parse (docling_start_s / convert_s / postprocess_s), catalog, chunk, embed_load, embed, persist, total
     queued_at: Any = Field(default_factory=get_utc_now)
     started_at: Optional[Any] = None
     finished_at: Optional[Any] = None

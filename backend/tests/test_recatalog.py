@@ -72,7 +72,9 @@ async def test_nothing_changes_while_the_model_is_still_down_or_reads_no_company
         return {"company_name": None, "report_type": "other", "catalog_source": "api", "catalog_unverified": ["entity"]}
 
     monkeypatch.setattr(recatalog, "read_catalog", nameless)
-    assert await recatalog.recatalog_rule_documents(d) == 0 and d["documents"].updates == []
+    assert await recatalog.recatalog_rule_documents(d) == 0
+    # the catalog stays as it was; the document is only marked, so that it is not asked (and paid) again every round (22/12)
+    assert [u for _, u in d["documents"].updates] == [{"$set": {"metadata.catalog_retried": True}}]
 
 
 async def test_off_when_the_catalog_model_is_turned_off(monkeypatch):

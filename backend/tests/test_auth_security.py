@@ -500,7 +500,7 @@ def test_client_ip_only_trusts_forwarded_header_from_trusted_proxies(monkeypatch
     req = types.SimpleNamespace(client=types.SimpleNamespace(host="127.0.0.1"), headers={"x-forwarded-for": "203.0.113.9, 10.0.0.1"})
     monkeypatch.setattr(settings, "TRUSTED_PROXY_IPS", [])
     assert client_ip(req) == "127.0.0.1"
-    monkeypatch.setattr(settings, "TRUSTED_PROXY_IPS", ["127.0.0.1"])
+    monkeypatch.setattr(settings, "TRUSTED_PROXY_IPS", ["127.0.0.1", "10.0.0.1"])  # both proxies: an address is believed only when one of ours wrote it
     assert client_ip(req) == "203.0.113.9"
     bad = types.SimpleNamespace(client=types.SimpleNamespace(host="127.0.0.1"), headers={"x-forwarded-for": "not-an-ip"})
     assert client_ip(bad) == "127.0.0.1"

@@ -21,6 +21,7 @@ class DocumentMetadata(BaseModel):
     years_covered: List[int] = Field(default_factory=list)  # years heading the document's tables, current first (code, no model)
     years_printed: List[int] = Field(default_factory=list)  # every year the text prints (catalog.years_printed): the period rule's years; empty = read before 24/11
     catalog_source: Optional[str] = None  # "model" (catalog.py), "rule" (doc_header.py) or "user" (confirmed / edited in the UI)
+    catalog_retried: bool = False  # a "rule" catalog the model read again without finding a company name: not asked again (recatalog.py)
     catalog_unverified: List[str] = Field(default_factory=list)  # catalog fields not found in the text: the UI asks the user
     catalog_confirmed: bool = False  # the owner confirmed / edited the catalog in the UI (PATCH /documents/{id}/catalog)
     user_override_unverified: List[str] = Field(default_factory=list)  # fields the user typed that the document text does not show

@@ -66,12 +66,14 @@ def client_ip(request: Request) -> str:
         return host
     headers = getattr(request, "headers", None) or {}
     forwarded = headers.get("x-forwarded-for") or headers.get("x-real-ip") or ""
-    candidate = forwarded.split(",")[0].strip()
-    if candidate:
+    # Each proxy adds the address it saw at the end, so the last one that is not a proxy of ours is the visitor; what stands before it was sent by the visitor
+    for candidate in reversed([part.strip() for part in forwarded.split(",")]):
+        if candidate in trusted:
+            continue
         try:
             return str(ipaddress.ip_address(candidate))
         except ValueError:
-            pass
+            break
     return host
 
 
