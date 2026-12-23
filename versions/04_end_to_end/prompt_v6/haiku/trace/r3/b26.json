@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "Calculation label and growth rate formula line", "rules": ["16", "9", "13"], "why": "Rule 16 asks for a Calculation label with the formula in one line; rule 9 says to state the standard formula; rule 13 says growth divides the change by the earlier value."},
+  {"text": "(1,493,602 - 903,095) / 903,095 x 100 = 590,507 / 903,095 x 100 = 65.4 %", "rules": ["16", "8", "19", "20"], "why": "Rule 8 says to calculate from printed figures, rule 16 asks for steps with values, rule 19 asks for one-decimal rounding, and rule 20 applies to the table format I did not use."},
+  {"text": "The amounts are as printed in the Consolidated Statements of Income [3], in thousands", "rules": ["4", "19"], "why": "Rule 4 asks to keep the printed currency and scale, and rule 19 asks to state the unit and cite the excerpt number."},
+  {"text": "Conclusion: Adobe's unadjusted operating income grew by 65.4 %, from 903,095 thousand", "rules": ["16", "19", "13"], "why": "Rule 16 asks for a conclusion with key results in bold, rule 19 asks for the company, period and unit, and rule 13 asks for the change as a later-minus-earlier amount."},
+  {"text": "answer_meta JSON block with status answered and citation 3", "rules": ["metadata"], "why": "The metadata block asks for exactly one JSON block with status, short answer and citations."}
+ ],
+ "conflicts": [
+  {"a": "Otherwise write only the parts the question needs, in this order", "b": "Keep the printed currency and scale. Say so when you convert a scale", "chosen": "I kept the one-line scale note, because rule 4 asks to keep the printed scale and the question did not ask for a scale statement."}
+ ],
+ "unclear": [
+  {"words": "the question's own formula, output form and rounding exactly. If it gives none, use the standard formula", "readings": "The question gives no formula, so either use the standard growth formula, or treat the words in the question about units and rounding as the only specification; I used the standard growth formula with one-decimal rounding."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the two operating income figures and the change that the calculation already gave, although the rule says the conclusion must not repeat anything already said above."},
+  {"rule": "19", "why": "The first appearance of the two operating income figures is in the calculation line, and that line has no [n] excerpt number; the [3] appears only later in the scale sentence."}
+ ],
+ "hesitations": "I was least sure whether the scale sentence belongs in the answer at all, since rule 16 asks for only the parts the question needs, while rule 4 asks to keep the printed scale."
+}

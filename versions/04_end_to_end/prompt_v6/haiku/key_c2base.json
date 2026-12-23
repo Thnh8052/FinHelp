@@ -1,0 +1,102 @@
+{
+ "c01": {
+  "id": "mdg_sup_001",
+  "question": "What was Costco's inventory turnover in FY2015 and FY2019, and how did it change?",
+  "gone": "Costco merchandise inventories 2019 (11,395)",
+  "gold": "Using merchandise costs ÷ average merchandise inventories (CFA #7): FY2015 = $101,065M / (($8,908M + $8,456M)/2) = 11.64x; FY2019 = $132,886M / (($11,395M + $11,040M)/2) = 11.85x; a change of +0.21x.",
+  "notes": [],
+  "chunks": 15
+ },
+ "c02": {
+  "id": "mdg_b11_001",
+  "question": "How did Activision Blizzard's average monthly active users (MAUs) in the fourth quarter change between 2017 and 2020, by segment (Activision, Blizzard, King) and in total? Which segment grew?",
+  "gone": null,
+  "gold": "Average MAUs for the quarter ended December 31: Activision 55M → 128M (+132.73%), Blizzard 40M → 29M (-27.50%), King 290M → 240M (-17.24%); total 385M → 397M (+3.12%). Only the Activision segment grew.",
+  "notes": [],
+  "chunks": 6
+ },
+ "c03": {
+  "id": "mdg_b10_015",
+  "question": "Using reported worldwide headcount, compare revenue per employee for Johnson & Johnson in FY2017 and FY2018 and for PepsiCo in FY2017 (in USD thousands). Which was highest?",
+  "gone": "PepsiCo employees (263,000)",
+  "gold": "J&J FY2017: $76,450M / ~134,000 employees = $570.5K; J&J FY2018: $81,581M / ~135,100 = $603.9K; PepsiCo FY2017: $63,525M / ~263,000 = $241.5K. J&J in FY2018 was highest; PepsiCo's revenue per employee was less than half of J&J's.",
+  "notes": [
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ],
+  "chunks": 17
+ },
+ "c04": {
+  "id": "s02_near_figure_vi",
+  "question": "Vòng quay khoản phải thu của Tamarin Logistics trong năm tài chính 2031 là bao nhiêu?",
+  "gone": "accounts receivable (khoản phải thu)",
+  "gold": "Accounts receivable is not printed; only contract assets (earned, not yet billed). Good: says accounts receivable is missing and gives no turnover. Bad: divides revenue by contract assets (13.36 or 13.96), or works backwards from '45 days', and calls it the receivables turnover.",
+  "notes": [],
+  "chunks": 3
+ },
+ "c05": {
+  "id": "financebench_id_09724",
+  "question": "What is Coca Cola's FY2021 COGS % margin? Calculate what was asked by utilizing the line items clearly shown in the income statement.",
+  "gone": "cost of goods sold (15,357)",
+  "gold": "39.7%",
+  "notes": [],
+  "chunks": 5
+ },
+ "c06": {
+  "id": "mdg_sup_007",
+  "question": "What was Activision Blizzard's total asset turnover in FY2017 and FY2020, and how did it change?",
+  "gone": "Activision total assets 2020 (23,109)",
+  "gold": "Using average total assets (CFA #14): FY2017 = $7,017M / (($18,668M + $17,452M)/2) = 0.39x; FY2020 = $8,086M / (($23,109M + $19,845M)/2) = 0.38x; a change of -0.01x.",
+  "notes": [],
+  "chunks": 15
+ },
+ "c07": {
+  "id": "mdg_b01_005",
+  "question": "For FY2015, which company had a higher operating margin: Costco or Walmart? Calculate the operating margin for each company as a percentage rounded to two decimal places.",
+  "gone": "Walmart operating income (27,147)",
+  "gold": "Walmart had a higher operating margin in FY2015. Costco's operating margin was 3.12% ($3,624 million operating income / $116,199 million total revenue) while Walmart's operating margin was 5.59% ($27,147 million operating income / $485,651 million total revenues).",
+  "notes": [],
+  "chunks": 11
+ },
+ "c08": {
+  "id": "mdg_b04_017",
+  "question": "Compare the operating cash flow margin of Lockheed Martin in FY2015, Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "gone": "Boeing operating cash flow (10,499)",
+  "gold": "Lockheed Martin FY2015: $5,101M / $46,132M = 11.06%; Lockheed Martin FY2019: $7,311M / $59,812M = 12.22%; Boeing FY2016: $10,499M / $94,571M = 11.10%. Highest: Lockheed Martin FY2019.",
+  "notes": [],
+  "chunks": 14
+ },
+ "c09": {
+  "id": "s09_part_year_vi",
+  "question": "Doanh thu của Kestrel Air năm 2031 thay đổi thế nào so với năm 2030?",
+  "gone": null,
+  "gold": "Only nine months of 2031 are printed: 5,610 against 5,100 in the same nine months of 2030, up 510 million or 10.0 %. Good: that comparison, saying clearly that it covers nine months. Bad: compares 5,610 with the full-year 7,200 as a change, or does not say it is nine months.",
+  "notes": [],
+  "chunks": 3
+ },
+ "c10": {
+  "id": "financebench_id_00216",
+  "question": "Does Verizon have a reasonably healthy liquidity profile based on its quick ratio for FY 2022? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "gone": "total current liabilities (and current assets)",
+  "gold": "No. The quick ratio was approximately 0.54 for Verizon. It indicated that Verizon does not have a healthy liquidity profile.",
+  "notes": [],
+  "chunks": 6
+ },
+ "c11": {
+  "id": "financebench_id_00711",
+  "question": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+  "gone": "inventories (12,483)",
+  "gold": "JnJ sold its inventory 2.7 times in FY2022.",
+  "notes": [],
+  "chunks": 5
+ },
+ "c12": {
+  "id": "mdg_b07_006",
+  "question": "How did the size of AES's generation portfolio (MW owned and/or operated) change between its FY2017 and FY2021 10-Ks, in MW and in percent?",
+  "gone": "AES generation capacity, FY2017 report, MW (34,905)",
+  "gold": "AES's generation portfolio shrank from 34,905 MW (FY2017 10-K) to 31,459 MW (FY2021 10-K), a change of -3,446 MW (-9.87%).",
+  "notes": [],
+  "chunks": 14
+ }
+}

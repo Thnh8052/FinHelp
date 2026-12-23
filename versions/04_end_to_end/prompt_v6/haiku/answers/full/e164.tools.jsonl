@@ -1,0 +1,8 @@
+{"name": "calculate", "arguments": {"expression": "128-55"}, "result": "{\"value\": 73}"}
+{"name": "calculate", "arguments": {"expression": "29-40"}, "result": "{\"value\": -11}"}
+{"name": "calculate", "arguments": {"expression": "240-290"}, "result": "{\"value\": -50}"}
+{"name": "calculate", "arguments": {"expression": "397-385"}, "result": "{\"value\": 12}"}
+{"name": "calculate", "arguments": {"expression": "(128-55)/55*100"}, "result": "{\"value\": 132.7272727273}"}
+{"name": "calculate", "arguments": {"expression": "(29-40)/40*100"}, "result": "{\"value\": -27.5}"}
+{"name": "calculate", "arguments": {"expression": "(240-290)/290*100"}, "result": "{\"value\": -17.2413793103}"}
+{"name": "calculate", "arguments": {"expression": "(397-385)/385*100"}, "result": "{\"value\": 3.1168831169}"}

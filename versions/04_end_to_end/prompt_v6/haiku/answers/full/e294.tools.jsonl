@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "52,555 / 128,695"}, "result": "{\"value\": 0.4083686235}"}
+{"name": "calculate", "arguments": {"expression": "50,306 / 121,649"}, "result": "{\"value\": 0.41353402}"}
+{"name": "calculate", "arguments": {"expression": "53,295 / 119,951"}, "result": "{\"value\": 0.4443064251}"}
+{"name": "calculate", "arguments": {"expression": "(0.4083686235 - 0.41353402) * 100"}, "result": "{\"value\": -0.51653965}"}
+{"name": "calculate", "arguments": {"expression": "(0.41353402 - 0.4443064251) * 100"}, "result": "{\"value\": -3.07724051}"}
+{"name": "compare", "arguments": {"items": [{"label": "2022", "value": "0.4083686235"}, {"label": "2021", "value": "0.41353402"}, {"label": "2020", "value": "0.4443064251"}]}, "result": "{\"highest\": \"2020\", \"lowest\": \"2022\", \"descending\": [{\"rank\": 1, \"label\": \"2020\", \"value\": 0.4443064251}, {\"rank\": 2, \"label\": \"2021\", \"value\": 0.41353402}, {\"rank\": 3, \"label\": \"2022\", \"value\": 0.4083686235}]}"}

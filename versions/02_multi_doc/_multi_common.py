@@ -572,6 +572,7 @@ async def _run_multidoc(
                 "MULTIDOC_TOKEN_UNIT": "stored",
                 "RERANK_WINDOWS_ENABLED": False,
                 "MULTIDOC_QUESTION_LANE_PER_DOC": False,
+                "MULTIDOC_QUESTION_LANE_ALL": True,
             }
             rows = await run_all_backend(overrides)
         elif variant == "v3_tk49_prod":
@@ -585,6 +586,7 @@ async def _run_multidoc(
                 "RERANK_WINDOW_MIN_TOKENS": 600,
                 "RERANK_WINDOW_TOP_K": 15,
                 "MULTIDOC_QUESTION_LANE_PER_DOC": True,
+                "MULTIDOC_QUESTION_LANE_ALL": True,
             }
             rows = await run_all_backend(overrides)
         elif variant == "v4_winrank10_chandra":
@@ -599,6 +601,7 @@ async def _run_multidoc(
                 "RERANK_WINDOW_MIN_TOKENS": settings.RERANK_WINDOW_MIN_TOKENS,
                 "RERANK_WINDOW_TOP_K": settings.RERANK_WINDOW_TOP_K,
                 "MULTIDOC_QUESTION_LANE_PER_DOC": settings.MULTIDOC_QUESTION_LANE_PER_DOC,
+                "MULTIDOC_QUESTION_LANE_ALL": True,  # production until 23/12/2026; off in the product since (TRIED TK-42, TK-56)
             }
             rows = await run_all_backend(overrides)
         else:

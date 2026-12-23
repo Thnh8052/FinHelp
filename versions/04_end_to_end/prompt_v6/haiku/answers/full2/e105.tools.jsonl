@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "3,605 - 4,390"}, "result": "{\"value\": -785}"}
+{"name": "calculate", "arguments": {"expression": "(3,605 - 4,390) / 4,390"}, "result": "{\"value\": -0.1788154897}"}
+{"name": "calculate", "arguments": {"expression": "(3,650 - 4,440) / 4,440"}, "result": "{\"value\": -0.1779279279}"}
+{"name": "calculate", "arguments": {"expression": "3,650 - 4,440"}, "result": "{\"value\": -790}"}

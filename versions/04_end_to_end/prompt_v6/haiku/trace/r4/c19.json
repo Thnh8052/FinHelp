@@ -1,0 +1,19 @@
+{
+ "parts": [
+  {"text": "Calculation: Operating margin = Operating income ÷ Total revenue × 100", "rules": ["9", "16"], "why": "Rule 16 asks for a one-line formula labelled Calculation, and rule 9 asks for the question's formula or the standard one."},
+  {"text": "Metric (unit) | FY2022 (ended Dec 2, 2022) | FY2021 (ended Dec 3, 2021) | Change", "rules": ["16", "19", "20"], "why": "Two periods are compared, so rule 16 calls for a table, and rules 19 and 20 set the units, the source number and the table format."},
+  {"text": "No. Adobe's operating margin fell from 36.8 % in FY2021 to 34.6 % in FY2022, a", "rules": ["17", "16", "13"], "why": "The question is a yes/no question, so rule 17 gives a clear no, and rule 13 gives the change in percentage points."},
+  {"text": "Operating margin is a useful measure for this company: it shows how much of", "rules": ["17"], "why": "Rule 17 asks me to name the measure and say whether a level reads as high or low."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"No, Adobe's operating margin fell...", "rules": ["none"], "why": "This is the metadata block from the metadata section, which has no numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "No verdict, ranking or direction comes before it.", "b": "take a side: name the common measure you used, its figure and the level usually read as high or low, and let the verdict follow from that comparison", "chosen": "I placed the verdict in the bold conclusion after the table, and kept the measure name and the level reading inside that conclusion, so no verdict came before it."}
+ ],
+ "unclear": [
+  {"words": "the level usually read as high or low", "readings": "Either a level taken from general knowledge, or a benchmark level from the excerpts; the excerpts have no benchmark, so I used general knowledge."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The margin percentages 36.8 % and 34.6 % first appear in the table without an [n] excerpt number; only the input rows carry [1]."}
+ ],
+ "hesitations": "I was least sure whether the question's word 'improving' needed a longer trend, such as FY2020, but rule 18 says to leave out what was not asked, so I compared only FY2021 and FY2022."
+}

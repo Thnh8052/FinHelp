@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "Calculation: Gross margin = Gross profit ÷ Sales to customers × 100, from the consolidated statements of earnings [1].", "rules": ["16", "19"], "why": "Rule 16 asks for a Calculation line with the formula, and rule 19 asks for the excerpt number where the figures first appear."},
+  {"text": "USD millions, Johnson & Johnson FY2022 10-K | 2022 | 2021 | Change", "rules": ["20", "19"], "why": "Rule 20 sets the table format and header content; rule 16 says a table holds the inputs and results when there is a calculation."},
+  {"text": "Gross margin is a useful measure for Johnson & Johnson: cost of products sold is a large line of its statement", "rules": ["17", "12"], "why": "Rule 17 says to take a side on a how-useful question and name the measure; rule 12 allows the 10-K's stated driver to be cited."},
+  {"text": "The gross margin fell 0.9 percentage points, from 68.2% in 2021 to 67.3% in 2022, because cost of products sold rose", "rules": ["16", "13", "19"], "why": "This is the conclusion: it gives the change in percentage points, bold key results, and the reason the excerpts state."},
+  {"text": "Only the COVID-19 vaccine exit costs have a printed amount, $1.5 billion in the Pharmaceutical segment [6].", "rules": ["11", "12"], "why": "Rule 11 forbids naming a main contributor unless all candidates have figures, and rule 12 limits reasons to those the excerpts state."},
+  {"text": "Intangible asset amortization in cost of products sold fell from $4.7 billion to $4.3 billion [3], which worked against the decline.", "rules": ["11", "12"], "why": "Printed figures from the excerpt are given with their real name, and the cause is stated in excerpt 3."},
+  {"text": "<answer_meta>{\"status\": \"answered\", ...}</answer_meta>", "rules": ["note", "none"], "why": "The metadata block was written as the prompt requires; no note asked for it to say anything else."}
+ ],
+ "conflicts": [
+  {"a": "take a side, say which common measure you used, and give the figure it rests on", "b": "No verdict, ranking or direction comes before it.", "chosen": "I followed rule 17 and stated the side in one sentence before the conclusion; this breaks the order of rule 16 and I did not find a way to satisfy both."}
+ ],
+ "unclear": [
+  {"words": "Name a highest, a lowest or a main contributor only when the figures of all candidates are there.", "readings": "Either refuse to name any driver because not all causes have amounts, or name the one driver that has a printed amount."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The sentence on usefulness comes before the conclusion, which is a verdict placed before it; the conclusion also repeats the table figures 68.2%, 67.3% and 0.9 percentage points, which rule 16 forbids."}
+ ],
+ "hesitations": "I was least sure whether the usefulness sentence should sit before the conclusion (rule 17 versus rule 16) and whether a single printed amount of $1.5 billion should be named as the main driver under rule 11."
+}

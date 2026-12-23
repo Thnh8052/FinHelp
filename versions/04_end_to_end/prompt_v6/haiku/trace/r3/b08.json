@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"text": "The balance sheet prints figures in millions of USD, so the figure was converted from millions to billions", "rules": ["4", "16"], "why": "Rule 4 says to state a scale conversion, and rule 16 allows an opening sentence for a note-driven or period point, which this converted-scale statement follows."},
+  {"text": "Calculation: Net PP&E at December 31, 2018 = 8,738 ÷ 1,000 = 8.738 billion USD", "rules": ["16", "8", "19"], "why": "Rule 16 asks for a Calculation label with the formula in one line, and rule 8 says to calculate from printed figures when no figure is printed in billions."},
+  {"text": "3M's net property, plant and equipment at year end 2018 was USD 8.738 billion (USD 8,738 million as printed) [1].", "rules": ["16", "19", "14"], "why": "Rule 16 asks for a conclusion that answers the question in bold, rule 19 asks for the excerpt number, and rule 14 asks for the question's language, which is English here."},
+  {"text": "<answer_meta>{\"status\": \"answered\", ...}</answer_meta>", "rules": ["none"], "why": "This is the metadata block the prompt requires after the answer; no numbered rule covers it."}
+ ],
+ "conflicts": [
+  {"a": "If the answer is printed and nothing has to be calculated, give just that answer", "b": "Use `calculate` for every figure you compute, even one subtraction", "chosen": "I treated the division by 1,000 as a computation and used calculate, because a unit conversion changes the number; the printed value 8,738 would have stopped the answer under rule 15 otherwise."}
+ ],
+ "unclear": [
+  {"words": "If the answer is printed and nothing has to be calculated", "readings": "A change of scale (millions to billions) is a calculation that must go through the tool; a change of scale is only a unit label and needs no calculation."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether the millions-to-billions change counts as a calculation under rule 15 or only as a unit label, so I chose the tool path and the conversion sentence."
+}

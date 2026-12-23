@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "4,912 / 90,155"}, "result": "{\"value\": 0.0544839443}"}
+{"name": "calculate", "arguments": {"expression": "1,239 / 14,544"}, "result": "{\"value\": 0.085189769}"}
+{"name": "calculate", "arguments": {"expression": "(1,239 / 14,544 - 4,912 / 90,155) * 100"}, "result": "{\"value\": 3.0705824659}"}
+{"name": "compare", "arguments": {"items": [{"label": "FedEx FY2023", "value": "5.4%"}, {"label": "Amcor FY2022", "value": "8.5%"}]}, "result": "{\"highest\": \"Amcor FY2022\", \"lowest\": \"FedEx FY2023\", \"descending\": [{\"rank\": 1, \"label\": \"Amcor FY2022\", \"value\": \"8.5%\"}, {\"rank\": 2, \"label\": \"FedEx FY2023\", \"value\": \"5.4%\"}]}"}

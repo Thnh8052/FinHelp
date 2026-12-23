@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Calculation: Sales growth = (2022 sales − 2021 sales) ÷ 2021 sales × 100", "rules": ["16", "9"], "why": "Rule 16 asks for a one-line formula under a Calculation label; rule 9 asks to state the standard formula used."},
+  {"text": "Johnson & Johnson, sales to customers, USD millions: (94,943 − 93,775) ÷ 93,775 × 100 = 1.2 %. The printed growth is 1.3 % [3]; the excerpt notes", "rules": ["19", "8", "16"], "why": "Rule 8 says to use the printed figure as printed; I also showed the calculated check with the company, period and unit named once."},
+  {"text": "Calculation: Net earnings change = (2022 net earnings − 2021 net earnings) ÷ 2021 net earnings × 100", "rules": ["16", "13", "9"], "why": "Rule 13 defines change as later minus earlier, giving a negative fall; rule 9 asks for the formula to be stated."},
+  {"text": "Johnson & Johnson, net earnings, USD millions: (17,941 − 20,878) ÷ 20,878 × 100 = −14.1 % [1][2].", "rules": ["19", "13"], "why": "Rule 19 asks for company, period, unit and [n] at first appearance; rule 13 gives the signed change."},
+  {"text": "The common measure of growth is the sales growth rate. A rate of about 1 % is low;", "rules": ["17"], "why": "Rule 17 asks to take a side: name the common measure, its figure and the level usually read as high or low."},
+  {"text": "No. Sales grew only 1.3 % in 2022 [3], and net earnings fell 14.1 % to $17,941 million [1][2].", "rules": ["17", "16", "19"], "why": "Rule 17 wants a clear yes or no in the conclusion; rule 16 asks for the key results once in bold."}
+ ],
+ "conflicts": [
+  {"a": "If the figure, ratio or change asked for is printed, use it as printed", "b": "Otherwise calculate it from printed figures.", "chosen": "I used the printed 1.3 % as the growth figure and showed my calculated 1.2 % only as a check, because the printed figure exists and rule 8 applies first."}
+ ],
+ "unclear": [
+  {"words": "high growth company", "readings": "A double-digit sales growth rate, or growth that is high compared with the company's own past or with peers."},
+  {"words": "that of a high growth company", "readings": "Judge on sales growth alone, or on the whole financials including profit."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the input $17,941 million, although the conclusion should not list inputs again."},
+  {"rule": "16", "why": "I wrote the label Calculation twice, one for sales and one for net earnings, which is more than the single label the rule describes."}
+ ],
+ "hesitations": "Whether to include the net earnings calculation at all, since the question may ask only about sales growth; I included it because the question says financials, and the net earnings fall is the strongest evidence against high growth."
+}

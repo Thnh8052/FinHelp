@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "Costco's fiscal 2015 ended on 30 August 2015, and Walmart's fiscal 2015", "rules": ["3", "16"], "why": "The two fiscal years carry the same label but end about seven months apart, so I said so before the answer."},
+  {"text": "Calculation: change = FY2019 − FY2015; growth = change ÷ FY2015 × 100; share =", "rules": ["9", "16"], "why": "The question gives no formula, so I stated the standard change, growth and share formulas in one line."},
+  {"text": "| Company, period (USD millions, as printed) | Capital expenditures |", "rules": ["16", "19", "20"], "why": "Three periods are compared, so a table holds the inputs, with company, period and unit in the header and [n] on each figure."},
+  {"text": "Costco's capital expenditures rose by $605 million, from $2,393 million in FY2015 to", "rules": ["13", "19"], "why": "The change is later minus earlier, and the growth rate is rounded to one decimal."},
+  {"text": "Walmart's FY2015 capital expenditures were $12,174 million, so Costco's FY2015 capital expenditures were 19.7% of Walmart's.", "rules": ["16", "19"], "why": "The question asks for a comparison with Walmart, so the share is given as the key result in bold."},
+  {"text": "Because the two fiscal years end about seven months apart, treat that share as a rough comparison.", "rules": ["10"], "why": "Rule 10 asks for a note when the two sides are not fully comparable."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Costco's capital expenditures grew by $605 million (25.3%) from FY2015 to FY2019, ...", "rules": ["none"], "why": "The metadata block format is set out in the prompt's metadata section, not in any numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "Never mix companies or periods.", "b": "how large were Costco's FY2015 capital expenditures relative to Walmart's in the same fiscal year?", "chosen": "I compared the fiscal years by their printed labels, since the question asks for the same fiscal year, and stated the date gap once."}
+ ],
+ "unclear": [
+  {"words": "Keep the printed currency and scale.", "readings": "The excerpts print only a $ sign, so it could mean US dollars or an unnamed currency; I wrote $ and kept the millions scale as printed."}
+ ],
+ "not_followed": [
+  {"rule": "10", "why": "The rule says to write in the conclusion that the sides are not fully comparable; I wrote a softer rough-comparison caveat instead of that exact statement."}
+ ],
+ "hesitations": "I was least sure whether to call the Walmart comparison a rough comparison or to state outright that the sides are not fully comparable, given that the two fiscal years differ by about seven months."
+}

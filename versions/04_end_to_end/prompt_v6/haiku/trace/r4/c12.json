@@ -1,0 +1,18 @@
+{
+ "parts": [
+  {"text": "Calculation: Membership fee revenue per paid member = membership fees (USD millions) ÷ total paid members", "rules": ["16", "9"], "why": "The Calculation label and one-line formula were required, and the ratio has no printed formula in the question."},
+  {"text": "| Metric (unit) | FY2015 (ended Aug 30, 2015) | FY2019 (ended Sept 1, 2019) |", "rules": ["19", "20"], "why": "Two periods are compared, so a table is required, with unit in the header and numbers right-aligned."},
+  {"text": "Total paid members at the end of FY2015 were 44,600 thousand, and at the end of FY2019 they were 53,900 thousand.", "rules": ["16", "19"], "why": "Conclusion answers the first asked item in bold, with the unit stated."},
+  {"text": "Membership fee revenue per year-end paid member was USD 56.79 in FY2015 and USD 62.19 in FY2019.", "rules": ["16", "19", "13"], "why": "Conclusion answers the second asked item in bold, and states the limit of a full-year fee total divided by year-end members."},
+  {"text": "<answer_meta>{\"status\": \"answered\", ...}</answer_meta>", "rules": ["none"], "why": "Metadata block required by the prompt, removed before display."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "If the question names a ratio or score that has no standard definition, say so, calculate the nearest standard measure, name it correctly, and invite the user to send a formula.", "readings": "Either 'membership fee revenue per year-end paid member' is a named ratio with no standard definition (so say so and invite a formula), or it is a plain calculation of two printed figures (so state the formula and calculate)."},
+  {"words": "Calculation (the only part with a label): the formula in one line.", "readings": "Either the label must appear even when a table follows, or the label applies only when steps follow. I used the label before the table."}
+ ],
+ "not_followed": [
+  {"rule": "9", "why": "I stated the formula and calculated, but did not say the ratio has no standard definition and did not invite the user to send a formula."}
+ ],
+ "hesitations": "Whether the per-member ratio counts as a named measure with no standard definition under rule 9. I chose to state my formula and calculate it, and to add a limit in the conclusion, rather than ask for a formula."
+}

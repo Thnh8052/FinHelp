@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "43,783 - 43,046"}, "result": "{\"value\": 737}"}
+{"name": "calculate", "arguments": {"expression": "(46,092 + 41,433) / 2"}, "result": "{\"value\": 43762.5}"}
+{"name": "calculate", "arguments": {"expression": "373,396 + (43,783 - 43,046)"}, "result": "{\"value\": 374133}"}
+{"name": "calculate", "arguments": {"expression": "365 * 43762.5 / 374133"}, "result": "{\"value\": 42.6942090112}"}

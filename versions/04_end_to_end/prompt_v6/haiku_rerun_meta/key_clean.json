@@ -1,0 +1,170 @@
+{
+ "q01": {
+  "question": "e106",
+  "arm": "v6",
+  "run": 1,
+  "replaces": "s10"
+ },
+ "q02": {
+  "question": "e151",
+  "arm": "v6",
+  "run": 2,
+  "replaces": "s16"
+ },
+ "q03": {
+  "question": "e128",
+  "arm": "v6",
+  "run": 1,
+  "replaces": "s09"
+ },
+ "q04": {
+  "question": "e128",
+  "arm": "R11a",
+  "run": 2,
+  "replaces": "s22"
+ },
+ "q05": {
+  "question": "e234",
+  "arm": "R11b",
+  "run": 1,
+  "replaces": "s36"
+ },
+ "q06": {
+  "question": "e234",
+  "arm": "v6",
+  "run": 1,
+  "replaces": "s15"
+ },
+ "q07": {
+  "question": "e205",
+  "arm": "R6",
+  "run": 1,
+  "replaces": "s42"
+ },
+ "q08": {
+  "question": "e205",
+  "arm": "R10",
+  "run": 3,
+  "replaces": "s29"
+ },
+ "q09": {
+  "question": "e004",
+  "arm": "R9",
+  "run": 1,
+  "replaces": "s32"
+ },
+ "q10": {
+  "question": "e151",
+  "arm": "R21",
+  "run": 1,
+  "replaces": "s24"
+ },
+ "q11": {
+  "question": "e008",
+  "arm": "R10",
+  "run": 1,
+  "replaces": "s39"
+ },
+ "q12": {
+  "question": "e106",
+  "arm": "R18",
+  "run": 2,
+  "replaces": "s18"
+ },
+ "q13": {
+  "question": "e234",
+  "arm": "R11b",
+  "run": 2,
+  "replaces": "s43"
+ },
+ "q14": {
+  "question": "e205",
+  "arm": "R6",
+  "run": 2,
+  "replaces": "s20"
+ },
+ "q15": {
+  "question": "e205",
+  "arm": "v6",
+  "run": 1,
+  "replaces": "s05"
+ },
+ "q16": {
+  "question": "e205",
+  "arm": "R10",
+  "run": 1,
+  "replaces": "s33"
+ },
+ "q17": {
+  "question": "e205",
+  "arm": "v6",
+  "run": 2,
+  "replaces": "s14"
+ },
+ "q18": {
+  "question": "e205",
+  "arm": "R6",
+  "run": 3,
+  "replaces": "s30"
+ },
+ "q19": {
+  "question": "e128",
+  "arm": "R11a",
+  "run": 1,
+  "replaces": "s41"
+ },
+ "q20": {
+  "question": "e234",
+  "arm": "R11b",
+  "run": 3,
+  "replaces": "s38"
+ },
+ "q21": {
+  "question": "e106",
+  "arm": "v6",
+  "run": 2,
+  "replaces": "s02"
+ },
+ "q22": {
+  "question": "e151",
+  "arm": "R21",
+  "run": 3,
+  "replaces": "s37"
+ },
+ "q23": {
+  "question": "e199",
+  "arm": "v6",
+  "run": 1,
+  "replaces": "s07"
+ },
+ "q24": {
+  "question": "e128",
+  "arm": "R11a",
+  "run": 3,
+  "replaces": "s21"
+ },
+ "q25": {
+  "question": "e199",
+  "arm": "R9",
+  "run": 3,
+  "replaces": "s40"
+ },
+ "q26": {
+  "question": "e008",
+  "arm": "v6",
+  "run": 1,
+  "replaces": "s06"
+ },
+ "q27": {
+  "question": "e008",
+  "arm": "R10",
+  "run": 3,
+  "replaces": "s25"
+ },
+ "q28": {
+  "question": "e199",
+  "arm": "v6",
+  "run": 2,
+  "replaces": "s01"
+ }
+}

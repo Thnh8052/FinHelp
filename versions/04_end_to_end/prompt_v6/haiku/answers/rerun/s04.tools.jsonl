@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "23.5% - 23.9%"}, "result": "{\"value\": -0.004}"}
+{"name": "compare", "arguments": {"items": [{"label": "SG&A 52 weeks ended Jan 28, 2023 (%)", "value": "23.5%"}, {"label": "SG&A 52 weeks ended Jan 29, 2022 (%)", "value": "23.9%"}]}, "result": "{\"highest\": \"SG&A 52 weeks ended Jan 29, 2022 (%)\", \"lowest\": \"SG&A 52 weeks ended Jan 28, 2023 (%)\", \"descending\": [{\"rank\": 1, \"label\": \"SG&A 52 weeks ended Jan 29, 2022 (%)\", \"value\": \"23.9%\"}, {\"rank\": 2, \"label\": \"SG&A 52 weeks ended Jan 28, 2023 (%)\", \"value\": \"23.5%\"}]}"}
+{"name": "calculate", "arguments": {"expression": "23.5 - 23.9"}, "result": "{\"value\": -0.4}"}

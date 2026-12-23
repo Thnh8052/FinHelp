@@ -1,0 +1,28 @@
+{
+ "parts": [
+  {"text": "Costco's fiscal 2015 ended on August 30, 2015, and Walmart's fiscal 2015", "rules": ["3", "14", "16", "note"], "why": "Opening sentence for a period match, which rule 3 asks me to state once; the note says to answer for the three listed sources."},
+  {"text": "I matched them by the fiscal-year label, as your question asks.", "rules": ["3"], "why": "Says once how the periods were matched, since the labels agree but the dates do not."},
+  {"text": "Calculation Change = FY2019 capital expenditures minus FY2015 capital expenditures; growth rate = change divided by FY2015 value.", "rules": ["9", "13", "16"], "why": "Calculation part opens with the formula in one line, and the change and growth formulas follow rule 13."},
+  {"text": "All amounts are in $ millions, as printed.", "rules": ["4"], "why": "States the printed scale and currency; no conversion was made."},
+  {"text": "Costco change: 2,998 − 2,393 = 605 / Costco growth rate: 605 ÷ 2,393 = 25.3% / Costco FY2015 as a share of Walmart FY2015: 2,393 ÷ 12,174 = 19.7%", "rules": ["8", "13", "16", "19"], "why": "Step values for each calculated figure, produced with the calculate tool, rounded per rule 19."},
+  {"text": "Company and period | Capital expenditures ($ millions) | Costco Wholesale Corporation, FY2015 (ended 2015-08-30) | 2,393 [1]", "rules": ["16", "19", "20"], "why": "Two periods of Costco and one of Walmart are compared, so a Markdown table is used with numbers right-aligned and excerpt numbers shown."},
+  {"text": "Costco's capital expenditures rose by $605 million, or 25.3%, from FY2015 to FY2019.", "rules": ["13", "16"], "why": "Conclusion answers the question first with the key result in bold; the change is later minus earlier and the growth rate divides by the earlier value."},
+  {"text": "Costco's FY2015 capital expenditures were 19.7% of Walmart's FY2015 capital expenditures, although the two fiscal years end about seven months apart.", "rules": ["10", "16"], "why": "Gives the relative size asked for and a short note on the date gap, but not the rule 10 wording."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Costco's capital expenditures rose by $605 million (25.3%)...", "rules": ["none"], "why": "The metadata block is required by the metadata section, which has no rule number; status is answered and citations are 1, 2, 3."}
+ ],
+ "conflicts": [
+  {"a": "If there is a table, it holds the inputs and results, and this part is only the formula.", "b": "the formula in one line, then the steps with their values.", "chosen": "I followed b: the steps with values went in the Calculation part, and the table holds only inputs. This breaks a, which I did not notice while writing."}
+ ],
+ "unclear": [
+  {"words": "match them by date and say so once", "readings": "Reading 1: the same label (FY2015) means the same period, so match by label. Reading 2: the dates differ (Jan 31 2015 vs Aug 30 2015), so they are different periods and the match should be by date. I matched by label and said so once."},
+  {"words": "Round calculated percentages to one decimal and ratios to two.", "readings": "Reading 1: a share such as 19.7% is a percentage, so one decimal. Reading 2: it is a ratio (0.20), so two decimals. I used 19.7%."},
+  {"words": "If you cannot, say in the conclusion that the sides are not fully comparable.", "readings": "Reading 1: a seven-month gap in year-end dates means the sides cannot be fully aligned, so the conclusion must say so. Reading 2: the same measure and label mean they can be aligned, so no such statement is required. I took reading 2 and mentioned the gap in the conclusion."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The table holds only inputs, and the Calculation part also gives the results and steps with values, although the rule says that part is only the formula when a table is present."},
+  {"rule": "19", "why": "The calculation steps show 2,998, 2,393, 605, 12,174 and 25.3% without excerpt numbers; the first [n] appears only in the table below."},
+  {"rule": "20", "why": "The figure column header reads Capital expenditures ($ millions) and does not hold the period; the period is in the row label."},
+  {"rule": "14", "why": "The prose uses the short names Costco and Walmart rather than the printed company names; the table uses the printed names."}
+ ],
+ "hesitations": "I was least sure whether the 19.7% share should follow the one-decimal percentage rule or the two-decimal ratio rule, and whether the seven-month gap in fiscal year-end dates required the words 'not fully comparable' in the conclusion."
+}

@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Costco's fiscal 2015 figures are from excerpt [1] (52 weeks ended August 30, 2015).", "rules": ["19", "3"], "why": "Rule 19 asks for the source excerpt number; rule 3 asks to say when period year-ends differ."},
+  {"text": "Walmart's fiscal 2015 figures are from excerpt [3] (fiscal year ended January 31, 2015).", "rules": ["19", "3"], "why": "Same source and period note for the second company."},
+  {"text": "The two year-ends are about seven months apart, so the periods are not identical.", "rules": ["3"], "why": "Period match note: both reports are labelled FY2015 but end on different dates."},
+  {"text": "Calculation Operating margin = operating income ÷ total revenue × 100", "rules": ["16", "9"], "why": "Rule 16 asks for the formula in one line; rule 9 asks to state the standard formula used."},
+  {"text": "Table: Company, operating income, total revenue, operating margin, in USD millions.", "rules": ["16", "20", "19"], "why": "Rule 16 asks for a table when two companies are compared; rules 20 and 19 set its format and units."},
+  {"text": "Walmart had the higher operating margin for FY2015: 5.59%, against Costco's 3.12%.", "rules": ["16", "17", "14"], "why": "Conclusion in bold, answering the question in English as the note requires."},
+  {"text": "answer_meta block with status answered, short answer and citations 1 and 3.", "rules": ["note"], "why": "Metadata format from the metadata part of the prompt."}
+ ],
+ "conflicts": [
+  {"a": "Round calculated percentages to one decimal and ratios to two.", "b": "Follow the question's own formula, output form and rounding exactly.", "chosen": "Question's rounding (two decimal places), because rule 9 says the question's own rounding wins over the default."}
+ ],
+ "unclear": [
+  {"words": "operating margin", "readings": "Operating income divided by total revenue (used), or operating income divided by net sales (Costco 3.19%, Walmart 5.63%)."},
+  {"words": "Never treat it as a full year ... match them by date and say so once", "readings": "Say the year-ends differ only when the periods are not the same length or date (used), or also say so whenever two FY labels are used."}
+ ],
+ "not_followed": [
+  {"rule": "4", "why": "I wrote USD in the table header; the excerpts print only the $ sign, so the printed currency was not kept exactly."}
+ ],
+ "hesitations": "I was least sure whether to use total revenue or net sales as the denominator for operating margin; I chose total revenue because the question gives no formula and total revenue is the usual base, and I added the year-end note as a period match."
+}

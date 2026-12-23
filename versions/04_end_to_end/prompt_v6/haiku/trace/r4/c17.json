@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Calculation", "rules": ["16"], "why": "Rule 16 asks for a Calculation label before the formula."},
+  {"text": "Capital intensity = capital spending ÷ net sales (FY2022, USD millions as printed)", "rules": ["9", "16", "4"], "why": "Rule 9 asks for the standard formula stated; rule 4 asks to keep the printed currency and scale."},
+  {"text": "Capital spending (purchases of property, plant and equipment), 2022: $1,749 million [3]", "rules": ["19"], "why": "Rule 19 asks for company, period, unit and the excerpt number at first appearance."},
+  {"text": "Net sales, 2022: $34,229 million [1]", "rules": ["19"], "why": "Rule 19 asks for period, unit and excerpt number for each input."},
+  {"text": "1,749 ÷ 34,229 = 5.1%", "rules": ["19", "tools"], "why": "Rule 19 asks for one-decimal rounding of percentages; the calculate tool was used for the figure."},
+  {"text": "No, 3M is not capital-intensive on this measure: capital spending was 5.1% of net sales in 2022.", "rules": ["17", "16"], "why": "Rule 17 asks for a clear yes or no and a side taken; rule 16 places the conclusion last in bold."},
+  {"text": "A ratio near 5% is usually read as low for capital-intensive industries such as heavy manufacturing or utilities, where it often runs well above 10%.", "rules": ["17", "2"], "why": "Rule 17 asks for the level usually read as high or low; rule 2 allows general knowledge for what a level means."},
+  {"text": "Net property, plant and equipment of $9,178 million at the end of 2022 [3] was 26.8% of net sales, which does not change this view.", "rules": ["17", "18"], "why": "Rule 17 allows other facts if they do not turn the verdict; I added it although the question did not ask for it."},
+  {"text": "answer_meta block with status answered and citations 1 and 3", "rules": ["note"], "why": "The metadata block was required by the prompt."}
+ ],
+ "conflicts": [
+  {"a": "Write only the parts the question needs", "b": "take a side: name the common measure you used, its figure and the level usually read as high or low", "chosen": "I kept the level sentence, because rule 17 requires it even though rule 16 limits extra text."}
+ ],
+ "unclear": [
+  {"words": "If it gives none, use the standard formula", "readings": "Use one standard ratio and state it, or name several common versions and say which one was used."},
+  {"words": "name the common measure you used", "readings": "Capital spending to net sales, or net property, plant and equipment to net sales (or to total assets)."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether capital spending to net sales is the right common measure for capital intensity, since net property, plant and equipment to sales is also used. I also stated a level near 10% from general knowledge, which the excerpts do not give."
+}

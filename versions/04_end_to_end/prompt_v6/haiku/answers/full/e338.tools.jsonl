@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "36,256 / 76,450"}, "result": "{\"value\": 0.4742446043}"}
+{"name": "calculate", "arguments": {"expression": "20,936 / 63,525"}, "result": "{\"value\": 0.329571035}"}
+{"name": "compare", "arguments": {"items": [{"label": "Johnson & Johnson Pharmaceutical share", "value": "0.4742"}, {"label": "PepsiCo NAB share", "value": "0.3296"}]}, "result": "{\"highest\": \"Johnson & Johnson Pharmaceutical share\", \"lowest\": \"PepsiCo NAB share\", \"descending\": [{\"rank\": 1, \"label\": \"Johnson & Johnson Pharmaceutical share\", \"value\": 0.4742}, {\"rank\": 2, \"label\": \"PepsiCo NAB share\", \"value\": 0.3296}]}"}

@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(1,185 + 454) / 1,513"}, "result": "{\"value\": 1.0832782551}"}
+{"name": "compare", "arguments": {"items": [{"label": "label one", "value": "322 million"}, {"label": "label two", "value": "2.0 billion"}]}, "result": "{\"highest\": \"label two\", \"lowest\": \"label one\", \"descending\": [{\"rank\": 1, \"label\": \"label two\", \"value\": \"2 billion\"}, {\"rank\": 2, \"label\": \"label one\", \"value\": \"322 million\"}]}"}
+{"name": "calculate", "arguments": {"expression": "19.1 - 20.8"}, "result": "{\"value\": -1.7}"}
+{"name": "calculate", "arguments": {"expression": "20.8 + 1.4 + 1.0 - 2.4 - 1.7"}, "result": "{\"value\": 19.1}"}
+{"name": "calculate", "arguments": {"expression": "8.0 - 6.7 - 0.2 - 0.1 - 0.3 - 2.4"}, "result": "{\"value\": -1.7}"}

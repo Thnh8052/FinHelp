@@ -1,0 +1,57 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "calculate",
+   "description": "Evaluate one arithmetic expression and return its value. Numbers may have thousands commas (1,185). Operators: + - * / and brackets. A percent such as 12.5% is read as 0.125. Arithmetic only: use `compare` to rank values, pick the highest/lowest, or order dates.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "expression": {
+      "type": "string",
+      "description": "e.g. (1,185 + 454) / 1,513"
+     }
+    },
+    "required": [
+     "expression"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "compare",
+   "description": "Rank two or more already-known numbers or ISO dates (YYYY-MM-DD) and identify the highest/lowest (or earliest/latest). Pass numbers as printed (thousands commas, accounting parentheses like (3,611), or % allowed), each with its scale when the scales differ (322 million), or YYYY-MM-DD dates — never arithmetic expressions (call `calculate` first if a figure must be computed).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "description": "Short name of the entity, period, or line item"
+        },
+        "value": {
+         "type": "string",
+         "description": "Number as printed (e.g. '4,033', '(3,611)', '6.85%', '322 million') or ISO date 'YYYY-MM-DD'"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ]
+      }
+     }
+    },
+    "required": [
+     "items"
+    ]
+   }
+  }
+ }
+]

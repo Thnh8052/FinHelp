@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(8,398,372 - 4,737,185) / 4,737,185"}, "result": "{\"value\": 0.772861309}"}
+{"name": "calculate", "arguments": {"expression": "(3,815,885 - 3,392,363) / 3,392,363"}, "result": "{\"value\": 0.1248457196}"}
+{"name": "calculate", "arguments": {"expression": "(673,593 - 1,210,761) / 1,210,761"}, "result": "{\"value\": -0.4436614658}"}
+{"name": "calculate", "arguments": {"expression": "673,593 - 1,210,761"}, "result": "{\"value\": -537168}"}
+{"name": "compare", "arguments": {"items": [{"label": "Las Vegas Strip Resorts", "value": "77.3%"}, {"label": "Regional Operations", "value": "12.5%"}, {"label": "MGM China", "value": "-44.4%"}]}, "result": "{\"highest\": \"Las Vegas Strip Resorts\", \"lowest\": \"MGM China\", \"descending\": [{\"rank\": 1, \"label\": \"Las Vegas Strip Resorts\", \"value\": \"77.3%\"}, {\"rank\": 2, \"label\": \"Regional Operations\", \"value\": \"12.5%\"}, {\"rank\": 3, \"label\": \"MGM China\", \"value\": \"-44.4%\"}]}"}

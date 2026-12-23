@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "440 - 367"}, "result": "{\"value\": 73}"}
+{"name": "calculate", "arguments": {"expression": "(440 - 367) / 367"}, "result": "{\"value\": 0.1989100817}"}
+{"name": "calculate", "arguments": {"expression": "101 - 577"}, "result": "{\"value\": -476}"}
+{"name": "calculate", "arguments": {"expression": "(101 - 577) / 577"}, "result": "{\"value\": -0.8249566724}"}

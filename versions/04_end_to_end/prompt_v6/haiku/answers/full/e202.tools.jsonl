@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "101065/((8908+8456)/2)"}, "result": "{\"value\": 11.640750979}"}
+{"name": "calculate", "arguments": {"expression": "132886/((11395+11040)/2)"}, "result": "{\"value\": 11.8463115667}"}
+{"name": "calculate", "arguments": {"expression": "(132886/((11395+11040)/2))-(101065/((8908+8456)/2))"}, "result": "{\"value\": 0.2055605877}"}
+{"name": "calculate", "arguments": {"expression": "(11395+11040)/2"}, "result": "{\"value\": 11217.5}"}
+{"name": "calculate", "arguments": {"expression": "(8908+8456)/2"}, "result": "{\"value\": 8682}"}

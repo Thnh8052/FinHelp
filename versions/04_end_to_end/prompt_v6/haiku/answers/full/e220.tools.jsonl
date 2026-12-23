@@ -1,0 +1,2 @@
+{"name": "compare", "arguments": {"items": [{"label": "MGM Resorts FY2016", "value": "9,455,123"}, {"label": "MGM Resorts FY2015", "value": "9,190,068"}]}, "result": "{\"highest\": \"MGM Resorts FY2016\", \"lowest\": \"MGM Resorts FY2015\", \"descending\": [{\"rank\": 1, \"label\": \"MGM Resorts FY2016\", \"value\": 9455123}, {\"rank\": 2, \"label\": \"MGM Resorts FY2015\", \"value\": 9190068}]}"}
+{"name": "calculate", "arguments": {"expression": "9,455,123 - 9,190,068"}, "result": "{\"value\": 265055}"}

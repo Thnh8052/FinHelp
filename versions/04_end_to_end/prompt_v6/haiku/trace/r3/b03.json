@@ -1,0 +1,19 @@
+{
+ "parts": [
+  {"text": "Calculation: average of (Capital expenditures ÷ Total net revenues × 100) for", "rules": ["9", "14", "16"], "why": "Rule 16 asks for the formula in one line; rule 9 says to state the formula used."},
+  {"text": "FY2019: 116 ÷ 6,489 × 100 = 1.7876 → 1.8% [1][2] FY2018: 131 ÷ 7,500 × ", "rules": ["8", "16", "19"], "why": "Rule 16 asks for the steps with values; rule 8 says calculate from printed figures; rule 19 asks for the excerpt numbers and rounding."},
+  {"text": "The 3-year average of capital expenditures as a percentage of total net", "rules": ["16", "19"], "why": "Rule 16 asks for the conclusion with the key result in bold; rule 19 asks for the unit of each figure."},
+  {"text": "Capital expenditures are the \"Capital expenditures\" line of the cash flow statement,", "rules": ["4", "19"], "why": "Rule 4 asks to keep the printed currency and scale; rule 19 asks to make the unit clear."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"The FY2017-FY2019 three-year average", "rules": ["none"], "why": "This is the metadata block the prompt requires; no numbered rule covers it."}
+ ],
+ "conflicts": [
+  {"a": "does not repeat anything already said above, the steps or the table", "b": "Make the company, period and unit of every figure clear (saying them once is enough for a list or for an answer about one company)", "chosen": "I kept one sentence naming the statements and the unit after the bold result, because the units are needed and the steps do not state them."}
+ ],
+ "unclear": [
+  {"words": "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.", "readings": "It applies to FY2017, which is printed in this same 10-K as a comparative column; or it applies to no year, since all three years are in this report."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The rule asks for the excerpt number where each figure first appears; I put [1][2] on every step line, not only at first appearance."}
+ ],
+ "hesitations": "I was least sure whether the sentence naming the two statements and the units after the bold result repeats the steps, which rule 16 forbids, or whether rule 19 requires it."
+}

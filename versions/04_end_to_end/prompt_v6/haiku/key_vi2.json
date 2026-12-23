@@ -1,0 +1,106 @@
+{
+ "v01": {
+  "e": "e297",
+  "question": "Lợi nhuận ròng năm tài chính 2018 là bao nhiêu triệu USD?",
+  "english": "What was the net income for fiscal 2018, in USD millions?",
+  "gold": "The question does not name a company, and three selected filings cover fiscal 2018: Amazon reported net income of $10,073M, AMD $337M and Adobe $2,590.8M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Adobe Inc. 10-K FY2018; Amazon.com, Inc. 10-K FY2018; ADVANCED MICRO DEVICES, INC. 10-K FY2018. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "notes_en": [
+   "The user named no company; the search chose Adobe Inc. 10-K FY2018; Amazon.com, Inc. 10-K FY2018; ADVANCED MICRO DEVICES, INC. 10-K FY2018. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "v02": {
+  "e": "e310",
+  "question": "Tính đến quý 1 năm tài chính 2023, vì sao Pepsico nâng dự báo cả năm 2023?",
+  "english": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+  "gold": "Pepsico experienced a strong start to FY2023.",
+  "notes": [],
+  "notes_en": []
+ },
+ "v03": {
+  "e": "e263",
+  "question": "Block hoàn tất việc mua lại Afterpay Limited vào ngày nào, và mỗi cổ phiếu Afterpay được đổi lấy bao nhiêu cổ phiếu phổ thông loại A của Block nếu cổ đông chọn nhận cổ phiếu?",
+  "english": "On what date did Block complete its acquisition of Afterpay Limited, and how many shares of Block Class A common stock did a share-electing Afterpay shareholder receive per Afterpay share?",
+  "gold": "Block completed its acquisition of Afterpay Limited on January 31, 2022 (Pacific Standard Time; February 1, 2022 Australian Eastern Daylight Time). Share-electing Afterpay shareholders received 0.375 shares of Block Class A common stock for each Afterpay share.",
+  "notes": [],
+  "notes_en": []
+ },
+ "v04": {
+  "e": "e271",
+  "question": "Trong tất cả báo cáo năm tài chính 2015 đã chọn, hãy xếp hạng các công ty theo biên lợi nhuận hoạt động, từ cao xuống thấp.",
+  "english": "Across all the FY2015 company filings in the selected workspace, rank the companies by operating margin, highest first.",
+  "gold": "1) eBay 25.57%; 2) Intel 25.29%. The workspace holds only these 2 FY2015 filings.",
+  "notes": [],
+  "notes_en": []
+ },
+ "v05": {
+  "e": "e275",
+  "question": "Biên lợi nhuận hoạt động của Adobe có đang cải thiện tính đến năm tài chính 2022 không? Nếu biên lợi nhuận hoạt động không phải chỉ số hữu ích cho một công ty như thế này thì nói rõ và giải thích vì sao.",
+  "english": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+  "gold": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+  "notes": [],
+  "notes_en": []
+ },
+ "v06": {
+  "e": "e307",
+  "question": "Chi tiêu vốn (capex) năm tài chính 2018 của 3M là bao nhiêu triệu USD? Hãy trả lời dựa trên số liệu trong báo cáo lưu chuyển tiền tệ.",
+  "english": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": [],
+  "notes_en": []
+ },
+ "v07": {
+  "e": "e296",
+  "question": "Chi phí lãi vay tính theo phần trăm doanh thu của CVS Health thay đổi thế nào từ năm tài chính 2015 đến năm tài chính 2019?",
+  "english": "How did CVS Health's interest expense as a percentage of revenue change between FY2015 and FY2019?",
+  "gold": "Using gross interest expense in both years: FY2015 $859M / $153,290M = 0.56%; FY2019 $3,035M / $256,776M = 1.18%. The ratio rose by 0.62 percentage points.",
+  "notes": [],
+  "notes_en": []
+ },
+ "v08": {
+  "e": "e284",
+  "question": "Tỷ số dòng tiền hoạt động năm tài chính 2017 của Adobe là bao nhiêu? Tỷ số này được định nghĩa là: dòng tiền từ hoạt động kinh doanh / tổng nợ ngắn hạn. Làm tròn đến hai chữ số thập phân. Hãy dùng số liệu chủ yếu trong báo cáo lưu chuyển tiền tệ và bảng cân đối kế toán.",
+  "english": "What is the FY2017 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places. Please utilize information provided primarily within the balance sheet and the cash flow statement.",
+  "gold": "0.83",
+  "notes": [],
+  "notes_en": []
+ },
+ "v09": {
+  "e": "e285",
+  "question": "So sánh mức độ thâm dụng vốn (chi tiêu vốn trên doanh thu) của Lockheed Martin năm 2015, Lockheed Martin năm 2019 và Boeing năm 2016. Mức nào cao nhất?",
+  "english": "Compare the capital expenditure intensity of Lockheed Martin in FY2015, Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "gold": "Lockheed Martin FY2015: $939M / $46,132M = 2.04%; Lockheed Martin FY2019: $1,484M / $59,812M = 2.48%; Boeing FY2016: $2,613M / $94,571M = 2.76%. Highest: Boeing FY2016.",
+  "notes": [],
+  "notes_en": []
+ },
+ "v10": {
+  "e": "e308",
+  "question": "So sánh doanh thu năm tài chính 2021 của Microsoft với doanh thu năm tài chính 2021 của Alphabet.",
+  "english": "Compare Microsoft's FY2021 revenue with Alphabet's FY2021 revenue.",
+  "gold": "Only Microsoft can be answered: its FY2021 (fiscal year ended June 30, 2021) revenue was $168,088M. No Alphabet filing is available in the selected workspace or the document set, so no comparison can be made.",
+  "notes": [
+   "No report of Alphabet is among the selected sources. Use what the excerpts say about Alphabet. If the question needs figures from Alphabet's own report, say that they are missing for that reason."
+  ],
+  "notes_en": [
+   "No report of Alphabet is among the selected sources. Use what the excerpts say about Alphabet. If the question needs figures from Alphabet's own report, say that they are missing for that reason."
+  ]
+ },
+ "v11": {
+  "e": "e270",
+  "question": "So sánh biên lợi nhuận hoạt động của FedEx năm tài chính 2023 với của Amcor năm tài chính 2022. Công ty nào có lãi hơn ở cấp hoạt động, và hơn bao nhiêu điểm phần trăm?",
+  "english": "Compare the operating margin of FedEx for FY2023 with that of Amcor for FY2022. Which company was more profitable at the operating level, and by how many percentage points?",
+  "gold": "FedEx's operating margin was 5.45% in FY2023 ($4,912M / $90,155M), while Amcor's was 8.52% in FY2022 ($1,239M / $14,544M). Amcor had the higher operating margin by 3.07 percentage points",
+  "notes": [],
+  "notes_en": []
+ },
+ "v12": {
+  "e": "e302",
+  "question": "Trong tất cả báo cáo năm tài chính 2021 đã chọn, hãy xếp hạng các công ty theo biên lợi nhuận ròng, từ cao xuống thấp.",
+  "english": "Across all the FY2021 company filings in the selected workspace, rank the companies by net profit margin, highest first.",
+  "gold": "1) JPMorgan Chase 39.73% ($48,334M / $121,649M); 2) Microsoft 36.45% ($61,271M / $168,088M). The workspace holds only these two FY2021 filings.",
+  "notes": [],
+  "notes_en": []
+ }
+}

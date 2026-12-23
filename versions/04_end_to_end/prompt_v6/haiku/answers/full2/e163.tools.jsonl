@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(1,920,487 - 2,214,767) / 2,214,767"}, "result": "{\"value\": -0.1328717648}"}
+{"name": "calculate", "arguments": {"expression": "(29,498 - 30,388) / 30,388"}, "result": "{\"value\": -0.0292878768}"}
+{"name": "compare", "arguments": {"items": [{"label": "MGM China net revenue growth", "value": "-13.3%"}, {"label": "Boeing Defense, Space & Security revenue growth", "value": "-2.9%"}]}, "result": "{\"highest\": \"Boeing Defense, Space & Security revenue growth\", \"lowest\": \"MGM China net revenue growth\", \"descending\": [{\"rank\": 1, \"label\": \"Boeing Defense, Space & Security revenue growth\", \"value\": \"-2.9%\"}, {\"rank\": 2, \"label\": \"MGM China net revenue growth\", \"value\": \"-13.3%\"}]}"}

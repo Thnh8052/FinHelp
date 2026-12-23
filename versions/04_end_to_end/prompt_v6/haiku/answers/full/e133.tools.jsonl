@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "16,521 / 61,271"}, "result": "{\"value\": 0.2696381649}"}
+{"name": "calculate", "arguments": {"expression": "3,063 / 13,746"}, "result": "{\"value\": 0.2228284592}"}
+{"name": "compare", "arguments": {"items": [{"label": "Microsoft", "value": "27.0%"}, {"label": "Oracle", "value": "22.3%"}]}, "result": "{\"highest\": \"Microsoft\", \"lowest\": \"Oracle\", \"descending\": [{\"rank\": 1, \"label\": \"Microsoft\", \"value\": \"27%\"}, {\"rank\": 2, \"label\": \"Oracle\", \"value\": \"22.3%\"}]}"}

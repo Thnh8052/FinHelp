@@ -1,0 +1,9 @@
+{"name": "calculate", "arguments": {"expression": "317 / 2,504"}, "result": "{\"value\": 0.1265974441}"}
+{"name": "calculate", "arguments": {"expression": "317 / 2,489"}, "result": "{\"value\": 0.1273603857}"}
+{"name": "calculate", "arguments": {"expression": "317 / 148"}, "result": "{\"value\": 2.1418918919}"}
+{"name": "calculate", "arguments": {"expression": "401 / 570"}, "result": "{\"value\": 0.7035087719}"}
+{"name": "calculate", "arguments": {"expression": "(401 / 570 - 317 / 148) * 100"}, "result": "{\"value\": -143.8383119962}"}
+{"name": "calculate", "arguments": {"expression": "(317 / 2,504) * 100"}, "result": "{\"value\": 12.6597444089}"}
+{"name": "calculate", "arguments": {"expression": "(317 / 2,489) * 100"}, "result": "{\"value\": 12.7360385697}"}
+{"name": "calculate", "arguments": {"expression": "(317 / 148) * 100"}, "result": "{\"value\": 214.1891891892}"}
+{"name": "calculate", "arguments": {"expression": "(401 / 570) * 100"}, "result": "{\"value\": 70.350877193}"}

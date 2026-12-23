@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "-156,232 - 1,323,538"}, "result": "{\"value\": -1479770}"}
+{"name": "calculate", "arguments": {"expression": "2,079,787 - (-156,232)"}, "result": "{\"value\": 2236019}"}
+{"name": "calculate", "arguments": {"expression": "-156,232 + 1,467,991"}, "result": "{\"value\": 1311759}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2014", "value": "1,323,538"}, {"label": "FY2015", "value": "(156,232)"}, {"label": "FY2016", "value": "2,079,787"}]}, "result": "{\"highest\": \"FY2016\", \"lowest\": \"FY2015\", \"descending\": [{\"rank\": 1, \"label\": \"FY2016\", \"value\": 2079787}, {\"rank\": 2, \"label\": \"FY2014\", \"value\": 1323538}, {\"rank\": 3, \"label\": \"FY2015\", \"value\": -156232}]}"}
+{"name": "calculate", "arguments": {"expression": "(-156,232 - 1,323,538) / 1,323,538"}, "result": "{\"value\": -1.1180411896}"}
+{"name": "calculate", "arguments": {"expression": "(2,079,787 - 1,323,538) / 1,323,538"}, "result": "{\"value\": 0.5713844257}"}

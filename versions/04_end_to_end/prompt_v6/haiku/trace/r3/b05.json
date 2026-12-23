@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "Calculation: membership fee revenue per year-end paid member (USD) = membership fees (USD millions) × 1,000 ÷ total paid members (thousands)", "rules": [16, 9], "why": "Rule 16 asks for a one-line formula labelled Calculation; rule 9 says to state the standard formula when the question gives none."},
+  {"text": "Table: Metric and unit / FY2015 (ended 2015-08-30) / FY2019 (ended 2019-09-01), with inputs and results, citations and units", "rules": [16, 20, 19], "why": "Rule 16 says a table holds the inputs when two periods are compared; rules 20 and 19 set the table format and the unit and citation marks."},
+  {"text": "At the end of FY2015 Costco had 44,600 thousand total paid members, and at the end of FY2019 it had 53,900 thousand.", "rules": [16, 19], "why": "Rule 16 says the conclusion answers each thing asked in order, with key results in bold; rule 19 asks for company, period and unit."},
+  {"text": "Membership fee revenue per year-end paid member was $56.79 in FY2015 and $62.19 in FY2019.", "rules": [16], "why": "Rule 16 says the conclusion answers each thing asked, in the order asked."},
+  {"text": "The fees are converted from millions to a per-member amount in USD, using the printed scales.", "rules": [4], "why": "Rule 4 says to say so when a scale is converted (millions to thousands)."},
+  {"text": "answer_meta block with status answered, English short_answer and citations 1, 2, 3, 6", "rules": ["none"], "why": "The metadata section sets the block format; it is not a numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "does not repeat anything already said above, the steps or the table", "b": "key results in **bold**", "chosen": "I restated the table figures in bold in the conclusion, because the question asks for each figure and the bold results are required; this is a partial clash with the no-repeat wording."}
+ ],
+ "unclear": [
+  {"words": "the question's own formula, output form and rounding exactly. If it gives none, use the standard formula", "readings": "The question gives no formula, so either a per-member fee defined on year-end members, or a fee over average members, could count as the standard formula; I used the year-end count the question names."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the table figures (44,600, 53,900, 56.79, 62.19), which the rule says it should not do; I did it to make the bolded answer clear."}
+ ],
+ "hesitations": "I was least sure whether rule 10 required a note that year-end paid members (a count at one date) are being divided by a full-year fee revenue (a flow over the year), so the sides may not be fully comparable; I did not add that warning and only stated the units and scales."
+}

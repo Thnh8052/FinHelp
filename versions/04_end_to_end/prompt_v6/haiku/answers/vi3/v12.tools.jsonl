@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "48,334 / 121,649 * 100"}, "result": "{\"value\": 39.7323446966}"}
+{"name": "calculate", "arguments": {"expression": "61,271 / 168,088 * 100"}, "result": "{\"value\": 36.451739565}"}
+{"name": "compare", "arguments": {"items": [{"label": "JPMorgan Chase & Co. (FY2021, 31/12/2021)", "value": "39.7%"}, {"label": "Microsoft Corporation (FY2021, 30/06/2021)", "value": "36.5%"}]}, "result": "{\"highest\": \"JPMorgan Chase & Co. (FY2021, 31/12/2021)\", \"lowest\": \"Microsoft Corporation (FY2021, 30/06/2021)\", \"descending\": [{\"rank\": 1, \"label\": \"JPMorgan Chase & Co. (FY2021, 31/12/2021)\", \"value\": \"39.7%\"}, {\"rank\": 2, \"label\": \"Microsoft Corporation (FY2021, 30/06/2021)\", \"value\": \"36.5%\"}]}"}

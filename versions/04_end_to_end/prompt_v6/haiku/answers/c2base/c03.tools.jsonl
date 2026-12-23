@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "76,450 / 134,000 * 1000"}, "result": "{\"value\": 570.5223880597}"}
+{"name": "calculate", "arguments": {"expression": "81,581 / 135,100 * 1000"}, "result": "{\"value\": 603.8564026647}"}
+{"name": "compare", "arguments": {"items": [{"label": "J&J FY2017", "value": "570.52"}, {"label": "J&J FY2018", "value": "603.80"}]}, "result": "{\"highest\": \"J&J FY2018\", \"lowest\": \"J&J FY2017\", \"descending\": [{\"rank\": 1, \"label\": \"J&J FY2018\", \"value\": 603.8}, {\"rank\": 2, \"label\": \"J&J FY2017\", \"value\": 570.52}]}"}

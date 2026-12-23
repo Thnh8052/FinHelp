@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"text": "The excerpts give segment figures only for Health Care [3].", "rules": ["16", "19"], "why": "Rule 16 opening sentence for a missing figure; rule 19 puts [n] where the figure first appears."},
+  {"text": "The figures for Safety and Industrial, Transportation and Electronics, and Consumer were not found, so the segment that dragged down growth cannot be identified.", "rules": ["11"], "why": "Rule 11 requires naming the missing figure first, and forbids naming a main contributor without all candidates."},
+  {"text": "The excerpts cannot say which segment dragged down 3M's 2022 organic growth. Health Care, the only segment with figures, grew organically by 3.2% in 2022 [3], down from 10.2% in 2021 [3], so it slowed but did not decline.", "rules": ["16", "17", "19", "11"], "why": "Bold conclusion answers the question with the only figures present, without a verdict before it; rule 17 and rule 11 were used as the limit of what the excerpts show."},
+  {"text": "<answer_meta> status partial, short_answer, citations [3]", "rules": ["note", "language"], "why": "Metadata block format from the prompt; short_answer written in English because the question is in English."}
+ ],
+ "conflicts": [
+  {"a": "If it already answers the question, stop there.", "b": "After it, only a question to the user or a closing line that a note asks for.", "chosen": "I kept the conclusion as the last part; no closing question was added because no note asked for one."}
+ ],
+ "unclear": [
+  {"words": "Name a highest, a lowest or a main contributor only when the figures of all candidates are there.", "readings": "Either: do not name any segment at all, or: name the segment with the largest printed drag if at least one candidate is present."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether the tool call had to be a real calculation; I ran compare on the two printed Health Care organic figures only because the prompt requires a tool call first, and it does not change the answer."
+}

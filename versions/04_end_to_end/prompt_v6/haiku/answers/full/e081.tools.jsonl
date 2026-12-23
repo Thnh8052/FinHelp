@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "570-770"}, "result": "{\"value\": -200}"}
+{"name": "calculate", "arguments": {"expression": "1292-736"}, "result": "{\"value\": 556}"}
+{"name": "calculate", "arguments": {"expression": "(570-770)-(1292-736)"}, "result": "{\"value\": -756}"}
+{"name": "calculate", "arguments": {"expression": "(-756/556)*100"}, "result": "{\"value\": -135.9712230216}"}

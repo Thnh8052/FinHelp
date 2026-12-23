@@ -1,0 +1,8 @@
+{"name": "calculate", "arguments": {"expression": "(689 + 1,875) / 4,476"}, "result": "{\"value\": 0.5728328865}"}
+{"name": "calculate", "arguments": {"expression": "(775 + 1,935) / 5,103"}, "result": "{\"value\": 0.5310601607}"}
+{"name": "calculate", "arguments": {"expression": "(689 + 1,875) / 4,476 - (775 + 1,935) / 5,103"}, "result": "{\"value\": 0.0417727258}"}
+{"name": "calculate", "arguments": {"expression": "(5,308 - 992 - 1,221) / 4,476"}, "result": "{\"value\": 0.6914655943}"}
+{"name": "calculate", "arguments": {"expression": "(5,853 - 1,114 - 1,325) / 5,103"}, "result": "{\"value\": 0.6690182246}"}
+{"name": "calculate", "arguments": {"expression": "5,103 - 4,476"}, "result": "{\"value\": 627}"}
+{"name": "calculate", "arguments": {"expression": "2,710 - 2,564"}, "result": "{\"value\": 146}"}
+{"name": "calculate", "arguments": {"expression": "0.57 - 0.53"}, "result": "{\"value\": 0.04}"}

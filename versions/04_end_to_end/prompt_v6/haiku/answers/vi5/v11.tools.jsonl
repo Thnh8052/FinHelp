@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "4,912 / 90,155 * 100"}, "result": "{\"value\": 5.4483944318}"}
+{"name": "calculate", "arguments": {"expression": "1,239 / 14,544 * 100"}, "result": "{\"value\": 8.5189768977}"}
+{"name": "calculate", "arguments": {"expression": "8.5 - 5.4"}, "result": "{\"value\": 3.1}"}
+{"name": "compare", "arguments": {"items": [{"label": "FedEx FY2023 (biên lợi nhuận hoạt động)", "value": "5.4%"}, {"label": "Amcor FY2022 (biên lợi nhuận hoạt động)", "value": "8.5%"}]}, "result": "{\"highest\": \"Amcor FY2022 (biên lợi nhuận hoạt động)\", \"lowest\": \"FedEx FY2023 (biên lợi nhuận hoạt động)\", \"descending\": [{\"rank\": 1, \"label\": \"Amcor FY2022 (biên lợi nhuận hoạt động)\", \"value\": \"8.5%\"}, {\"rank\": 2, \"label\": \"FedEx FY2023 (biên lợi nhuận hoạt động)\", \"value\": \"5.4%\"}]}"}

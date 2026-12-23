@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "668 / 8,592"}, "result": "{\"value\": 0.0777467412}"}
+{"name": "calculate", "arguments": {"expression": "7,326 / 55,355"}, "result": "{\"value\": 0.1323457682}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay Inc.", "value": "0.0777"}, {"label": "Intel Corporation", "value": "0.1323"}]}, "result": "{\"highest\": \"Intel Corporation\", \"lowest\": \"eBay Inc.\", \"descending\": [{\"rank\": 1, \"label\": \"Intel Corporation\", \"value\": 0.1323}, {\"rank\": 2, \"label\": \"eBay Inc.\", \"value\": 0.0777}]}"}

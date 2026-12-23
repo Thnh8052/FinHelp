@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {"text": "Calculation: Gross margin = Gross profit ÷ Sales to customers × 100, in USD millions", "rules": ["16", "19"], "why": "Rule 16 asks for a calculation line with the formula; rule 19 asks for the excerpt number."},
+  {"text": "Table of sales, gross profit and gross margin for FY2022 and FY2021 with the change", "rules": ["16", "20"], "why": "Rule 16 allows a table when two periods are compared; rule 20 sets the table format."},
+  {"text": "Gross margin fell by 0.9 percentage points, from 68.2% in FY2021 to 67.3% in FY2022.", "rules": ["13", "16", "19"], "why": "The conclusion gives the key result once in bold, as a change in percentage points."},
+  {"text": "Sales rose 1.3% while gross profit slipped, so the cost of products sold grew faster", "rules": ["8", "12", "19"], "why": "Sales growth is printed, and the cost growth is an inference from the printed figures, so I kept it to the printed sales growth."},
+  {"text": "What drove it: the report says cost of products sold rose as a percent of sales", "rules": ["12", "11"], "why": "Rule 12 allows a reason only when the excerpts state it, and rule 11 asks to weigh items by change."},
+  {"text": "The only printed amount for the COVID-19 item is $1.5 billion, listed under Pharmaceutical", "rules": ["11", "2"], "why": "The amount is printed, but its line is not stated, so I said so."},
+  {"text": "Amortization of intangible assets inside cost of products sold fell from $4.7 billion", "rules": ["11", "19"], "why": "Both printed amounts are given with units and the excerpt number."},
+  {"text": "Is gross margin useful for this company: yes. Gross margin shows how much is left", "rules": ["17", "2"], "why": "Rule 17 asks for a side on how a measure should be seen; the definition is standard knowledge."},
+  {"text": "A level around 67% is usually read as high for pharmaceutical and medical-device businesses", "rules": ["2"], "why": "Rule 2 allows general knowledge for what a level usually means, and I marked it as not from the excerpts."},
+  {"text": "Metadata block with status answered, short answer and citations 1, 2, 3, 6", "rules": ["note", "language"], "why": "The metadata format is fixed, and the question is in English so the short answer is English."}
+ ],
+ "conflicts": [
+  {"a": "If gross margin is not a useful metric for a company like this, then please state that and explain why.", "b": "Rule 5: saying what the figures show about the business is fine", "chosen": "I answered the usefulness question directly and kept to what the figures show, with no investment wording."}
+ ],
+ "unclear": [
+  {"words": "Give the length of a period shorter than a year", "readings": "Applies to any period, or only to periods shorter than a year; here both periods are full years, so I did not need it."}
+ ],
+ "not_followed": [
+  {"rule": "11", "why": "The item amounts for the drivers are not printed except the COVID-19 $1.5 billion, so I could not weigh each driver by its change; I said so."}
+ ],
+ "hesitations": "I was least sure whether to call the $1.5 billion COVID-19 cost part of cost of products sold, since the excerpts list it under segment items without naming the line, so I only said that."
+}

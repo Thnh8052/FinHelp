@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "The excerpts do not give the organic growth figures for the other three segments", "rules": ["11", "16", "19"], "why": "A needed figure is missing, so rule 11 asks me to say which one first, and rule 16 allows an opening sentence for a missing figure."},
+  {"text": "Calculation: Health Care sales change in U.S. dollars = 8,421 − 8,597 = −176 million USD", "rules": ["16", "13", "4", "8"], "why": "Rule 16 asks for the formula in one line, rule 13 gives the sign of a fall, rule 4 keeps the printed currency and scale, and rule 8 says to calculate from printed figures."},
+  {"text": "Within the excerpts, Health Care is not the drag on organic growth: its organic sales grew 3.2% in 2022", "rules": ["6", "16", "19"], "why": "Rule 6 picks the figure whose scope fits the question (organic excludes M&A), and rule 16 puts the answer in the conclusion, with key results in bold."},
+  {"text": "Its total sales fell 2.0%, but that decline came from divestitures and currency translation", "rules": ["12", "16"], "why": "The reason is printed in the Health Care table, so rule 12 allows giving it, and it explains why the total differs from the organic figure."},
+  {"text": "The segment that dragged down organic growth cannot be identified from these excerpts.", "rules": ["11", "16"], "why": "Rule 11 says to name a lowest or main contributor only when all candidates' figures are present, and they are not."}
+ ],
+ "conflicts": [
+  {"a": "Name a highest, a lowest or a main contributor only when the figures of all candidates are there.", "b": "If the question asks how the business or a measure should be seen (strong, stable, useful), take a side", "chosen": "I followed the first, because the question asks which segment dragged growth, which is a main-contributor question, and the excerpts hold only Health Care's figures. Rule 17 covers how a business should be seen, not which segment dragged, so it did not apply."},
+  {"a": "If a needed figure is not in the excerpts, say first which one was not found.", "b": "The conclusion ... does not go through the steps or the table again.", "chosen": "I stated the missing figures first in the opening sentence and kept the conclusion to the Health Care result, not repeating the calculation."}
+ ],
+ "unclear": [
+  {"words": "Name a highest, a lowest or a main contributor only when the figures of all candidates are there.", "readings": "(a) every segment in the question must have a printed figure before any of them is named; (b) only the candidates that are named in the excerpts count as the set of candidates."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "In the Calculation line the figures 8,421 and 8,597 appear without an [n] at their first occurrence; the citation [3] comes only after the result, so the first appearance of the inputs is not marked."}
+ ],
+ "hesitations": "I was least sure whether to present the opening sentence as a partial answer or to say the question cannot be answered, since the excerpts hold only Health Care data; I chose to answer for Health Care and mark the rest as missing, with status partial."
+}

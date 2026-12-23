@@ -1,0 +1,49 @@
+{
+ "parts": [
+  {
+   "text": "Calculation Change (%) = (later value - earlier value) / earlier value",
+   "rules": ["16", "9", "13"],
+   "why": "Rule 16 gives the Calculation label and says that when a table holds the steps only the formula goes here, rule 9 requires stating the standard formula because the question gives none, and rule 13 defines a change as later minus earlier."
+  },
+  {
+   "text": "Metric (company, period, unit) | 2023 | 2022 | Change | Change (%) | 3M, dividend per share, second quarter",
+   "rules": ["16", "20", "19", "3", "note"],
+   "why": "Rule 16 asks for a table when periods are compared, rule 20 sets the Markdown layout with right-aligned numbers, rule 19 requires company, period, unit and excerpt numbers, rule 3 requires the quarter and six-month periods to be labelled as shorter than a year, and the note limits the answer to the 3M 10-Q FY2023 Q2 sources."
+  },
+  {
+   "text": "Yes: the per-share dividend has risen for 65 consecutive years, and the second-quarter 2023 dividend",
+   "rules": ["17", "16", "5", "14"],
+   "why": "Rule 17 requires a clear answer to a judgement question with the figure it rests on, rule 16 puts the key result in bold in the conclusion, rule 5 allows describing what the figures show, and rule 14 requires the question's language, English here."
+  },
+  {
+   "text": "The total dividends declared in dollars were 2.6 % lower in the six months ended June 30, 2023",
+   "rules": ["16", "17", "19"],
+   "why": "Rule 16 says a limit that changes the meaning of the conclusion must be stated there, so the 2.6 % fall is added to qualify the yes, with its figure and excerpt number."
+  },
+  {
+   "text": "answer_meta block with status answered, a one-sentence short answer and citations 1, 2, 3 and 5",
+   "rules": ["none"],
+   "why": "The metadata section, which has no numbered rule, requires exactly one JSON block after the answer."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "the formula in one line, then the steps with their values",
+   "b": "If there is a table, it holds the inputs and results, and this part is only the formula.",
+   "chosen": "b, because my table already holds the inputs and results, so the Calculation part shows only the formula line."
+  }
+ ],
+ "unclear": [
+  {
+   "words": "a question for a judgement gets one, together with the figure it rests on",
+   "readings": "Either the question Does 3M maintain a stable trend of dividend distribution? is a yes/no question, so only a clear yes or no is needed, or it is a judgement question that also needs the figure. I took both: a yes with the figure it rests on."
+  }
+ ],
+ "not_followed": [
+  {
+   "rule": "6",
+   "why": "The question's dividend is closest to dividends declared, but I did not say briefly what that line includes, as rule 6 asks, and I did not name dividends paid, which has the same six-month figure of 1,655 in the excerpts."
+  }
+ ],
+ "hesitations": "I was least sure whether the 2.6 % fall in total dividends belongs in the conclusion, since the question asks only about the trend and rule 16 wants the conclusion to answer exactly what was asked. I was also unsure whether dividends declared or dividends paid is the right line for rule 6."
+}

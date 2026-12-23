@@ -1,0 +1,25 @@
+{
+ "parts": [
+  {"text": "This answer covers only 3M's 10-Q for the second quarter of FY2023.", "rules": ["note", "14", "13"], "why": "The note says to answer for these sources, and rule 14 puts the opening sentence first."},
+  {"text": "Fiscal years match calendar years, so the three months and six months", "rules": ["3", "14"], "why": "Rule 3 requires saying how periods were matched, and I matched them by their June 30 dates."},
+  {"text": "Calculation", "rules": ["14"], "why": "Rule 14 asks for a Calculation part in this order."},
+  {"text": "Change = later value - earlier value; growth = change / earlier value.", "rules": ["9", "14"], "why": "The question gives no formula, so rule 9 says to state the standard one."},
+  {"text": "Dividend item (3M, unit as printed) 2023 2022 Change (2023 vs 2022)", "rules": ["14", "16", "17"], "why": "Two periods are compared, so rule 14 calls for a table; cells carry excerpt numbers and numbers are right-aligned."},
+  {"text": "The first-quarter 2023 dividend was printed as 'an increase of 1 percent' [1];", "rules": ["8", "15"], "why": "I added this sentence to show the printed 1 percent next to my calculated 0.7 percent, which goes beyond what the question asked."},
+  {"text": "Per share, yes: the dividend rose from $1.49 to $1.50 a share, and 3M", "rules": ["14", "2"], "why": "The conclusion answers the question in bold and uses only figures from the excerpts."},
+  {"text": "answer_meta block: status answered, short answer, citations 1 to 6", "rules": ["none"], "why": "The metadata section gives its format; no numbered rule applies."}
+ ],
+ "conflicts": [
+  {"a": "If the figure, ratio or change asked for is printed, use it as printed, unless rule 10 applies.", "b": "Percentages to one decimal, ratios to two.", "chosen": "I put +0.7% in the table (one decimal, calculated from the printed $1.49 and $1.50) and kept the printed 'an increase of 1 percent' in a separate sentence, so I did not follow rule 8 cleanly."}
+ ],
+ "unclear": [
+  {"words": "If the figure, ratio or change asked for is printed, use it as printed", "readings": "(a) the printed 'an increase of 1 percent' for the first-quarter 2023 dividend is the change asked for, so it is used as printed; (b) the question asks about a trend across periods, so the change is calculated from the per-share figures, giving 0.7 percent."}
+ ],
+ "not_followed": [
+  {"rule": "13", "why": "I wrote 'USD' and 'USD millions' in the table header and conclusion; the excerpts print '$' and '(Millions)', and the prompt says to keep currency symbols as printed."},
+  {"rule": "14", "why": "The limit that the excerpts give amounts for only 2022 and 2023 is in the opening sentence, not in the conclusion, which should carry any limit that changes its meaning."},
+  {"rule": "15", "why": "I added the paragraph on the printed 'increase of 1 percent'; the question did not ask about the first-quarter figure."},
+  {"rule": "tools (unnumbered block)", "why": "I ran calculate for the percentages and for -20, but the change amounts +$0.01, +$0.02 and -45 were not separate calculate results, although the tools block says to use calculate for every figure computed, even one subtraction."}
+ ],
+ "hesitations": "Whether 'stable' fits: per share rose 0.7% and total declared fell 2.6%, over only two years. I answered 'yes' per share and 'not steady' in total, but the two-year base is thin and 'stable' is a judgment, so I am least sure of the word 'not steady' in the conclusion."
+}

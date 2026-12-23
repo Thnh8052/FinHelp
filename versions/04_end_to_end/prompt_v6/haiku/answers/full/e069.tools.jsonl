@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(18,668 + 17,452) / 2"}, "result": "{\"value\": 18060}"}
+{"name": "calculate", "arguments": {"expression": "(23,109 + 19,845) / 2"}, "result": "{\"value\": 21477}"}
+{"name": "calculate", "arguments": {"expression": "7,017 / ((18,668 + 17,452) / 2)"}, "result": "{\"value\": 0.388538206}"}
+{"name": "calculate", "arguments": {"expression": "8,086 / ((23,109 + 19,845) / 2)"}, "result": "{\"value\": 0.3764957862}"}
+{"name": "calculate", "arguments": {"expression": "8,086 / ((23,109 + 19,845) / 2) - 7,017 / ((18,668 + 17,452) / 2)"}, "result": "{\"value\": -0.0120424198}"}

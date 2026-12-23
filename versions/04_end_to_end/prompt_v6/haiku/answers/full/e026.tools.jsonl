@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "5101/46132*100"}, "result": "{\"value\": 11.0574005029}"}
+{"name": "calculate", "arguments": {"expression": "7311/59812*100"}, "result": "{\"value\": 12.2232996723}"}
+{"name": "calculate", "arguments": {"expression": "10499/94571*100"}, "result": "{\"value\": 11.1017119413}"}
+{"name": "compare", "arguments": {"items": [{"label": "LM FY2015", "value": "11.06"}, {"label": "LM FY2019", "value": "12.22"}, {"label": "Boeing FY2016", "value": "11.10"}]}, "result": "{\"highest\": \"LM FY2019\", \"lowest\": \"LM FY2015\", \"descending\": [{\"rank\": 1, \"label\": \"LM FY2019\", \"value\": 12.22}, {\"rank\": 2, \"label\": \"Boeing FY2016\", \"value\": 11.1}, {\"rank\": 3, \"label\": \"LM FY2015\", \"value\": 11.06}]}"}

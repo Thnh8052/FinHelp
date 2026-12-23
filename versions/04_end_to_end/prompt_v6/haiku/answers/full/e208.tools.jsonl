@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "46132 / 126000 * 1000"}, "result": "{\"value\": 366.126984127}"}
+{"name": "calculate", "arguments": {"expression": "59812 / 110000 * 1000"}, "result": "{\"value\": 543.7454545455}"}
+{"name": "calculate", "arguments": {"expression": "110000 - 126000"}, "result": "{\"value\": -16000}"}
+{"name": "calculate", "arguments": {"expression": "(110000 - 126000) / 126000 * 100"}, "result": "{\"value\": -12.6984126984}"}
+{"name": "calculate", "arguments": {"expression": "(59812/110000 - 46132/126000) / (46132/126000) * 100"}, "result": "{\"value\": 48.512805152}"}

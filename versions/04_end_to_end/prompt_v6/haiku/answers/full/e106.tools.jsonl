@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "55893/66608*100"}, "result": "{\"value\": 83.9133437425}"}
+{"name": "calculate", "arguments": {"expression": "10715/66608*100"}, "result": "{\"value\": 16.0866562575}"}
+{"name": "compare", "arguments": {"items": [{"label": "Sales of products", "value": "55893"}, {"label": "Sales of services", "value": "10715"}, {"label": "Total revenues", "value": "66608"}]}, "result": "{\"highest\": \"Total revenues\", \"lowest\": \"Sales of services\", \"descending\": [{\"rank\": 1, \"label\": \"Total revenues\", \"value\": 66608}, {\"rank\": 2, \"label\": \"Sales of products\", \"value\": 55893}, {\"rank\": 3, \"label\": \"Sales of services\", \"value\": 10715}]}"}

@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Calculation: DPO = 365 × average accounts payable ÷ (FY2017 cost of sales + change in inventories)", "rules": ["16", "9"], "why": "Rule 16 asks for a one-line formula under a Calculation label; rule 9 says to use the question's own formula."},
+  {"text": "Average accounts payable = (25,309 + 34,616) ÷ 2 = 29,962.5 ($ millions) [2]", "rules": ["19", "8"], "why": "Rule 19 asks for the unit and the excerpt number at first use; rule 8 says to calculate from printed figures."},
+  {"text": "Change in inventories = 16,047 − 11,461 = 4,586 ($ millions) [2]", "rules": ["13", "19"], "why": "Rule 13 says change is later minus earlier; rule 19 asks for the excerpt number."},
+  {"text": "FY2017 cost of sales = 111,934 ($ millions) [4]", "rules": ["19"], "why": "Rule 19 asks for the unit and the excerpt number at first use."},
+  {"text": "Denominator = 111,934 + 4,586 = 116,520 ($ millions)", "rules": ["16"], "why": "Steps with their values follow the formula line when there is no table."},
+  {"text": "DPO = 365 × 29,962.5 ÷ 116,520 = **93.86 days**", "rules": ["9", "19"], "why": "The question gives its own two-decimal rounding; rule 19 gives the ratio rounding."},
+  {"text": "Amazon's FY2017 days payable outstanding is **93.86 days**.", "rules": ["16", "14"], "why": "Rule 16 asks for a conclusion with key results in bold; rule 14 asks for the question's language."},
+  {"text": "<answer_meta> JSON block with status, short_answer and citations [2, 4]", "rules": ["note"], "why": "The metadata block is required after every answer."}
+ ],
+ "conflicts": [
+  {"a": "The conclusion: answer each thing that was asked, in the order it was asked, key results in **bold**.", "b": "does not repeat anything already said above, the steps or the table.", "chosen": "I kept the bold result in the conclusion, which repeats the value from the calculation line; I did not see this as a real clash because the question asks for one number."}
+ ],
+ "unclear": [
+  {"words": "does not repeat anything already said above, the steps or the table", "readings": "Either the conclusion may not restate the final figure at all, or it may restate it briefly in bold as the answer."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion restates the 93.86 days result that the calculation line already gave, which the rule says the conclusion must not repeat."}
+ ],
+ "hesitations": "I was least sure whether the conclusion may repeat the final figure in bold, since rule 16 forbids repeating and the question needs a clear answer."
+}

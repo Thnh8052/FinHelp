@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "(9,963 + 140,676) - (7,443 + 143,425)"}, "result": "{\"value\": -229}"}
+{"name": "calculate", "arguments": {"expression": "(9,963 + 140,676 - 7,443 - 143,425) / (7,443 + 143,425) * 100"}, "result": "{\"value\": -0.1517883183}"}

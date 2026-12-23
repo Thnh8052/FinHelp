@@ -1,0 +1,27 @@
+{
+ "parts": [
+  {"text": "Calculation", "rules": ["16"], "why": "Rule 16 says the calculation part is the only labelled part, and it is first."},
+  {"text": "Operating income margin change = operating margin 2022 - operating margin 2021 (percentage points)", "rules": ["16", "13"], "why": "Rule 16 asks for the formula in one line; rule 13 defines a change as later minus earlier, in percentage points."},
+  {"text": "Step, FY2021 to FY2022 (% of net sales) | Change (percentage points) | Margin after step", "rules": ["16", "19", "20"], "why": "With a table, rule 16 says the table holds the inputs and results; rules 19 and 20 set the [n] citations and Markdown table format."},
+  {"text": "Operating margin fell 1.7 percentage points in FY2022, from 20.8 % to 19.1 %.", "rules": ["16", "14"], "why": "Rule 16 asks the conclusion to answer the question first in bold; rule 14 sets English because the question is in English."},
+  {"text": "The reported drop came from special items, which net to -1.7 points: an 8.0-point gain from the split-off", "rules": ["16", "12", "19"], "why": "Rule 12 allows the reasons because the excerpts state them; rule 19 asks for [n] at first appearance."},
+  {"text": "Before special items, the margin fell 1.4 points, from 22.2 % to 20.8 %, mainly because of raw material costs", "rules": ["6", "10", "16"], "why": "Rule 6 and rule 10 require giving the adjusted figure alongside the reported one, as the printed adjusted measure."},
+  {"text": "3M attributes the raw material hit to inflation in raw material and logistics costs from supply chain disruption", "rules": ["12"], "why": "Rule 12 allows a reason only when the excerpts state it; excerpt 5 does."},
+  {"text": "Yes, operating margin is useful for 3M, with one caveat.", "rules": ["17", "16"], "why": "Rule 17 says take a side on how a measure should be seen, and the question asks for that judgement."},
+  {"text": "I used operating income margin, meaning operating income as a share of net sales [1][3].", "rules": ["9", "17"], "why": "Rule 9 says state the standard formula used; rule 17 says name the common measure used."},
+  {"text": "The reported 19.1 % [4] is distorted by one-off gains and charges, so read it together with the adjusted margin of 20.8 %", "rules": ["17", "19"], "why": "Rule 17 requires naming the figure that supports the side; rule 19 requires the [n] citation."},
+  {"text": "<answer_meta>{\"status\": \"answered\" ...} (metadata block)", "rules": ["none"], "why": "The metadata block follows its own format section; no numbered rule applies to it."}
+ ],
+ "conflicts": [
+  {"a": "If the question asks how the business or a measure should be seen (strong, stable, useful), take a side", "b": "The conclusion: answer each thing that was asked, in the order it was asked, key results in **bold**. ... does not go through the steps or the table again.", "chosen": "I took a side in the second paragraph and kept the first paragraph's drivers, which repeat the table; I did not weigh the no-repeat wording enough."},
+  {"a": "If the answer is printed and nothing has to be calculated, give just that answer", "b": "Otherwise write only the parts the question needs, in this order", "chosen": "I followed the second rule because the drivers needed calculation with calculate-tool results."}
+ ],
+ "unclear": [
+  {"words": "Calculation\" (the only part with a label)", "readings": "Either only the word Calculation may be labelled, or the table and conclusion may also carry labels. I labelled only Calculation."},
+  {"words": "the table holds the inputs and results, and no steps are written", "readings": "Either the step-by-step bridge rows count as the table (my choice), or the table should hold only the input figures with no walk-through rows."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the drivers and figures from the table (for example the 8.0, -6.7 and -2.4 points, and the -2.4 and +1.0 raw material and organic effects), which the rule says not to do."}
+ ],
+ "hesitations": "Whether a bridge table with many step rows counts as the table in rule 16, and whether the usefulness answer should be yes with a caveat or a plainer verdict. I chose yes with a caveat, because the excerpts show the adjusted margin is the business trend and the reported margin is distorted."
+}

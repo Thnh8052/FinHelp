@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "8,107 / 11,321"}, "result": "{\"value\": 0.7161028178}"}
+{"name": "calculate", "arguments": {"expression": "5,318 / 16,026"}, "result": "{\"value\": 0.3318357669}"}
+{"name": "calculate", "arguments": {"expression": "16,026 - 11,056"}, "result": "{\"value\": 4970}"}

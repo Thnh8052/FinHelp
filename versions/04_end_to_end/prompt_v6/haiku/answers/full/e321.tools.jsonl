@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "26.3% - 39.3%"}, "result": "{\"value\": -0.13}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2015", "value": "39.3%"}, {"label": "FY2019", "value": "26.3%"}]}, "result": "{\"highest\": \"FY2015\", \"lowest\": \"FY2019\", \"descending\": [{\"rank\": 1, \"label\": \"FY2015\", \"value\": \"39.3%\"}, {\"rank\": 2, \"label\": \"FY2019\", \"value\": \"26.3%\"}]}"}

@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "61,271 / 168,088"}, "result": "{\"value\": 0.3645173956}"}
+{"name": "calculate", "arguments": {"expression": "13,746 / 40,479"}, "result": "{\"value\": 0.3395834877}"}
+{"name": "compare", "arguments": {"items": [{"label": "Microsoft Corporation FY2021 net profit margin", "value": "36.5%"}, {"label": "Oracle Corporation FY2021 net profit margin", "value": "34.0%"}]}, "result": "{\"highest\": \"Microsoft Corporation FY2021 net profit margin\", \"lowest\": \"Oracle Corporation FY2021 net profit margin\", \"descending\": [{\"rank\": 1, \"label\": \"Microsoft Corporation FY2021 net profit margin\", \"value\": \"36.5%\"}, {\"rank\": 2, \"label\": \"Oracle Corporation FY2021 net profit margin\", \"value\": \"34%\"}]}"}

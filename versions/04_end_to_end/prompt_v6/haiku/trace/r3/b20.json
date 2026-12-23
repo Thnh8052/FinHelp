@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"text": "The excerpts print a return on equity for JPMorgan Chase only; Microsoft's return on equity is not printed, so", "rules": ["11", "19"], "why": "Rule 11 requires saying first which figure was not found, and rule 19 requires the [n] markers."},
+  {"text": "Calculation: ROE = net income ÷ average stockholders' equity (the average of the opening and closing balances of the year).", "rules": ["9", "16"], "why": "No formula was given, so rule 9 requires the standard formula to be stated, and rule 16 requires a one-line calculation label."},
+  {"text": "For JPMorgan, the same formula is applied to common equity (total stockholders' equity less preferred stock), using net income applicable to common stockholders", "rules": ["10"], "why": "Rule 10 requires calculating both sides with one formula when their figures are in the excerpts."},
+  {"text": "Table of company, period, net income, average equity, ROE calculated and ROE printed", "rules": ["16", "20", "19"], "why": "Rule 16 asks for a table when two periods are compared, and rule 20 sets the table format."},
+  {"text": "Microsoft's return on equity was higher: 47.1 %, against JPMorgan Chase's 19 % as printed (18.3 % on the same calculation).", "rules": ["16", "17", "19"], "why": "The conclusion answers the question with bold key results, and rule 19 requires one-decimal rounding."},
+  {"text": "The two fiscal years end six months apart, and Microsoft has no preferred stock, so its equity is all common; the gap is far too large for these differences to change the result.", "rules": ["3", "10"], "why": "Rule 3 requires noting that periods of different length or end date are not the same, and rule 10 requires saying how far the sides are comparable."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Calculation (the only part with a label): the formula in one line.", "readings": "Whether a formula line plus a table is enough, or whether the steps must also be written out."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether to use average equity or year-end equity for Microsoft. I chose the average, the standard ROE definition, but the ending-balance figure (about 43.2 %) is also a common reading and I did not mention it."
+}

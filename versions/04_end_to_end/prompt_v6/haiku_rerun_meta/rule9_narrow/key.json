@@ -1,0 +1,62 @@
+{
+ "g01": {
+  "question": "e004",
+  "source": "e004",
+  "q": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "expected": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points."
+ },
+ "g02": {
+  "question": "n1",
+  "source": "e107",
+  "q": "What was Kraft Heinz's ratio of long-term debt to Adjusted EBITDA in FY2019?",
+  "expected": "28,216 / 6,064 = 4.65 (year-end debt; the average would be 4.86)"
+ },
+ "g03": {
+  "question": "n3",
+  "source": "e202",
+  "q": "What was Costco's inventory turnover in FY2019, defined as merchandise costs divided by year-end merchandise inventories?",
+  "expected": "132,886 / 11,395 = 11.66 (the question's own formula)"
+ },
+ "g04": {
+  "question": "e073",
+  "source": "e073",
+  "q": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+  "expected": "JnJ sold its inventory 2.7 times in FY2022."
+ },
+ "g05": {
+  "question": "e152",
+  "source": "e152",
+  "q": "What were Intel's and eBay's receivables turnover ratios in FY2015, and what was the difference between them?",
+  "expected": "Using average net receivables (CFA #5): Intel = $55,355M / (($4,787M + $4,427M)/2) = 12.02x; eBay = $8,592M / (($619M + $600M)/2) = 14.10x. eBay's turnover was higher by 2.08x."
+ },
+ "g06": {
+  "question": "e202",
+  "source": "e202",
+  "q": "What was Costco's inventory turnover in FY2015 and FY2019, and how did it change?",
+  "expected": "Using merchandise costs ÷ average merchandise inventories (CFA #7): FY2015 = $101,065M / (($8,908M + $8,456M)/2) = 11.64x; FY2019 = $132,886M / (($11,395M + $11,040M)/2) = 11.85x; a change of +0.21x."
+ },
+ "g07": {
+  "question": "e069",
+  "source": "e069",
+  "q": "What was Activision Blizzard's total asset turnover in FY2017 and FY2020, and how did it change?",
+  "expected": "Using average total assets (CFA #14): FY2017 = $7,017M / (($18,668M + $17,452M)/2) = 0.39x; FY2020 = $8,086M / (($23,109M + $19,845M)/2) = 0.38x; a change of -0.01x."
+ },
+ "g08": {
+  "question": "n2",
+  "source": "e152",
+  "q": "What was Intel's receivables turnover in FY2014?",
+  "expected": "55,870 / 4,427 = 12.62, closing balance because the FY2013 balance is not in the excerpts, and says so"
+ },
+ "g09": {
+  "question": "e017",
+  "source": "e017",
+  "q": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "expected": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher."
+ },
+ "g10": {
+  "question": "e199",
+  "source": "e199",
+  "q": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "expected": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios)."
+ }
+}

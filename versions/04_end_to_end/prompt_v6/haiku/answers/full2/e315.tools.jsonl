@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "42079+15055"}, "result": "{\"value\": 57134}"}
+{"name": "calculate", "arguments": {"expression": "458277+15215"}, "result": "{\"value\": 473492}"}
+{"name": "calculate", "arguments": {"expression": "143981/57134"}, "result": "{\"value\": 2.520058109}"}

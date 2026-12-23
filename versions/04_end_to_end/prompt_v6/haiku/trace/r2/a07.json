@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "Calculation (heading) and the formula line: Quick ratio = (Cash and cash equivalents + Marketable securities - current + Accounts receivable - net) ÷ Total current liabilities [3]", "rules": ["16", "9", "19"], "why": "Rule 16 asks for a labelled calculation with the formula in one line; rule 9 says to state the standard formula and use exactly the items it names; rule 19 asks for the [n] citation at first mention."},
+  {"text": "Quick ratio at June 30, 2023 = (4,258 + 56 + 4,947) ÷ 10,936 = 9,261 ÷ 10,936 = 0.85", "rules": ["16", "8", "19"], "why": "Rule 16 asks for the steps with their values after the formula; rule 8 says to calculate from printed figures; rule 19 asks for period and units on each figure and rounding of ratios to two decimals."},
+  {"text": "The figures are from the consolidated balance sheet, in $ millions. They are not the $4.3 billion cash and securities figure", "rules": ["6", "7", "4", "19"], "why": "Rule 6 picks the figure whose name and scope fit, and rule 4 asks to keep the printed scale; I added this to say which of the two cash figures was used."},
+  {"text": "Conclusion: No, the quick ratio does not show a strong liquidity profile for 3M at June 30, 2023.", "rules": ["17", "16", "14"], "why": "Rule 17 asks for a clear side on how a measure should be seen, and rule 16 puts the conclusion last with key results in bold; rule 14 asks for the question's language, which is English."},
+  {"text": "Its quick ratio of 0.85 means cash, short-term marketable securities and receivables of $9,261 million cover 85% of current liabilities of $10,936 million.", "rules": ["16", "19"], "why": "This is the conclusion restating the figures, which rule 16 says it should not do; I did it to explain what 0.85 means."},
+  {"text": "That is below the 1.0 level usually seen as comfortable, so liquidity looks adequate rather than strong by this measure.", "rules": ["2", "17"], "why": "Rule 2 allows general knowledge for what a level usually means, and rule 17 asks for the measure's reading; the 1.0 benchmark is not from the excerpts."},
+  {"text": "The excerpts also show $1.8 billion of commercial paper outstanding, which 3M says it can keep accessing", "rules": ["18"], "why": "I added this as context for liquidity, but the question did not ask for it, so rule 18 says to leave it out."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "reasonably healthy liquidity profile", "readings": "A plain yes or no on whether 3M is healthy, or a graded answer on how strong its liquidity is."},
+  {"words": "Write only the parts the question needs", "readings": "Whether context that supports the answer (commercial paper) is needed, or whether only the figures and the verdict are needed."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the $9,261 million and $10,936 million inputs and goes through the calculation again, though it should not."},
+  {"rule": "18", "why": "The commercial paper sentence adds a fact the question did not ask for."}
+ ],
+ "hesitations": "I was least sure whether to give a clear 'No' on 'reasonably healthy'. A quick ratio of 0.85 is near 1.0, so the reading is close, and I chose 'adequate rather than strong' over a flat yes or no."
+}

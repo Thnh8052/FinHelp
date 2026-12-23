@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "2,998 - 2,393"}, "result": "{\"value\": 605}"}
+{"name": "calculate", "arguments": {"expression": "(2,998 - 2,393) / 2,393"}, "result": "{\"value\": 0.2528207271}"}
+{"name": "calculate", "arguments": {"expression": "2,393 / 12,174"}, "result": "{\"value\": 0.1965664531}"}
+{"name": "compare", "arguments": {"items": [{"label": "Costco FY2015", "value": "2,393"}, {"label": "Walmart FY2015", "value": "12,174"}]}, "result": "{\"highest\": \"Walmart FY2015\", \"lowest\": \"Costco FY2015\", \"descending\": [{\"rank\": 1, \"label\": \"Walmart FY2015\", \"value\": 12174}, {\"rank\": 2, \"label\": \"Costco FY2015\", \"value\": 2393}]}"}

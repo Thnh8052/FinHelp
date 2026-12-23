@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "(7,837 - 6,863) / 6,863 * 100"}, "result": "{\"value\": 14.1920442955}"}
+{"name": "calculate", "arguments": {"expression": "(8,603 - 7,720) / 7,720 * 100"}, "result": "{\"value\": 11.4378238342}"}
+{"name": "calculate", "arguments": {"expression": "(11,715 - 18,353) / 18,353 * 100"}, "result": "{\"value\": -36.168473819}"}
+{"name": "compare", "arguments": {"items": [{"label": "Salesforce FY2023 Q3", "value": "14.2"}, {"label": "Salesforce FY2024 Q2", "value": "11.4"}, {"label": "Intel Q1 2023", "value": "-36.2"}]}, "result": "{\"highest\": \"Salesforce FY2023 Q3\", \"lowest\": \"Intel Q1 2023\", \"descending\": [{\"rank\": 1, \"label\": \"Salesforce FY2023 Q3\", \"value\": 14.2}, {\"rank\": 2, \"label\": \"Salesforce FY2024 Q2\", \"value\": 11.4}, {\"rank\": 3, \"label\": \"Intel Q1 2023\", \"value\": -36.2}]}"}

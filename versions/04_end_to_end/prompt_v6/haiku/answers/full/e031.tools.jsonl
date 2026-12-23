@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"expression": "365 * ((1174 + 1587) / 2) / (7772 + (2438 - 2320))"}, "result": "{\"value\": 63.8634347275}"}

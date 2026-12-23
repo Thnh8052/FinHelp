@@ -1,0 +1,23 @@
+{
+ "parts": [
+  {"text": "Calculation", "rules": ["16"], "why": "Rule 16 asks for a Calculation label before the steps when a figure is computed."},
+  {"text": "Capital intensity = capital spending ÷ net sales, both for 2022.", "rules": ["16", "9"], "why": "Rule 16 asks for the formula in one line, and rule 9 asks to state the standard formula when none is given."},
+  {"text": "Capital spending (purchases of property, plant and equipment), 2022: $1,749 million [3]", "rules": ["19", "4", "note"], "why": "Rule 19 asks for the figure with period, unit and excerpt number, and the note limits the answer to 3M 10-K FY2022."},
+  {"text": "Net sales, 2022: $34,229 million [1]", "rules": ["19", "4", "note"], "why": "Same figure rule as the line above, with the printed dollar and million scale kept."},
+  {"text": "1,749 ÷ 34,229 = 5.1 %", "rules": ["8", "19"], "why": "Rule 8 says to calculate from printed figures, and rule 19 says to round a calculated percentage to one decimal."},
+  {"text": "No. In 2022, 3M spent 5.1 % of its net sales on", "rules": ["17", "16", "5", "2", "note"], "why": "Rule 17 asks for a clear yes or no with its figure, rule 16 puts the conclusion last, and rule 2 allows general knowledge for what a level usually means."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"No, 3M is not capital-intensive on FY2022", "rules": ["none"], "why": "The metadata block comes from the metadata section, which is not a numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "Every fact about a company (figure, event, policy, cause) comes from the excerpts, never from memory or a guess.", "b": "Use general knowledge for standard definitions, formulas and what a level or a change usually means.", "chosen": "I followed the second for the words modest level, because the verdict is about what a 5.1 % ratio usually means, not a fact about 3M; the excerpts give no peer benchmark."}
+ ],
+ "unclear": [
+  {"words": "If the question names a ratio or score that has no standard definition, say so", "readings": "(a) capital-intensive is a named ratio with no standard definition, so the answer must say so; (b) it is a yes or no judgement under rule 17, so no such statement is needed. I took (b) without saying so, and wrote the formula as if it were standard."},
+  {"words": "a modest level for an industrial company", "readings": "(a) general knowledge of typical capital spending levels is allowed by rule 2; (b) only the excerpts may be used, so no such comparison can be made."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The first appearance of the 2022 capital spending figure and the 2022 net sales figure does not name the company; 3M appears only in the conclusion."},
+  {"rule": "9", "why": "The question names capital-intensive, which has no single standard definition, and I did not say so before using capital spending over net sales."}
+ ],
+ "hesitations": "I was least sure whether to answer No at all: the excerpts give no peer benchmark, so the verdict rests on general knowledge of typical capital spending levels. I also chose capital spending over net sales without a rule that tells me which measure to use; I ran a second calculation for net PP&E over net sales and left it out of the answer."
+}

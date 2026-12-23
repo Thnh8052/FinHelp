@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "6,098 / 17,606"}, "result": "{\"value\": 0.3463591957}"}
+{"name": "calculate", "arguments": {"expression": "5,802 / 15,785"}, "result": "{\"value\": 0.3675641432}"}
+{"name": "calculate", "arguments": {"expression": "4,237 / 12,868"}, "result": "{\"value\": 0.3292663973}"}
+{"name": "compare", "arguments": {"items": [{"label": "2022 ", "value": " 34.6%"}, {"label": "2021 ", "value": " 36.8%"}, {"label": "2020 ", "value": " 32.9%"}]}, "result": "{\"highest\": \"2021\", \"lowest\": \"2020\", \"descending\": [{\"rank\": 1, \"label\": \"2021\", \"value\": \"36.8%\"}, {\"rank\": 2, \"label\": \"2022\", \"value\": \"34.6%\"}, {\"rank\": 3, \"label\": \"2020\", \"value\": \"32.9%\"}]}"}
+{"name": "calculate", "arguments": {"expression": "(6,098 / 17,606 - 5,802 / 15,785) * 100"}, "result": "{\"value\": -2.1204947445}"}
+{"name": "calculate", "arguments": {"expression": "(6,098 / 17,606 - 4,237 / 12,868) * 100"}, "result": "{\"value\": 1.7092798464}"}

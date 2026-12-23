@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "55,893 / 66,608 * 100"}, "result": "{\"value\": 83.9133437425}"}
+{"name": "calculate", "arguments": {"expression": "10,715 / 66,608 * 100"}, "result": "{\"value\": 16.0866562575}"}
+{"name": "calculate", "arguments": {"expression": "20 / 100 * 66,608"}, "result": "{\"value\": 13321.6}"}
+{"name": "calculate", "arguments": {"expression": "25,867 / 66,608 * 100"}, "result": "{\"value\": 38.8346745136}"}
+{"name": "calculate", "arguments": {"expression": "23,162 / 66,608 * 100"}, "result": "{\"value\": 34.7736007687}"}
+{"name": "calculate", "arguments": {"expression": "17,611 / 66,608 * 100"}, "result": "{\"value\": 26.439766995}"}

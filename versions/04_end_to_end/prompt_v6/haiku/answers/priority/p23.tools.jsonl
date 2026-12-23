@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "8,592"}, "result": "{\"value\": 8592}"}
+{"name": "calculate", "arguments": {"expression": "55,355"}, "result": "{\"value\": 55355}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay Inc.", "value": "8,592"}, {"label": "Intel Corporation", "value": "55,355"}]}, "result": "{\"highest\": \"Intel Corporation\", \"lowest\": \"eBay Inc.\", \"descending\": [{\"rank\": 1, \"label\": \"Intel Corporation\", \"value\": 55355}, {\"rank\": 2, \"label\": \"eBay Inc.\", \"value\": 8592}]}"}

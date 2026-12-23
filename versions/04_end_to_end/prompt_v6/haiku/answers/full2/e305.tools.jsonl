@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "9892 / 30601 * 100"}, "result": "{\"value\": 32.3257409889}"}
+{"name": "calculate", "arguments": {"expression": "11445 / 116199 * 100"}, "result": "{\"value\": 9.8494823535}"}
+{"name": "calculate", "arguments": {"expression": "11445 / 113666 * 100"}, "result": "{\"value\": 10.0689740116}"}
+{"name": "calculate", "arguments": {"expression": "9892 / 30601 * 100 - 11445 / 116199 * 100"}, "result": "{\"value\": 22.4762586353}"}

@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "13,139 / 39,068 * 100"}, "result": "{\"value\": 33.6311047405}"}
+{"name": "calculate", "arguments": {"expression": "15,887 / 40,479 * 100"}, "result": "{\"value\": 39.2475110551}"}
+{"name": "calculate", "arguments": {"expression": "76,740 / 168,088 * 100"}, "result": "{\"value\": 45.6546570844}"}
+{"name": "compare", "arguments": {"items": [{"label": "Oracle FY2020", "value": "33.6"}, {"label": "Oracle FY2021", "value": "39.2"}, {"label": "Microsoft FY2021", "value": "45.7"}]}, "result": "{\"highest\": \"Microsoft FY2021\", \"lowest\": \"Oracle FY2020\", \"descending\": [{\"rank\": 1, \"label\": \"Microsoft FY2021\", \"value\": 45.7}, {\"rank\": 2, \"label\": \"Oracle FY2021\", \"value\": 39.2}, {\"rank\": 3, \"label\": \"Oracle FY2020\", \"value\": 33.6}]}"}

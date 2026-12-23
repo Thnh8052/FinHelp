@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(25309+34616)/2"}, "result": "{\"value\": 29962.5}"}
+{"name": "calculate", "arguments": {"expression": "16047-11461"}, "result": "{\"value\": 4586}"}
+{"name": "calculate", "arguments": {"expression": "365*((25309+34616)/2)/(111934+(16047-11461))"}, "result": "{\"value\": 93.8578141092}"}

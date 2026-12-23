@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(60 - 55) / 55"}, "result": "{\"value\": 0.0909090909}"}
+{"name": "calculate", "arguments": {"expression": "91 - 91"}, "result": "{\"value\": 0}"}
+{"name": "calculate", "arguments": {"expression": "88 - 88"}, "result": "{\"value\": 0}"}

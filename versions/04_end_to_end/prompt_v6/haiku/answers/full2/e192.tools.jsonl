@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "34,740 / 63,525 * 100"}, "result": "{\"value\": 54.6871310508}"}
+{"name": "calculate", "arguments": {"expression": "22,491 / 36,212 * 100"}, "result": "{\"value\": 62.109245554}"}
+{"name": "compare", "arguments": {"items": [{"label": "PepsiCo", "value": "54.7"}, {"label": "Coca-Cola", "value": "62.1"}]}, "result": "{\"highest\": \"Coca-Cola\", \"lowest\": \"PepsiCo\", \"descending\": [{\"rank\": 1, \"label\": \"Coca-Cola\", \"value\": 62.1}, {\"rank\": 2, \"label\": \"PepsiCo\", \"value\": 54.7}]}"}

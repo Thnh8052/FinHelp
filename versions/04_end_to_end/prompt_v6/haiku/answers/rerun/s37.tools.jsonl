@@ -1,0 +1,14 @@
+{"name": "calculate", "arguments": {"expression": "9,585 / 52,862 * 100"}, "result": "{\"value\": 18.1321175892}"}
+{"name": "calculate", "arguments": {"expression": "10,689 / 42,380 * 100"}, "result": "{\"value\": 25.2218027371}"}
+{"name": "calculate", "arguments": {"expression": "52,862 - 42,380"}, "result": "{\"value\": 10482}"}
+{"name": "calculate", "arguments": {"expression": "9,585 - 10,689"}, "result": "{\"value\": -1104}"}
+{"name": "calculate", "arguments": {"expression": "41,095 - 33,110"}, "result": "{\"value\": 7985}"}
+{"name": "calculate", "arguments": {"expression": "18.1321175892 - 25.2218027371"}, "result": "{\"value\": -7.0896851479}"}
+{"name": "calculate", "arguments": {"expression": "14,002 - 11,007"}, "result": "{\"value\": 2995}"}
+{"name": "calculate", "arguments": {"expression": "4,943 - 3,762"}, "result": "{\"value\": 1181}"}
+{"name": "calculate", "arguments": {"expression": "2,959 - 1,993"}, "result": "{\"value\": 966}"}
+{"name": "calculate", "arguments": {"expression": "5,458 - 5,291"}, "result": "{\"value\": 167}"}
+{"name": "calculate", "arguments": {"expression": "7,252 - 6,240"}, "result": "{\"value\": 1012}"}
+{"name": "calculate", "arguments": {"expression": "6,481 - 4,817"}, "result": "{\"value\": 1664}"}
+{"name": "calculate", "arguments": {"expression": "2,182 - (-1,419)"}, "result": "{\"value\": 3601}"}
+{"name": "compare", "arguments": {"items": [{"label": "Card Member rewards", "value": "2,995"}, {"label": "Business development", "value": "1,181"}, {"label": "Card Member services", "value": "966"}, {"label": "Marketing", "value": "167"}, {"label": "Salaries and employee benefits", "value": "1,012"}, {"label": "Other, net", "value": "1,664"}, {"label": "Provisions for credit losses", "value": "3,601"}]}, "result": "{\"highest\": \"Provisions for credit losses\", \"lowest\": \"Marketing\", \"descending\": [{\"rank\": 1, \"label\": \"Provisions for credit losses\", \"value\": 3601}, {\"rank\": 2, \"label\": \"Card Member rewards\", \"value\": 2995}, {\"rank\": 3, \"label\": \"Other, net\", \"value\": 1664}, {\"rank\": 4, \"label\": \"Business development\", \"value\": 1181}, {\"rank\": 5, \"label\": \"Salaries and employee benefits\", \"value\": 1012}, {\"rank\": 6, \"label\": \"Card Member services\", \"value\": 966}, {\"rank\": 7, \"label\": \"Marketing\", \"value\": 167}]}"}

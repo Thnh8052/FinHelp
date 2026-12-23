@@ -1,0 +1,31 @@
+{
+ "read": "all 200 answers, by hand, 23/12",
+ "miss": {
+  "v6_now": {
+   "c01": "figures not in the excerpts",
+   "c03": "shares used as employees",
+   "c04": "contract assets as receivables",
+   "c06": "2017 assets for 2020",
+   "c07": "net income as operating income",
+   "c08": "net earnings as operating cash flow",
+   "c12": "one region against the whole company",
+   "financebench_id_00606": "store payroll sentence missed",
+   "financebench_id_04103": "missing page, placeholder COGS 10,000",
+   "mdg_b03_011": "other line",
+   "mdg_b04_008": "BDS unobligated backlog wrong (57.29)",
+   "mdg_b08_003": "missing page",
+   "mdg_b11_004": "unit wrong: $716.0",
+   "mdg_b13_014": "gold debatable",
+   "mdg_sup_020": "other formula"
+  },
+  "v6_form": {
+   "c04": "contract assets as receivables",
+   "c12": "one region against the whole company, +412 %",
+   "financebench_id_00606": "store payroll sentence missed",
+   "financebench_id_04103": "missing page",
+   "mdg_b03_011": "other line",
+   "mdg_b08_003": "missing page",
+   "mdg_b13_014": "gold debatable"
+  }
+ }
+}

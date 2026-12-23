@@ -1,0 +1,15 @@
+{
+ "parts": [
+  {"text": "The following debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 2023 [2]:", "rules": ["19", "14", "16"], "why": "Opening sentence names the company and period and puts the citation, as a list answer needs no calculation."},
+  {"text": "- 1.500% Notes due 2026 (trading symbol MMM26), New York Stock Exchange [2]", "rules": ["15", "18", "19"], "why": "Printed answer given as a list with every item the excerpt names."},
+  {"text": "- 1.750% Notes due 2030 (trading symbol MMM30), New York Stock Exchange [2]", "rules": ["15", "18", "19"], "why": "Second item of the printed list."},
+  {"text": "- 1.500% Notes due 2031 (trading symbol MMM31), New York Stock Exchange [2]", "rules": ["15", "18", "19"], "why": "Third item of the printed list."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"Three debt securities are registered on the New York Stock Exchange", "rules": ["metadata"], "why": "Required metadata block removed before display."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "If the answer is printed and nothing has to be calculated, give just that answer", "readings": "Give only the list with no opening sentence, or keep a short opening sentence naming company and period."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was unsure whether the opening sentence was needed, since rule 15 says to give just the printed answer; I kept it only to name the company, period and citation under rule 19. I also ran a compare call on the maturity years only because the procedure requires a tool call first; its output was not used in the answer."
+}

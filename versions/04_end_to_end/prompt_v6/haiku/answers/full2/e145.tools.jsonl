@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "40,734 - 36,256"}, "result": "{\"value\": 4478}"}
+{"name": "calculate", "arguments": {"expression": "(40,734 - 36,256) / 36,256"}, "result": "{\"value\": 0.1235105914}"}
+{"name": "calculate", "arguments": {"expression": "36,256 / 76,450"}, "result": "{\"value\": 0.4742446043}"}
+{"name": "calculate", "arguments": {"expression": "40,734 / 81,581"}, "result": "{\"value\": 0.4993074368}"}

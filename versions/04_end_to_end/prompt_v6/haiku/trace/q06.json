@@ -1,0 +1,26 @@
+{
+ "parts": [
+  {"text": "No single printed figure measures capital intensity, so this answer uses two", "rules": ["9", "14"], "why": "The opening sentence says what the reader must know first, and that no printed figure measures the concept."},
+  {"text": "The excerpts contain no industry benchmark, so the reading below uses 3M's", "rules": ["11", "14"], "why": "A needed comparison is missing from the excerpts, so I named it in the opening before any result."},
+  {"text": "Calculation", "rules": ["14"], "why": "Second section of the required order: formula, then steps."},
+  {"text": "Formula: capital spending ÷ net sales, and net PP&E ÷ net sales (2022 values, in millions of US dollars).", "rules": ["4", "9", "14"], "why": "One-line formula, with the printed currency and scale kept, since the question gives no formula."},
+  {"text": "Net sales, 2022: $34,229 million [1] Purchases of property, plant and equipment,", "rules": ["16"], "why": "Each input has its period, unit and excerpt number; the company name is not repeated (see not_followed)."},
+  {"text": "Capital spending ÷ net sales = 1,749 ÷ 34,229 = 5.1% Net", "rules": ["16"], "why": "Results come from the calculate tool, rounded to one decimal; the results have no [n] (see not_followed)."},
+  {"text": "Conclusion", "rules": ["14"], "why": "Third section of the required order."},
+  {"text": "On these two ratios, 3M does not look capital-intensive in FY2022: capital", "rules": ["14", "9"], "why": "One sentence that answers the question, key results in bold, and the no-benchmark limit carried in the same sentence."},
+  {"text": "If you have a different formula for capital intensity, send it and I will", "rules": ["9"], "why": "Invites the user to send a formula, because no standard definition was applied as a single formula."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"On two ratios from the", "rules": ["none"], "why": "The metadata block follows its own format; no numbered rule covers it."}
+ ],
+ "conflicts": [
+  {"a": "If it gives none, use the standard formula and state it.", "b": "If the measure has no standard definition, say so, calculate the nearest standard measure, name it correctly, and invite the user to send a formula.", "chosen": "I followed the second sentence, because capital intensity has no single standard formula; I used two common ratios and invited a formula. I did not state explicitly that no standard definition exists, so this choice is only partly visible in the answer."}
+ ],
+ "unclear": [
+  {"words": "name it correctly", "readings": "Either name the two ratios I used as the nearest standard measure, or name one standard measure such as capital spending over net sales and then invite a formula."},
+  {"words": "anything a note for this question asks you to say", "readings": "Either only the scope note (3M 10-K FY2022, answer for them), or the scope plus any other statement the note might require; the note here asks for nothing more."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The input bullets do not name the company (3M), and the derived ratios 5.1% and 26.8% carry no [n] where they first appear."},
+  {"rule": "9", "why": "I wrote that no single printed figure measures capital intensity, not that the measure has no standard definition, and I did not name the two ratios as the nearest standard measure."}
+ ],
+ "hesitations": "Whether to answer the yes or no question at all: I answered with a qualified reading from two ratios, because the excerpts have no benchmark, and this is the decision I was least sure of."
+}

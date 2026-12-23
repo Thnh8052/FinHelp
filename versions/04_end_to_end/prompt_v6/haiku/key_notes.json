@@ -1,0 +1,416 @@
+{
+ "n01": {
+  "e": "e307",
+  "group": "C",
+  "id": "financebench_id_03029",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "removed": [
+   "- The question is about these sources: 3M 10-K FY2018. Answer for them."
+  ],
+  "left": []
+ },
+ "n02": {
+  "e": "e256",
+  "group": "A",
+  "id": "fb_expert_004",
+  "question": "How much long-term debt did Activision Blizzard have outstanding at December 31, 2017, what scheduled principal payments for 2017–2021 did Boeing report in its FY2016 10-K, and what net FAS/CAS pension benefit did Lockheed Martin expect for 2020?",
+  "gold": "Activision Blizzard had approximately $4.4 billion of long-term debt outstanding at December 31, 2017. Boeing's scheduled principal payments for debt and minimum capital lease obligations were $387 million (2017), $714 million (2018), $1,261 million (2019), $1,134 million (2020) and $719 million (2021). Lockheed Martin expected a net FAS/CAS pension benefit of approximately $2.1 billion in 2020, based on a 3.25% discount rate and an approximate 21% return on plan assets in 2019.",
+  "removed": [
+   "- The question is about these sources: Activision Blizzard, Inc. 10-K FY2017; THE BOEING COMPANY 10-K FY2016. Answer for them."
+  ],
+  "left": []
+ },
+ "n03": {
+  "e": "e256",
+  "group": "A",
+  "id": "fb_expert_004",
+  "question": "How much long-term debt did Activision Blizzard have outstanding at December 31, 2017, what scheduled principal payments for 2017–2021 did Boeing report in its FY2016 10-K, and what net FAS/CAS pension benefit did Lockheed Martin expect for 2020?",
+  "gold": "Activision Blizzard had approximately $4.4 billion of long-term debt outstanding at December 31, 2017. Boeing's scheduled principal payments for debt and minimum capital lease obligations were $387 million (2017), $714 million (2018), $1,261 million (2019), $1,134 million (2020) and $719 million (2021). Lockheed Martin expected a net FAS/CAS pension benefit of approximately $2.1 billion in 2020, based on a 3.25% discount rate and an approximate 21% return on plan assets in 2019.",
+  "removed": [
+   "- The question is about these sources: Activision Blizzard, Inc. 10-K FY2017; THE BOEING COMPANY 10-K FY2016. Answer for them."
+  ],
+  "left": []
+ },
+ "n04": {
+  "e": "e221",
+  "group": "A",
+  "id": "mdg_b01_009",
+  "question": "Across the Costco and Walmart filings in the workspace, rank each filing by net sales from highest to lowest and provide the net sales in USD millions.",
+  "gold": "Ranked by net sales from highest to lowest: 1. WALMART_2015_10K ($482,229M), 2. COSTCO_2019_10K ($149,351M), 3. COSTCO_2015_10K ($113,666M).",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: Costco Wholesale Corporation 10-K FY2019 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": []
+ },
+ "n05": {
+  "e": "e325",
+  "group": "C",
+  "id": "financebench_id_00995",
+  "question": "What are the major products and services that AMD sells as of FY22?",
+  "gold": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+  "removed": [
+   "- The question is about these sources: AMD 10-K FY2022. Answer for them."
+  ],
+  "left": []
+ },
+ "n06": {
+  "e": "e269",
+  "group": "C",
+  "id": "mdg_b10_015",
+  "question": "Using reported worldwide headcount, compare revenue per employee for Johnson & Johnson in FY2017 and FY2018 and for PepsiCo in FY2017 (in USD thousands). Which was highest?",
+  "gold": "J&J FY2017: $76,450M / ~134,000 employees = $570.5K; J&J FY2018: $81,581M / ~135,100 = $603.9K; PepsiCo FY2017: $63,525M / ~263,000 = $241.5K. J&J in FY2018 was highest; PepsiCo's revenue per employee was less than half of J&J's.",
+  "removed": [
+   "- The question is about these sources: Johnson & Johnson 10-K FY2017; Johnson & Johnson 10-K FY2018; PepsiCo, Inc. 10-K FY2017. Answer for them."
+  ],
+  "left": [
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "n07": {
+  "e": "e179",
+  "group": "B",
+  "id": "mdg_b14_004",
+  "question": "Has Corning's current ratio improved or declined between December 31, 2022 and June 30, 2023?",
+  "gold": "Corning's current ratio improved from 1.44x at December 31, 2022 ($7,453M / $5,175M) to 1.65x at June 30, 2023 ($7,293M / $4,411M).",
+  "removed": [
+   "- The question is about these sources: Corning Incorporated 10-Q FY2023 Q2. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2022 from the comparative column of Corning Incorporated 10-Q FY2023 Q2; FY2023 from the comparative column of Corning Incorporated 10-Q FY2023 Q2."
+  ],
+  "left": []
+ },
+ "n08": {
+  "e": "e211",
+  "group": "B",
+  "id": "mdg_b17_002",
+  "question": "What share of employees was located in the United States for Coca-Cola at the end of 2019 and for PepsiCo at the end of 2017? By how much did Coca-Cola's total headcount change from 2018 to 2019, and what drove the change?",
+  "gold": "Coca-Cola: about 10,100 of 86,200 employees were in the U.S. at the end of 2019 (11.72%). PepsiCo: about 113,000 of 263,000 at the end of 2017 (42.97%). Coca-Cola's headcount rose by about 23,600 (+37.70%) from 62,600 in 2018, primarily due to the acquisition of Costa Limited.",
+  "removed": [
+   "- The question is about these sources: The Coca-Cola Company 10-K FY2019; PepsiCo, Inc. 10-K FY2017. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of The Coca-Cola Company 10-K FY2019; FY2018 from the comparative column of The Coca-Cola Company 10-K FY2019."
+  ],
+  "left": []
+ },
+ "n09": {
+  "e": "e341",
+  "group": "C",
+  "id": "mdg_b17_003",
+  "question": "What was the FY2017 effective tax rate of Coca-Cola and PepsiCo, and which was higher?",
+  "gold": "Coca-Cola: $5,607M / $6,890M = 81.38%. PepsiCo: $4,694M / $9,602M = 48.89%. Coca-Cola's FY2017 effective rate was higher.",
+  "removed": [
+   "- The question is about these sources: The Coca-Cola Company 10-K FY2019; PepsiCo, Inc. 10-K FY2017. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of The Coca-Cola Company 10-K FY2019."
+  ],
+  "left": []
+ },
+ "n10": {
+  "e": "e076",
+  "group": "B",
+  "id": "mdg_b11_002",
+  "question": "How did Activision Blizzard's net bookings change from 2017 to 2020, and in each year by how much did net bookings exceed GAAP total net revenues?",
+  "gold": "Net bookings grew from $7,156M in 2017 to $8,419M in 2020 (+$1,263M, +17.65%). Net bookings exceeded GAAP total net revenues by $139M in 2017 ($7,156M vs $7,017M) and by $333M in 2020 ($8,419M vs $8,086M).",
+  "removed": [
+   "- The question is about these sources: Activision Blizzard, Inc. 10-K FY2017; ACTIVISION BLIZZARD, INC. 10-K FY2020. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2018 from the comparative column of ACTIVISION BLIZZARD, INC. 10-K FY2020; FY2019 from the comparative column of ACTIVISION BLIZZARD, INC. 10-K FY2020; FY2018 from the comparative column of ACTIVISION BLIZZARD, INC. 10-K FY2020; FY2019 from the comparative column of ACTIVISION BLIZZARD, INC. 10-K FY2020."
+  ],
+  "left": []
+ },
+ "n11": {
+  "e": "e296",
+  "group": "C",
+  "id": "mdg_b03_011",
+  "question": "How did CVS Health's interest expense as a percentage of revenue change between FY2015 and FY2019?",
+  "gold": "Using gross interest expense in both years: FY2015 $859M / $153,290M = 0.56%; FY2019 $3,035M / $256,776M = 1.18%. The ratio rose by 0.62 percentage points.",
+  "removed": [
+   "- The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "left": []
+ },
+ "n12": {
+  "e": "e333",
+  "group": "B",
+  "id": "mdg_b02_009",
+  "question": "Compare eBay's and Intel's FY2015 net profit margins. Which was higher based on reported net income, and does the ranking change if eBay's income from continuing operations is used instead?",
+  "gold": "Based on reported net income, Intel's margin was higher: Intel $11,420M / $55,355M = 20.63% vs eBay $1,725M / $8,592M = 20.08% (eBay's net income includes the loss from discontinued operations, mainly PayPal). Using eBay's income from continuing operations ($1,947M), eBay's margin would be 22.66%, so the ranking reverses and eBay would be higher.",
+  "removed": [
+   "- The question is about these sources: eBay Inc. 10-K FY2019; Intel Corporation 10-K FY2015. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: eBay Inc. 10-K FY2019 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": []
+ },
+ "n13": {
+  "e": "e252",
+  "group": "B",
+  "id": "mdg_b14_001",
+  "question": "Has Corning increased its long-term debt between December 31, 2016 and June 30, 2023? State the long-term debt at each date in USD millions and the multiple.",
+  "gold": "Yes. Long-term debt was $3,646M at December 31, 2016 and $7,437M at June 30, 2023, a rise of $3,791M (2.04x).",
+  "removed": [
+   "- The question is about these sources: Corning Incorporated 10-K FY2016; Corning Incorporated 10-Q FY2023 Q2. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2023 from the comparative column of Corning Incorporated 10-Q FY2023 Q2."
+  ],
+  "left": []
+ },
+ "n14": {
+  "e": "e303",
+  "group": "B",
+  "id": "mdg_b13_002",
+  "question": "Rank Apple, Netflix, PayPal and Salesforce by net profit margin in their latest reported quarter (three-month columns), highest first.",
+  "gold": "1) Apple 24.31%; 2) Netflix 18.17%; 3) Salesforce 14.73%; 4) PayPal 14.12%.",
+  "removed": [
+   "- The question is about these sources: Apple Inc. 10-Q FY2023 Q3; Netflix, Inc. 10-Q FY2023 Q2; PayPal Holdings, Inc. 10-Q FY2023 Q2; Salesforce, Inc. earnings release FY2024 Q2. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: Salesforce, Inc. earnings release FY2024 Q2 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Apple Inc.: FY2023; Netflix, Inc.: FY2023; PayPal Holdings, Inc.: FY2023; Salesforce, Inc.: FY2024)."
+  ]
+ },
+ "n15": {
+  "e": "e326",
+  "group": "C",
+  "id": "mdg_b21_003",
+  "question": "Which critical audit matters did the auditors report for Amcor in FY2022 and for FedEx in FY2023, and which dollar amount does each audit report cite: Amcor's impairment charge, FedEx's unfunded U.S. pension obligation and FedEx's self-insurance accruals?",
+  "gold": "Amcor reported one critical audit matter in FY2022: the valuation of assets and liabilities held for sale, relating to its three Russian manufacturing facilities. The associated impairment charge was $90 million as of June 30, 2022.\n\nFedEx reported two critical audit matters in FY2023:\n1. Pension Projected Benefit Obligation: The unfunded U.S. pension obligation was $1.6 billion, based on a $26.4 billion projected benefit obligation and $24.8 billion in plan assets.\n2. Valuation of Self-Insurance Accruals: The self-insurance accruals were $5.1 billion as of May 31, 2023.",
+  "removed": [
+   "- The question is about these sources: Amcor plc 10-K FY2022; FedEx Corporation 10-K FY2023. Answer for them."
+  ],
+  "left": []
+ },
+ "n16": {
+  "e": "e177",
+  "group": "B",
+  "id": "mdg_b01_007",
+  "question": "How did Costco's capital expenditures change from FY2015 to FY2019, and how large were Costco's FY2015 capital expenditures relative to Walmart's in the same fiscal year?",
+  "gold": "Costco's capital expenditures (additions to property and equipment) rose from $2,393M in FY2015 to $2,998M in FY2019 (+25.28%). In FY2015, Costco's capex was 19.66% of Walmart's ($2,393M vs $12,174M of payments for property and equipment).",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2015; Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of Costco Wholesale Corporation 10-K FY2019; FY2018 from the comparative column of Costco Wholesale Corporation 10-K FY2019."
+  ],
+  "left": []
+ },
+ "n17": {
+  "e": "e337",
+  "group": "C",
+  "id": "mdg_b09_002",
+  "question": "How did General Mills' total headcount and the share of employees located in the U.S. change between fiscal year-end 2021 and fiscal year-end 2023?",
+  "gold": "Headcount fell from about 35,000 to about 34,000 (-2.86%), while U.S. employees rose from about 15,000 to about 16,000, lifting the U.S. share from 42.86% to 47.06% (international employees fell from about 20,000 to about 18,000).",
+  "removed": [
+   "- The question is about these sources: GENERAL MILLS, INC. 10-K FY2021; General Mills, Inc. 10-K FY2023. Answer for them."
+  ],
+  "left": []
+ },
+ "n18": {
+  "e": "e256",
+  "group": "A",
+  "id": "fb_expert_004",
+  "question": "How much long-term debt did Activision Blizzard have outstanding at December 31, 2017, what scheduled principal payments for 2017–2021 did Boeing report in its FY2016 10-K, and what net FAS/CAS pension benefit did Lockheed Martin expect for 2020?",
+  "gold": "Activision Blizzard had approximately $4.4 billion of long-term debt outstanding at December 31, 2017. Boeing's scheduled principal payments for debt and minimum capital lease obligations were $387 million (2017), $714 million (2018), $1,261 million (2019), $1,134 million (2020) and $719 million (2021). Lockheed Martin expected a net FAS/CAS pension benefit of approximately $2.1 billion in 2020, based on a 3.25% discount rate and an approximate 21% return on plan assets in 2019.",
+  "removed": [
+   "- The question is about these sources: Activision Blizzard, Inc. 10-K FY2017; THE BOEING COMPANY 10-K FY2016. Answer for them."
+  ],
+  "left": []
+ },
+ "n19": {
+  "e": "e318",
+  "group": "C",
+  "id": "financebench_id_01254",
+  "question": "Has MGM Resorts paid dividends to common shareholders in FY2022?",
+  "gold": "Yes. MGM maintained 0.01$ per share annual dividend through out FY 2022.",
+  "removed": [
+   "- The question is about these sources: MGM Resorts 10-K FY2022. Answer for them."
+  ],
+  "left": []
+ },
+ "n20": {
+  "e": "e323",
+  "group": "B",
+  "id": "mdg_b06_011",
+  "question": "When did PG&E Corporation and the Utility file for Chapter 11 protection, and what was the defined Emergence Date following its reorganization?",
+  "gold": "They filed for Chapter 11 on January 29, 2019. The Emergence Date, the effective date of the Plan in the Chapter 11 Cases, is July 1, 2020.",
+  "removed": [
+   "- The question is about these sources: PG&E Corporation 10-K FY2022. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: PG&E Corporation 10-K FY2022 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": []
+ },
+ "n21": {
+  "e": "e254",
+  "group": "C",
+  "id": "financebench_id_04784",
+  "question": "Based on the information provided primarily in the statement of income, what is the FY2018 - FY2019 change in unadjusted operating income % margin for Walmart? Answer in units of percents and round to one decimal place.",
+  "gold": "0.2%",
+  "removed": [
+   "- The question is about these sources: Walmart 10-K FY2019. Answer for them."
+  ],
+  "left": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ]
+ },
+ "n22": {
+  "e": "e267",
+  "group": "C",
+  "id": "financebench_id_00678",
+  "question": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+  "gold": "Yes. Boeing has an improving gross margin profile as of FY2022. Gross profit improved from $3,017 million in FY2021 to $3,502 million in FY2022. Gross margin % improved from 4.8% in FY2021 to 5.3% in FY2022.",
+  "removed": [
+   "- The question is about these sources: Boeing 10-K FY2022. Answer for them."
+  ],
+  "left": []
+ },
+ "n23": {
+  "e": "e035",
+  "group": "B",
+  "id": "mdg_b01_014",
+  "question": "How many U.S. warehouse locations did Costco operate at the end of FY2015 and FY2019, compared with the number of Sam's Club retail units Walmart operated in the U.S. at the end of FY2015? Which count was largest, and by how many units did Costco's U.S. count grow from FY2015 to FY2019?",
+  "gold": "Costco operated 480 U.S. locations (including Puerto Rico) at the end of FY2015 and 543 at the end of FY2019, an increase of 63 units (+13.12%). Walmart operated 647 Sam's Club retail units in the U.S. at the end of FY2015, the largest of the three counts.",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2015; Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of Costco Wholesale Corporation 10-K FY2019; FY2018 from the comparative column of Costco Wholesale Corporation 10-K FY2019."
+  ],
+  "left": []
+ },
+ "n24": {
+  "e": "e322",
+  "group": "B",
+  "id": "mdg_b14_002",
+  "question": "How did Corning's Long-term debt-to-equity ratio change between December 31, 2016 and June 30, 2023?",
+  "gold": "It rose from 20.30% ($3,646M / $17,960M) to 63.51% ($7,437M / $11,710M), an increase of 43.21 percentage points.",
+  "removed": [
+   "- The question is about these sources: Corning Incorporated 10-K FY2016; Corning Incorporated 10-Q FY2023 Q2. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2023 from the comparative column of Corning Incorporated 10-Q FY2023 Q2."
+  ],
+  "left": []
+ },
+ "n25": {
+  "e": "e305",
+  "group": "C",
+  "id": "mdg_sup_023",
+  "question": "What was the SG&A-to-revenue ratio of Nike and Costco in FY2015, and by how many percentage points did Nike's exceed Costco's?",
+  "gold": "In FY2015, Nike reported $9,892 million in selling and administrative expenses and $30,601 million in revenue, resulting in an SG&A-to-revenue ratio of 32.33%. Costco reported $11,445 million in selling, general and administrative expenses and $116,199 million in total revenue, resulting in an SG&A-to-revenue ratio of 9.85%. Nike's SG&A-to-revenue ratio exceeded Costco's by 22.48 percentage points.",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2015; NIKE, Inc. 10-K FY2015. Answer for them."
+  ],
+  "left": []
+ },
+ "n26": {
+  "e": "e077",
+  "group": "B",
+  "id": "mdg_b12_007",
+  "question": "By what percentage did Ulta Beauty's merchandise inventories at July 29, 2023 increase from the previous fiscal year-end (January 28, 2023) and from a year earlier (July 30, 2022)?",
+  "gold": "Inventories were $1,815.5M: +13.23% versus $1,603.5M at January 28, 2023 and +8.97% versus $1,666.1M at July 30, 2022.",
+  "removed": [
+   "- The question is about these sources: Ulta Beauty, Inc. earnings release FY2023 Q2. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2022 from the comparative column of Ulta Beauty, Inc. earnings release FY2023 Q2; FY2023 from the comparative column of Ulta Beauty, Inc. earnings release FY2023 Q2."
+  ],
+  "left": []
+ },
+ "n27": {
+  "e": "e285",
+  "group": "C",
+  "id": "mdg_b04_016",
+  "question": "Compare the capital expenditure intensity of Lockheed Martin in FY2015, Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "gold": "Lockheed Martin FY2015: $939M / $46,132M = 2.04%; Lockheed Martin FY2019: $1,484M / $59,812M = 2.48%; Boeing FY2016: $2,613M / $94,571M = 2.76%. Highest: Boeing FY2016.",
+  "removed": [
+   "- The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2015; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "left": []
+ },
+ "n28": {
+  "e": "e288",
+  "group": "C",
+  "id": "financebench_id_00552",
+  "question": "Has Microsoft increased its debt on balance sheet between FY2023 and the FY2022 period?",
+  "gold": "No. Microsoft decreased its debt by $2.5bn in FY 2023 vs FY 2022.",
+  "removed": [
+   "- The question is about these sources: Microsoft 10-K FY2023. Answer for them."
+  ],
+  "left": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ]
+ },
+ "n29": {
+  "e": "e072",
+  "group": "B",
+  "id": "mdg_b01_010",
+  "question": "What was Costco's total revenue and cost of goods sold in the most recent fiscal year available in the selected filings (in USD millions)?",
+  "gold": "In the most recent fiscal year available in the filings (FY2019, ended September 1, 2019), Costco's total revenue was $152,703 million and cost of goods sold (reported as merchandise costs) were $132,886 million.",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2019. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: Costco Wholesale Corporation 10-K FY2019 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Costco Wholesale Corporation: FY2019)."
+  ]
+ },
+ "n30": {
+  "e": "e313",
+  "group": "C",
+  "id": "mdg_b02_016",
+  "question": "How many reportable segments did eBay have in FY2015 versus FY2019, and what were the FY2019 segments?",
+  "gold": "One operating and reportable segment in FY2015; three in FY2019: Marketplace, StubHub and Classifieds (eBay changed from one reportable segment to three in the first quarter of 2019).",
+  "removed": [
+   "- The question is about these sources: eBay Inc. 10-K FY2015; eBay Inc. 10-K FY2019. Answer for them."
+  ],
+  "left": []
+ },
+ "n31": {
+  "e": "e221",
+  "group": "A",
+  "id": "mdg_b01_009",
+  "question": "Across the Costco and Walmart filings in the workspace, rank each filing by net sales from highest to lowest and provide the net sales in USD millions.",
+  "gold": "Ranked by net sales from highest to lowest: 1. WALMART_2015_10K ($482,229M), 2. COSTCO_2019_10K ($149,351M), 3. COSTCO_2015_10K ($113,666M).",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: Costco Wholesale Corporation 10-K FY2019 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": []
+ },
+ "n32": {
+  "e": "e228",
+  "group": "B",
+  "id": "mdg_b13_003",
+  "question": "Compare the year-to-date operating margins in the latest filings of Apple (nine months of fiscal 2023), Netflix, PayPal (six months of 2023) and Salesforce (six months of fiscal 2024). Which is highest?",
+  "gold": "Apple (9M) 29.73%; Netflix (6M) 21.66%; PayPal (6M) 14.88%; Salesforce (6M) 11.20%. Apple is highest.",
+  "removed": [
+   "- The question is about these sources: Apple Inc. 10-Q FY2023 Q3; PayPal Holdings, Inc. 10-Q FY2023 Q2. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2023 from the comparative column of Apple Inc. 10-Q FY2023 Q3; FY2023 from the comparative column of PayPal Holdings, Inc. 10-Q FY2023 Q2."
+  ],
+  "left": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Apple Inc.: FY2023; Netflix, Inc.: FY2023; PayPal Holdings, Inc.: FY2023; Salesforce, Inc.: FY2024)."
+  ]
+ },
+ "n33": {
+  "e": "e343",
+  "group": "C",
+  "id": "financebench_id_03718",
+  "question": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+  "gold": "0.4%",
+  "removed": [
+   "- The question is about these sources: Lockheed Martin 10-K FY2022. Answer for them."
+  ],
+  "left": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ]
+ },
+ "n34": {
+  "e": "e221",
+  "group": "A",
+  "id": "mdg_b01_009",
+  "question": "Across the Costco and Walmart filings in the workspace, rank each filing by net sales from highest to lowest and provide the net sales in USD millions.",
+  "gold": "Ranked by net sales from highest to lowest: 1. WALMART_2015_10K ($482,229M), 2. COSTCO_2019_10K ($149,351M), 3. COSTCO_2015_10K ($113,666M).",
+  "removed": [
+   "- The question is about these sources: Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "- Shown to the user above your answer, so use it and do not repeat it: Assumed: Costco Wholesale Corporation 10-K FY2019 (no year asked: the latest period).",
+   "- End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "left": []
+ }
+}

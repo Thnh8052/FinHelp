@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "8,592 * 1,000 / 11,600"}, "result": "{\"value\": 740.6896551724}"}
+{"name": "calculate", "arguments": {"expression": "10,800 * 1,000 / 13,300"}, "result": "{\"value\": 812.030075188}"}
+{"name": "calculate", "arguments": {"expression": "55,355 / 107.3"}, "result": "{\"value\": 515.890027959}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay 2015", "value": "740.7"}, {"label": "eBay 2019", "value": "812.0"}, {"label": "Intel 2015", "value": "515.9"}]}, "result": "{\"highest\": \"eBay 2019\", \"lowest\": \"Intel 2015\", \"descending\": [{\"rank\": 1, \"label\": \"eBay 2019\", \"value\": 812}, {\"rank\": 2, \"label\": \"eBay 2015\", \"value\": 740.7}, {\"rank\": 3, \"label\": \"Intel 2015\", \"value\": 515.9}]}"}

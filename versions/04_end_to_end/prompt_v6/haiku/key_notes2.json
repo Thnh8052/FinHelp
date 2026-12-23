@@ -1,0 +1,50 @@
+{
+ "m01": {
+  "e": "e322",
+  "notes": "with"
+ },
+ "m02": {
+  "e": "e322",
+  "notes": "without"
+ },
+ "m03": {
+  "e": "e305",
+  "notes": "without"
+ },
+ "m04": {
+  "e": "e322",
+  "notes": "without"
+ },
+ "m05": {
+  "e": "e322",
+  "notes": "with"
+ },
+ "m06": {
+  "e": "e305",
+  "notes": "without"
+ },
+ "m07": {
+  "e": "e322",
+  "notes": "without"
+ },
+ "m08": {
+  "e": "e305",
+  "notes": "with"
+ },
+ "m09": {
+  "e": "e305",
+  "notes": "with"
+ },
+ "m10": {
+  "e": "e322",
+  "notes": "with"
+ },
+ "m11": {
+  "e": "e305",
+  "notes": "with"
+ },
+ "m12": {
+  "e": "e305",
+  "notes": "without"
+ }
+}

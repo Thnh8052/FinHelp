@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "7017/((18668+17452)/2)"}, "result": "{\"value\": 0.388538206}"}
+{"name": "calculate", "arguments": {"expression": "8086/((23109+19845)/2)"}, "result": "{\"value\": 0.3764957862}"}
+{"name": "calculate", "arguments": {"expression": "(8086/((23109+19845)/2))-(7017/((18668+17452)/2))"}, "result": "{\"value\": -0.0120424198}"}

@@ -1,0 +1,23 @@
+{
+ "parts": [
+  {"text": "Calculation: interest expense ÷ revenue × 100, for each year.", "rules": ["16", "9"], "why": "Rule 16 asks for a Calculation line with the formula in one line; rule 9 says to state the formula used."},
+  {"text": "Metric (USD millions) | FY2015 | FY2019 table with interest expense, revenue and percentage rows.", "rules": ["20", "19", "10"], "why": "Rule 20 requires a table for the two periods; rule 19 asks for period, unit and [n]; rule 10 asks for like-for-like inputs."},
+  {"text": "The two years use slightly different lines, so the comparison is not fully like-for-like.", "rules": ["10", "16"], "why": "Rule 10 says to state when the printed figures differ in definition, and to name that limit in the answer."},
+  {"text": "On the gross FY2015 figure printed in the notes (interest expense of 859, before interest income of 21) [10], the FY2015 share is 0.6%.", "rules": ["10", "11"], "why": "Rule 10 says to calculate every side with one formula when its figures are in the excerpts and also mention the printed one."},
+  {"text": "Interest expense rose from 0.5% of revenue in FY2015 to 1.2% in FY2019, an increase of 0.6 percentage points.", "rules": ["16", "13", "19"], "why": "Rule 16 requires the conclusion in bold with the key result once; rule 13 says a change is later minus earlier, in percentage points."},
+  {"text": "On the gross FY2015 basis the change is also 0.6 percentage points.", "rules": ["10", "13"], "why": "Rule 10 asks the answer to say whether the comparison holds on the like-for-like basis; rule 13 gives the unit for the change."},
+  {"text": "answer_meta block with status answered, short_answer sentence and citations 1, 2, 10.", "rules": ["note", "language"], "why": "The metadata block is required by the prompt; the short answer is written in English because the question is in English."}
+ ],
+ "conflicts": [
+  {"a": "Round calculated percentages to one decimal and ratios to two.", "b": "A change is the later value minus the earlier one", "chosen": "I computed the change from unrounded values (1.1820 - 0.5467 = 0.6353, shown as 0.6) so it does not drift from rounded inputs (1.2 - 0.5 would give 0.7); this is my choice, not a printed rule."},
+  {"a": "Otherwise write only the parts the question needs, in this order", "b": "also mention the printed one. If you cannot, say in the conclusion that the sides are not fully comparable.", "chosen": "I kept the like-for-like FY2015 figure from the notes because rule 10 asks for it when the figures are in the excerpts; it is one short paragraph, not a new part."}
+ ],
+ "unclear": [
+  {"words": "the figures inside one formula must cover the same period and scope", "readings": "Either: match only the definition of each line item (net versus gross); or: also match the revenue base, such as net revenues versus total revenues."},
+  {"words": "take the closest name and say briefly what it includes", "readings": "Either: name the printed line in the table only; or: add a sentence saying what each line includes, which the table already does through its labels."}
+ ],
+ "not_followed": [
+  {"rule": "4", "why": "I wrote the unit as USD millions in the table header. The excerpts print '$' and 'In millions' only, so the currency name is my assumption, not the printed unit."}
+ ],
+ "hesitations": "I was least sure whether to show the gross FY2015 alternative at all: rule 10 asks for it, but rule 16 says to write only the parts the question needs, and the change is the same on either basis."
+}

@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "21.4% - 22.5%"}, "result": "{\"value\": -0.011}"}
+{"name": "calculate", "arguments": {"expression": "22.5% - 22.4%"}, "result": "{\"value\": 0.001}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2021", "value": "22.4%"}, {"label": "FY2022", "value": "22.5%"}, {"label": "FY2023", "value": "21.4%"}]}, "result": "{\"highest\": \"FY2022\", \"lowest\": \"FY2023\", \"descending\": [{\"rank\": 1, \"label\": \"FY2022\", \"value\": \"22.5%\"}, {\"rank\": 2, \"label\": \"FY2021\", \"value\": \"22.4%\"}, {\"rank\": 3, \"label\": \"FY2023\", \"value\": \"21.4%\"}]}"}

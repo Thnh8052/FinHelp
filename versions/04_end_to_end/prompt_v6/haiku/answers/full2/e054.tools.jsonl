@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(1,305 - 5,034) / 5,034"}, "result": "{\"value\": -0.7407628129}"}
+{"name": "calculate", "arguments": {"expression": "(2,415 - 5,480) / 5,480"}, "result": "{\"value\": -0.5593065693}"}
+{"name": "calculate", "arguments": {"expression": "(2,828 - 6,006) / 6,006"}, "result": "{\"value\": -0.5291375291}"}
+{"name": "calculate", "arguments": {"expression": "(6,185 - 11,222) / 11,222"}, "result": "{\"value\": -0.4488504723}"}
+{"name": "compare", "arguments": {"items": [{"label": "Developed Rest of World", "value": "-74.1%"}, {"label": "Developed Europe", "value": "-55.9%"}, {"label": "Emerging Markets", "value": "-52.9%"}, {"label": "United States", "value": "-44.9%"}]}, "result": "{\"highest\": \"United States\", \"lowest\": \"Developed Rest of World\", \"descending\": [{\"rank\": 1, \"label\": \"United States\", \"value\": \"-44.9%\"}, {\"rank\": 2, \"label\": \"Emerging Markets\", \"value\": \"-52.9%\"}, {\"rank\": 3, \"label\": \"Developed Europe\", \"value\": \"-55.9%\"}, {\"rank\": 4, \"label\": \"Developed Rest of World\", \"value\": \"-74.1%\"}]}"}

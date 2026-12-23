@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "(66,608 - 53,969 - 9,109) / 66,608"}, "result": "{\"value\": 0.052996637}"}
+{"name": "calculate", "arguments": {"expression": "(62,286 - 49,954 - 9,283) / 62,286"}, "result": "{\"value\": 0.0489516103}"}
+{"name": "calculate", "arguments": {"expression": "(58,158 - 54,568 - 9,232) / 58,158"}, "result": "{\"value\": -0.0970115891}"}
+{"name": "calculate", "arguments": {"expression": "(66,608 - 53,969 - 9,109) - (62,286 - 49,954 - 9,283)"}, "result": "{\"value\": 481}"}

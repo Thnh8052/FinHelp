@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Note: the two FY2015 periods do not end on the same date.", "rules": ["3", "16"], "why": "Rule 16 allows an opening sentence for a period match, and rule 3 says to match periods by date and say so once."},
+  {"text": "Costco's FY2015 ended August 30, 2015 [1], and Walmart's FY2015 ended January 31, 2015 [3], about seven months apart.", "rules": ["3", "19"], "why": "Gives the period end dates and the excerpt numbers for each company."},
+  {"text": "**Calculation:** Operating margin = Operating income / Total revenue × 100", "rules": ["16", "9"], "why": "Rule 16 asks for the formula in one line, and rule 9 asks to state the standard formula when the question gives none."},
+  {"text": "| Company (USD millions) | Operating income | Total revenue | Operating margin |", "rules": ["16", "19", "20", "4"], "why": "Rule 16 asks for a table when two companies are compared; rule 20 sets the table format; rule 4 keeps the printed dollar sign and millions scale."},
+  {"text": "Walmart had the higher operating margin in FY2015: 5.59%, against 3.12% for Costco.", "rules": ["16", "17"], "why": "Rule 16 asks for the conclusion with key results in bold, and the question asks which company was higher."},
+  {"text": "The gap is 2.47 percentage points.", "rules": ["13"], "why": "Rule 13 says to give the change of a percentage in percentage points."},
+  {"text": "Walmart's total revenues include membership and other income, and Costco's include membership fees, so both totals are on the same basis.", "rules": ["10"], "why": "Rule 10 asks for like with like, and I wrote this to show both denominators cover the same kind of revenue."},
+  {"text": "<answer_meta> JSON block", "rules": ["none"], "why": "The metadata block is required; no numbered rule names its exact content beyond the given format."}
+ ],
+ "conflicts": [
+  {"a": "key results in **bold**", "b": "does not repeat anything already said above, the steps or the table", "chosen": "I kept the bold 5.59% and 3.12% in the conclusion, because the rule asks for key results in bold and says the conclusion must agree with the values above."}
+ ],
+ "unclear": [
+  {"words": "If it gives none, use the standard formula, state it", "readings": "Operating income over total revenue (as I used), or operating income over net sales (Costco 113,666 and Walmart 482,229 as printed)."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the 5.59% and 3.12% figures that the table already shows, which the rule says not to do; I did it to keep the key results in bold."}
+ ],
+ "hesitations": "I was least sure whether the denominator should be total revenue or net sales. I used total revenue as the usual definition and did not state the alternative margin."
+}

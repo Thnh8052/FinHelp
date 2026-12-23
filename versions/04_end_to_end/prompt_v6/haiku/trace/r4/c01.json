@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {"text": "Cách tính Thay đổi biên = biên 2022 − biên 2021 = 19.1 % − 20.8 % = −1.7 điểm phần trăm", "rules": ["16", "19", "13"], "why": "The label and one-line formula are required before the steps, and the change is later minus earlier."},
+  {"text": "Bảng phân tích của 3M đi qua bốn bước: biên 2021 không tính khoản đặc biệt 20.8 % + 1.4", "rules": ["16", "10"], "why": "Steps with values follow the formula when there is no table, and the printed bridge is shown."},
+  {"text": "Các yếu tố hoạt động (không tính khoản đặc biệt), tính bằng điểm phần trăm: tăng trưởng hữu cơ +1.0", "rules": ["18", "19"], "why": "The question asks for the factors, so the list gives every item the excerpts name for that bridge."},
+  {"text": "Khoản đặc biệt 2022, tính bằng điểm phần trăm: chi phí kiện tụng lớn −6.7", "rules": ["18", "19"], "why": "The special items make up the rest of the printed change and are listed with their values."},
+  {"text": "Tổng: −6.7 − 0.2 + 8.0 − 0.1 − 0.3 − 2.4 = −1.7 (đã kiểm tra bằng máy tính)", "rules": ["none"], "why": "Calculate rule: I used the calculator for this sum."},
+  {"text": "Lý do được ghi trong tài liệu: nguyên vật liệu và logistics tăng do lạm phát", "rules": ["12"], "why": "Reasons are given only where the excerpts state them."},
+  {"text": "Hai khoản lớn nhất về mức ảnh hưởng là lãi thoái vốn (+8.0) và chi phí kiện tụng (−6.7).", "rules": ["11"], "why": "A main contributor is named only when all candidates are in the excerpts, and they are."},
+  {"text": "Biên lợi nhuận hoạt động là chỉ số hữu ích: nó cho biết phần lợi nhuận từ hoạt động kinh doanh chính", "rules": ["17", "2"], "why": "The question asks whether the measure is useful, so I took a side with a standard reading of the margin."},
+  {"text": "Biên lợi nhuận hoạt động của 3M giảm 1.7 điểm phần trăm, từ 20.8 % năm 2021 xuống 19.1 % năm 2022.", "rules": ["16", "17", "19"], "why": "The conclusion gives each key result once, in bold, in the order the question asked."}
+ ],
+ "conflicts": [
+  {"a": "Otherwise write only the parts the question needs, in this order", "b": "If it already answers the question, stop there.", "chosen": "I did not stop early: the question asks for factors and a usefulness judgement, so both parts were needed."}
+ ],
+ "unclear": [
+  {"words": "the nearest printed figure, or the result it leads to", "readings": "Show the nearest printed margin (22.2 % before special items) or only the bridge result (20.8 %)."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The paragraph saying the margin is a useful measure comes before the bold conclusion. Rule 16 says no verdict comes before the conclusion, so this breaks the order."},
+  {"rule": "16", "why": "The bold conclusion repeats the key figures (20.8 %, 19.1 %, 1.4, 8.0, −6.7) that the calculation and lists already gave. The rule allows each key result once, so this is a partial repetition."}
+ ],
+ "hesitations": "I was least sure whether the usefulness verdict should sit before the conclusion (rule 16) or be folded into it; I placed it before, to answer the question's second part clearly. I also was unsure whether the 1.4 base adjustment should be called a special item in the bridge."
+}

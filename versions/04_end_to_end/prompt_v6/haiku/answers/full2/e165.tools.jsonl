@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "2,840,369 / 9,030,008"}, "result": "{\"value\": 0.3145477833}"}
+{"name": "calculate", "arguments": {"expression": "12,421 / 232,887"}, "result": "{\"value\": 0.0533348791}"}
+{"name": "calculate", "arguments": {"expression": "451 / 6,475"}, "result": "{\"value\": 0.0696525097}"}
+{"name": "compare", "arguments": {"items": [{"label": "Adobe", "value": "31.5%"}, {"label": "Amazon", "value": "5.3%"}, {"label": "AMD", "value": "7.0%"}]}, "result": "{\"highest\": \"Adobe\", \"lowest\": \"Amazon\", \"descending\": [{\"rank\": 1, \"label\": \"Adobe\", \"value\": \"31.5%\"}, {\"rank\": 2, \"label\": \"AMD\", \"value\": \"7%\"}, {\"rank\": 3, \"label\": \"Amazon\", \"value\": \"5.3%\"}]}"}

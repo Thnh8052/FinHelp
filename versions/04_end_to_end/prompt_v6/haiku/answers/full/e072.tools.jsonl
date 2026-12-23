@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "152703"}, "result": "{\"value\": 152703}"}
+{"name": "compare", "arguments": {"items": [{"label": "Total revenue", "value": "152703"}, {"label": "Merchandise costs", "value": "132886"}]}, "result": "{\"highest\": \"Total revenue\", \"lowest\": \"Merchandise costs\", \"descending\": [{\"rank\": 1, \"label\": \"Total revenue\", \"value\": 152703}, {\"rank\": 2, \"label\": \"Merchandise costs\", \"value\": 132886}]}"}

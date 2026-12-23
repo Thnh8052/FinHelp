@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "15,000 / 35,000"}, "result": "{\"value\": 0.4285714286}"}
+{"name": "calculate", "arguments": {"expression": "16,000 / 34,000"}, "result": "{\"value\": 0.4705882353}"}
+{"name": "calculate", "arguments": {"expression": "34,000 - 35,000"}, "result": "{\"value\": -1000}"}
+{"name": "calculate", "arguments": {"expression": "(34,000 - 35,000) / 35,000"}, "result": "{\"value\": -0.0285714286}"}
+{"name": "calculate", "arguments": {"expression": "16,000 / 34,000 - 15,000 / 35,000"}, "result": "{\"value\": 0.0420168067}"}
+{"name": "calculate", "arguments": {"expression": "(16,000 / 34,000 - 15,000 / 35,000) * 100"}, "result": "{\"value\": 4.2016806723}"}

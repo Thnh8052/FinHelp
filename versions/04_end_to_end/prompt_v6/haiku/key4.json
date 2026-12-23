@@ -1,0 +1,195 @@
+{
+ "c01": {
+  "id": "financebench_id_01226",
+  "question": "Biên lợi nhuận hoạt động của 3M năm 2022 thay đổi do những yếu tố nào? Nếu biên lợi nhuận hoạt động không phải chỉ số hữu ích cho công ty như thế này thì nói rõ và giải thích vì sao.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges"
+ },
+ "c02": {
+  "id": "mdg_b01_005",
+  "question": "For FY2015, which company had a higher operating margin: Costco or Walmart? Calculate the operating margin for each company as a percentage rounded to two decimal places.",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; WAL-MART STORES, INC. 10-K FY2015. Answer for them."
+  ],
+  "gold": "Walmart had a higher operating margin in FY2015. Costco's operating margin was 3.12% ($3,624 million operating income / $116,199 million total revenue) while Walmart's operating margin was 5.59% ($27,147 million operating income / $485,651 million total revenues)."
+ },
+ "c03": {
+  "id": "mdg_b03_011",
+  "question": "How did CVS Health's interest expense as a percentage of revenue change between FY2015 and FY2019?",
+  "notes": [
+   "The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "Using gross interest expense in both years: FY2015 $859M / $153,290M = 0.56%; FY2019 $3,035M / $256,776M = 1.18%. The ratio rose by 0.62 percentage points."
+ },
+ "c04": {
+  "id": "financebench_id_00499",
+  "question": "Is 3M a capital-intensive business based on FY2022 data?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%"
+ },
+ "c05": {
+  "id": "mdg_b01_001",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "notes": [],
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change)."
+ },
+ "c06": {
+  "id": "mdg_b18_001",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "notes": [
+   "The question is about these sources: JPMorgan Chase & Co. 10-K FY2021; Microsoft Corporation 10-K FY2021. Answer for them."
+  ],
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher."
+ },
+ "c07": {
+  "id": "mdg_b01_007",
+  "question": "How did Costco's capital expenditures change from FY2015 to FY2019, and how large were Costco's FY2015 capital expenditures relative to Walmart's in the same fiscal year?",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of Costco Wholesale Corporation 10-K FY2019; FY2018 from the comparative column of Costco Wholesale Corporation 10-K FY2019."
+  ],
+  "gold": "Costco's capital expenditures (additions to property and equipment) rose from $2,393M in FY2015 to $2,998M in FY2019 (+25.28%). In FY2015, Costco's capex was 19.66% of Walmart's ($2,393M vs $12,174M of payments for property and equipment)."
+ },
+ "c08": {
+  "id": "financebench_id_01858",
+  "question": "Does 3M maintain a stable trend of dividend distribution?",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years"
+ },
+ "c09": {
+  "id": "financebench_id_06655",
+  "question": "What is Amazon's FY2017 days payable outstanding (DPO)? DPO is defined as: 365 * (average accounts payable between FY2016 and FY2017) / (FY2017 COGS + change in inventory between FY2016 and FY2017). Round your answer to two decimal places. Address the question by using the line items and information shown within the balance sheet and the P&L statement.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Amazon 10-K FY2017. Answer for them."
+  ],
+  "gold": "93.86"
+ },
+ "c10": {
+  "id": "financebench_id_01226",
+  "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges"
+ },
+ "c11": {
+  "id": "mdg_b04_006",
+  "question": "How much did Lockheed Martin spend repurchasing its common stock in 2019 and Boeing in 2016, how many shares did each repurchase, and what was the implied average price paid per share?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Lockheed Martin repurchased 3.5 million shares for $1.2 billion ($1,200M) in 2019, an implied average of about $342.86 per share. Boeing repurchased 55.1 million shares for $7.0 billion ($7,000M) in 2016, about $127.04 per share. Boeing spent almost six times as much."
+ },
+ "c12": {
+  "id": "mdg_b01_002",
+  "question": "How many total paid members did Costco have at the end of FY2015 and FY2019 (thousands), and what was membership fee revenue per year-end paid member in each year (USD)?",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; Costco Wholesale Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "At the end of FY2015, Costco had 44,600 thousand paid members and generated $2,533 million in membership fees, giving an average of $56.79 per paid member. At the end of FY2019, Costco had 53,900 thousand paid members and generated $3,352 million in membership fees, giving an average of $62.19 per paid member."
+ },
+ "c13": {
+  "id": "financebench_id_07507",
+  "question": "What is Adobe's year-over-year change in unadjusted operating income from FY2015 to FY2016 (in units of percents and round to one decimal place)? Give a solution to the question by using the income statement.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Adobe 10-K FY2016. Answer for them."
+  ],
+  "gold": "65.4%"
+ },
+ "c14": {
+  "id": "financebench_id_00807",
+  "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark"
+ },
+ "c15": {
+  "id": "financebench_id_01865",
+  "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "The consumer segment shrunk by 0.9% organically."
+ },
+ "c16": {
+  "id": "financebench_id_00499",
+  "question": "Is 3M a capital-intensive business based on FY2022 data?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%"
+ },
+ "c17": {
+  "id": "financebench_id_00499",
+  "question": "Is 3M a capital-intensive business based on FY2022 data?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%"
+ },
+ "c18": {
+  "id": "financebench_id_00807",
+  "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark"
+ },
+ "c19": {
+  "id": "financebench_id_00438",
+  "question": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2022. Answer for them."
+  ],
+  "gold": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year."
+ },
+ "c20": {
+  "id": "financebench_id_00956",
+  "question": "Are JnJ's FY2022 financials that of a high growth company?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022."
+ },
+ "c21": {
+  "id": "financebench_id_00591",
+  "question": "Does Adobe have an improving Free cashflow conversion as of FY2022?",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes, the FCF conversion (using net income as the denominator) for Adobe has improved by ~13% from 143% in 2021 to 156% in 2022"
+ },
+ "c22": {
+  "id": "financebench_id_00807",
+  "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark"
+ },
+ "c23": {
+  "id": "financebench_id_02419",
+  "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+  "notes": [
+   "The question is about these sources: Pfizer 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "Yes, it's spinning off Upjohn."
+ },
+ "c24": {
+  "id": "financebench_id_00669",
+  "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2022. Answer for them."
+  ],
+  "gold": "For FY22, JnJ had changes in gross margin due to: One-time COVID-19 vaccine manufacturing exit related costs, Currency impacts in the Pharmaceutical segment, Commodity inflation in the MedTech and Consumer Health segments, partially offset by Supply chain benefits in the Consumer Health segment."
+ }
+}

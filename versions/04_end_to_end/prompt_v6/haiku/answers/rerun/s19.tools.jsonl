@@ -1,0 +1,16 @@
+{"name": "calculate", "arguments": {"expression": "52862-42380"}, "result": "{\"value\": 10482}"}
+{"name": "calculate", "arguments": {"expression": "7514/52862*100"}, "result": "{\"value\": 14.2143694904}"}
+{"name": "calculate", "arguments": {"expression": "8060/42380*100"}, "result": "{\"value\": 19.018404908}"}
+{"name": "calculate", "arguments": {"expression": "7514-8060"}, "result": "{\"value\": -546}"}
+{"name": "calculate", "arguments": {"expression": "14002-11007"}, "result": "{\"value\": 2995}"}
+{"name": "calculate", "arguments": {"expression": "4943-3762"}, "result": "{\"value\": 1181}"}
+{"name": "calculate", "arguments": {"expression": "2959-1993"}, "result": "{\"value\": 966}"}
+{"name": "calculate", "arguments": {"expression": "7252-6240"}, "result": "{\"value\": 1012}"}
+{"name": "calculate", "arguments": {"expression": "6481-4817"}, "result": "{\"value\": 1664}"}
+{"name": "calculate", "arguments": {"expression": "5458-5291"}, "result": "{\"value\": 167}"}
+{"name": "calculate", "arguments": {"expression": "41095-33110"}, "result": "{\"value\": 7985}"}
+{"name": "calculate", "arguments": {"expression": "2182-(-1419)"}, "result": "{\"value\": 3601}"}
+{"name": "calculate", "arguments": {"expression": "9585-10689"}, "result": "{\"value\": -1104}"}
+{"name": "calculate", "arguments": {"expression": "2071-2629"}, "result": "{\"value\": -558}"}
+{"name": "calculate", "arguments": {"expression": "9895-7750"}, "result": "{\"value\": 2145}"}
+{"name": "calculate", "arguments": {"expression": "42967-34630"}, "result": "{\"value\": 8337}"}

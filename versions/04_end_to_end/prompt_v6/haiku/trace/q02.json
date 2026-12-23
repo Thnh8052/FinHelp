@@ -1,0 +1,13 @@
+{
+ "parts": [
+  {"text": "3M's FY2018 capital expenditure was $1,577 million, shown as \"Purchases of property,", "rules": ["14", "15", "19", "note"], "why": "One printed figure answered in English in one sentence, with company, period, unit and citation [2], scoped to 3M FY2018 by the note."},
+  {"text": "The statement prints it as (1,577), a cash outflow.", "rules": ["15", "2"], "why": "Second sentence allowed by rule 15, explaining the printed sign, with the standard meaning of outflow from rule 2."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"3M's FY2018 capital expenditure was $1,577 million.\", \"citations\": [2]}</answer_meta>", "rules": ["none"], "why": "Required JSON block from the metadata section, which has no rule number."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Use `calculate` for every figure you compute", "readings": "Call calculate only when the answer needs arithmetic, or call it for every figure the answer states, printed or computed."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether to add the second sentence on the printed (1,577) sign, since the question asked only for the amount; I kept it because it explains the sign in the statement and stays within rule 15's two-sentence limit. I also called calculate on 1,577 with no arithmetic, which the prompt does not require."
+}

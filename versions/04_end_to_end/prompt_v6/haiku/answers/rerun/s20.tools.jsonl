@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "1.5 / 2.0 * 100"}, "result": "{\"value\": 75}"}
+{"name": "calculate", "arguments": {"expression": "1.7 / 1.9 * 100"}, "result": "{\"value\": 89.4736842105}"}
+{"name": "compare", "arguments": {"items": [{"label": "2018 Regulated", "value": "1.5 billion"}, {"label": "2019 Regulated", "value": "1.7 billion"}]}, "result": "{\"highest\": \"2019 Regulated\", \"lowest\": \"2018 Regulated\", \"descending\": [{\"rank\": 1, \"label\": \"2019 Regulated\", \"value\": \"1.7 billion\"}, {\"rank\": 2, \"label\": \"2018 Regulated\", \"value\": \"1.5 billion\"}]}"}

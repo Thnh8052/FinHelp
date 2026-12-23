@@ -1,0 +1,13 @@
+{
+ "parts": [
+  {"text": "Calculation: change = FY2019 value − FY2015 value; fee growth = change ÷ FY2015 value × 100.", "rules": ["16", "13", "9"], "why": "Rule 16 asks for a one-line formula labelled Calculation, and rules 9 and 13 set the change and growth formulas, which the question did not give."},
+  {"text": "| Metric (unit) | FY2015 | FY2019 | Change | with rows for the fee and both renewal rates", "rules": ["16", "19", "20"], "why": "Rule 16 asks for a table when two periods are compared; rules 19 and 20 set the header, unit, right-aligned numbers and [n] markers."},
+  {"text": "The annual membership fee for U.S. and Canadian members rose by $5, from $55 to $60 (+9.1%).", "rules": ["16", "13", "14"], "why": "The conclusion must answer the fee question in bold, state the change as later minus earlier, and use English number format."},
+  {"text": "Both renewal rates were unchanged between fiscal 2015 and fiscal 2019: 91% in the U.S. and Canada and 88% worldwide.", "rules": ["16", "13"], "why": "The second bold conclusion answers the renewal part of the question, and a change of 0 is given in percentage points under rule 13."},
+  {"text": "<answer_meta> JSON block with status answered, short_answer and citations [1, 2]", "rules": ["none"], "why": "The metadata section requires this block after the answer; it is not a numbered rule."}
+ ],
+ "conflicts": [],
+ "unclear": [],
+ "not_followed": [],
+ "hesitations": "I was least sure whether the bold conclusions should repeat the $55, $60, 91% and 88% values already in the table, since rule 16 says the conclusion does not list the inputs again; I kept them because they state the key results."
+}

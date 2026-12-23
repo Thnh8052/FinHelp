@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"text": "Calculation: Operating cash flow ratio = Net cash provided by operating activities / Total current liabilities", "rules": ["16", "9"], "why": "Rule 16 asks for a calculation label with the formula in one line; rule 9 says to use the question's own formula."},
+  {"text": "Net cash provided by operating activities, fiscal 2015 (year ended November 27, 2015): $1,469,502 thousand [1]", "rules": ["19", "4"], "why": "Rule 19 asks for company, period, unit and the excerpt number; rule 4 asks to keep the printed currency and scale."},
+  {"text": "Total current liabilities, November 27, 2015: $2,213,556 thousand [5]", "rules": ["19", "4", "3"], "why": "Same as the line above; rule 3 matches the balance-sheet date to fiscal 2015."},
+  {"text": "Both amounts are in thousands of USD, so the ratio has no unit: 1,469,502 / 2,213,556 = 0.6639, rounded to 0.66", "rules": ["8", "9", "19"], "why": "Rule 8 says calculate from printed figures; rule 9 gives the rounding to two decimals; rule 19 says round ratios to two decimals."},
+  {"text": "The FY2015 operating cash flow ratio for Adobe is 0.66: operating cash flow covers 0.66 of its current liabilities.", "rules": ["16", "14"], "why": "Rule 16 asks for a conclusion with key results in bold; rule 14 asks for the question's language, which is English here."},
+  {"text": "<answer_meta>{\"status\": \"answered\" ...} (metadata block, removed before display)", "rules": ["note"], "why": "The metadata section asks for exactly one JSON block after the answer."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Use the figure whose name, period and scope (whole group, one segment, parent company alone) fit the question.", "readings": "Reading 1: the scope rule only matters when the question names a segment. Reading 2: it also covers the choice between the cash flow statement and the liquidity table, which print the same operating cash flow at different scales."}
+ ],
+ "not_followed": [],
+ "hesitations": "I used the thousands-scale figures from the cash flow statement and the balance sheet (excerpts 1 and 5), not the millions-scale summary in excerpt 2. Both give the same ratio to two decimals, but the rules did not say clearly which of the two printed sources to prefer."
+}

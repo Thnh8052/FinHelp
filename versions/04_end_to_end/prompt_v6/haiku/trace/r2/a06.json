@@ -1,0 +1,23 @@
+{
+ "parts": [
+  {"text": "Calculation: change = later value − earlier value; percentage change = change / earlier value × 100.", "rules": ["16", "13"], "why": "Rule 16 asks for the formula in one line, and rule 13 defines what a change is."},
+  {"text": "Metric (six months ended June 30, unit) | 2023 | 2022 | Change (table of both periods)", "rules": ["16", "19", "20", "4"], "why": "Two periods are compared, so rule 16 asks for a table; rules 19, 20 and 4 set its headers, units and right alignment."},
+  {"text": "Yes, 3M's dividend trend is stable.", "rules": ["17", "16"], "why": "Rule 17 asks for a clear yes and a side, and rule 16 puts the conclusion after the table."},
+  {"text": "Dividends per share rose from $2.98 to $3.00 in the first six months, and the first-quarter 2023 dividend was $1.50 per share, an increase of 1 percent; this marked the 65th consecutive year of dividend increases [1][2].", "rules": ["19", "8", "3"], "why": "Printed figures are used as printed, with company, period and excerpt number."},
+  {"text": "The second-quarter 2023 dividend was also $1.50 per share [1].", "rules": ["19"], "why": "Adds the printed Q2 dividend, with its excerpt number."},
+  {"text": "Total dividends paid fell by $45 million, or 2.6 %, in the same six months [4].", "rules": ["13", "19", "4"], "why": "Rule 13 gives the sign of a fall; the currency and scale are kept as printed."},
+  {"text": "The excerpts do not state a reason for that fall.", "rules": ["12"], "why": "Rule 12 says a reason is given only when the excerpts state one; they do not, so I said so."},
+  {"text": "This rests on two quarters only, so it shows the recent trend and not a long-run one.", "rules": ["3", "16"], "why": "Rule 3 says a period shorter than a year must not be treated as a full year; the limit goes in the conclusion."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": ... }</answer_meta>", "rules": ["none"], "why": "The metadata block is the fixed format the prompt requires; no numbered rule applies to it."}
+ ],
+ "conflicts": [
+  {"a": "No verdict, ranking or direction comes before it.", "b": "a yes/no question gets a clear yes or no", "chosen": "I put the table first and the clear yes in the conclusion, so the verdict follows the table and still comes before any reason."}
+ ],
+ "unclear": [
+  {"words": "a stable trend of dividend distribution", "readings": "Either dividends per share are rising steadily, or total cash dividends are flat over time; the two point in different directions here (per share up 0.7 %, total paid down 2.6 %)."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The citation [2] sits after the 65th-year fact, which is in excerpts [1] and [4], not [2]; [2] only supports the $3.00 and $2.98 per-share figures."}
+ ],
+ "hesitations": "I was least sure whether stable meant per-share dividends or total dividends paid; I chose per-share because the company raised it for 65 years, and I noted the fall in total cash paid."
+}

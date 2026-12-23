@@ -1,0 +1,38 @@
+{
+ "parts": [
+  {"text": "All figures are from the 3M 10-K FY2022.", "rules": ["note"], "why": "The note says to answer for these sources, so the opening names them."},
+  {"text": "3M's fiscal 2022 is the year ended December 31, 2022, compared with", "rules": [3, 14], "why": "Rule 3 asks for periods matched by date, and rule 14 puts the opening sentence first."},
+  {"text": "The reported margin includes special items, so the adjusted (non-GAAP) margin is", "rules": [14], "why": "Opening sentence says what the reader must know before any result, here the basis of the two margins."},
+  {"text": "The MD&A text gives +1.3 points for the remaining organic and other", "rules": [7], "why": "Rule 7 says to mention a printed difference for the same item and period."},
+  {"text": "The excerpts do not explain the gap, so I use the table, because it closes", "rules": [7, 8], "why": "Rule 7 asks for a mention, rule 8 says to use the printed figure; I used the table because it closes to the printed margin."},
+  {"text": "Calculation", "rules": [14], "why": "Second section of the answer order in rule 14."},
+  {"text": "Formula: change in operating income margin = margin 2022 - margin 2021, in", "rules": [9], "why": "Rule 9 asks for the formula in one line."},
+  {"text": "The margins are printed, not recalculated.", "rules": [8], "why": "Rule 8 says to use printed figures as printed."},
+  {"text": "Reported: 19.1% - 20.8% = -1.7 points [4][6]. Tool: -1.7.", "rules": [9, 16], "why": "Steps with the values the tool returned; the tools block is unnumbered, so the tool values are not cited by number."},
+  {"text": "Bridge check: 20.8 + 1.4 + 1.0 - 2.4 - 1.7 = 19.1.", "rules": [9], "why": "Step with the printed values and the tool result."},
+  {"text": "Adjusted (excluding special items): 20.8% - 22.2% = -1.4 points [3][6].", "rules": [9, 10], "why": "Both sides are adjusted margins, so they are like with like."},
+  {"text": "2022 special items, net: -6.7 - 0.2 + 8.0 - 0.1 - 0.3 - 2.4 = -1.7 points [1].", "rules": [9], "why": "Step with the printed special-item rows."},
+  {"text": "Cost lines as a percentage of net sales, 2022 vs 2021: 3.0 + 6.1 - 0.2 - 8.0 + 0.8 = 1.7", "rules": [9, 10], "why": "All lines are percent of sales, so the same scope applies."},
+  {"text": "Size ranking of the six 2022 special items, largest first (compare tool) [1]:", "rules": [17], "why": "Rule 17 says to sort a ranking by result."},
+  {"text": "Driver in the margin bridge, 2022 vs 2021 | Effect on operating margin (percentage points) | Reason", "rules": [17, 14, 12, 16], "why": "Table for two periods; reason column only where the excerpts state a reason; figures carry n citations."},
+  {"text": "Total change, reported (20.8% to 19.1%) | -1.7 [1][6] | 20.8 + 1.4 + 1.0 - 2.4 - 1.7 = 19.1", "rules": [17], "why": "Last table row gives the printed total and its check."},
+  {"text": "Conclusion", "rules": [14], "why": "Last section of the answer order in rule 14."},
+  {"text": "Operating margin fell 1.7 points, from 20.8% to 19.1%: 1.4 points come from", "rules": [14, 16], "why": "Key result in bold, figures with unit and percentages to one decimal."},
+  {"text": "Operating margin is a useful measure for 3M here, but the reported figure", "rules": [14], "why": "The conclusion carries the limit that changes its meaning, which answers the second half of the question."},
+  {"text": "Special items cut the margin by 1.7 points in 2022, against 1.4 points", "rules": [14], "why": "Limit sentence kept inside the conclusion, after the key result."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"3M's operating margin fell 1.7 points", "rules": ["none"], "why": "The metadata block has no rule number; I wrote it in the format it gives."}
+ ],
+ "conflicts": [
+  {"a": "use the later report, or within one report the main financial statement, and mention the difference", "b": "If the figure, ratio or change asked for is printed, use it as printed, unless rule 10 applies.", "chosen": "I used the bridge table's 1.0 and mentioned the 1.3 in the text. Neither source is the main financial statement, so rule 7 does not settle it; the table is the only one that closes to the printed margin."},
+  {"a": "Leave out what the question did not ask for.", "b": "A list gives every item the excerpts name.", "chosen": "I listed all six 2022 special items, because the question asks what drove the change and rule 15's list rule covers that case."},
+  {"a": "Table: when two or more companies or periods are compared.", "b": "Use only the parts the question needs, in this order", "chosen": "I kept the table because two periods are compared and the reasons column answers the question; I dropped separate narrative sections for the same reasons."}
+ ],
+ "unclear": [
+  {"words": "Give the change of a percentage in percentage points.", "readings": "(a) only the changes in margin need the points unit; (b) every printed change in percent of sales, including cost lines, needs the points unit too."},
+  {"words": "anything a note for this question asks you to say", "readings": "(a) the note only says to answer for the named sources, so nothing extra goes in the opening; (b) the note expects a source statement in the opening sentence."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "In the calculation bullets, the first figures (19.1%, 20.8%) appear without the company and period label at first appearance; the label is only in the opening and the heading."}
+ ],
+ "hesitations": "I was least sure how to present the +1.4 line (2021 special items not repeated): it is correct in the printed bridge, but it can look like a driver of the decline, so the conclusion splits the 1.7-point fall into 1.4 from the adjusted margin and 0.3 from special items. The choice of 1.0 over the text's 1.3 for organic items was the other close call."
+}

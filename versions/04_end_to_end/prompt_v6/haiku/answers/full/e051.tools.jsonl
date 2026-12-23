@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "4,440 - 50"}, "result": "{\"value\": 4390}"}
+{"name": "calculate", "arguments": {"expression": "1.5 * 1,000 - 0"}, "result": "{\"value\": 1500}"}

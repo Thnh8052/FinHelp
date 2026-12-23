@@ -1,0 +1,2 @@
+{"name": "compare", "arguments": {"items": [{"label": "Costco", "value": "3699"}, {"label": "Nike", "value": "2050"}, {"label": "Walmart", "value": "10300"}]}, "result": "{\"highest\": \"Walmart\", \"lowest\": \"Nike\", \"descending\": [{\"rank\": 1, \"label\": \"Walmart\", \"value\": 10300}, {\"rank\": 2, \"label\": \"Costco\", \"value\": 3699}, {\"rank\": 3, \"label\": \"Nike\", \"value\": 2050}]}"}
+{"name": "calculate", "arguments": {"expression": "10.3*1000"}, "result": "{\"value\": 10300}"}

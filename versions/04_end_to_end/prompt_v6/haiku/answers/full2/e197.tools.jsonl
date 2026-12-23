@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "(600.0 * 4.800 + 600.0 * 4.950 + 800.0 * 5.450) / (600.0 + 600.0 + 800.0)"}, "result": "{\"value\": 5.105}"}
+{"name": "calculate", "arguments": {"expression": "600.0 + 600.0 + 800.0"}, "result": "{\"value\": 2000}"}

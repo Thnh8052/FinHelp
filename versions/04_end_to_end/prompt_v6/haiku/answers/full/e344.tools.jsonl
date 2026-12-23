@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "180 - 162"}, "result": "{\"value\": 18}"}
+{"name": "calculate", "arguments": {"expression": "(180 - 162) / 162"}, "result": "{\"value\": 0.1111111111}"}

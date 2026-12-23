@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "9,496 / 153,311"}, "result": "{\"value\": 0.0619394564}"}
+{"name": "calculate", "arguments": {"expression": "11,987 / 256,776"}, "result": "{\"value\": 0.0466827118}"}
+{"name": "calculate", "arguments": {"expression": "9,454 / 153,290"}, "result": "{\"value\": 0.0616739513}"}
+{"name": "calculate", "arguments": {"expression": "(11,987 / 256,776 - 9,496 / 153,311) * 100"}, "result": "{\"value\": -1.5256744619}"}

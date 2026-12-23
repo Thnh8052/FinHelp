@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "(1655 - 1700) / 1700 * 100"}, "result": "{\"value\": -2.6470588235}"}
+{"name": "compare", "arguments": {"items": [{"label": "Dividends 2023 H1", "value": "1655"}, {"label": "Dividends 2022 H1", "value": "1700"}]}, "result": "{\"highest\": \"Dividends 2022 H1\", \"lowest\": \"Dividends 2023 H1\", \"descending\": [{\"rank\": 1, \"label\": \"Dividends 2022 H1\", \"value\": 1700}, {\"rank\": 2, \"label\": \"Dividends 2023 H1\", \"value\": 1655}]}"}

@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "Calculation — Quick ratio = (Cash and cash equivalents + Marketable securities - current + Accounts receivable - net) ÷ Total current liabilities", "rules": ["16", "9", "14"], "why": "Rule 16 asks for a formula line first, and rule 9 says to state the standard formula used."},
+  {"text": "- Quick assets: $4,258 + $56 + $4,947 = $9,261 million [3]", "rules": ["16", "19", "4"], "why": "Steps with values follow the formula, and rule 19 and rule 4 ask for company, unit and the excerpt number."},
+  {"text": "- Quick ratio: $9,261 ÷ $10,936 = 0.85 (June 30, 2023; $ millions as printed [3])", "rules": ["19", "8", "13"], "why": "Rule 8 says to calculate from printed figures and rule 19 says to round ratios to two decimals."},
+  {"text": "The standard version above leaves out inventories and prepaids. The other common version, (Total current assets", "rules": ["9"], "why": "Rule 9 says that when a measure has several common versions, say which one was used and give the other."},
+  {"text": "Conclusion: Yes, the liquidity profile is reasonably healthy, but the quick ratio does not show it alone.", "rules": ["16", "17"], "why": "Rule 17 asks for a clear side on a healthy-or-not question, and rule 16 puts the conclusion last."},
+  {"text": "answer_meta block with status answered, short answer and citations 1, 2, 3", "rules": ["note", "language"], "why": "The metadata block is required after the answer, and the short answer is written in English because the question is in English."}
+ ],
+ "conflicts": [
+  {"a": "Give the conclusion: answer each thing that was asked, in the order it was asked, key results in **bold**. It agrees with the values above, gives any limit that changes its meaning, and does not repeat anything already said above", "b": "take a side, say which common measure you used, and give the figure it rests on", "chosen": "I took the side Yes and gave the 0.85 figure again in the conclusion, because rule 17 asks for the figure it rests on; this breaks the no-repeat part of rule 16, which I did not weigh enough."}
+ ],
+ "unclear": [
+  {"words": "Give the conclusion: answer each thing that was asked", "readings": "Either restate the key figure in the conclusion so it stands alone, or only add the new judgement and never restate any number."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion restates 0.85 and the 1.0 benchmark, which were already said in the calculation part; I did not fully avoid repeating them."}
+ ],
+ "hesitations": "I was least sure whether Yes with a caveat is the clear side that rule 17 asks for, since the caveat that the quick ratio alone does not show it may read as hedging."
+}

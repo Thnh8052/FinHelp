@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "Calculation: ROA = FY2022 net income / ((total assets at 31 Dec 2021 + total assets at 31 Dec 2022) / 2)", "rules": ["16", "19", "9"], "why": "Rule 16 asks for a Calculation line with the formula in one line; rule 9 says to state the standard formula used."},
+  {"text": "Net income attributable to The AES Corporation, FY2022: $(546) million [1]", "rules": ["19", "6", "2"], "why": "Rule 19 asks for company, period, unit and the excerpt number at first appearance; rule 2 requires the figure from the excerpts."},
+  {"text": "Total assets at 31 Dec 2022: $38,363 million [1]; Total assets at 31 Dec 2021: $32,963 million [1]", "rules": ["19", "2", "4"], "why": "Figures taken from the excerpt with printed currency and scale kept, as rule 4 requires."},
+  {"text": "Average total assets = (38,363 + 32,963) / 2 = $35,663 million", "rules": ["16", "9"], "why": "Steps follow the formula line with their values, and the average uses the formula's named items."},
+  {"text": "ROA = -546 / 35,663 = -0.0153 = **-1.53%**", "rules": ["9", "19", "13"], "why": "The question gives its own rounding of two decimals, which is followed; rule 13 governs the sign of the change."},
+  {"text": "FY2022 return on assets (ROA) for AES is **-1.53%**. Amounts are in USD millions as printed.", "rules": ["16", "4", "19"], "why": "Conclusion answers the question with the key result in bold and states the printed currency and scale."},
+  {"text": "The net income used is the amount attributable to The AES Corporation; the consolidated net loss before noncontrolling interests would give a different result.", "rules": ["6", "9"], "why": "Rule 6 asks to say briefly what the chosen figure includes when several could fit."},
+  {"text": "<answer_meta> block with status answered, short answer and citations [1]", "rules": ["none"], "why": "The metadata block is removed before display; it is a format instruction not tied to a numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "take the closest name and say briefly what it includes", "b": "If none is clearly closer, give both.", "chosen": "I took the attributable net income as the closest name and only mentioned the consolidated figure in words, without its number, because the closest name was arguably clear and the question's formula did not name the other figure."}
+ ],
+ "unclear": [
+  {"words": "net income", "readings": "Net income attributable to The AES Corporation (-546) or consolidated net income before noncontrolling interests (-505)."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether the question's net income meant the attributable figure (-546) or the consolidated figure (-505); I chose -546 and only mentioned the other in words."
+}

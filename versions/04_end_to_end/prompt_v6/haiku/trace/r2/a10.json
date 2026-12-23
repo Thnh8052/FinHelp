@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {"text": "The excerpts do not give Boeing's number of shares repurchased for 2016, so its implied average price cannot be calculated.", "rules": ["11", "16"], "why": "Rule 11 says to name the missing figure first, and rule 16 allows an opening sentence for a missing figure."},
+  {"text": "Only the amount spent is printed for the full year.", "rules": ["11"], "why": "Rule 11 asks to say which figure was not found, so I said the amount is the only figure printed."},
+  {"text": "Calculation: implied average price per share = amount spent on repurchases ÷ shares repurchased", "rules": ["16", "9"], "why": "Rule 16 asks for the formula in one line, and rule 9 asks to state the formula when the question gives none."},
+  {"text": "| Company | Period | Amount spent (USD millions) | Shares repurchased | Implied average price per share (USD) |", "rules": ["20", "10", "19"], "why": "Rule 20 sets the table format for two companies, rule 10 asks for like-with-like, and rule 19 asks for the unit and the [n] citations."},
+  {"text": "Lockheed Martin spent $1,200 million on repurchases of common stock in 2019 for 3.5 million shares, an implied average of $342.86 per share.", "rules": ["16", "19", "13"], "why": "The conclusion gives the key result in bold, and rule 19 asks for the company, period and unit of each figure."},
+  {"text": "The note rounds the share count to 3.5 million, so the price is approximate.", "rules": ["16", "10"], "why": "The conclusion gives the limit that changes its meaning, and I took it from the rounding in the note."},
+  {"text": "Boeing spent $7,001 million on common shares repurchased in 2016 [11], but the excerpts do not state how many shares that bought.", "rules": ["11", "19"], "why": "Rule 11 says to answer the other parts, and rule 19 asks for the [n] citation."},
+  {"text": "The nearest printed figure is 3,744,301 shares bought in the fourth quarter of 2016 at an average of $136.46 [5].", "rules": ["11"], "why": "Rule 11 allows the nearest printed figure, under its real name, when it helps."},
+  {"text": "That covers one quarter only, so it does not give a full-year price, and no implied average price for Boeing is given.", "rules": ["11", "16"], "why": "The conclusion must give the limit that changes its meaning, and rule 16 says it should not repeat the table."},
+  {"text": "{\"status\": \"partial\", \"short_answer\": \"Lockheed Martin spent $1,200 million on repurchases in 2019 for 3.5 million shares ...\"}", "rules": ["none"], "why": "The metadata block is a format rule with no number, so I wrote it as the last block as the prompt asks."}
+ ],
+ "conflicts": [
+  {"a": "Never mix companies or periods.", "b": "Answer for them.", "chosen": "I kept each company with its own period in one table and never used Boeing's 2016 figure as a Lockheed 2019 figure, because the question asks for both companies and periods."}
+ ],
+ "unclear": [
+  {"words": "give the nearest printed figure, or the result it leads to, under its real name", "readings": "Either give the nearest printed quarter figure for Boeing, or give no figure at all because a quarter is not the full year."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "I wrote a stray line of \"```answer_meta\" just before the metadata block, which breaks the instruction to write exactly one valid JSON block; I could not fix it because the answer must not be revised."}
+ ],
+ "hesitations": "I was least sure whether to show Boeing's fourth-quarter share figure as the nearest printed figure, since it covers only one quarter and could be read as a full-year result, so I labelled it as one quarter only."
+}

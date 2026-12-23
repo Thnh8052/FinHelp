@@ -1,0 +1,18 @@
+{
+ "parts": [
+  {"text": "The restructuring costs line was not found in the income statement excerpt", "rules": ["11", "21"], "why": "Opening sentence names the missing figure first, as rule 11 requires."},
+  {"text": "Restructuring costs in AES Corporation's FY2022 income statement: 0 (in millions).", "rules": ["21", "19", "16"], "why": "Applied the question's own fallback of 0 as a bold conclusion with unit."},
+  {"text": "The Consolidated Statements of Operations for the year ended December 31, 2022 [1] has no restructuring line;", "rules": ["11", "19"], "why": "Rule 11 allows the nearest printed figures, so I named the two impairment lines with the excerpt number."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"AES Corporation's FY2022 income statement shows no restructuring costs, so the amount is 0.\", \"citations\": [1]}</answer_meta>", "rules": ["none"], "why": "The metadata format section, which has no numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "If a needed figure is not in the excerpts, say first which one was not found.", "b": "If it already answers the question, stop there.", "chosen": "Kept the opening sentence for the missing figure and still gave the bold fallback result, because the question asks for a number and the sentence alone gives none."}
+ ],
+ "unclear": [
+  {"words": "give the nearest printed figure, or the result it leads to", "readings": "Name one nearby printed line, or give only the fallback 0 with no other figures."}
+ ],
+ "not_followed": [
+  {"rule": "none", "why": "No rule was broken as far as I can see."}
+ ],
+ "hesitations": "I was least sure whether to name the impairment lines at all, since the question asked only for restructuring costs and the fallback of 0 already answers it."
+}

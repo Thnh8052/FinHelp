@@ -1,0 +1,18 @@
+{
+ "parts": [
+  {"text": "The property, plant and equipment (PP&E) balances for December 31, 2018 and", "rules": ["11", "16"], "why": "Rule 11 asks me to name the missing figure first, and rule 16 allows a short opening sentence for a missing figure."},
+  {"text": "FY2019 total net revenues are $6,489 million [4] (Activision Blizzard, FY2019, in millions", "rules": ["4", "14", "19"], "why": "I give the one printed figure I have, with its printed unit, company, period and excerpt number."},
+  {"text": "The missing part is the PP&E balance at December 31, 2018 and 2019, which is in the consolidated balance sheet", "rules": ["11", "21"], "why": "Rule 11 requires naming what was not found, and rule 21 says to report not-found information as not found."},
+  {"text": "Capital expenditures of $116 million in FY2019 [1] is a cash flow item, not a PP&E balance", "rules": ["11"], "why": "Rule 11 allows a nearest printed figure under its real name, and I added that it cannot replace the missing figure."},
+  {"text": "Send the balance sheet pages and the ratio can be calculated.", "rules": ["16"], "why": "The conclusion gives the next step and stays short, without repeating the figures above."},
+  {"text": "<answer_meta>{\"status\": \"partial\", \"short_answer\": \"The PP&E balances for FY2018 and FY2019 are not in the excerpts", "rules": ["none"], "why": "The metadata block is required by the prompt's metadata section, which has no numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "give the nearest printed figure, or the result it leads to, under its real name", "b": "Never estimate a missing figure or replace it silently", "chosen": "I gave the revenue as the printed numerator and capex as a labelled non-substitute, so nothing replaces the missing PP&E silently."}
+ ],
+ "unclear": [
+  {"words": "where it helps, give the nearest printed figure", "readings": "Give a printed figure that is closest in name to the missing one, or give the figure that is closest in value or in use."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether to mention the $116 million capital expenditures at all, since it is a cash flow item that could be mistaken for a PP&E figure. I kept it only to say it cannot replace the missing balance."
+}

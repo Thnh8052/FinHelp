@@ -1,0 +1,16 @@
+{"name": "calculate", "arguments": {"expression": "21828-21563"}, "result": "{\"value\": 265}"}
+{"name": "calculate", "arguments": {"expression": "11894-11035"}, "result": "{\"value\": 859}"}
+{"name": "calculate", "arguments": {"expression": "6757-6470"}, "result": "{\"value\": 287}"}
+{"name": "calculate", "arguments": {"expression": "40479-39068"}, "result": "{\"value\": 1411}"}
+{"name": "calculate", "arguments": {"expression": "(21828-21563)/21563*100"}, "result": "{\"value\": 1.2289570097}"}
+{"name": "calculate", "arguments": {"expression": "(11894-11035)/11035*100"}, "result": "{\"value\": 7.7843226099}"}
+{"name": "calculate", "arguments": {"expression": "(6757-6470)/6470*100"}, "result": "{\"value\": 4.4358578053}"}
+{"name": "calculate", "arguments": {"expression": "(40479-39068)/39068*100"}, "result": "{\"value\": 3.6116514795}"}
+{"name": "calculate", "arguments": {"expression": "21563/39068*100"}, "result": "{\"value\": 55.193508754}"}
+{"name": "calculate", "arguments": {"expression": "21828/40479*100"}, "result": "{\"value\": 53.9242570222}"}
+{"name": "compare", "arguments": {"items": [{"label": "Americas", "value": "1.2"}, {"label": "EMEA", "value": "7.8"}, {"label": "Asia Pacific", "value": "4.4"}]}, "result": "{\"highest\": \"EMEA\", \"lowest\": \"Americas\", \"descending\": [{\"rank\": 1, \"label\": \"EMEA\", \"value\": 7.8}, {\"rank\": 2, \"label\": \"Asia Pacific\", \"value\": 4.4}, {\"rank\": 3, \"label\": \"Americas\", \"value\": 1.2}]}"}
+{"name": "calculate", "arguments": {"expression": "53.9242570222-55.193508754"}, "result": "{\"value\": -1.2692517318}"}
+{"name": "calculate", "arguments": {"expression": "11035/39068*100"}, "result": "{\"value\": 28.2456230163}"}
+{"name": "calculate", "arguments": {"expression": "11894/40479*100"}, "result": "{\"value\": 29.3831369352}"}
+{"name": "calculate", "arguments": {"expression": "6470/39068*100"}, "result": "{\"value\": 16.5608682298}"}
+{"name": "calculate", "arguments": {"expression": "6757/40479*100"}, "result": "{\"value\": 16.6926060426}"}

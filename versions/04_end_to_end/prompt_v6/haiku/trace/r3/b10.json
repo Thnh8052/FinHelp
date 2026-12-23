@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "Calculation: Interest expense as % of revenue = interest expense ÷ revenue × 100", "rules": ["16", "9"], "why": "The question gives no formula, so I used the standard ratio, stated it, and labelled it Calculation."},
+  {"text": "In $ millions | FY2015 | FY2019 table with interest expense, revenue and ratio rows", "rules": ["16", "20", "19"], "why": "Two periods are compared, so rule 16 asks for a table, and rules 20 and 19 set its format and units."},
+  {"text": "Interest expense as a share of revenue rose from 0.5% in FY2015 to 1.2% in FY2019, a change of +0.6 percentage points.", "rules": ["16", "13", "19"], "why": "The conclusion answers the question, gives the change in percentage points, and rounds percentages to one decimal."},
+  {"text": "The two years are not fully comparable: FY2015 uses Interest expense, net (838), while FY2019 prints only Interest expense (3,035).", "rules": ["10", "6"], "why": "The sides use different printed lines, so rule 10 requires saying so; rule 6 picked the closest name."},
+  {"text": "FY2015 revenue is Net revenues and FY2019 is Total revenues.", "rules": ["10"], "why": "Different printed revenue names are a comparability point that rule 10 asks me to state."},
+  {"text": "The change is computed from unrounded values (0.547% to 1.182%).", "rules": ["19"], "why": "I added this to explain why the rounded figures do not subtract exactly to the stated change."},
+  {"text": "answer_meta block with status answered, short_answer and citations 1 and 2", "rules": ["none"], "why": "The metadata block is required by the system prompt's metadata section."}
+ ],
+ "conflicts": [
+  {"a": "Compare like with like: same definition, same length of period, both net or both gross", "b": "Use the figure whose name, period and scope ... fit the question", "chosen": "I used the printed Interest expense lines as the closest names and then stated the net versus gross difference, since the excerpts offer no net line for FY2019."}
+ ],
+ "unclear": [
+  {"words": "take the closest name and say briefly what it includes. If none is clearly closer, give both.", "readings": "Give only the closer FY2019 line (gross interest expense) versus give both FY2019 lines (gross and an implied net figure)."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The calculated ratio row (0.5%, 1.2%) has no [n] where it first appears; only the input figures carry [n]."}
+ ],
+ "hesitations": "Whether the FY2015 net interest (838) and the FY2019 gross interest (3,035) were the right pair, or whether the mismatch should have blocked the ratio entirely as not comparable."
+}

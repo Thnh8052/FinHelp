@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "1,725 / 8,592 * 100"}, "result": "{\"value\": 20.0768156425}"}
+{"name": "calculate", "arguments": {"expression": "11,420 / 55,355 * 100"}, "result": "{\"value\": 20.6304760184}"}
+{"name": "calculate", "arguments": {"expression": "1,947 / 8,592 * 100"}, "result": "{\"value\": 22.6606145251}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay net income margin", "value": "20.08%"}, {"label": "Intel net income margin", "value": "20.63%"}, {"label": "eBay continuing operations margin", "value": "22.66%"}]}, "result": "{\"highest\": \"eBay continuing operations margin\", \"lowest\": \"eBay net income margin\", \"descending\": [{\"rank\": 1, \"label\": \"eBay continuing operations margin\", \"value\": \"22.66%\"}, {\"rank\": 2, \"label\": \"Intel net income margin\", \"value\": \"20.63%\"}, {\"rank\": 3, \"label\": \"eBay net income margin\", \"value\": \"20.08%\"}]}"}

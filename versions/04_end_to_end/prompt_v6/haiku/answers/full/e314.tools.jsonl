@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(32,963 + 38,363) / 2"}, "result": "{\"value\": 35663}"}
+{"name": "calculate", "arguments": {"expression": "-505 / ((32,963 + 38,363) / 2) * 100"}, "result": "{\"value\": -1.416033424}"}
+{"name": "calculate", "arguments": {"expression": "-546 / ((32,963 + 38,363) / 2) * 100"}, "result": "{\"value\": -1.5309985139}"}

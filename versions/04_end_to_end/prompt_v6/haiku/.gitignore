@@ -1,0 +1,3 @@
+# question texts with their excerpts (61 MB), rebuilt by the build*.py scripts; the 12 hard ones are kept for run_c2.py
+items/*
+!items/c2base/

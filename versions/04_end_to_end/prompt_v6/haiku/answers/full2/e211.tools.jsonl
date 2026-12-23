@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "10,100 / 86,200 * 100"}, "result": "{\"value\": 11.716937355}"}
+{"name": "calculate", "arguments": {"expression": "113,000 / 263,000 * 100"}, "result": "{\"value\": 42.9657794677}"}
+{"name": "calculate", "arguments": {"expression": "86,200 - 62,600"}, "result": "{\"value\": 23600}"}
+{"name": "compare", "arguments": {"items": [{"label": "Coca-Cola 2019 US share", "value": "11.7%"}, {"label": "PepsiCo 2017 US share", "value": "43.0%"}]}, "result": "{\"highest\": \"PepsiCo 2017 US share\", \"lowest\": \"Coca-Cola 2019 US share\", \"descending\": [{\"rank\": 1, \"label\": \"PepsiCo 2017 US share\", \"value\": \"43%\"}, {\"rank\": 2, \"label\": \"Coca-Cola 2019 US share\", \"value\": \"11.7%\"}]}"}

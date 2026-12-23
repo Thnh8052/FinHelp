@@ -1,0 +1,1 @@
+{"name": "compare", "arguments": {"items": [{"label": "FY2021 reserve", "value": "148.8"}, {"label": "FY2023 reserve", "value": "47.7"}]}, "result": "{\"highest\": \"FY2021 reserve\", \"lowest\": \"FY2023 reserve\", \"descending\": [{\"rank\": 1, \"label\": \"FY2021 reserve\", \"value\": 148.8}, {\"rank\": 2, \"label\": \"FY2023 reserve\", \"value\": 47.7}]}"}

@@ -1,0 +1,230 @@
+{
+ "p01": {
+  "e": "e250",
+  "line": "with",
+  "question": "Compare Walmart's FY2015 revenue with Amazon's FY2018 revenue.",
+  "gold": "Only Walmart can be answered: its FY2015 revenue was $485,651M. No Amazon filing is included in the selected workspace, so Amazon's figure cannot be provided and no comparison can be made.",
+  "notes": [
+   "The selected reports do not show FY2018: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Amazon is among the selected sources. Use what the excerpts say about Amazon. If the question needs figures from Amazon's own report, say that they are missing for that reason."
+  ]
+ },
+ "p02": {
+  "e": "e008",
+  "line": "with",
+  "question": "How did AES's dividend-to-operating-cash-flow ratio change between FY2017 and FY2021?",
+  "gold": "AES FY2017: $317M / $2,489M = 12.74%; AES FY2021: $401M / $1,902M = 21.08%. The ratio rose by 8.34 percentage points.",
+  "notes": [
+   "Excerpts [4] and [5] print different figures for \"Net cash provided by operating activities\" in 2017: $ 2,489 in [4] (THE AES CORPORATION 10-K FY2017) and $ 2,504 in [5] (THE AES CORPORATION 10-K FY2021); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [4] and [5] print different figures for \"Net cash used in investing activities\" in 2017: (2,749) in [4] (THE AES CORPORATION 10-K FY2017) and (2,599) in [5] (THE AES CORPORATION 10-K FY2021); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "p03": {
+  "e": "e029",
+  "line": "without",
+  "question": "What was the revenue for fiscal 2021, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: Oracle $40,479M, Microsoft $168,088M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Microsoft Corporation 10-K FY2021; Oracle Corporation 10-K FY2021. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p04": {
+  "e": "e282",
+  "line": "with",
+  "question": "What was the revenue of the packaged food company in the selected filings for its most recent fiscal year, in USD millions?",
+  "gold": "The only matching company in the selected filings is General Mills. Its most recent fiscal year is FY2023, with net sales of $20,094.2 million.",
+  "notes": [
+   "The user named no company; the search chose General Mills, Inc. 10-K FY2023. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p05": {
+  "e": "e231",
+  "line": "without",
+  "question": "What was the revenue of the enterprise database software company in the selected filings for its most recent fiscal year, in USD millions?",
+  "gold": "The only matching company is Oracle; its most recent fiscal year in the workspace is FY2021, with revenue of $40,479M.",
+  "notes": [
+   "The user named no company; the search chose Oracle Corporation 10-K FY2021. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p06": {
+  "e": "e281",
+  "line": "with",
+  "question": "What was the operating income for the quarter ended June 30, 2023, in USD millions?",
+  "gold": "The question does not name a company, and two selected filings cover the quarter ended June 30, 2023: McDonald's reported operating income of $3,104.1M and Corning $279M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Corning Incorporated 10-Q FY2023 Q2; McDonald's Corporation earnings release FY2023 Q2. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p07": {
+  "e": "e220",
+  "line": "without",
+  "question": "Compare MGM Resorts' and Caesars Entertainment's FY2016 net revenues.",
+  "gold": "Only MGM Resorts can be answered: its FY2016 net revenues were $9,455.1M. No Caesars Entertainment filing is in the selected workspace (or in the available sources), so Caesars' figure cannot be provided and no comparison can be made.",
+  "notes": [
+   "No report of Caesars Entertainment is among the selected sources. Use what the excerpts say about Caesars Entertainment. If the question needs figures from Caesars Entertainment's own report, say that they are missing for that reason."
+  ]
+ },
+ "p08": {
+  "e": "e108",
+  "line": "with",
+  "question": "Compare Amazon's FY2018 net sales with Walmart's FY2015 net sales.",
+  "gold": "Only Amazon can be answered: its FY2018 total net sales were $232,887M. No Walmart filing is included in the selected workspace, so Walmart's figure cannot be provided.",
+  "notes": [
+   "The selected reports do not show FY2015: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Walmart is among the selected sources. Use what the excerpts say about Walmart. If the question needs figures from Walmart's own report, say that they are missing for that reason."
+  ]
+ },
+ "p09": {
+  "e": "e345",
+  "line": "without",
+  "question": "Compare FedEx's FY2023 revenue with Walmart's FY2015 revenue.",
+  "gold": "Only half of the comparison can be answered: FedEx's FY2023 revenue was $90,155M, but no Walmart filing is included in the selected workspace, so Walmart's FY2015 revenue cannot be provided.",
+  "notes": [
+   "The selected reports do not show FY2015: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Walmart is among the selected sources. Use what the excerpts say about Walmart. If the question needs figures from Walmart's own report, say that they are missing for that reason."
+  ]
+ },
+ "p10": {
+  "e": "e008",
+  "line": "without",
+  "question": "How did AES's dividend-to-operating-cash-flow ratio change between FY2017 and FY2021?",
+  "gold": "AES FY2017: $317M / $2,489M = 12.74%; AES FY2021: $401M / $1,902M = 21.08%. The ratio rose by 8.34 percentage points.",
+  "notes": [
+   "Excerpts [4] and [5] print different figures for \"Net cash provided by operating activities\" in 2017: $ 2,489 in [4] (THE AES CORPORATION 10-K FY2017) and $ 2,504 in [5] (THE AES CORPORATION 10-K FY2021); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [4] and [5] print different figures for \"Net cash used in investing activities\" in 2017: (2,749) in [4] (THE AES CORPORATION 10-K FY2017) and (2,599) in [5] (THE AES CORPORATION 10-K FY2021); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "p11": {
+  "e": "e281",
+  "line": "without",
+  "question": "What was the operating income for the quarter ended June 30, 2023, in USD millions?",
+  "gold": "The question does not name a company, and two selected filings cover the quarter ended June 30, 2023: McDonald's reported operating income of $3,104.1M and Corning $279M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Corning Incorporated 10-Q FY2023 Q2; McDonald's Corporation earnings release FY2023 Q2. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p12": {
+  "e": "e231",
+  "line": "with",
+  "question": "What was the revenue of the enterprise database software company in the selected filings for its most recent fiscal year, in USD millions?",
+  "gold": "The only matching company is Oracle; its most recent fiscal year in the workspace is FY2021, with revenue of $40,479M.",
+  "notes": [
+   "The user named no company; the search chose Oracle Corporation 10-K FY2021. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p13": {
+  "e": "e223",
+  "line": "without",
+  "question": "What was the revenue for fiscal 2015, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: eBay $8,592M, Intel $55,355M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose eBay Inc. 10-K FY2015; Intel Corporation 10-K FY2015. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p14": {
+  "e": "e250",
+  "line": "without",
+  "question": "Compare Walmart's FY2015 revenue with Amazon's FY2018 revenue.",
+  "gold": "Only Walmart can be answered: its FY2015 revenue was $485,651M. No Amazon filing is included in the selected workspace, so Amazon's figure cannot be provided and no comparison can be made.",
+  "notes": [
+   "The selected reports do not show FY2018: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Amazon is among the selected sources. Use what the excerpts say about Amazon. If the question needs figures from Amazon's own report, say that they are missing for that reason."
+  ]
+ },
+ "p15": {
+  "e": "e117",
+  "line": "with",
+  "question": "Compare the operating cash flow margin of Johnson & Johnson in FY2017, Johnson & Johnson in FY2018 and PepsiCo in FY2017. Which was highest?",
+  "gold": "Johnson & Johnson FY2017: $21,056M / $76,450M = 27.54%; Johnson & Johnson FY2018: $22,201M / $81,581M = 27.21%; PepsiCo FY2017: $9,994M / $63,525M = 15.73%. Highest: Johnson & Johnson FY2017.",
+  "notes": [
+   "Excerpts [4] and [5] print different figures for \"Cost of products sold\" in 2017: 25,354 in [4] (Johnson & Johnson 10-K FY2017) and 25,439 in [5] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [4] and [5] print different figures for \"Cost of products sold\" in 2016: 21,685 in [4] (Johnson & Johnson 10-K FY2017) and 21,789 in [5] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [4] and [5] print different figures for \"Gross profit\" in 2017: 51,096 in [4] (Johnson & Johnson 10-K FY2017) and 51,011 in [5] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "p16": {
+  "e": "e108",
+  "line": "without",
+  "question": "Compare Amazon's FY2018 net sales with Walmart's FY2015 net sales.",
+  "gold": "Only Amazon can be answered: its FY2018 total net sales were $232,887M. No Walmart filing is included in the selected workspace, so Walmart's figure cannot be provided.",
+  "notes": [
+   "The selected reports do not show FY2015: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Walmart is among the selected sources. Use what the excerpts say about Walmart. If the question needs figures from Walmart's own report, say that they are missing for that reason."
+  ]
+ },
+ "p17": {
+  "e": "e345",
+  "line": "with",
+  "question": "Compare FedEx's FY2023 revenue with Walmart's FY2015 revenue.",
+  "gold": "Only half of the comparison can be answered: FedEx's FY2023 revenue was $90,155M, but no Walmart filing is included in the selected workspace, so Walmart's FY2015 revenue cannot be provided.",
+  "notes": [
+   "The selected reports do not show FY2015: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Walmart is among the selected sources. Use what the excerpts say about Walmart. If the question needs figures from Walmart's own report, say that they are missing for that reason."
+  ]
+ },
+ "p18": {
+  "e": "e241",
+  "line": "with",
+  "question": "What restructuring and other exit cost reserve balances did General Mills report at the end of fiscal 2021 and fiscal 2023, and through what year did PepsiCo extend its 2014 Multi-Year Productivity Plan according to its FY2017 10-K?",
+  "gold": "General Mills' restructuring and other exit cost reserve (included in other current liabilities) rose from $17.8 million at May 31, 2020 to $148.8 million at May 30, 2021, driven by $143.9 million of fiscal 2021 charges; it was $47.7 million at May 28, 2023 (from $36.8 million at May 29, 2022). PepsiCo expanded and extended its 2014 Productivity Plan through the end of 2019.",
+  "notes": [
+   "The selected reports do not show FY2014: say those figures are not in the selected sources, answer the rest, never use another year's figure instead."
+  ]
+ },
+ "p19": {
+  "e": "e241",
+  "line": "without",
+  "question": "What restructuring and other exit cost reserve balances did General Mills report at the end of fiscal 2021 and fiscal 2023, and through what year did PepsiCo extend its 2014 Multi-Year Productivity Plan according to its FY2017 10-K?",
+  "gold": "General Mills' restructuring and other exit cost reserve (included in other current liabilities) rose from $17.8 million at May 31, 2020 to $148.8 million at May 30, 2021, driven by $143.9 million of fiscal 2021 charges; it was $47.7 million at May 28, 2023 (from $36.8 million at May 29, 2022). PepsiCo expanded and extended its 2014 Productivity Plan through the end of 2019.",
+  "notes": [
+   "The selected reports do not show FY2014: say those figures are not in the selected sources, answer the rest, never use another year's figure instead."
+  ]
+ },
+ "p20": {
+  "e": "e117",
+  "line": "without",
+  "question": "Compare the operating cash flow margin of Johnson & Johnson in FY2017, Johnson & Johnson in FY2018 and PepsiCo in FY2017. Which was highest?",
+  "gold": "Johnson & Johnson FY2017: $21,056M / $76,450M = 27.54%; Johnson & Johnson FY2018: $22,201M / $81,581M = 27.21%; PepsiCo FY2017: $9,994M / $63,525M = 15.73%. Highest: Johnson & Johnson FY2017.",
+  "notes": [
+   "Excerpts [4] and [5] print different figures for \"Cost of products sold\" in 2017: 25,354 in [4] (Johnson & Johnson 10-K FY2017) and 25,439 in [5] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [4] and [5] print different figures for \"Cost of products sold\" in 2016: 21,685 in [4] (Johnson & Johnson 10-K FY2017) and 21,789 in [5] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [4] and [5] print different figures for \"Gross profit\" in 2017: 51,096 in [4] (Johnson & Johnson 10-K FY2017) and 51,011 in [5] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "p21": {
+  "e": "e220",
+  "line": "with",
+  "question": "Compare MGM Resorts' and Caesars Entertainment's FY2016 net revenues.",
+  "gold": "Only MGM Resorts can be answered: its FY2016 net revenues were $9,455.1M. No Caesars Entertainment filing is in the selected workspace (or in the available sources), so Caesars' figure cannot be provided and no comparison can be made.",
+  "notes": [
+   "No report of Caesars Entertainment is among the selected sources. Use what the excerpts say about Caesars Entertainment. If the question needs figures from Caesars Entertainment's own report, say that they are missing for that reason."
+  ]
+ },
+ "p22": {
+  "e": "e029",
+  "line": "with",
+  "question": "What was the revenue for fiscal 2021, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: Oracle $40,479M, Microsoft $168,088M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Microsoft Corporation 10-K FY2021; Oracle Corporation 10-K FY2021. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p23": {
+  "e": "e223",
+  "line": "with",
+  "question": "What was the revenue for fiscal 2015, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: eBay $8,592M, Intel $55,355M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose eBay Inc. 10-K FY2015; Intel Corporation 10-K FY2015. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "p24": {
+  "e": "e282",
+  "line": "without",
+  "question": "What was the revenue of the packaged food company in the selected filings for its most recent fiscal year, in USD millions?",
+  "gold": "The only matching company in the selected filings is General Mills. Its most recent fiscal year is FY2023, with net sales of $20,094.2 million.",
+  "notes": [
+   "The user named no company; the search chose General Mills, Inc. 10-K FY2023. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ }
+}

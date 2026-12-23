@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "The FY2016 balance-sheet figures come from the comparative column of the FY2017 10-K, which is", "rules": ["note"], "why": "The note asks to say that years not the report's own fiscal year come from the comparative columns."},
+  {"text": "Calculation: DPO = 365 × (average accounts payable, FY2016 and FY2017) / (FY2017 cost of sales + change in inventories,", "rules": ["16", "9"], "why": "Rule 16 asks for a one-line formula first; rule 9 says to follow the question's own formula."},
+  {"text": "Average accounts payable = (25,309 + 34,616) / 2 = 29,962.5 (in millions) [2]", "rules": ["16", "19"], "why": "Rule 16 asks for the steps with values; rule 19 asks for units and the excerpt number."},
+  {"text": "Change in inventories = 16,047 − 11,461 = 4,586 (in millions) [2]", "rules": ["13", "19"], "why": "Rule 13 defines change as later minus earlier; rule 19 asks for units and the excerpt number."},
+  {"text": "FY2017 cost of sales (the COGS line in the Consolidated Statements of Operations) = 111,934 (in millions) [4]", "rules": ["6", "19"], "why": "Rule 6 asks to take the closest named figure; the question's COGS maps to the printed Cost of sales line."},
+  {"text": "Denominator = 111,934 + 4,586 = 116,520 (in millions)", "rules": ["16"], "why": "Rule 16 asks for the steps with their values."},
+  {"text": "DPO = 365 × 29,962.5 / 116,520 = 93.857…", "rules": ["9", "19"], "why": "Rule 9 asks to follow the question's rounding; the unrounded value is shown before rounding to two decimals."},
+  {"text": "Amazon's FY2017 days payable outstanding (DPO) is 93.86 days.", "rules": ["16", "14", "19"], "why": "Rule 16 asks for the conclusion in bold; rule 14 asks for the question's language; rule 19 asks for the unit."},
+  {"text": "answer_meta block", "rules": ["note"], "why": "The metadata block is required by the metadata section of the prompt."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Round calculated percentages to one decimal and ratios to two.", "readings": "Rule 19 rounds ratios to two decimals; the question's own rounding (two decimal places) was used instead, as rule 9 says."}
+ ],
+ "not_followed": [
+  {"rule": "tools", "why": "I computed the average accounts payable, the change in inventories and the denominator in my head and only sent the full expression to calculate; the rule asks for calculate on each figure computed."}
+ ],
+ "hesitations": "I was least sure whether the FY2016 balance-sheet figures needed the opening sentence required by the note, or whether it was only a period label; I kept one short sentence for it."
+}

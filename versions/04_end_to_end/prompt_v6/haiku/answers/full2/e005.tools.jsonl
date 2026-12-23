@@ -1,0 +1,1 @@
+{"name": "compare", "arguments": {"items": [{"label": "Coca-Cola", "value": "1,392"}, {"label": "CVS", "value": "20,522"}]}, "result": "{\"highest\": \"CVS\", \"lowest\": \"Coca-Cola\", \"descending\": [{\"rank\": 1, \"label\": \"CVS\", \"value\": 20522}, {\"rank\": 2, \"label\": \"Coca-Cola\", \"value\": 1392}]}"}

@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "19,881 / 81,797"}, "result": "{\"value\": 0.2430529237}"}
+{"name": "calculate", "arguments": {"expression": "1,487,610 / 8,187,301"}, "result": "{\"value\": 0.1816972406}"}
+{"name": "calculate", "arguments": {"expression": "1,029 / 7,287"}, "result": "{\"value\": 0.1412103746}"}
+{"name": "calculate", "arguments": {"expression": "1,267 / 8,603"}, "result": "{\"value\": 0.1472742067}"}
+{"name": "compare", "arguments": {"items": [{"label": "Apple", "value": "0.2430529237"}, {"label": "Netflix", "value": "0.1816972406"}, {"label": "PayPal", "value": "0.1412103746"}, {"label": "Salesforce", "value": "0.1472742067"}]}, "result": "{\"highest\": \"Apple\", \"lowest\": \"PayPal\", \"descending\": [{\"rank\": 1, \"label\": \"Apple\", \"value\": 0.2430529237}, {\"rank\": 2, \"label\": \"Netflix\", \"value\": 0.1816972406}, {\"rank\": 3, \"label\": \"Salesforce\", \"value\": 0.1472742067}, {\"rank\": 4, \"label\": \"PayPal\", \"value\": 0.1412103746}]}"}

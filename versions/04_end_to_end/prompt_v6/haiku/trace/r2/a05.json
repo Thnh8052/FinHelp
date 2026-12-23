@@ -1,0 +1,23 @@
+{
+ "parts": [
+  {"text": "Microsoft's fiscal year 2021 ended June 30, 2021, while JPMorgan Chase's ended", "rules": ["3", "16"], "why": "Rule 3 asks to say a period match once, and rule 16 allows an opening sentence for it."},
+  {"text": "Return on equity (ROE) = net income ÷ average total stockholders' equity, for Microsoft:", "rules": ["16", "9", "13", "8"], "why": "Calculation label and formula line required by rule 16; rule 9 says to state the standard formula; rule 8 says calculate from printed figures when no figure is printed."},
+  {"text": "JPMorgan's ROE is the figure printed in its report.", "rules": ["8"], "why": "Rule 8 says to use a printed figure as printed."},
+  {"text": "Company (FY2021, USD millions) | Net income | Average stockholders' equity | ROE", "rules": ["20", "19"], "why": "Rule 20 sets the table format and rule 19 requires the company, period and unit."},
+  {"text": "Microsoft's return on equity was higher: 47.1% against 19% for JPMorgan Chase", "rules": ["16", "17", "19"], "why": "Conclusion answers the yes/no-style comparison first and gives the key results in bold; rule 19 for the citations."},
+  {"text": "The two sides are not fully comparable: JPMorgan's 19% is printed on a common-equity basis", "rules": ["10", "8"], "why": "Rule 10 requires saying in the conclusion when the sides are not fully comparable."},
+  {"text": "Using Microsoft's year-end equity instead (61,271 ÷ 141,988) gives 43.2%, which is still higher.", "rules": ["9", "10"], "why": "Rule 9 asks to say which version was used when several exist; the alternative shows the result holds."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": ...}</answer_meta> metadata block", "rules": ["none"], "why": "The metadata block is required by the metadata section; no numbered rule covers it."}
+ ],
+ "conflicts": [
+  {"a": "use it as printed, unless rule 10 applies", "b": "If the printed figures differ in this, calculate every side with one formula and also mention the printed one.", "chosen": "I used the printed 19% for JPMorgan because its exact formula is not in the excerpts, so I could not recalculate it on Microsoft's basis; I then said in the conclusion that the sides are not fully comparable, which rule 10 allows when calculation is not possible."}
+ ],
+ "unclear": [
+  {"words": "the closest name and say briefly what it includes", "readings": "Either map the question's return on equity to the printed return on common equity, or treat them as different measures and give both."},
+  {"words": "use the standard formula, state it, and calculate with exactly the items it names", "readings": "Either use average equity over the year (opening and closing balances), or use year-end equity only."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The Calculation line and the conclusion give 141,988, 118,304 and 61,271 without an [n] at their first appearance in that line; I cited the excerpts only in the table."}
+ ],
+ "hesitations": "I was least sure whether to use average or year-end equity for Microsoft and whether to map the question's return on equity to JPMorgan's printed return on common equity; I chose average equity and the printed figure, and flagged the difference."
+}

@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "1,655 - 1,700"}, "result": "{\"value\": -45}"}
+{"name": "calculate", "arguments": {"expression": "(3.00 - 2.98) / 2.98 * 100"}, "result": "{\"value\": 0.6711409396}"}
+{"name": "compare", "arguments": {"items": [{"label": "2022 six months", "value": "1,700"}, {"label": "2023 six months", "value": "1,655"}, {"label": "2023 per share", "value": "3.00"}, {"label": "2022 per share", "value": "2.98"}]}, "result": "{\"highest\": \"2022 six months\", \"lowest\": \"2022 per share\", \"descending\": [{\"rank\": 1, \"label\": \"2022 six months\", \"value\": 1700}, {\"rank\": 2, \"label\": \"2023 six months\", \"value\": 1655}, {\"rank\": 3, \"label\": \"2023 per share\", \"value\": 3}, {\"rank\": 4, \"label\": \"2022 per share\", \"value\": 2.98}]}"}
+{"name": "calculate", "arguments": {"expression": "(1,655 - 1,700) / 1,700 * 100"}, "result": "{\"value\": -2.6470588235}"}

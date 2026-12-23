@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "127 - (-373)"}, "result": "{\"value\": 500}"}
+{"name": "calculate", "arguments": {"expression": "451 - 127"}, "result": "{\"value\": 324}"}
+{"name": "calculate", "arguments": {"expression": "-33 - (-498)"}, "result": "{\"value\": 465}"}
+{"name": "calculate", "arguments": {"expression": "337 - (-33)"}, "result": "{\"value\": 370}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2016 operating income", "value": "-373"}, {"label": "FY2017 operating income", "value": "127"}, {"label": "FY2018 operating income", "value": "451"}]}, "result": "{\"highest\": \"FY2018 operating income\", \"lowest\": \"FY2016 operating income\", \"descending\": [{\"rank\": 1, \"label\": \"FY2018 operating income\", \"value\": 451}, {\"rank\": 2, \"label\": \"FY2017 operating income\", \"value\": 127}, {\"rank\": 3, \"label\": \"FY2016 operating income\", \"value\": -373}]}"}

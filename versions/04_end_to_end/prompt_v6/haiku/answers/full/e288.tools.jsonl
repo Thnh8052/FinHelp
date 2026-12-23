@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "5,247 + 41,990"}, "result": "{\"value\": 47237}"}
+{"name": "calculate", "arguments": {"expression": "5,247 + 41,990 - (2,749 + 47,032)"}, "result": "{\"value\": -2544}"}
+{"name": "calculate", "arguments": {"expression": "(5,247 + 41,990 - (2,749 + 47,032)) / (2,749 + 47,032) * 100"}, "result": "{\"value\": -5.1103834796}"}
+{"name": "compare", "arguments": {"items": [{"label": "Total debt FY2023", "value": "47,237"}, {"label": "Total debt FY2022", "value": "49,781"}]}, "result": "{\"highest\": \"Total debt FY2022\", \"lowest\": \"Total debt FY2023\", \"descending\": [{\"rank\": 1, \"label\": \"Total debt FY2022\", \"value\": 49781}, {\"rank\": 2, \"label\": \"Total debt FY2023\", \"value\": 47237}]}"}

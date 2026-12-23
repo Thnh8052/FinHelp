@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "1,239 / 14,544 * 100"}, "result": "{\"value\": 8.5189768977}"}
+{"name": "calculate", "arguments": {"expression": "4,912 / 90,155 * 100"}, "result": "{\"value\": 5.4483944318}"}
+{"name": "compare", "arguments": {"items": [{"label": "Amcor plc FY2022 operating margin", "value": "8.5%"}, {"label": "FedEx Corporation FY2023 operating margin", "value": "5.4%"}]}, "result": "{\"highest\": \"Amcor plc FY2022 operating margin\", \"lowest\": \"FedEx Corporation FY2023 operating margin\", \"descending\": [{\"rank\": 1, \"label\": \"Amcor plc FY2022 operating margin\", \"value\": \"8.5%\"}, {\"rank\": 2, \"label\": \"FedEx Corporation FY2023 operating margin\", \"value\": \"5.4%\"}]}"}
+{"name": "calculate", "arguments": {"expression": "8.5 - 5.4"}, "result": "{\"value\": 3.1}"}

@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "1.5 / 2.0"}, "result": "{\"value\": 0.75}"}
+{"name": "calculate", "arguments": {"expression": "1.7 / 1.9"}, "result": "{\"value\": 0.8947368421}"}
+{"name": "calculate", "arguments": {"expression": "1.5 / 2.0 * 100"}, "result": "{\"value\": 75}"}
+{"name": "calculate", "arguments": {"expression": "1.7 / 1.9 * 100"}, "result": "{\"value\": 89.4736842105}"}

@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "1,102 / 350"}, "result": "{\"value\": 3.1485714286}"}
+{"name": "calculate", "arguments": {"expression": "1,170 / 382"}, "result": "{\"value\": 3.0628272251}"}
+{"name": "calculate", "arguments": {"expression": "1,170 / 382 - 1,102 / 350"}, "result": "{\"value\": -0.0857442034}"}
+{"name": "calculate", "arguments": {"expression": "1,170 - 1,102"}, "result": "{\"value\": 68}"}
+{"name": "calculate", "arguments": {"expression": "382 - 350"}, "result": "{\"value\": 32}"}

@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(81,797 - 82,959) / 82,959 * 100"}, "result": "{\"value\": -1.4006919081}"}
+{"name": "calculate", "arguments": {"expression": "(8,187,301 - 7,970,141) / 7,970,141 * 100"}, "result": "{\"value\": 2.7246694883}"}
+{"name": "calculate", "arguments": {"expression": "(7,287 - 6,806) / 6,806 * 100"}, "result": "{\"value\": 7.0672935645}"}
+{"name": "calculate", "arguments": {"expression": "(8,603 - 7,720) / 7,720 * 100"}, "result": "{\"value\": 11.4378238342}"}
+{"name": "compare", "arguments": {"items": [{"label": "Apple (fiscal Q3 2023)", "value": "-1.4"}, {"label": "Netflix (Q2 2023)", "value": "2.7"}, {"label": "PayPal (Q2 2023)", "value": "7.1"}, {"label": "Salesforce (fiscal Q2 2024)", "value": "11.4"}]}, "result": "{\"highest\": \"Salesforce (fiscal Q2 2024)\", \"lowest\": \"Apple (fiscal Q3 2023)\", \"descending\": [{\"rank\": 1, \"label\": \"Salesforce (fiscal Q2 2024)\", \"value\": 11.4}, {\"rank\": 2, \"label\": \"PayPal (Q2 2023)\", \"value\": 7.1}, {\"rank\": 3, \"label\": \"Netflix (Q2 2023)\", \"value\": 2.7}, {\"rank\": 4, \"label\": \"Apple (fiscal Q3 2023)\", \"value\": -1.4}]}"}

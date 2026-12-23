@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "5,607 / 6,890"}, "result": "{\"value\": 0.8137880987}"}
+{"name": "calculate", "arguments": {"expression": "4,694 / 9,602"}, "result": "{\"value\": 0.4888564882}"}
+{"name": "calculate", "arguments": {"expression": "81.4% - 48.9%"}, "result": "{\"value\": 0.325}"}
+{"name": "compare", "arguments": {"items": [{"label": "Coca-Cola FY2017", "value": "81.4%"}, {"label": "PepsiCo FY2017", "value": "48.9%"}]}, "result": "{\"highest\": \"Coca-Cola FY2017\", \"lowest\": \"PepsiCo FY2017\", \"descending\": [{\"rank\": 1, \"label\": \"Coca-Cola FY2017\", \"value\": \"81.4%\"}, {\"rank\": 2, \"label\": \"PepsiCo FY2017\", \"value\": \"48.9%\"}]}"}

@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "47,237 - 49,781"}, "result": "{\"value\": -2544}"}
+{"name": "calculate", "arguments": {"expression": "(47,237 - 49,781) / 49,781"}, "result": "{\"value\": -0.0511038348}"}
+{"name": "calculate", "arguments": {"expression": "5,247 + 41,990"}, "result": "{\"value\": 47237}"}
+{"name": "calculate", "arguments": {"expression": "2,749 + 47,032"}, "result": "{\"value\": 49781}"}
+{"name": "calculate", "arguments": {"expression": "5,247 - 2,749"}, "result": "{\"value\": 2498}"}
+{"name": "calculate", "arguments": {"expression": "41,990 - 47,032"}, "result": "{\"value\": -5042}"}

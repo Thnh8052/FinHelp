@@ -1,0 +1,905 @@
+{
+ "e251": {
+  "id": "mdg_b12_010",
+  "question": "What were the sales of the athletic footwear and apparel retailer in the selected filings in its most recent reported quarter, in USD millions?",
+  "notes": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (ADVANCED MICRO DEVICES, INC.: FY2018; Foot Locker, Inc.: FY2022; General Mills, Inc.: FY2023; Intel Corporation: FY2015; Oracle Corporation: FY2021)."
+  ],
+  "gold": "The only matching company is Foot Locker; its most recent reported quarter in the workspace is the thirteen weeks ended October 29, 2022, with sales of $2,173M.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e252": {
+  "id": "mdg_b14_001",
+  "question": "Has Corning increased its long-term debt between December 31, 2016 and June 30, 2023? State the long-term debt at each date in USD millions and the multiple.",
+  "notes": [
+   "The question is about these sources: Corning Incorporated 10-K FY2016; Corning Incorporated 10-Q FY2023 Q2. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2023 from the comparative column of Corning Incorporated 10-Q FY2023 Q2."
+  ],
+  "gold": "Yes. Long-term debt was $3,646M at December 31, 2016 and $7,437M at June 30, 2023, a rise of $3,791M (2.04x).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e253": {
+  "id": "financebench_id_00563",
+  "question": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ],
+  "gold": "Data Center",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e254": {
+  "id": "financebench_id_04784",
+  "question": "Based on the information provided primarily in the statement of income, what is the FY2018 - FY2019 change in unadjusted operating income % margin for Walmart? Answer in units of percents and round to one decimal place.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Walmart 10-K FY2019. Answer for them."
+  ],
+  "gold": "0.2%",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e255": {
+  "id": "financebench_id_00382",
+  "question": "Which region had the Highest EBITDAR Contribution for MGM during FY2022?",
+  "notes": [],
+  "gold": "Las Vegas resorts contributed ~90% of company level EBITDAR during FY2022.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e256": {
+  "id": "fb_expert_004",
+  "question": "How much long-term debt did Activision Blizzard have outstanding at December 31, 2017, what scheduled principal payments for 2017–2021 did Boeing report in its FY2016 10-K, and what net FAS/CAS pension benefit did Lockheed Martin expect for 2020?",
+  "notes": [
+   "The question is about these sources: Activision Blizzard, Inc. 10-K FY2017; THE BOEING COMPANY 10-K FY2016. Answer for them."
+  ],
+  "gold": "Activision Blizzard had approximately $4.4 billion of long-term debt outstanding at December 31, 2017. Boeing's scheduled principal payments for debt and minimum capital lease obligations were $387 million (2017), $714 million (2018), $1,261 million (2019), $1,134 million (2020) and $719 million (2021). Lockheed Martin expected a net FAS/CAS pension benefit of approximately $2.1 billion in 2020, based on a 3.25% discount rate and an approximate 21% return on plan assets in 2019.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e257": {
+  "id": "financebench_id_00757",
+  "question": "Did AMD report customer concentration in FY22?",
+  "notes": [
+   "The question is about these sources: AMD 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e258": {
+  "id": "mdg_b01_002",
+  "question": "How many total paid members did Costco have at the end of FY2015 and FY2019 (thousands), and what was membership fee revenue per year-end paid member in each year (USD)?",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; Costco Wholesale Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "At the end of FY2015, Costco had 44,600 thousand paid members and generated $2,533 million in membership fees, giving an average of $56.79 per paid member. At the end of FY2019, Costco had 53,900 thousand paid members and generated $3,352 million in membership fees, giving an average of $62.19 per paid member.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e259": {
+  "id": "financebench_id_01935",
+  "question": "What was the key agenda of the AMCOR's 8k filing dated 1st July 2022?",
+  "notes": [
+   "The question is about these sources: Amcor 8-K FY2022. Answer for them."
+  ],
+  "gold": "Amcor Finance (USA), Inc. and Amcor Flexibles North America, Inc., entered into supplemental indentures relating to Guaranteed Senior Notes due 2026 and 2028. This involved the substitution of the Substitute Issuer (Amcor Flexibles North America) for the Former Issuer (Amcor Finance) and the assumption of covenants under the indentures. (In essence a novation agreement)",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e260": {
+  "id": "mdg_b04_006",
+  "question": "How much did Lockheed Martin spend repurchasing its common stock in 2019 and Boeing in 2016, how many shares did each repurchase, and what was the implied average price paid per share?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Lockheed Martin repurchased 3.5 million shares for $1.2 billion ($1,200M) in 2019, an implied average of about $342.86 per share. Boeing repurchased 55.1 million shares for $7.0 billion ($7,000M) in 2016, about $127.04 per share. Boeing spent almost six times as much.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e261": {
+  "id": "fb_expert_016",
+  "question": "What operating lease payment commitments did Costco report in its contractual obligations table as of August 30, 2015, and what total operating lease liabilities, weighted-average remaining lease term and weighted-average discount rate did CVS Health report for operating leases under ASC 842 at December 31, 2019?",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "Costco's operating lease commitments totaled $2,964 million as of August 30, 2015: $187 million due in fiscal 2016, $359 million in 2017 to 2018, $321 million in 2019 to 2020 and $2,097 million in 2021 and thereafter (reduced by $131 million to reflect sub-lease income). CVS Health reported total operating lease liabilities of $20,522 million, with a weighted-average remaining lease term of 13.8 years and a weighted-average discount rate of 4.6% for operating leases.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e262": {
+  "id": "financebench_id_00299",
+  "question": "Which of JPM's business segments had the lowest net revenue in 2021 Q1?",
+  "notes": [],
+  "gold": "Corporate. Its net revenue was -$473 million.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e263": {
+  "id": "mdg_b20_007",
+  "question": "On what date did Block complete its acquisition of Afterpay Limited, and how many shares of Block Class A common stock did a share-electing Afterpay shareholder receive per Afterpay share?",
+  "notes": [],
+  "gold": "Block completed its acquisition of Afterpay Limited on January 31, 2022 (Pacific Standard Time; February 1, 2022 Australian Eastern Daylight Time). Share-electing Afterpay shareholders received 0.375 shares of Block Class A common stock for each Afterpay share.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e264": {
+  "id": "financebench_id_02981",
+  "question": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Corning 10-K FY2021. Answer for them."
+  ],
+  "gold": "10.3%",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e265": {
+  "id": "financebench_id_01244",
+  "question": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+  "notes": [
+   "The question mentions a quarter but the selected sources are annual reports (10-K): answer only if the excerpts show that quarter's figure; otherwise say that it was not found in the selected annual reports."
+  ],
+  "gold": "Yes, CVS paid a $ 0.55 dividend per share every quarter in FY2022",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e266": {
+  "id": "financebench_id_08286",
+  "question": "By drawing conclusions from the information stated only in the income statement, what is Amazon's FY2019 net income attributable to shareholders (in USD millions)?",
+  "notes": [
+   "The question is about these sources: Amazon 10-K FY2019. Answer for them."
+  ],
+  "gold": "$11588.00",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e267": {
+  "id": "financebench_id_00678",
+  "question": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+  "notes": [
+   "The question is about these sources: Boeing 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes. Boeing has an improving gross margin profile as of FY2022. Gross profit improved from $3,017 million in FY2021 to $3,502 million in FY2022. Gross margin % improved from 4.8% in FY2021 to 5.3% in FY2022.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e268": {
+  "id": "mdg_sup_020",
+  "question": "What was the cash ratio of Oracle and Microsoft at the end of FY2021, and by how much did Oracle's exceed Microsoft's?",
+  "notes": [
+   "The question is about these sources: Microsoft Corporation 10-K FY2021; Oracle Corporation 10-K FY2021. Answer for them."
+  ],
+  "gold": "Cash ratio = (cash + short-term marketable investments) ÷ current liabilities (CFA #3). Oracle: ($30,098M + $16,456M) / $24,164M = 1.93; Microsoft: ($14,224M + $116,110M) / $88,657M = 1.47. Oracle's cash ratio was higher by 0.46.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e269": {
+  "id": "mdg_b10_015",
+  "question": "Using reported worldwide headcount, compare revenue per employee for Johnson & Johnson in FY2017 and FY2018 and for PepsiCo in FY2017 (in USD thousands). Which was highest?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; Johnson & Johnson 10-K FY2018; PepsiCo, Inc. 10-K FY2017. Answer for them.",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ],
+  "gold": "J&J FY2017: $76,450M / ~134,000 employees = $570.5K; J&J FY2018: $81,581M / ~135,100 = $603.9K; PepsiCo FY2017: $63,525M / ~263,000 = $241.5K. J&J in FY2018 was highest; PepsiCo's revenue per employee was less than half of J&J's.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e270": {
+  "id": "mdg_b20_001",
+  "question": "Compare the operating margin of FedEx for FY2023 with that of Amcor for FY2022. Which company was more profitable at the operating level, and by how many percentage points?",
+  "notes": [
+   "The question is about these sources: Amcor plc 10-K FY2022; FedEx Corporation 10-K FY2023. Answer for them."
+  ],
+  "gold": "FedEx's operating margin was 5.45% in FY2023 ($4,912M / $90,155M), while Amcor's was 8.52% in FY2022 ($1,239M / $14,544M). Amcor had the higher operating margin by 3.07 percentage points",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e271": {
+  "id": "mdg_b02_010",
+  "question": "Across all the FY2015 company filings in the selected workspace, rank the companies by operating margin, highest first.",
+  "notes": [],
+  "gold": "1) eBay 25.57%; 2) Intel 25.29%. The workspace holds only these 2 FY2015 filings.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e272": {
+  "id": "mdg_b04_009",
+  "question": "Compare the dividend payout ratio of Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Lockheed Martin FY2019: $2,556M / $6,230M = 41.03%; Boeing FY2016: $2,756M / $4,895M = 56.30%. Highest: Boeing FY2016.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e273": {
+  "id": "fb_expert_011",
+  "question": "How did Activision Blizzard define net revenues from 'Digital online channels' in its FY2017 and FY2020 10-Ks, and what share of total consolidated net revenues came from digital online channels in 2017 and in 2020?",
+  "notes": [],
+  "gold": "FY2017 10-K: net revenues from digital online channels include revenues from digitally-distributed subscriptions, licensing royalties, value-added services, downloadable content, microtransactions and products. FY2020 10-K: they include revenues from digitally-distributed downloadable content, microtransactions, subscriptions and products, as well as licensing royalties (value-added services are no longer listed). Digital online channels generated $5,479 million of $7,017 million total consolidated net revenues in 2017 (78.1%) and $6,658 million of $8,086 million in 2020 (82.3%).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e274": {
+  "id": "financebench_id_00746",
+  "question": "Which debt securities are registered to trade on a national securities exchange under Ulta Beauty's name as of FY2023?",
+  "notes": [
+   "The question is about these sources: Ulta Beauty 10-K FY2023. Answer for them."
+  ],
+  "gold": "There are none",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e275": {
+  "id": "financebench_id_00438",
+  "question": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2022. Answer for them."
+  ],
+  "gold": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e276": {
+  "id": "mdg_sup_026",
+  "question": "What was General Mills' equity multiplier in fiscal 2021 and fiscal 2023, and how much did it change?",
+  "notes": [
+   "The question is about these sources: GENERAL MILLS, INC. 10-K FY2021; General Mills, Inc. 10-K FY2023. Answer for them."
+  ],
+  "gold": "Using average total assets ÷ average total stockholders' equity (CFA #28): fiscal 2021 = (($31,841.9M + $30,806.7M)/2) / (($9,470.4M + $8,058.5M)/2) = 3.57x; fiscal 2023 = (($31,451.7M + $31,090.1M)/2) / (($10,449.6M + $10,542.4M)/2) = 2.98x; a change of -0.59x (lower leverage).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e277": {
+  "id": "mdg_b02_007",
+  "question": "How did the gross unrecognized tax benefits of eBay and Intel change during 2015 (beginning versus end of year, in USD millions and percent)? Which company's balance moved in the opposite direction to the other's?",
+  "notes": [
+   "The question is about these sources: eBay Inc. 10-K FY2015; Intel Corporation 10-K FY2015. Answer for them."
+  ],
+  "gold": "eBay's gross unrecognized tax benefits rose from $367M to $440M during 2015 (+$73M, +19.89%), while Intel's fell from $577M to $101M (a decrease of $476M, -82.50%). The two balances moved in opposite directions: eBay up, Intel down.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e278": {
+  "id": "fb_expert_014",
+  "question": "What opioid-marketing litigation developments did Johnson & Johnson disclose in its FY2017 10-K (including the federal Multi District Litigation), and in how many lawsuits by state and local governments had it been named by its FY2018 10-K?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; Johnson & Johnson 10-K FY2018. Answer for them."
+  ],
+  "gold": "FY2017 10-K: in October 2017, Johnson & Johnson and Janssen Pharmaceuticals (JPI) were served with a motion to consolidate 66 pending matters into a federal Multi District Litigation (MDL); in December 2017 the MDL was approved in the Northern District of Ohio, and approximately 190 cases had been transferred to it. FY2018 10-K: Johnson & Johnson and JPI had been named in more than 1,600 lawsuits brought by certain state and local governments related to the marketing of opioids, including DURAGESIC, NUCYNTA and NUCYNTA ER.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e279": {
+  "id": "mdg_b10_005",
+  "question": "In FY2017, which Johnson & Johnson segment had the highest income-before-tax margin and which PepsiCo division had the highest operating margin? Give each margin.",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; PepsiCo, Inc. 10-K FY2017. Answer for them."
+  ],
+  "gold": "J&J: Pharmaceutical had the highest income-before-tax margin, $11,083M / $36,256M = 30.57% (Medical Devices 20.28%, Consumer 18.56%). PepsiCo: Frito-Lay North America (FLNA) had the highest operating margin, $4,823M / $15,798M = 30.53%.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e280": {
+  "id": "mdg_b13_014",
+  "question": "How much did Salesforce spend on share repurchases in the quarter ended October 31, 2022 versus the quarter ended July 31, 2023, and by what percentage did quarterly repurchases change? What average price per share did it pay in the earlier quarter?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Salesforce, Inc. 10-Q FY2023 Q3; Salesforce, Inc. earnings release FY2024 Q2. Answer for them."
+  ],
+  "gold": "Salesforce repurchased approximately 11 million shares for about $1.7 billion (average $152.66 per share) in the quarter ended October 31, 2022, and returned $1.9 billion through share repurchases in the quarter ended July 31, 2023, an increase of about 11.76%.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e281": {
+  "id": "mdg_b14_009",
+  "question": "What was the operating income for the quarter ended June 30, 2023, in USD millions?",
+  "notes": [
+   "The user named no company; the search chose Corning Incorporated 10-Q FY2023 Q2; McDonald's Corporation earnings release FY2023 Q2. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "gold": "The question does not name a company, and two selected filings cover the quarter ended June 30, 2023: McDonald's reported operating income of $3,104.1M and Corning $279M. The user should confirm which company is meant.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e282": {
+  "id": "mdg_b09_010",
+  "question": "What was the revenue of the packaged food company in the selected filings for its most recent fiscal year, in USD millions?",
+  "notes": [
+   "The user named no company; the search chose General Mills, Inc. 10-K FY2023. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "gold": "The only matching company in the selected filings is General Mills. Its most recent fiscal year is FY2023, with net sales of $20,094.2 million.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e283": {
+  "id": "financebench_id_04735",
+  "question": "You are an investment banker and your only resource(s) to answer the following question is (are): the statement of financial position and the cash flow statement. Here's the question: what is the FY2015 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places.",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2015. Answer for them."
+  ],
+  "gold": "0.66",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e284": {
+  "id": "financebench_id_03856",
+  "question": "What is the FY2017 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places. Please utilize information provided primarily within the balance sheet and the cash flow statement.",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2017. Answer for them."
+  ],
+  "gold": "0.83",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e285": {
+  "id": "mdg_b04_016",
+  "question": "Compare the capital expenditure intensity of Lockheed Martin in FY2015, Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2015; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Lockheed Martin FY2015: $939M / $46,132M = 2.04%; Lockheed Martin FY2019: $1,484M / $59,812M = 2.48%; Boeing FY2016: $2,613M / $94,571M = 2.76%. Highest: Boeing FY2016.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e286": {
+  "id": "mdg_b11_004",
+  "question": "How did Activision Blizzard's headcount and its net revenues per employee change between year-end 2017 and year-end 2020?",
+  "notes": [
+   "The question is about these sources: Activision Blizzard, Inc. 10-K FY2017; ACTIVISION BLIZZARD, INC. 10-K FY2020. Answer for them."
+  ],
+  "gold": "Headcount went from about 9,800 at year-end 2017 to about 9,500 at year-end 2020 (-3.06%), while total net revenues rose from $7,017M to $8,086M. Net revenues per employee increased from about $716.0K to about $851.2K (+18.87%).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e287": {
+  "id": "mdg_b15_003",
+  "question": "Does each of Nike, Walmart and Costco have positive working capital in FY2015? State the working capital for each company in USD millions.",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; NIKE, Inc. 10-K FY2015; WAL-MART STORES, INC. 10-K FY2015. Answer for them."
+  ],
+  "gold": "No. Working capital (current assets − current liabilities): Nike $9,642M ($15,976M − $6,334M), Walmart −$1,994M ($63,278M − $65,272M; Walmart's MD&A describes a working capital deficit of $2.0 billion), Costco $759M ($17,299M − $16,540M). Nike and Costco were positive; Walmart was negative.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e288": {
+  "id": "financebench_id_00552",
+  "question": "Has Microsoft increased its debt on balance sheet between FY2023 and the FY2022 period?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Microsoft 10-K FY2023. Answer for them."
+  ],
+  "gold": "No. Microsoft decreased its debt by $2.5bn in FY 2023 vs FY 2022.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e289": {
+  "id": "mdg_b20_010",
+  "question": "What were Amcor's net sales in fiscal year 2024?",
+  "notes": [],
+  "gold": "Cannot be answered from the selected filings: the only Amcor filing in the workspace is the FY2022 10-K (fiscal year ended June 30, 2022), which reports net sales of $14,544M for FY2022 but nothing for FY2024.",
+  "prompt": "61002fbed79e7c3d",
+  "fixed": true
+ },
+ "e290": {
+  "id": "financebench_id_00591",
+  "question": "Does Adobe have an improving Free cashflow conversion as of FY2022?",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes, the FCF conversion (using net income as the denominator) for Adobe has improved by ~13% from 143% in 2021 to 156% in 2022",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e291": {
+  "id": "mdg_b20_005",
+  "question": "Which is the more capital-intensive business, FedEx in FY2023 or Amcor in FY2022?",
+  "notes": [
+   "The question is about these sources: Amcor plc 10-K FY2022; FedEx Corporation 10-K FY2023. Answer for them."
+  ],
+  "gold": "Based on capital expenditures as a percentage of revenue, FedEx was more capital-intensive in FY2023, with a ratio of 6.85% ($6,174M / $90,155M), compared with 3.62% for Amcor in FY2022 ($527M / $14,544M). FedEx's ratio was higher by 3.23 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e292": {
+  "id": "mdg_b12_009",
+  "question": "What are the size, term and pricing benchmark of the revolving credit facility Best Buy entered into in April 2023, and what range does the Term SOFR margin take?",
+  "notes": [],
+  "gold": "A new $1.25 billion five-year senior unsecured revolving credit facility with JPMorgan Chase Bank, N.A. as administrative agent; it permits borrowings of up to $1.25 billion, terminates in April 2028, has nothing outstanding, and adopts Term SOFR as the pricing benchmark. The Term SOFR Margin ranges from 0.680% to 1.100%.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e293": {
+  "id": "financebench_id_04854",
+  "question": "According to the information provided in the statement of cash flows, what is the FY2020 free cash flow (FCF) for General Mills? FCF here is defined as: (cash from operations - capex). Answer in USD millions.",
+  "notes": [
+   "The question is about these sources: General Mills 10-K FY2020. Answer for them."
+  ],
+  "gold": "$3215.00",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e294": {
+  "id": "financebench_id_00206",
+  "question": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+  "notes": [],
+  "gold": "Since JPM is a financial institution, gross margin is not a relevant metric.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e295": {
+  "id": "financebench_id_03849",
+  "question": "What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: MGM Resorts 10-K FY2020. Answer for them."
+  ],
+  "gold": "7.9%",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e296": {
+  "id": "mdg_b03_011",
+  "question": "How did CVS Health's interest expense as a percentage of revenue change between FY2015 and FY2019?",
+  "notes": [
+   "The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "Using gross interest expense in both years: FY2015 $859M / $153,290M = 0.56%; FY2019 $3,035M / $256,776M = 1.18%. The ratio rose by 0.62 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e297": {
+  "id": "mdg_b16_010",
+  "question": "What was the net income for fiscal 2018, in USD millions?",
+  "notes": [
+   "The user named no company; the search chose Adobe Inc. 10-K FY2018; Amazon.com, Inc. 10-K FY2018; ADVANCED MICRO DEVICES, INC. 10-K FY2018. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "gold": "The question does not name a company, and three selected filings cover fiscal 2018: Amazon reported net income of $10,073M, AMD $337M and Adobe $2,590.8M. The user should confirm which company is meant.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e298": {
+  "id": "financebench_id_00215",
+  "question": "Is Verizon a capital intensive business based on FY 2022 data?",
+  "notes": [
+   "The question is about these sources: Verizon 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes. Verizon's capital intensity ratio was approximately 2.774729. This means that it took approximately $2.77 of assets to generate $1 of revenue and thus, Verizon can be considered capital intensive.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e299": {
+  "id": "mdg_b05_014",
+  "question": "How many people and which geographies did American Water Works serve in FY2018 versus FY2019?",
+  "notes": [
+   "The question is about these sources: American Water Works Company, Inc. 10-K FY2018; AMERICAN WATER WORKS COMPANY, INC. 10-K FY2019. Answer for them."
+  ],
+  "gold": "FY2018: more than 14 million people in 46 states and Ontario, Canada. FY2019: approximately 15 million people in 46 states.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e300": {
+  "id": "fb_expert_007",
+  "question": "What sensitivity of its pension obligation and net periodic pension cost to a 25 basis point change in the discount rate did Boeing report as of December 31, 2016, and what discount rates did Lockheed Martin use for its pension obligations at year-end 2015 and year-end 2019?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2015; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Boeing: a 25 basis point increase in the discount rate would reduce the projected benefit obligation by $2,218 million and net periodic pension cost by $89 million; a 25 basis point decrease would increase them by $2,793 million and $107 million, respectively. Lockheed Martin used a discount rate of 4.375% at December 31, 2015 (compared with 4.00% at December 31, 2014) and 3.25% at the end of 2019 (a 100 basis point decrease from the end of 2018).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e301": {
+  "id": "financebench_id_02987",
+  "question": "What is the FY2019 fixed asset turnover ratio for Activision Blizzard? Fixed asset turnover ratio is defined as: FY2019 revenue / (average PP&E between FY2018 and FY2019). Round your answer to two decimal places. Base your judgments on the information provided primarily in the statement of income and the statement of financial position.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Activision Blizzard 10-K FY2019. Answer for them."
+  ],
+  "gold": "24.26",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e302": {
+  "id": "mdg_b18_007",
+  "question": "Across all the FY2021 company filings in the selected workspace, rank the companies by net profit margin, highest first.",
+  "notes": [],
+  "gold": "1) JPMorgan Chase 39.73% ($48,334M / $121,649M); 2) Microsoft 36.45% ($61,271M / $168,088M). The workspace holds only these two FY2021 filings.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e303": {
+  "id": "mdg_b13_002",
+  "question": "Rank Apple, Netflix, PayPal and Salesforce by net profit margin in their latest reported quarter (three-month columns), highest first.",
+  "notes": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Apple Inc.: FY2023; Netflix, Inc.: FY2023; PayPal Holdings, Inc.: FY2023; Salesforce, Inc.: FY2024).",
+   "The question is about these sources: Apple Inc. 10-Q FY2023 Q3; Netflix, Inc. 10-Q FY2023 Q2; PayPal Holdings, Inc. 10-Q FY2023 Q2; Salesforce, Inc. earnings release FY2024 Q2. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: Salesforce, Inc. earnings release FY2024 Q2 (no year asked: the latest period).",
+   "End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "gold": "1) Apple 24.31%; 2) Netflix 18.17%; 3) Salesforce 14.73%; 4) PayPal 14.12%.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e304": {
+  "id": "financebench_id_01487",
+  "question": "Did JnJ's net earnings as a percent of sales increase in Q2 of FY2023 compared to Q2 of FY2022?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Johnson & Johnson Earnings release FY2023 Q2. Answer for them."
+  ],
+  "gold": "Yes, net earnings as a percent of sales increased from 20% in Q2 of FY2022 to 20.1% in Q2 of FY2023.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e305": {
+  "id": "mdg_sup_023",
+  "question": "What was the SG&A-to-revenue ratio of Nike and Costco in FY2015, and by how many percentage points did Nike's exceed Costco's?",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; NIKE, Inc. 10-K FY2015. Answer for them."
+  ],
+  "gold": "In FY2015, Nike reported $9,892 million in selling and administrative expenses and $30,601 million in revenue, resulting in an SG&A-to-revenue ratio of 32.33%. Costco reported $11,445 million in selling, general and administrative expenses and $116,199 million in total revenue, resulting in an SG&A-to-revenue ratio of 9.85%. Nike's SG&A-to-revenue ratio exceeded Costco's by 22.48 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e306": {
+  "id": "financebench_id_00288",
+  "question": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ],
+  "gold": "Yes, there was a decline of ~42% between FY2023 and Q2 of FY 2024.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e307": {
+  "id": "financebench_id_03029",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2018. Answer for them."
+  ],
+  "gold": "$1577.00",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e308": {
+  "id": "mdg_b18_012",
+  "question": "Compare Microsoft's FY2021 revenue with Alphabet's FY2021 revenue.",
+  "notes": [
+   "No report of Alphabet is among the selected sources. Use what the excerpts say about Alphabet. If the question needs figures from Alphabet's own report, say that they are missing for that reason."
+  ],
+  "gold": "Only Microsoft can be answered: its FY2021 (fiscal year ended June 30, 2021) revenue was $168,088M. No Alphabet filing is available in the selected workspace or the document set, so no comparison can be made.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e309": {
+  "id": "financebench_id_01346",
+  "question": "How much has the effective tax rate of Corning changed between FY2021 and FY2022?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Corning 10-K FY2022. Answer for them."
+  ],
+  "gold": "The effective tax rate of Corning has changed from 20% in FY2021 to 23% in FY 2022.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e310": {
+  "id": "financebench_id_01474",
+  "question": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+  "notes": [],
+  "gold": "Pepsico experienced a strong start to FY2023.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e311": {
+  "id": "mdg_b20_009",
+  "question": "How much net income did the express shipping and logistics company in the selected filings earn in fiscal 2023, in USD millions?",
+  "notes": [
+   "The user named no company; the search chose FedEx Corporation 10-K FY2023. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "gold": "The only matching company is FedEx; its FY2023 (fiscal year ended May 31, 2023) net income was $3,972M.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e312": {
+  "id": "financebench_id_00407",
+  "question": "Which type of debt received the largest investment among the short term investments for MGM in H1 FY2023?",
+  "notes": [
+   "The question is about these sources: MGM Resorts 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "the biggest short term investment is in corporate bonds (almost 82% of the total investment)",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e313": {
+  "id": "mdg_b02_016",
+  "question": "How many reportable segments did eBay have in FY2015 versus FY2019, and what were the FY2019 segments?",
+  "notes": [
+   "The question is about these sources: eBay Inc. 10-K FY2015; eBay Inc. 10-K FY2019. Answer for them."
+  ],
+  "gold": "One operating and reportable segment in FY2015; three in FY2019: Marketplace, StubHub and Classifieds (eBay changed from one reportable segment to three in the first quarter of 2019).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e314": {
+  "id": "financebench_id_10420",
+  "question": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: AES Corporation 10-K FY2022. Answer for them."
+  ],
+  "gold": "-0.02",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e315": {
+  "id": "mdg_b04_008",
+  "question": "Compare Lockheed Martin's total backlog at the end of 2019 with Boeing's Defense, Space & Security (BDS) total backlog and Boeing's company-wide total backlog (contractual plus unobligated) at the end of 2016, in USD billions. How many times larger was Lockheed Martin's backlog than BDS's?",
+  "notes": [],
+  "gold": "Lockheed Martin's backlog was $144.0B at the end of 2019. Boeing's BDS total backlog was $57,134M (≈$57.13B) at the end of 2016, while Boeing's company-wide backlog was $458,277M contractual + $15,215M unobligated ≈ $473.49B. Lockheed's backlog was about 2.52x BDS's.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e316": {
+  "id": "financebench_id_05915",
+  "question": "What is the FY2018 fixed asset turnover ratio for CVS Health? Fixed asset turnover ratio is defined as: FY2018 revenue / (average PP&E between FY2017 and FY2018). Round your answer to two decimal places. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the balance sheet.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: CVS Health 10-K FY2018. Answer for them."
+  ],
+  "gold": "17.98",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e317": {
+  "id": "financebench_id_00941",
+  "question": "Which debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 of 2023?",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "Following debt securities registered under 3M's name are listed to trade on the New York Stock Exchange:\n-1.500% Notes due 2026 (Trading Symbol: MMM26)\n-1.750% Notes due 2030 (Trading Symbol: MMM30)\n-1.500% Notes due 2031 (Trading Symbol: MMM31)",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e318": {
+  "id": "financebench_id_01254",
+  "question": "Has MGM Resorts paid dividends to common shareholders in FY2022?",
+  "notes": [
+   "The question is about these sources: MGM Resorts 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes. MGM maintained 0.01$ per share annual dividend through out FY 2022.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e319": {
+  "id": "mdg_b18_006",
+  "question": "At the end of FY2021, how many employees did JPMorgan Chase and Microsoft report, and what was each company's net income per employee (USD thousands)? By what percentage did JPMorgan's headcount grow during 2021?",
+  "notes": [
+   "The question is about these sources: JPMorgan Chase & Co. 10-K FY2021; Microsoft Corporation 10-K FY2021. Answer for them."
+  ],
+  "gold": "JPMorgan Chase had 271,025 employees at December 31, 2021 (up 15,674, or 6.14%, from 255,351) and net income of $48,334M, about $178.3K per employee. Microsoft had about 181,000 full-time employees at June 30, 2021 and net income of $61,271M, about $338.5K per employee, nearly twice JPMorgan's.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e320": {
+  "id": "financebench_id_04660",
+  "question": "Considering the data in the balance sheet, what is Block's (formerly known as Square) FY2016 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+  "notes": [
+   "The question is about these sources: Block 10-K FY2016. Answer for them."
+  ],
+  "gold": "1.73",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e321": {
+  "id": "mdg_b03_004",
+  "question": "How did CVS Health's effective tax rate change between FY2015 and FY2019?",
+  "notes": [
+   "The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "CVS Health's effective tax rate was 39.30% in FY2015 ($3,386M / $8,616M; stated as 39.3%) and 26.30% in FY2019 ($2,366M / $8,997M; stated as 26.3%), a decrease of 13.0 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e322": {
+  "id": "mdg_b14_002",
+  "question": "How did Corning's Long-term debt-to-equity ratio change between December 31, 2016 and June 30, 2023?",
+  "notes": [
+   "The question is about these sources: Corning Incorporated 10-K FY2016; Corning Incorporated 10-Q FY2023 Q2. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2023 from the comparative column of Corning Incorporated 10-Q FY2023 Q2."
+  ],
+  "gold": "It rose from 20.30% ($3,646M / $17,960M) to 63.51% ($7,437M / $11,710M), an increase of 43.21 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e323": {
+  "id": "mdg_b06_011",
+  "question": "When did PG&E Corporation and the Utility file for Chapter 11 protection, and what was the defined Emergence Date following its reorganization?",
+  "notes": [
+   "The question is about these sources: PG&E Corporation 10-K FY2022. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: PG&E Corporation 10-K FY2022 (no year asked: the latest period).",
+   "End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "gold": "They filed for Chapter 11 on January 29, 2019. The Emergence Date, the effective date of the Plan in the Chapter 11 Cases, is July 1, 2020.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e324": {
+  "id": "mdg_b13_009",
+  "question": "What was the revenue for the quarter ended June 30, 2023, in USD millions?",
+  "notes": [
+   "The user named no company; the search chose Netflix, Inc. 10-Q FY2023 Q2; PayPal Holdings, Inc. 10-Q FY2023 Q2. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "gold": "The question does not name a company, and two selected filings cover the quarter ended June 30, 2023: Netflix reported revenue of $8,187.3M and PayPal reported net revenues of $7,287M. The user should confirm which company is meant.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e325": {
+  "id": "financebench_id_00995",
+  "question": "What are the major products and services that AMD sells as of FY22?",
+  "notes": [
+   "The question is about these sources: AMD 10-K FY2022. Answer for them."
+  ],
+  "gold": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e326": {
+  "id": "mdg_b21_003",
+  "question": "Which critical audit matters did the auditors report for Amcor in FY2022 and for FedEx in FY2023, and which dollar amount does each audit report cite: Amcor's impairment charge, FedEx's unfunded U.S. pension obligation and FedEx's self-insurance accruals?",
+  "notes": [
+   "The question is about these sources: Amcor plc 10-K FY2022; FedEx Corporation 10-K FY2023. Answer for them."
+  ],
+  "gold": "Amcor reported one critical audit matter in FY2022: the valuation of assets and liabilities held for sale, relating to its three Russian manufacturing facilities. The associated impairment charge was $90 million as of June 30, 2022.\n\nFedEx reported two critical audit matters in FY2023:\n1. Pension Projected Benefit Obligation: The unfunded U.S. pension obligation was $1.6 billion, based on a $26.4 billion projected benefit obligation and $24.8 billion in plan assets.\n2. Valuation of Self-Insurance Accruals: The self-insurance accruals were $5.1 billion as of May 31, 2023.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e327": {
+  "id": "mdg_b10_011",
+  "question": "What was the revenue of the healthcare products company in the selected filings for its most recent fiscal year, in USD millions?",
+  "notes": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Costco Wholesale Corporation: FY2015; Johnson & Johnson: FY2018; Ulta Beauty, Inc.: FY2023; WAL-MART STORES, INC.: FY2015)."
+  ],
+  "gold": "The healthcare products company is Johnson & Johnson. Its most recent fiscal year in the selected filings is FY2018, with revenue (reported as sales to customers) of $81,581 million.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e328": {
+  "id": "mdg_b13_008",
+  "question": "Compute the six-month free cash flow reported by Netflix for the first half of 2023 and by Salesforce for the first half of fiscal 2024, in USD millions. Which was larger?",
+  "notes": [
+   "The question is about these sources: Netflix, Inc. 10-Q FY2023 Q2; Salesforce, Inc. earnings release FY2024 Q2. Answer for them."
+  ],
+  "gold": "Netflix: $3,618.972M − $162.991M = $3,455.981M. Salesforce: $5,299M − $423M = $4,876M. Salesforce's six-month free cash flow was larger by approximately $1,420.0M.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e329": {
+  "id": "mdg_b18_011",
+  "question": "What was JPMorgan Chase's net income in FY2022?",
+  "notes": [],
+  "gold": "Cannot be answered from the selected filings: the only JPMorgan Chase filing in the workspace is the FY2021 10-K, which reports FY2021 net income of $48,334M and nothing for FY2022.",
+  "prompt": "61002fbed79e7c3d",
+  "fixed": true
+ },
+ "e330": {
+  "id": "mdg_b10_004",
+  "question": "How did Johnson & Johnson's effective tax rate change between FY2017 and FY2018?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; Johnson & Johnson 10-K FY2018. Answer for them.",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ],
+  "gold": "Johnson & Johnson FY2017: $16,373M / $17,673M = 92.64%; Johnson & Johnson FY2018: $2,702M / $17,999M = 15.01%. The ratio fell by 77.63 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e331": {
+  "id": "fb_expert_017",
+  "question": "In their equity compensation disclosures, what historical option vesting and contractual expiration terms did Adobe disclose in FY2018, and what total unrecognized compensation expense for non-vested restricted stock awards (with remaining vesting duration) did Oracle report at fiscal year-end 2021?",
+  "notes": [
+   "The question is about these sources: Adobe Inc. 10-K FY2018; Oracle Corporation 10-K FY2021. Answer for them."
+  ],
+  "gold": "Adobe reported that option vesting periods used historically were generally four years with expirations seven years from the grant date. Oracle disclosed that total unrecognized share-based compensation expense related to non-vested restricted stock-based awards stood at $3.7 billion as of May 31, 2021, which was expected to be recognized over a remaining weighted-average vesting period of 2.76 years.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e332": {
+  "id": "mdg_b03_010",
+  "question": "How did CVS Health's dividend payout ratio change between FY2015 and FY2019?",
+  "notes": [
+   "The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "CVS Health FY2015: $1,576M / $5,237M = 30.09%; FY2019: $2,603M / $6,634M = 39.24%. The payout ratio rose by 9.14 percentage points.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e333": {
+  "id": "mdg_b02_009",
+  "question": "Compare eBay's and Intel's FY2015 net profit margins. Which was higher based on reported net income, and does the ranking change if eBay's income from continuing operations is used instead?",
+  "notes": [
+   "The question is about these sources: eBay Inc. 10-K FY2019; Intel Corporation 10-K FY2015. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: eBay Inc. 10-K FY2019 (no year asked: the latest period).",
+   "End the answer with one short sentence telling the user that if this is not what they meant, they can tag the right file with @ or name the company / year."
+  ],
+  "gold": "Based on reported net income, Intel's margin was higher: Intel $11,420M / $55,355M = 20.63% vs eBay $1,725M / $8,592M = 20.08% (eBay's net income includes the loss from discontinued operations, mainly PayPal). Using eBay's income from continuing operations ($1,947M), eBay's margin would be 22.66%, so the ranking reverses and eBay would be higher.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e334": {
+  "id": "financebench_id_04700",
+  "question": "What is the FY2016 COGS for Microsoft? Please state answer in USD millions. Provide a response to the question by primarily using the statement of income.",
+  "notes": [
+   "The question is about these sources: Microsoft 10-K FY2016. Answer for them."
+  ],
+  "gold": "$32780.00",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e335": {
+  "id": "financebench_id_01476",
+  "question": "As of FY2023Q1, by how many percentage points did Pepsico raise full year guidance in respect of core constant currency EPS growth?",
+  "notes": [],
+  "gold": "Pepsico raised full year guidance in respect of core constant currency EPS growth by 1 percentage point.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e336": {
+  "id": "financebench_id_02608",
+  "question": "In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Best Buy 10-K FY2017. Answer for them."
+  ],
+  "gold": "2.8%",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e337": {
+  "id": "mdg_b09_002",
+  "question": "How did General Mills' total headcount and the share of employees located in the U.S. change between fiscal year-end 2021 and fiscal year-end 2023?",
+  "notes": [
+   "The question is about these sources: GENERAL MILLS, INC. 10-K FY2021; General Mills, Inc. 10-K FY2023. Answer for them."
+  ],
+  "gold": "Headcount fell from about 35,000 to about 34,000 (-2.86%), while U.S. employees rose from about 15,000 to about 16,000, lifting the U.S. share from 42.86% to 47.06% (international employees fell from about 20,000 to about 18,000).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e338": {
+  "id": "mdg_b10_006",
+  "question": "In FY2017, what share of total revenue came from Johnson & Johnson's largest reportable segment and from PepsiCo's largest division, and which company was more concentrated in a single segment?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; PepsiCo, Inc. 10-K FY2017. Answer for them."
+  ],
+  "gold": "J&J's largest segment, Pharmaceutical, generated $36,256M of $76,450M total sales (47.42%). PepsiCo's largest division by net revenue, North America Beverages (NAB), generated $20,936M of $63,525M (32.96%). J&J was more concentrated.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e339": {
+  "id": "financebench_id_01009",
+  "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+  "notes": [
+   "The question is about these sources: PepsiCo 10-K FY2022. Answer for them."
+  ],
+  "gold": "As of FY2022, Pepsico primarily operates in the following geographies: North America, Latin America, Europe, Africa, Middle East, South Asia, Asia Pacific, Australia, New Zealand and China.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e340": {
+  "id": "mdg_b10_008",
+  "question": "Among operating, investing and financing activities, which brought in the most cash (or lost the least) for Johnson & Johnson in FY2018 and PepsiCo in FY2017, and how much was it for each?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2018; PepsiCo, Inc. 10-K FY2017. Answer for them."
+  ],
+  "gold": "Johnson & Johnson FY2018: operating activities brought in the most ($22,201M), investing -$3,167M and financing -$18,510M; PepsiCo FY2017: operating activities brought in the most ($9,994M), investing -$4,403M and financing -$4,186M.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e341": {
+  "id": "mdg_b17_003",
+  "question": "What was the FY2017 effective tax rate of Coca-Cola and PepsiCo, and which was higher?",
+  "notes": [
+   "The question is about these sources: The Coca-Cola Company 10-K FY2019; PepsiCo, Inc. 10-K FY2017. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of The Coca-Cola Company 10-K FY2019."
+  ],
+  "gold": "Coca-Cola: $5,607M / $6,890M = 81.38%. PepsiCo: $4,694M / $9,602M = 48.89%. Coca-Cola's FY2017 effective rate was higher.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e342": {
+  "id": "financebench_id_01275",
+  "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2023?",
+  "notes": [
+   "The question is about these sources: Best Buy 10-K FY2023. Answer for them."
+  ],
+  "gold": "Best Buy generated the most cash flow from operating activities in FY 2023 ($1.8 bn)",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e343": {
+  "id": "financebench_id_03718",
+  "question": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Lockheed Martin 10-K FY2022. Answer for them."
+  ],
+  "gold": "0.4%",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e344": {
+  "id": "mdg_b02_004",
+  "question": "How did the number of active buyers on eBay's Marketplace and StubHub platforms change from the end of 2015 to the end of 2019, in millions and in percent?",
+  "notes": [],
+  "gold": "eBay reported more than 162 million active buyers at the end of 2015 and more than 180 million at the end of 2019, an increase of about 18 million (+11.11%).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e345": {
+  "id": "mdg_b20_011",
+  "question": "Compare FedEx's FY2023 revenue with Walmart's FY2015 revenue.",
+  "notes": [
+   "The selected reports do not show FY2015: say those figures are not in the selected sources, answer the rest, never use another year's figure instead.",
+   "No report of Walmart is among the selected sources. Use what the excerpts say about Walmart. If the question needs figures from Walmart's own report, say that they are missing for that reason."
+  ],
+  "gold": "Only half of the comparison can be answered: FedEx's FY2023 revenue was $90,155M, but no Walmart filing is included in the selected workspace, so Walmart's FY2015 revenue cannot be provided.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e346": {
+  "id": "financebench_id_07661",
+  "question": "Using the cash flow statement, answer the following question to the best of your abilities: how much did Block (formerly known as Square) generate in cash flow from operating activities in FY2020? Answer in USD millions.",
+  "notes": [
+   "The question is about these sources: Block 10-K FY2020. Answer for them."
+  ],
+  "gold": "$382.00",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e347": {
+  "id": "mdg_sup_013",
+  "question": "What was American Water Works' interest coverage ratio in FY2018 and FY2019, and how did it change?",
+  "notes": [
+   "The question is about these sources: American Water Works Company, Inc. 10-K FY2018; AMERICAN WATER WORKS COMPANY, INC. 10-K FY2019. Answer for them."
+  ],
+  "gold": "With EBIT = income before income taxes + net interest (CFA #33): FY2018 EBIT = $787M + $350M = $1,137M, coverage = 3.25x; FY2019 EBIT = $833M + $382M = $1,215M, coverage = 3.18x. Coverage changed by -0.07x.",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e348": {
+  "id": "mdg_b04_007",
+  "question": "Does each of Lockheed Martin in FY2019 and Boeing in FY2016 have positive working capital? State the working capital for each company in USD millions.",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Yes, all are positive. Lockheed Martin FY2019: $17,095M - $13,972M = $3,123M (positive); Boeing FY2016: $62,488M - $50,134M = $12,354M (positive).",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e349": {
+  "id": "financebench_id_01319",
+  "question": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+  "notes": [
+   "The question is about these sources: AES Corporation 10-K FY2022. Answer for them."
+  ],
+  "gold": "0",
+  "prompt": "61002fbed79e7c3d"
+ },
+ "e350": {
+  "id": "mdg_b02_008",
+  "question": "Among operating, investing and financing activities, which generated the highest net cash flow for eBay and for Intel in FY2015, and what were the three amounts for each company (USD millions)?",
+  "notes": [
+   "The question is about these sources: eBay Inc. 10-K FY2015; Intel Corporation 10-K FY2015. Answer for them."
+  ],
+  "gold": "For both companies operating activities generated the most cash. eBay FY2015: operating $4,033M (total, including discontinued operations; $2,877M from continuing operations), investing −$3,611M, financing −$4,554M. Intel FY2015: operating $19,017M, investing −$8,183M, financing $1,912M.",
+  "prompt": "61002fbed79e7c3d"
+ }
+}

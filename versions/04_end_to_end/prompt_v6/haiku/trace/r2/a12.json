@@ -1,0 +1,98 @@
+{
+ "parts": [
+  {
+   "text": "Biên lợi nhuận hoạt động của 3M giảm từ 20.8% năm 2021 xuống 19.1% năm 2022 [4], tức giảm 1.7 điểm phần trăm.",
+   "rules": [
+    "19",
+    "16"
+   ],
+   "why": "Opening sentence stating the printed margin change with its excerpt number and unit."
+  },
+  {
+   "text": "Cách tính: biên lợi nhuận 2022 − biên lợi nhuận 2021 = 19.1% − 20.8% = −1.7 điểm phần trăm;",
+   "rules": [
+    "16",
+    "13"
+   ],
+   "why": "Calculation label with a one-line formula, as rule 16 asks, and the change in percentage points from rule 13."
+  },
+  {
+   "text": "Table: bridge from 22.2% to 19.1% with each special item and the organic and raw material effects.",
+   "rules": [
+    "16",
+    "20",
+    "19"
+   ],
+   "why": "Table holds the inputs and results because two or more periods are linked; header cells carry metric and unit."
+  },
+  {
+   "text": "Biên lợi nhuận hoạt động giảm chủ yếu do ba yếu tố [1]:",
+   "rules": [
+    "12",
+    "16"
+   ],
+   "why": "Conclusion lead-in naming the factors the question asked for, taken from excerpt 1."
+  },
+  {
+   "text": "Khoản đặc biệt: −1.7 điểm, gồm chi phí kiện tụng −6.7, PFAS −2.4 và các khoản khác −0.6, được bù một phần bởi lãi thanh lý kinh doanh +8.0.",
+   "rules": [
+    "16",
+    "19",
+    "12"
+   ],
+   "why": "Conclusion bullet with the factor, its value and the bold key result, as rule 16 asks."
+  },
+  {
+   "text": "Nguyên liệu thô: −2.4 điểm. Công ty nêu chi phí nguyên liệu và logistics tăng do lạm phát và rối loạn chuỗi cung ứng [5].",
+   "rules": [
+    "12",
+    "16"
+   ],
+   "why": "Raw material cause is stated in excerpt 5, so the reason may be given."
+  },
+  {
+   "text": "Tăng trưởng hữu cơ, năng suất và khác: +1.0 điểm, phần duy nhất làm biên tăng.",
+   "rules": [
+    "16"
+   ],
+   "why": "Third factor from the bridge, the only positive operating item."
+  },
+  {
+   "text": "Biên lợi nhuận hoạt động là chỉ số hữu ích cho 3M: nó cho biết mỗi 100 đồng doanh thu còn lại bao nhiêu sau chi phí",
+   "rules": [
+    "17",
+    "5",
+    "16"
+   ],
+   "why": "Answers the second part of the question by taking a side and naming the measure; the explanation of the measure comes from general knowledge."
+  },
+  {
+   "text": "Tuy nhiên năm 2022 có khoản lãi thanh lý lớn, nên nên xem thêm biên đã loại khoản đặc biệt (22.2% năm 2021 và 20.8% năm 2022)",
+   "rules": [
+    "10",
+    "16"
+   ],
+   "why": "Limit that changes the meaning of the figure, with the like-for-like adjusted margins from excerpt 1."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "Otherwise write only the parts the question needs, in this order",
+   "b": "Write the complete answer ... rule 17 take a side, say which common measure you used",
+   "chosen": "I kept the factor list short and added the usefulness verdict because the question asked for it explicitly in its second sentence."
+  }
+ ],
+ "unclear": [
+  {
+   "words": "If the question asks how the business or a measure should be seen (strong, stable, useful), take a side",
+   "readings": "Apply rule 17 only when the question asks for a verdict; or treat the conditional second sentence of the question as enough to require a verdict."
+  }
+ ],
+ "not_followed": [
+  {
+   "rule": "none",
+   "why": "The tools section says to use calculate for every computed figure. I used calculate for the special-items sum (-1.7) and the bridge (20.8), but I wrote the -0.6 subtotal of the other special items by hand, without calculate."
+  }
+ ],
+ "hesitations": "I was least sure whether the usefulness verdict should be placed in the conclusion or as a separate part, and whether the table with eight rows exceeds what rule 16 allows for a single-company question."
+}

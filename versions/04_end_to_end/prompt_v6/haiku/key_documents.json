@@ -1,0 +1,66 @@
+{
+ "d01": {
+  "e": "e033",
+  "question": "In their segment disclosures, how did Amazon (FY2018 10-K) and Microsoft (FY2021 10-K) allocate shared technology infrastructure costs and corporate-level costs across their operating segments?",
+  "gold": "Amazon allocates the majority of its technology infrastructure costs to the AWS segment based on usage, while the majority of the remaining non-infrastructure technology costs (incurred in the U.S.) are allocated to the North America segment. Microsoft generally attributes revenues and costs directly to its segments. Operating expenses that benefit multiple segments, such as marketing, are allocated based on relative gross margin, and certain identifiable corporate-level costs (legal, information technology, human resources, finance, excise taxes, field selling, shared facilities services, and customer service and support) are allocated to the segments, with each allocation measured based on the specific facts and circumstances of the costs being allocated.",
+  "notes": []
+ },
+ "d02": {
+  "e": "e224",
+  "question": "What weighted-average discount rates did Coca-Cola (year-end 2019), PepsiCo (year-end 2017, U.S. and International plans) and Amcor (fiscal year-end 2022) use to measure their defined benefit pension obligations, and how did each compare with the prior year?",
+  "gold": "Coca-Cola used 3.25% at December 31, 2019, down from 4.00% in 2018. PepsiCo used a liability discount rate of 3.7% for its U.S. pension plans (4.4% in 2016) and 3.0% for its International plans (3.1% in 2016), so both declined. Amcor used 3.8% at June 30, 2022, up from 2.1% in 2021.",
+  "notes": []
+ },
+ "d03": {
+  "e": "e239",
+  "question": "How did the number and names of Lockheed Martin's business segments change between FY2015 and FY2019?",
+  "gold": "FY2015: five segments (Aeronautics; Information Systems & Global Solutions; Missiles and Fire Control; Mission Systems and Training; Space Systems). FY2019: four segments (Aeronautics; Missiles and Fire Control; Rotary and Mission Systems; Space).",
+  "notes": []
+ },
+ "d04": {
+  "e": "e260",
+  "question": "How much did Lockheed Martin spend repurchasing its common stock in 2019 and Boeing in 2016, how many shares did each repurchase, and what was the implied average price paid per share?",
+  "gold": "Lockheed Martin repurchased 3.5 million shares for $1.2 billion ($1,200M) in 2019, an implied average of about $342.86 per share. Boeing repurchased 55.1 million shares for $7.0 billion ($7,000M) in 2016, about $127.04 per share. Boeing spent almost six times as much.",
+  "notes": []
+ },
+ "d05": {
+  "e": "e230",
+  "question": "Compare Target's and Costco's net sales in FY2015 (in USD millions).",
+  "gold": "This question cannot be answered from the workspace filings: Target Corporation is not included in the selected workspace documents. While Costco's FY2015 net sales was $113,666 million according to COSTCO_2015_10K, no filing for Target is available in the workspace to allow a comparison.",
+  "notes": [
+   "No report of Target is among the selected sources. Use what the excerpts say about Target. If the question needs figures from Target's own report, say that they are missing for that reason."
+  ]
+ },
+ "d06": {
+  "e": "e170",
+  "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges",
+  "notes": []
+ },
+ "d07": {
+  "e": "e091",
+  "question": "How many employees did FedEx report at the end of FY2023 (and what share were part-time) and Amcor at the end of FY2022? What was revenue per employee for each (USD thousands)?",
+  "gold": "FedEx employed about 328,000 permanent full-time and 201,000 permanent part-time employees at May 31, 2023 (≈529,000 in total, 38.00% part-time), giving revenue of about $170.4K per employee on $90,155M. Amcor had about 44,000 employees at June 30, 2022, about $330.5K of net sales per employee on $14,544M.",
+  "notes": []
+ },
+ "d08": {
+  "e": "e099",
+  "question": "Looking at VaR, did the risk that JPM faced in the second fiscal quarter of 2023 decrease compared to the same period in the prior year?",
+  "gold": "Yes. It decreased.",
+  "notes": []
+ },
+ "d09": {
+  "e": "e259",
+  "question": "What was the key agenda of the AMCOR's 8k filing dated 1st July 2022?",
+  "gold": "Amcor Finance (USA), Inc. and Amcor Flexibles North America, Inc., entered into supplemental indentures relating to Guaranteed Senior Notes due 2026 and 2028. This involved the substitution of the Substitute Issuer (Amcor Flexibles North America) for the Former Issuer (Amcor Finance) and the assumption of covenants under the indentures. (In essence a novation agreement)",
+  "notes": []
+ },
+ "d10": {
+  "e": "e096",
+  "question": "How did General Mills' Pet segment net sales and segment operating margin change between fiscal 2021 and fiscal 2023?",
+  "gold": "Pet segment net sales grew from $1,732.4M in fiscal 2021 to $2,473.3M in fiscal 2023 (+42.77%), but segment operating margin fell from 23.96% ($415.0M) to 18.01% ($445.5M), a change of -5.94 percentage points.",
+  "notes": [
+   "Excerpts [10] and [16] print different figures for \"U.S. Snacks\" in 2021: 2,048.3 in [10] (GENERAL MILLS, INC. 10-K FY2021) and 2,940.5 in [16] (General Mills, Inc. 10-K FY2023); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ }
+}

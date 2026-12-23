@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "2377 / 116199 * 100"}, "result": "{\"value\": 2.0456286199}"}
+{"name": "calculate", "arguments": {"expression": "3273 / 30601 * 100"}, "result": "{\"value\": 10.6957288977}"}
+{"name": "calculate", "arguments": {"expression": "16363 / 485651 * 100"}, "result": "{\"value\": 3.3692919401}"}
+{"name": "compare", "arguments": {"items": [{"label": "Costco Wholesale", "value": "2.0456286199"}, {"label": "NIKE", "value": "10.6957288977"}, {"label": "Walmart", "value": "3.3692919401"}]}, "result": "{\"highest\": \"NIKE\", \"lowest\": \"Costco Wholesale\", \"descending\": [{\"rank\": 1, \"label\": \"NIKE\", \"value\": 10.6957288977}, {\"rank\": 2, \"label\": \"Walmart\", \"value\": 3.3692919401}, {\"rank\": 3, \"label\": \"Costco Wholesale\", \"value\": 2.0456286199}]}"}

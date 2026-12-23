@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "(4835+1020+4126)/6369"}, "result": "{\"value\": 1.5671219972}"}
+{"name": "calculate", "arguments": {"expression": "(15019-3771)/6369"}, "result": "{\"value\": 1.7660543256}"}

@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "63854/94943*100"}, "result": "{\"value\": 67.255089896}"}
+{"name": "calculate", "arguments": {"expression": "63920/93775*100"}, "result": "{\"value\": 68.1631564916}"}
+{"name": "calculate", "arguments": {"expression": "(63854/94943-63920/93775)*100"}, "result": "{\"value\": -0.9080665956}"}
+{"name": "calculate", "arguments": {"expression": "94943-93775"}, "result": "{\"value\": 1168}"}
+{"name": "calculate", "arguments": {"expression": "31089-29855"}, "result": "{\"value\": 1234}"}
+{"name": "calculate", "arguments": {"expression": "63854-63920"}, "result": "{\"value\": -66}"}

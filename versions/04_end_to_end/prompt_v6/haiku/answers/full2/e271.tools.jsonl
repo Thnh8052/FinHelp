@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "2,197 / 8,592"}, "result": "{\"value\": 0.2557029795}"}
+{"name": "calculate", "arguments": {"expression": "14,002 / 55,355"}, "result": "{\"value\": 0.2529491464}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay", "value": "25.57%"}, {"label": "Intel", "value": "25.30%"}]}, "result": "{\"highest\": \"eBay\", \"lowest\": \"Intel\", \"descending\": [{\"rank\": 1, \"label\": \"eBay\", \"value\": \"25.57%\"}, {\"rank\": 2, \"label\": \"Intel\", \"value\": \"25.3%\"}]}"}

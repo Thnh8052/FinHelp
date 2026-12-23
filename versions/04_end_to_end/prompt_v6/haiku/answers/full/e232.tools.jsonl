@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "103000/181000*100"}, "result": "{\"value\": 56.9060773481}"}
+{"name": "calculate", "arguments": {"expression": "45000/132000*100"}, "result": "{\"value\": 34.0909090909}"}
+{"name": "calculate", "arguments": {"expression": "78000/181000*100"}, "result": "{\"value\": 43.0939226519}"}
+{"name": "calculate", "arguments": {"expression": "87000/132000*100"}, "result": "{\"value\": 65.9090909091}"}

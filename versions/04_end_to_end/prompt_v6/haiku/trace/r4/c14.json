@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Q2 of FY2023 is the balance sheet at June 30, 2023 (3M", "rules": ["3", "19"], "why": "Rule 3 asks to match the question's period to the report's date and say so once; rule 19 asks for the excerpt number at first appearance."},
+  {"text": "Amounts are in millions of US dollars.", "rules": ["4", "19"], "why": "Rule 4 asks to keep the printed currency and scale, and rule 19 asks to make the unit clear."},
+  {"text": "Quick ratio = (Current assets − Total inventories) ÷ Total current liabilities = (15,754 − 5,280) ÷ 10,936 = 0.96", "rules": ["9", "2", "16"], "why": "Rule 9 asks to state the standard formula used, rule 2 allows general knowledge for standard formulas, and rule 16 asks for the calculation line first."},
+  {"text": "Current assets: $15,754 million [3] (and the other two input lines)", "rules": ["16", "19"], "why": "Rule 16 allows steps with values after the formula when there is no table, and rule 19 asks for the excerpt number."},
+  {"text": "Result, calculated with the tool: 0.9578, rounded to 0.96", "rules": ["19", "9"], "why": "Rule 19 asks to round ratios to two decimals, and the tools note asks to calculate every computed figure."},
+  {"text": "No. 3M's quick ratio at June 30, 2023 was 0.96, below 1.0.", "rules": ["17", "16", "19"], "why": "Rule 17 asks for a clear yes or no in the conclusion and a side taken on the measure; rule 16 asks for the conclusion last with key results in bold."},
+  {"text": "A quick ratio above 1.0 is usually read as enough liquid assets to cover short-term liabilities, so at 0.96", "rules": ["17", "2"], "why": "Rule 17 asks to name the level usually read as high or low, and rule 2 allows general knowledge for what a level means."},
+  {"text": "<answer_meta>{\"status\": \"answered\", ...} block after the answer", "rules": ["none"], "why": "This is the metadata format the metadata section asks for; it is not a rule about the answer content."}
+ ],
+ "conflicts": [
+  {"a": "No investment advice, ratings, price forecasts, or words such as \"cheap\" or \"undervalued\" for a stock; saying what the figures show about the business is fine.", "b": "take a side: name the common measure you used, its figure and the level usually read as high or low, and let the verdict follow from that comparison", "chosen": "I took a side on the business's liquidity from the quick ratio and did not rate the stock, because rule 5 allows saying what the figures show about the business."}
+ ],
+ "unclear": [
+  {"words": "when it has several common versions, say which one you used", "readings": "Name only the version used, or also name the other common version and its result."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The result 0.96 is in bold twice, in the Calculation line and in the conclusion, while the rule asks for each key result once in bold."}
+ ],
+ "hesitations": "I was least sure whether the quick ratio alone decides 'reasonably healthy', since the other common version (cash, marketable securities and receivables over current liabilities) gives about 0.85 and I did not mention it. I chose the common formula that subtracts inventories and took the 1.0 level as the line."
+}

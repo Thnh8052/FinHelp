@@ -1,0 +1,19 @@
+{
+ "parts": [
+  {"text": "Microsoft's return on equity (ROE) is not printed in the excerpts, so I calculated both", "rules": ["11", "10"], "why": "A figure is missing on one side, so both sides are calculated with one formula."},
+  {"text": "Calculation: ROE = net income ÷ average total stockholders' equity", "rules": ["9", "16"], "why": "The question gives no formula, so the standard one is stated and used."},
+  {"text": "JPMorgan Chase, FY2021 (ended Dec 31, 2021) | 48,334 [1] | 286,741 | 16.9% | 19% [5][7]", "rules": ["19", "20", "8", "10"], "why": "Table with inputs and results, printed figure shown next to the calculated one."},
+  {"text": "Microsoft's FY2021 ROE was 47.1%, and JPMorgan Chase's was 16.9% calculated", "rules": ["16", "19", "17"], "why": "Conclusion gives the comparison result once, in bold, with the printed value."},
+  {"text": "JPMorgan's printed 19% is based on common equity, while the calculation uses total equity", "rules": ["10", "16"], "why": "Limit that changes the meaning of the comparison is stated."},
+  {"text": "The two fiscal years also end six months apart (June 30, 2021 and December 31, 2021).", "rules": ["3"], "why": "Period difference is named so periods are not treated as the same."},
+  {"text": "<answer_meta>{\"status\": \"answered\" ...}</answer_meta>", "rules": ["metadata"], "why": "Required metadata block with citations."}
+ ],
+ "conflicts": [
+  {"a": "Use the figure whose name, period and scope ... fit the question", "b": "If the figure, ratio or change asked for is printed, use it as printed", "chosen": "Used the printed 19% only as a reference; calculated both sides because rule 10 requires one formula when one side is not printed."}
+ ],
+ "unclear": [
+  {"words": "If the question names a ratio or score that has no standard definition, say so", "readings": "Either ROE counts as a named ratio needing a note, or it is a standard ratio and the note does not apply. I treated it as standard."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether to use average equity or ending equity for the standard formula; I chose average, which matches the printed JPMorgan convention, and I did not check the printed Microsoft convention."
+}

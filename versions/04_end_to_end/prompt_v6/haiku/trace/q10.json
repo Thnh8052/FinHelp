@@ -1,0 +1,23 @@
+{
+ "parts": [
+  {"text": "The excerpts give organic sales figures for only one of 3M's four", "rules": ["11", "13", "14"], "why": "Opening sentence states the missing figures first, with no result."},
+  {"text": "The figures for Safety and Industrial, Transportation and Electronics, and Consumer were", "rules": ["11"], "why": "Names each figure that was not found, as rule 11 asks."},
+  {"text": "Organic sales exclude foreign currency translation and acquisitions net of divestitures, which", "rules": ["6", "16"], "why": "Explains the M&A exclusion using the excerpt's own definition, with its citation."},
+  {"text": "Calculation", "rules": ["14"], "why": "Section label for the formula and steps."},
+  {"text": "Formula: change in organic sales change = 2022 organic sales change −", "rules": ["9", "14"], "why": "The question gave no formula, so I used the standard change formula and stated it; the tools section also asks for percentage points."},
+  {"text": "3M Health Care organic sales change: 3.2% − 10.2% = −7.0 percentage points [3]", "rules": ["8", "14", "16"], "why": "Calculated the change from printed figures, shown as one step with its citation."},
+  {"text": "3M Health Care organic sales grew 3.2% in 2022, down from 10.2%", "rules": ["15", "16"], "why": "Gives the printed figures for the one segment in the excerpts, with citation [3]."},
+  {"text": "Its growth slowed by 7.0 percentage points but stayed positive.", "rules": ["11", "15"], "why": "Added as the nearest printed result under rule 11; the question did not ask for it, so this is a judgement call."},
+  {"text": "Conclusion: The excerpts do not show which segment dragged down 3M's organic", "rules": ["11", "14", "18"], "why": "Conclusion states that the answer is not in the excerpts, with the key result in bold."}
+ ],
+ "conflicts": [
+  {"a": "Leave out what the question did not ask for.", "b": "where it helps, give the nearest printed figure, or the result it leads to, under its real name", "chosen": "I kept the 7.0-point slowdown under rule 11, because it is the nearest printed result for the one segment shown; rule 15 would have removed it."}
+ ],
+ "unclear": [
+  {"words": "give the nearest printed figure, or the result it leads to", "readings": "(a) the closest printed figure for the same segment and measure, only; (b) the closest printed figure for any segment or measure, which could mean adding figures that do not answer the question."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The first bullet giving 3.2% and 10.2% names the company but not the period (2022/2021) at the first appearance of the figure; the period appears only in the formula line above it."}
+ ],
+ "hesitations": "I was least sure whether to include the 7.0-point slowdown, which the question did not ask for, and whether 'dragged down' means a slowdown or negative growth. I kept the slowdown as the nearest printed result and kept the conclusion as 'not found'."
+}

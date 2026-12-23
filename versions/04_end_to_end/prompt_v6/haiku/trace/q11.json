@@ -1,0 +1,17 @@
+{
+ "parts": [
+  {"text": "The figure is the 2018 amount on the line \"Purchases of property,", "rules": ["6", "14", "16", "note", "language"], "why": "Opening sentence names the figure's source without a result, with company, period and excerpt number."},
+  {"text": "The statement prints it in parentheses, which marks a cash outflow.", "rules": ["15"], "why": "Added to explain the printed sign; rule 15 says to leave out what the question did not ask for, so this sentence is extra."},
+  {"text": "3M's FY2018 capital expenditure was $1,577 million (years ended December 31, 2018,", "rules": ["14", "4", "16", "13", "note"], "why": "Bold conclusion gives the answer with its period, unit and excerpt number, in English as the question requires."},
+  {"text": "<answer_meta>{\"status\": \"answered\", \"short_answer\": \"3M's FY2018 capital expenditure, shown as purchases of property, plant", "rules": ["language"], "why": "Metadata block in the required JSON form, with short_answer in English; no rule number covers the block itself."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Keep the printed currency and scale.", "readings": "Keep the printed symbol \"$\" and \"(Millions)\" exactly, or write the currency as USD and the scale as millions in words."}
+ ],
+ "not_followed": [
+  {"rule": "15", "why": "The sentence about the parentheses and cash outflow goes beyond what the question asked."},
+  {"rule": "4", "why": "I wrote \"in millions of USD as printed\", but the statement prints only \"$\" and \"(Millions)\", not \"USD\"."}
+ ],
+ "hesitations": "I was least sure whether the parentheses sentence (rule 15) should stay, since it explains the printed sign rather than the figure asked for. I also was not sure whether to call calculate at all: no computation was needed, and the call came from the task file's first-step rule, not from my system prompt."
+}

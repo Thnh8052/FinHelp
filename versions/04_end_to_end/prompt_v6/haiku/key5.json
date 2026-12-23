@@ -1,0 +1,184 @@
+{
+ "d01": {
+  "id": "financebench_id_00807",
+  "group": "label",
+  "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark"
+ },
+ "d02": {
+  "id": "financebench_id_07507",
+  "group": "label",
+  "question": "What is Adobe's year-over-year change in unadjusted operating income from FY2015 to FY2016 (in units of percents and round to one decimal place)? Give a solution to the question by using the income statement.",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so.",
+   "The question is about these sources: Adobe 10-K FY2016. Answer for them."
+  ],
+  "gold": "65.4%"
+ },
+ "d03": {
+  "id": "financebench_id_01930",
+  "group": "fresh",
+  "question": "How much was the Real change in Sales for AMCOR in FY 2023 vs FY 2022, if we exclude the impact of FX movement, passthrough costs and one-off items?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ],
+  "gold": "The Real Growth was flat in FY 2023 vs FY 2022."
+ },
+ "d04": {
+  "id": "financebench_id_00591",
+  "group": "label",
+  "question": "Does Adobe have an improving Free cashflow conversion as of FY2022?",
+  "notes": [
+   "The question is about these sources: Adobe 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes, the FCF conversion (using net income as the denominator) for Adobe has improved by ~13% from 143% in 2021 to 156% in 2022"
+ },
+ "d05": {
+  "id": "financebench_id_00563",
+  "group": "fresh",
+  "question": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report and say so."
+  ],
+  "gold": "Data Center"
+ },
+ "d06": {
+  "id": "mdg_b18_009",
+  "group": "fresh",
+  "question": "Name the reportable business segments of JPMorgan Chase and of Microsoft in FY2021.",
+  "notes": [
+   "The question is about these sources: JPMorgan Chase & Co. 10-K FY2021; Microsoft Corporation 10-K FY2021. Answer for them."
+  ],
+  "gold": "JPMorgan Chase has four major reportable business segments: Consumer & Community Banking; Corporate & Investment Bank; Commercial Banking; and Asset & Wealth Management. It also has a Corporate segment. Microsoft has three reportable segments: Productivity and Business Processes; Intelligent Cloud; and More Personal Computing."
+ },
+ "d07": {
+  "id": "financebench_id_01865",
+  "group": "label",
+  "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "The consumer segment shrunk by 0.9% organically."
+ },
+ "d08": {
+  "id": "financebench_id_01226",
+  "group": "label",
+  "question": "Biên lợi nhuận hoạt động của 3M năm 2022 thay đổi do những yếu tố nào? Nếu biên lợi nhuận hoạt động không phải chỉ số hữu ích cho công ty như thế này thì nói rõ và giải thích vì sao.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges"
+ },
+ "d09": {
+  "id": "financebench_id_04458",
+  "group": "fresh",
+  "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin for Netflix? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+  "notes": [],
+  "gold": "5.4%"
+ },
+ "d10": {
+  "id": "financebench_id_00956",
+  "group": "label",
+  "question": "Are JnJ's FY2022 financials that of a high growth company?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022."
+ },
+ "d11": {
+  "id": "mdg_b04_011",
+  "group": "fresh",
+  "question": "What was the total revenue of the aerospace and defense company in its most recent fiscal year, in USD millions?",
+  "notes": [
+   "The user named no company; the search chose Lockheed Martin Corporation 10-K FY2019. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ],
+  "gold": "The question does not name a company, and 2 selected filings match: Lockheed Martin $59,812M, Boeing $94,571M. The user should confirm which company is meant."
+ },
+ "d12": {
+  "id": "financebench_id_01902",
+  "group": "fresh",
+  "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+  "notes": [
+   "The question is about these sources: Best Buy 10-Q FY2024 Q2. Answer for them."
+  ],
+  "gold": "The entertainment segment experienced the highest growth of 9% during Q2 FY2024, primarily from gaming division."
+ },
+ "d13": {
+  "id": "financebench_id_01226",
+  "group": "label",
+  "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges"
+ },
+ "d14": {
+  "id": "mdg_b10_007",
+  "group": "fresh",
+  "question": "Compare the dividend-to-operating-cash-flow ratio of Johnson & Johnson in FY2017, Johnson & Johnson in FY2018 and PepsiCo in FY2017. Which was highest?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; Johnson & Johnson 10-K FY2018; PepsiCo, Inc. 10-K FY2017. Answer for them."
+  ],
+  "gold": "Johnson & Johnson FY2017: $8,943M / $21,056M = 42.47%; Johnson & Johnson FY2018: $9,494M / $22,201M = 42.76%; PepsiCo FY2017: $4,472M / $9,994M = 44.75%. Highest: PepsiCo FY2017."
+ },
+ "d15": {
+  "id": "mdg_b03_005",
+  "group": "fresh",
+  "question": "How did CVS Health's operating margin change between FY2015 and FY2019?",
+  "notes": [
+   "The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "CVS Health FY2015: $9,454M / $153,290M = 6.17%; CVS Health FY2019: $11,987M / $256,776M = 4.67%. The ratio fell by 1.50 percentage points."
+ },
+ "d16": {
+  "id": "mdg_b10_015",
+  "group": "fresh",
+  "question": "Using reported worldwide headcount, compare revenue per employee for Johnson & Johnson in FY2017 and FY2018 and for PepsiCo in FY2017 (in USD thousands). Which was highest?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2017; Johnson & Johnson 10-K FY2018; PepsiCo, Inc. 10-K FY2017. Answer for them.",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ],
+  "gold": "J&J FY2017: $76,450M / ~134,000 employees = $570.5K; J&J FY2018: $81,581M / ~135,100 = $603.9K; PepsiCo FY2017: $63,525M / ~263,000 = $241.5K. J&J in FY2018 was highest; PepsiCo's revenue per employee was less than half of J&J's."
+ },
+ "d17": {
+  "id": "financebench_id_02419",
+  "group": "label",
+  "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+  "notes": [
+   "The question is about these sources: Pfizer 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "Yes, it's spinning off Upjohn."
+ },
+ "d18": {
+  "id": "financebench_id_00499",
+  "group": "label",
+  "question": "Is 3M a capital-intensive business based on FY2022 data?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%"
+ },
+ "d19": {
+  "id": "financebench_id_00215",
+  "group": "fresh",
+  "question": "Is Verizon a capital intensive business based on FY 2022 data?",
+  "notes": [
+   "The question is about these sources: Verizon 10-K FY2022. Answer for them."
+  ],
+  "gold": "Yes. Verizon's capital intensity ratio was approximately 2.774729. This means that it took approximately $2.77 of assets to generate $1 of revenue and thus, Verizon can be considered capital intensive."
+ },
+ "d20": {
+  "id": "mdg_b04_006",
+  "group": "label",
+  "question": "How much did Lockheed Martin spend repurchasing its common stock in 2019 and Boeing in 2016, how many shares did each repurchase, and what was the implied average price paid per share?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Lockheed Martin repurchased 3.5 million shares for $1.2 billion ($1,200M) in 2019, an implied average of about $342.86 per share. Boeing repurchased 55.1 million shares for $7.0 billion ($7,000M) in 2016, about $127.04 per share. Boeing spent almost six times as much."
+ }
+}

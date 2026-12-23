@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "(1,078 + 78 + 1,235) / 1,984"}, "result": "{\"value\": 1.205141129}"}
+{"name": "calculate", "arguments": {"expression": "(1,185 + 0 + 454) / 1,513"}, "result": "{\"value\": 1.0832782551}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2017", "value": "1.08"}, {"label": "FY2018", "value": "1.21"}]}, "result": "{\"highest\": \"FY2018\", \"lowest\": \"FY2017\", \"descending\": [{\"rank\": 1, \"label\": \"FY2018\", \"value\": 1.21}, {\"rank\": 2, \"label\": \"FY2017\", \"value\": 1.08}]}"}
+{"name": "calculate", "arguments": {"expression": "1.21 - 1.08"}, "result": "{\"value\": 0.13}"}
+{"name": "calculate", "arguments": {"expression": "(1.21 - 1.08) / 1.08"}, "result": "{\"value\": 0.1203703704}"}
+{"name": "calculate", "arguments": {"expression": "(1,185 + 0 + 400) / 1,513"}, "result": "{\"value\": 1.0475875744}"}

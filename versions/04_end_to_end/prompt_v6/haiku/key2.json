@@ -1,0 +1,111 @@
+{
+ "a01": {
+  "id": "financebench_id_00499",
+  "arm": "edited",
+  "question": "Is 3M a capital-intensive business based on FY2022 data?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%"
+ },
+ "a02": {
+  "id": "financebench_id_03029",
+  "arm": "edited",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2018. Answer for them."
+  ],
+  "gold": "$1577.00"
+ },
+ "a03": {
+  "id": "financebench_id_01865",
+  "arm": "edited",
+  "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "The consumer segment shrunk by 0.9% organically."
+ },
+ "a04": {
+  "id": "mdg_b01_007",
+  "arm": "edited",
+  "question": "How did Costco's capital expenditures change from FY2015 to FY2019, and how large were Costco's FY2015 capital expenditures relative to Walmart's in the same fiscal year?",
+  "notes": [
+   "The question is about these sources: Costco Wholesale Corporation 10-K FY2015; Costco Wholesale Corporation 10-K FY2019; WAL-MART STORES, INC. 10-K FY2015. Answer for them.",
+   "Shown to the user above your answer, so use it and do not repeat it: Assumed: FY2017 from the comparative column of Costco Wholesale Corporation 10-K FY2019; FY2018 from the comparative column of Costco Wholesale Corporation 10-K FY2019."
+  ],
+  "gold": "Costco's capital expenditures (additions to property and equipment) rose from $2,393M in FY2015 to $2,998M in FY2019 (+25.28%). In FY2015, Costco's capex was 19.66% of Walmart's ($2,393M vs $12,174M of payments for property and equipment)."
+ },
+ "a05": {
+  "id": "mdg_b18_001",
+  "arm": "edited",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "notes": [
+   "The question is about these sources: JPMorgan Chase & Co. 10-K FY2021; Microsoft Corporation 10-K FY2021. Answer for them."
+  ],
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher."
+ },
+ "a06": {
+  "id": "financebench_id_01858",
+  "arm": "edited",
+  "question": "Does 3M maintain a stable trend of dividend distribution?",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years"
+ },
+ "a07": {
+  "id": "financebench_id_00807",
+  "arm": "edited",
+  "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-Q FY2023 Q2. Answer for them."
+  ],
+  "gold": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark"
+ },
+ "a08": {
+  "id": "financebench_id_01226",
+  "arm": "edited",
+  "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges"
+ },
+ "a09": {
+  "id": "mdg_b03_011",
+  "arm": "edited",
+  "question": "How did CVS Health's interest expense as a percentage of revenue change between FY2015 and FY2019?",
+  "notes": [
+   "The question is about these sources: CVS HEALTH CORPORATION 10-K FY2015; CVS HEALTH CORPORATION 10-K FY2019. Answer for them."
+  ],
+  "gold": "Using gross interest expense in both years: FY2015 $859M / $153,290M = 0.56%; FY2019 $3,035M / $256,776M = 1.18%. The ratio rose by 0.62 percentage points."
+ },
+ "a10": {
+  "id": "mdg_b04_006",
+  "arm": "edited",
+  "question": "How much did Lockheed Martin spend repurchasing its common stock in 2019 and Boeing in 2016, how many shares did each repurchase, and what was the implied average price paid per share?",
+  "notes": [
+   "The question is about these sources: THE BOEING COMPANY 10-K FY2016; Lockheed Martin Corporation 10-K FY2019. Answer for them."
+  ],
+  "gold": "Lockheed Martin repurchased 3.5 million shares for $1.2 billion ($1,200M) in 2019, an implied average of about $342.86 per share. Boeing repurchased 55.1 million shares for $7.0 billion ($7,000M) in 2016, about $127.04 per share. Boeing spent almost six times as much."
+ },
+ "a11": {
+  "id": "financebench_id_00956",
+  "arm": "edited",
+  "question": "Are JnJ's FY2022 financials that of a high growth company?",
+  "notes": [
+   "The question is about these sources: Johnson & Johnson 10-K FY2022. Answer for them."
+  ],
+  "gold": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022."
+ },
+ "a12": {
+  "id": "financebench_id_01226",
+  "arm": "edited",
+  "question": "Biên lợi nhuận hoạt động của 3M năm 2022 thay đổi do những yếu tố nào? Nếu biên lợi nhuận hoạt động không phải chỉ số hữu ích cho công ty như thế này thì nói rõ và giải thích vì sao.",
+  "notes": [
+   "The question is about these sources: 3M 10-K FY2022. Answer for them."
+  ],
+  "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges"
+ }
+}

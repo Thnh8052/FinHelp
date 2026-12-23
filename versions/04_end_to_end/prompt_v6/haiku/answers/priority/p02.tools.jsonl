@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "317 / 2,504"}, "result": "{\"value\": 0.1265974441}"}
+{"name": "calculate", "arguments": {"expression": "317 / 148"}, "result": "{\"value\": 2.1418918919}"}
+{"name": "calculate", "arguments": {"expression": "401 / 570"}, "result": "{\"value\": 0.7035087719}"}
+{"name": "calculate", "arguments": {"expression": "0.7035 - 2.1419"}, "result": "{\"value\": -1.4384}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2017 parent ratio", "value": "2.14"}, {"label": "FY2021 parent ratio", "value": "0.70"}]}, "result": "{\"highest\": \"FY2017 parent ratio\", \"lowest\": \"FY2021 parent ratio\", \"descending\": [{\"rank\": 1, \"label\": \"FY2017 parent ratio\", \"value\": 2.14}, {\"rank\": 2, \"label\": \"FY2021 parent ratio\", \"value\": 0.7}]}"}

@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "3.2 + (-3.8)"}, "result": "{\"value\": -0.6}"}
+{"name": "compare", "arguments": {"items": [{"label": "Organic sales", "value": "3.2%"}, {"label": "Translation", "value": "-3.8%"}, {"label": "Total sales change", "value": "-2.0%"}]}, "result": "{\"highest\": \"Organic sales\", \"lowest\": \"Translation\", \"descending\": [{\"rank\": 1, \"label\": \"Organic sales\", \"value\": \"3.2%\"}, {\"rank\": 2, \"label\": \"Total sales change\", \"value\": \"-2%\"}, {\"rank\": 3, \"label\": \"Translation\", \"value\": \"-3.8%\"}]}"}

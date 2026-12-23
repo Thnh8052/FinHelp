@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "(4258 + 56 + 4947) / 10936"}, "result": "{\"value\": 0.8468361375}"}
+{"name": "calculate", "arguments": {"expression": "(15754 - 5280) / 10936"}, "result": "{\"value\": 0.9577542063}"}

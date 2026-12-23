@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "48,334 * 1,000 / 271,025"}, "result": "{\"value\": 178.3377917166}"}
+{"name": "calculate", "arguments": {"expression": "61,271 * 1,000 / 181,000"}, "result": "{\"value\": 338.5138121547}"}
+{"name": "calculate", "arguments": {"expression": "(271,025 - 255,351) / 255,351"}, "result": "{\"value\": 0.0613821759}"}

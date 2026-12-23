@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "Calculation Sales growth = (Sales 2022 − Sales 2021) ÷ Sales 2021 × 100; Net earnings change = (Net earnings 2022", "rules": ["16", "9", "13"], "why": "Rule 16 asks for a one-line formula under a Calculation label, and rule 9 asks to state the standard formula used."},
+  {"text": "Sales to customers, 2022 vs 2021: $94,943 million vs $93,775 million [2]. Printed growth: 1.3 %", "rules": ["19", "8", "4"], "why": "Rule 19 asks for the company, period, unit and [n] at first appearance; rule 8 says to use a printed figure as printed."},
+  {"text": "Net earnings, 2022 vs 2021: $17,941 million vs $20,878 million, change of −$2,937 million [1][2].", "rules": ["19", "13"], "why": "Rule 13 defines a change as later minus earlier, which gives the negative amount."},
+  {"text": "Conclusion No. Johnson & Johnson's FY2022 financials do not show a high growth company.", "rules": ["17", "16", "5"], "why": "Rule 17 says to take a side on a how-should-it-be-seen question, and rule 16 puts the conclusion last with the answer first."},
+  {"text": "The sales increase was mostly volume (6.9 %), offset by currency (−4.8 %) and price (−0.8 %) [3].", "rules": ["12", "19"], "why": "Supporting detail from the excerpt to back the side taken; it cites the excerpt number."},
+  {"text": "answer_meta status answered short_answer citations [1, 2, 3]", "rules": ["note", "none"], "why": "The metadata block is required by the system prompt; no rule covers its code fence, which I added myself."}
+ ],
+ "conflicts": [
+  {"a": "Use the figure whose name, period and scope fit the question.", "b": "Calculate every change from printed figures (rule 8: \"Otherwise calculate it from printed figures\")", "chosen": "I used the printed 1.3 % for sales growth and calculated −14.1 % for net earnings, because no printed growth figure exists for net earnings."}
+ ],
+ "unclear": [
+  {"words": "Give each amount in its own currency", "readings": "Could apply only to amounts in different currencies, or to any amount shown; here both are US dollars, so I did not need the rule."}
+ ],
+ "not_followed": [
+  {"rule": "metadata", "why": "I wrapped the answer_meta line in a json code fence, while the prompt asks for a bare <answer_meta> line. I did not notice the mismatch until after writing the file, and the instruction says not to revise it."},
+  {"rule": "16", "why": "The sales bullet shows 1.3 % but the calculated 1.2 % appears in the same line, which repeats the figure instead of giving one result."}
+ ],
+ "hesitations": "Whether a 1.3 % sales rise and a 14.1 % fall in net earnings amount to a clear no under rule 17, since I had only one year of sales growth and the excerpts do not state a cause for the fall."
+}

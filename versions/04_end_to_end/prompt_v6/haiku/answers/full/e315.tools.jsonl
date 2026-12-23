@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "143,981 / 1,000"}, "result": "{\"value\": 143.981}"}
+{"name": "calculate", "arguments": {"expression": "57,134 / 1,000"}, "result": "{\"value\": 57.134}"}
+{"name": "calculate", "arguments": {"expression": "458,277 + 15,215"}, "result": "{\"value\": 473492}"}
+{"name": "calculate", "arguments": {"expression": "143,981 / 57,134"}, "result": "{\"value\": 2.520058109}"}
+{"name": "calculate", "arguments": {"expression": "473,492 / 1,000"}, "result": "{\"value\": 473.492}"}

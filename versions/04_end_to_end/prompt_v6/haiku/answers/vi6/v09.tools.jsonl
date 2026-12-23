@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "939 / 46,132 * 100"}, "result": "{\"value\": 2.0354634527}"}
+{"name": "calculate", "arguments": {"expression": "1,484 / 59,812 * 100"}, "result": "{\"value\": 2.4811074701}"}
+{"name": "calculate", "arguments": {"expression": "2,613 / 94,571 * 100"}, "result": "{\"value\": 2.7630034577}"}
+{"name": "compare", "arguments": {"items": [{"label": "Lockheed Martin 2015", "value": "2.0%"}, {"label": "Lockheed Martin 2019", "value": "2.5%"}, {"label": "Boeing 2016", "value": "2.8%"}]}, "result": "{\"highest\": \"Boeing 2016\", \"lowest\": \"Lockheed Martin 2015\", \"descending\": [{\"rank\": 1, \"label\": \"Boeing 2016\", \"value\": \"2.8%\"}, {\"rank\": 2, \"label\": \"Lockheed Martin 2019\", \"value\": \"2.5%\"}, {\"rank\": 3, \"label\": \"Lockheed Martin 2015\", \"value\": \"2%\"}]}"}

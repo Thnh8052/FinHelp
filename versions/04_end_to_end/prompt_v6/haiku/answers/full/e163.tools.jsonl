@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(1,920,487 - 2,214,767) / 2,214,767 * 100"}, "result": "{\"value\": -13.287176484}"}
+{"name": "calculate", "arguments": {"expression": "(29,498 - 30,388) / 30,388 * 100"}, "result": "{\"value\": -2.9287876793}"}
+{"name": "calculate", "arguments": {"expression": "1,920,487 - 2,214,767"}, "result": "{\"value\": -294280}"}
+{"name": "calculate", "arguments": {"expression": "29,498 - 30,388"}, "result": "{\"value\": -890}"}
+{"name": "compare", "arguments": {"items": [{"label": "MGM China net revenue change", "value": "-13.29%"}, {"label": "Defense, Space & Security revenue change", "value": "-2.93%"}]}, "result": "{\"highest\": \"Defense, Space & Security revenue change\", \"lowest\": \"MGM China net revenue change\", \"descending\": [{\"rank\": 1, \"label\": \"Defense, Space & Security revenue change\", \"value\": \"-2.93%\"}, {\"rank\": 2, \"label\": \"MGM China net revenue change\", \"value\": \"-13.29%\"}]}"}

@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "7,293 / 4,411"}, "result": "{\"value\": 1.6533665835}"}
+{"name": "calculate", "arguments": {"expression": "7,453 / 5,175"}, "result": "{\"value\": 1.4401932367}"}
+{"name": "compare", "arguments": {"items": [{"label": "June 30, 2023", "value": "1.65"}, {"label": "December 31, 2022", "value": "1.44"}]}, "result": "{\"highest\": \"June 30, 2023\", \"lowest\": \"December 31, 2022\", \"descending\": [{\"rank\": 1, \"label\": \"June 30, 2023\", \"value\": 1.65}, {\"rank\": 2, \"label\": \"December 31, 2022\", \"value\": 1.44}]}"}
+{"name": "calculate", "arguments": {"expression": "7,293 / 4,411 - 7,453 / 5,175"}, "result": "{\"value\": 0.2131733468}"}

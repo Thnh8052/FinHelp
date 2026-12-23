@@ -1,0 +1,21 @@
+{
+ "parts": [
+  {"text": "Costco's FY2015 ended 30 August 2015 and Walmart's FY2015 ended 31 January", "rules": ["3", "16"], "why": "Opening sentence used for a period match, which rule 16 allows."},
+  {"text": "I compared them as each company labels its year.", "rules": ["3"], "why": "Rule 3 says to match periods by date and say so once."},
+  {"text": "Calculation Change = FY2019 − FY2015 = 2,998 − 2,393 = 605 Growth = 605 / 2,393 × 100 = 25.3%", "rules": ["16", "13", "8"], "why": "Calculation label with formula lines; change is later minus earlier, and the growth rate divides by the earlier value."},
+  {"text": "Company | Fiscal year (period end) | Capital expenditures (USD millions) | Costco | FY2015 (30 Aug 2015)", "rules": ["16", "19", "20"], "why": "A table is required when two companies are compared; numbers are right-aligned and carry [n] citations."},
+  {"text": "Costco's capital expenditures rose by USD 605 million, or 25.3%, from FY2015 to FY2019.", "rules": ["16", "19"], "why": "Conclusion gives each key result once in bold, with company, period and unit."},
+  {"text": "Costco's FY2015 capital expenditures were 19.7% of Walmart's FY2015 capital expenditures.", "rules": ["16", "9"], "why": "Second question part answered in the conclusion in the order asked; the share is calculated from printed figures."},
+  {"text": "<answer_meta> status answered, short_answer, citations [1, 2, 3]", "rules": ["none"], "why": "Required metadata block from the metadata section; it is not a numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "Compare like with like: same definition, same length of period, both net or both gross, both as reported or both adjusted.", "b": "Never mix companies or periods.", "chosen": "I compared the fiscal years as each company labels them, because the question asks for the same fiscal year, and I stated the date gap in the opening sentence."}
+ ],
+ "unclear": [
+  {"words": "in the same fiscal year", "readings": "Either the same fiscal-year label (Costco FY2015 vs Walmart FY2015) or the same calendar twelve months (dates overlapping)."}
+ ],
+ "not_followed": [
+  {"rule": "10", "why": "The conclusion does not say that the two sides are not fully comparable because their year ends differ by about seven months; that caveat appears only in the opening sentence."}
+ ],
+ "hesitations": "I was least sure whether the period mismatch belonged only in the opening sentence or also in the conclusion, given rule 10's wording about saying the sides are not fully comparable."
+}

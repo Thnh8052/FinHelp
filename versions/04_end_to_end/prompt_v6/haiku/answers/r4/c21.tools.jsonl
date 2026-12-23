@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "(7,838 - 442) / 4,756"}, "result": "{\"value\": 1.5550883095}"}
+{"name": "calculate", "arguments": {"expression": "(7,230 - 348) / 4,822"}, "result": "{\"value\": 1.4272086271}"}
+{"name": "calculate", "arguments": {"expression": "(7,838 - 442) / 4,756 - (7,230 - 348) / 4,822"}, "result": "{\"value\": 0.1278796824}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2021", "value": "1.43"}, {"label": "FY2022", "value": "1.55"}]}, "result": "{\"highest\": \"FY2022\", \"lowest\": \"FY2021\", \"descending\": [{\"rank\": 1, \"label\": \"FY2022\", \"value\": 1.55}, {\"rank\": 2, \"label\": \"FY2021\", \"value\": 1.43}]}"}

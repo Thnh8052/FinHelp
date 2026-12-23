@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"expression": "48,334 / ((279,354 + 294,127) / 2)"}, "result": "{\"value\": 0.1685635618}"}
+{"name": "calculate", "arguments": {"expression": "61,271 / ((118,304 + 141,988) / 2)"}, "result": "{\"value\": 0.470786655}"}

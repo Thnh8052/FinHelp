@@ -1,0 +1,11 @@
+{
+ "parts": [
+  {"text": "Calculation: Per-share change = (3.00 − 2.98) / 2.98 × 100; change in total dividends declared = (1,655 − 1,700) / 1,700 × 100", "rules": ["16", "8", "13"], "why": "The question gives no formula, so I wrote the standard growth formula for both measures in one line."},
+  {"text": "Table of dividends per share and dividends declared, six months 2023 vs 2022, with changes", "rules": ["16", "19", "20"], "why": "Two periods compared, so a table; numbers right-aligned, unit in header."},
+  {"text": "Yes, 3M's dividend per share has kept rising... 65th consecutive year of dividend increases [1][2]. Total dividends declared fell 2.6 % [3], and the excerpts do not state a reason.", "rules": ["17", "12", "16", "19"], "why": "Yes/no question gets a clear yes in the conclusion; a reason was not asked, so I only said none was found."}
+ ],
+ "conflicts": [],
+ "unclear": [{"words": "Does 3M maintain a stable trend of dividend distribution?", "readings": "Stable as in the per-share amount rising steadily, or stable as in the total amount paid being steady."}],
+ "not_followed": [{"rule": "19", "why": "The first figures in the Calculation line (3.00, 2.98, 1,655, 1,700) have no [n] at their first appearance; the citation is added only in the table and conclusion."}],
+ "hesitations": "I answered Yes on the per-share measure, but total dividends declared fell 2.6 %, so a reader could call the trend not stable; I put the fall in the conclusion to show both sides."
+}

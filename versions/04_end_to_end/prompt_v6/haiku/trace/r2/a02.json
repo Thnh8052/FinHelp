@@ -1,0 +1,12 @@
+{
+ "parts": [
+  {"text": "3M's capital expenditure for FY2018 was $1,577 million, the amount printed as", "rules": ["15", "14", "19"], "why": "Rule 15 says a printed answer is given alone; rule 19 asks for the excerpt number at first appearance and the unit."},
+  {"text": "<answer_meta> block with status answered, short_answer and citations [2]", "rules": ["note"], "why": "The metadata format in the prompt requires it after the answer."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "If the answer is printed and nothing has to be calculated, give just that answer", "readings": "Do not call the tools at all for a printed figure, or still make the required first tool call and then give only the printed answer."}
+ ],
+ "not_followed": [],
+ "hesitations": "I made one calculate call on the printed figure 1577 only because the run requires a tool call first; rule 15 says nothing had to be calculated, so I did not mention the tool result in the answer."
+}

@@ -1,0 +1,19 @@
+{
+ "parts": [
+  {"text": "No. The excerpts do not describe a spin-off of any large business segment.", "rules": ["17", "19"], "why": "A yes/no question gets a clear answer first, with company and period named."},
+  {"text": "The only divestiture described is a proposed sale of an early-stage rare disease gene therapy portfolio to Alexion, a subsidiary of AstraZeneca plc, for total consideration of up to $1 billion", "rules": ["11", "19"], "why": "Rule 11 asks for what the excerpts show, and rule 19 asks for the figure's unit and citation."},
+  {"text": "Pfizer's only reportable segment is Biopharma; Business Innovation is an operating segment but not a reportable one", "rules": ["19", "3"], "why": "Excerpt 5 states this, and it directly bears on whether a segment is being spun off."},
+  {"text": "The excerpts also mention about $700 million of costs for separating Upjohn, but they do not describe that separation", "rules": ["11", "12", "18"], "why": "It is a printed figure that could be mistaken for a spin-off, so I said what the excerpts do not show."},
+  {"text": "Answer: No. Pfizer's only reported segment is Biopharma, and the largest divestiture described is the proposed sale", "rules": ["16", "17"], "why": "The conclusion gives the answer in bold, as rule 16 asks, though it repeats earlier sentences."},
+  {"text": "<answer_meta> JSON block with status answered, short answer and citations 1 and 5", "rules": ["none"], "why": "Required metadata block with no numbered rule; the format section sets it."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Question: As of Q2'2023, is Pfizer spinning off any large business segments?", "readings": "Either a yes/no question about any spin-off of a whole segment, or a broader question that also counts divestitures of product portfolios; I answered the first and mentioned the second."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the opening No and the divestiture figure from the body, which rule 16 says it must not do."},
+  {"rule": "19", "why": "The Biopharma-only sentence and the $1 billion sentence give no date; the divestiture was agreed in July 2023, which I did not state."}
+ ],
+ "hesitations": "I was least sure whether to mention the Upjohn separation costs at all, since rule 18 says to leave out what the question did not ask for. I kept them because a reader could take them for a spin-off. The calculate call returned 0 for a trivial expression that was not needed for the answer."
+}

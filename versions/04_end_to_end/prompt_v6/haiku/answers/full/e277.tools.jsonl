@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "440 - 367"}, "result": "{\"value\": 73}"}
+{"name": "calculate", "arguments": {"expression": "101 - 577"}, "result": "{\"value\": -476}"}
+{"name": "calculate", "arguments": {"expression": "(440 - 367) / 367 * 100"}, "result": "{\"value\": 19.8910081744}"}
+{"name": "calculate", "arguments": {"expression": "(101 - 577) / 577 * 100"}, "result": "{\"value\": -82.4956672444}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay change", "value": "73"}, {"label": "Intel change", "value": "-476"}]}, "result": "{\"highest\": \"eBay change\", \"lowest\": \"Intel change\", \"descending\": [{\"rank\": 1, \"label\": \"eBay change\", \"value\": 73}, {\"rank\": 2, \"label\": \"Intel change\", \"value\": -476}]}"}

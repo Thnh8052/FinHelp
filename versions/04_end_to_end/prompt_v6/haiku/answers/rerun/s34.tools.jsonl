@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "76,450 / ((17,005 + 15,912) / 2)"}, "result": "{\"value\": 4.645016253}"}
+{"name": "calculate", "arguments": {"expression": "63,525 / ((17,240 + 16,591) / 2)"}, "result": "{\"value\": 3.7554314091}"}
+{"name": "calculate", "arguments": {"expression": "76,450 / ((17,005 + 15,912) / 2) - 63,525 / ((17,240 + 16,591) / 2)"}, "result": "{\"value\": 0.8895848439}"}

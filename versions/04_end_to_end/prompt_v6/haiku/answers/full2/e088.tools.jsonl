@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "11,456 / (48,334 - 1,600) * 100"}, "result": "{\"value\": 24.5132023794}"}
+{"name": "calculate", "arguments": {"expression": "16,871 / 61,271 * 100"}, "result": "{\"value\": 27.5350492076}"}
+{"name": "compare", "arguments": {"items": [{"label": "JPMorgan Chase 2021 payout (printed)", "value": "25%"}, {"label": "Microsoft FY2021 dividends/net income", "value": "27.5%"}]}, "result": "{\"highest\": \"Microsoft FY2021 dividends/net income\", \"lowest\": \"JPMorgan Chase 2021 payout (printed)\", \"descending\": [{\"rank\": 1, \"label\": \"Microsoft FY2021 dividends/net income\", \"value\": \"27.5%\"}, {\"rank\": 2, \"label\": \"JPMorgan Chase 2021 payout (printed)\", \"value\": \"25%\"}]}"}

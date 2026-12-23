@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "7,437 - 3,646"}, "result": "{\"value\": 3791}"}
+{"name": "calculate", "arguments": {"expression": "7,437 / 3,646"}, "result": "{\"value\": 2.0397696105}"}
+{"name": "compare", "arguments": {"items": [{"label": "Long-term debt 31 Dec 2016", "value": "3,646"}, {"label": "Long-term debt 30 Jun 2023", "value": "7,437"}]}, "result": "{\"highest\": \"Long-term debt 30 Jun 2023\", \"lowest\": \"Long-term debt 31 Dec 2016\", \"descending\": [{\"rank\": 1, \"label\": \"Long-term debt 30 Jun 2023\", \"value\": 7437}, {\"rank\": 2, \"label\": \"Long-term debt 31 Dec 2016\", \"value\": 3646}]}"}

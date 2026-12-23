@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "Note: Walmart's fiscal 2015 ended January 31, 2015, about seven months before Costco's fiscal 2015 ended August 30, 2015, so the two years cover different calendar periods.", "rules": ["3", "16"], "why": "Opening sentence for a period match, said once before the figures."},
+  {"text": "Calculation Change = FY2019 − FY2015; growth rate = change ÷ FY2015; Costco-to-Walmart ratio = Costco FY2015 ÷ Walmart FY2015.", "rules": ["16", "9", "13"], "why": "One-line formula using the standard growth rate, with change as later minus earlier."},
+  {"text": "| Item ($ millions) | Costco FY2015 | Costco FY2019 | Walmart FY2015 | (table of inputs and results)", "rules": ["16", "19", "20"], "why": "The question compares two companies and two periods, so the table holds inputs and results and no steps are written."},
+  {"text": "Costco's capital expenditures rose by $605 million, or 25.3%, from FY2015 to FY2019. Costco's FY2015 capital expenditures were 0.20 times Walmart's, so about one-fifth as large.", "rules": ["16", "13", "19"], "why": "Conclusion answers each part of the question in the order asked, with key results in bold."},
+  {"text": "<answer_meta>{\"status\": \"answered\", ...}</answer_meta>", "rules": ["none"], "why": "Metadata block required by the answer format; its content is not governed by a numbered rule."}
+ ],
+ "conflicts": [
+  {"a": "Compare like with like: same definition, same length of period, both net or both gross, both as reported or both adjusted.", "b": "Use the figure whose name, period and scope (whole group, one segment, parent company alone) fit the question.", "chosen": "I followed the second: the question asks for Walmart's fiscal 2015 figure, so I used it and flagged the seven-month gap in the opening sentence instead of refusing the comparison."}
+ ],
+ "unclear": [
+  {"words": "in the same fiscal year", "readings": "Match Walmart's FY2015 to Costco's FY2015 by the company's own label, or match by the closest year-end date (Walmart ends January 2015, Costco ends August 2015)."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion restates the change, the growth rate and the 0.20 ratio that the table already shows, although the rule says it should not repeat what is already in the table."},
+  {"rule": "10", "why": "The sides are not fully comparable (different period ends), and I said so only in the opening note, not in the conclusion where the rule asks for it."}
+ ],
+ "hesitations": "Whether the non-comparability warning belongs in the conclusion (rule 10) or only in the opening note; I kept it in the opening note so the conclusion stays short."
+}

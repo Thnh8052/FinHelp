@@ -1,0 +1,7 @@
+{"name": "calculate", "arguments": {"expression": "(1,185 + 454) / 1,513"}, "result": "{\"value\": 1.0832782551}"}
+{"name": "compare", "arguments": {"items": [{"label": "label one", "value": "322 million"}, {"label": "label two", "value": "2.0 billion"}]}, "result": "{\"highest\": \"label two\", \"lowest\": \"label one\", \"descending\": [{\"rank\": 1, \"label\": \"label two\", \"value\": \"2 billion\"}, {\"rank\": 2, \"label\": \"label one\", \"value\": \"322 million\"}]}"}
+{"name": "calculate", "arguments": {"expression": "(828 - 848) / 848"}, "result": "{\"value\": -0.0235849057}"}
+{"name": "calculate", "arguments": {"expression": "(1,655 - 1,700) / 1,700"}, "result": "{\"value\": -0.0264705882}"}
+{"name": "calculate", "arguments": {"expression": "(1.50 - 1.49) / 1.49"}, "result": "{\"value\": 0.0067114094}"}
+{"name": "calculate", "arguments": {"expression": "(3.00 - 2.98) / 2.98"}, "result": "{\"value\": 0.0067114094}"}
+{"name": "calculate", "arguments": {"expression": "828 - 848"}, "result": "{\"value\": -20}"}

@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {"text": "Calculation: Change in operating income margin = 2022 margin − 2021 margin = 19.1 % − 20.8 %", "rules": ["16", "19"], "why": "Rule 16 asks for a calculation line first, with the formula in one line."},
+  {"text": "Operating margin is a useful measure for 3M here: the 10-K reports it as a percent of net sales", "rules": ["17"], "why": "The question asks whether operating margin is useful, so I took a side and named the measure."},
+  {"text": "Bridge table from 2021 to 2022, operating margin, % of net sales [1]", "rules": ["16", "20", "19"], "why": "Two or more periods and many items are compared, so a table holds the inputs and results."},
+  {"text": "The margin fell 1.7 percentage points in total. Before special items, it fell 1.4 points", "rules": ["13", "11", "12", "19"], "why": "The conclusion answers what drove the change, uses the printed bridge, and gives the change in points."},
+  {"text": "By size of change, the divestiture gain and the litigation cost are the largest single items", "rules": ["11", "16"], "why": "Rule 11 allows naming a largest item because all candidates are printed; the conclusion answers the question's ask."},
+  {"text": "status answered JSON metadata block", "rules": ["metadata"], "why": "The metadata block is required after the answer."}
+ ],
+ "conflicts": [
+  {"a": "Write only the parts the question needs, in this order", "b": "Rule 16 conclusion: does not repeat anything already said above, the steps or the table", "chosen": "I kept the table and wrote the conclusion with the key figures again in prose, because the question asks for drivers and the table alone did not answer it in words."}
+ ],
+ "unclear": [
+  {"words": "What drove operating margin change as of FY2022", "readings": "The change in reported margin only (20.8 to 19.1), or the change in underlying margin before special items (22.2 to 20.8)."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats numbers from the table and the calculation line in prose, which the rule forbids."}
+ ],
+ "hesitations": "I was least sure whether the bridge table should be included at all, since rule 16 says a table holds the inputs and then no steps follow; I kept it because the question asks for drivers. I also was not sure whether saying operating margin is useful counts as a verdict that rule 17 allows."
+}

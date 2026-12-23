@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "5,101 / 46,132"}, "result": "{\"value\": 0.110574005}"}
+{"name": "calculate", "arguments": {"expression": "7,311 / 59,812"}, "result": "{\"value\": 0.1222329967}"}
+{"name": "calculate", "arguments": {"expression": "10,499 / 94,571"}, "result": "{\"value\": 0.1110171194}"}
+{"name": "compare", "arguments": {"items": [{"label": "Lockheed Martin FY2015", "value": "5,101 / 46,132"}, {"label": "x", "value": "1"}]}, "result": "{\"error\": \"cannot compare: pass at least 2 items with plain numbers (or % / accounting parentheses) or YYYY-MM-DD dates; call `calculate` first for arithmetic\"}"}
+{"name": "compare", "arguments": {"items": [{"label": "LMT FY2015", "value": "11.1%"}, {"label": "LMT FY2019", "value": "12.2%"}, {"label": "Boeing FY2016", "value": "11.1%"}]}, "result": "{\"highest\": \"LMT FY2019\", \"lowest\": [\"LMT FY2015\", \"Boeing FY2016\"], \"descending\": [{\"rank\": 1, \"label\": \"LMT FY2019\", \"value\": \"12.2%\"}, {\"rank\": 2, \"label\": \"LMT FY2015\", \"value\": \"11.1%\"}, {\"rank\": 2, \"label\": \"Boeing FY2016\", \"value\": \"11.1%\"}]}"}

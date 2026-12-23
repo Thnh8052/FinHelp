@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(4,258 + 56 + 4,947) / 10,936"}, "result": "{\"value\": 0.8468361375}"}
+{"name": "calculate", "arguments": {"expression": "(3,655 + 238 + 4,532) / 9,523"}, "result": "{\"value\": 0.8847001995}"}
+{"name": "calculate", "arguments": {"expression": "4,258 + 56 + 4,947"}, "result": "{\"value\": 9261}"}

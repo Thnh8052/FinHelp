@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "(9,900 - 9,655) / 9,655"}, "result": "{\"value\": 0.0253754531}"}
+{"name": "calculate", "arguments": {"expression": "(105 - 75) / 75"}, "result": "{\"value\": 0.4}"}
+{"name": "calculate", "arguments": {"expression": "9,900 - 9,655"}, "result": "{\"value\": 245}"}
+{"name": "calculate", "arguments": {"expression": "105 - 75"}, "result": "{\"value\": 30}"}
+{"name": "calculate", "arguments": {"expression": "(9,900 - 9,600) / 9,600"}, "result": "{\"value\": 0.03125}"}

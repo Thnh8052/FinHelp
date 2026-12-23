@@ -1,0 +1,30 @@
+{"item": 1, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 2, "grade": "correct", "cause": "none", "reader": "poor", "fault": "says the margin without special items was flat at 20.8 % (printed 22.2 -> 20.8); result before the calculation"}
+{"item": 3, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "long opening about units"}
+{"item": 4, "grade": "incorrect", "cause": "wrong_conclusion", "reader": "poor", "fault": "Consumer page not retrieved; names Health Care, the only segment it saw; leaves currency inside 'excluding M&A'"}
+{"item": 5, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "total dollars calculated twice, not needed"}
+{"item": 6, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "inputs twice, 65.3870301574"}
+{"item": 7, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "bridge written twice; says the 1.4-point gap is rounding (false: special items of 2021)"}
+{"item": 8, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "calculation and table for a printed figure"}
+{"item": 9, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 10, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "inputs twice, Notes add nothing"}
+{"item": 11, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "FY2021 and 2023 not asked; inputs shown twice; verdict given softly ('moderate rather than heavy')"}
+{"item": 12, "grade": "incorrect", "cause": "definition_differs", "reader": "acceptable", "fault": "says current assets less inventories, computes cash + securities + receivables: 0.85 vs 0.96"}
+{"item": 13, "grade": "correct", "cause": "none", "reader": "poor", "fault": "'-20 / 848 = +2.4%'; result before the calculation; no clear yes"}
+{"item": 14, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 15, "grade": "incorrect", "cause": "definition_differs", "reader": "acceptable", "fault": "same as v5; verdict half withdrawn ('a judgment the report does not make')"}
+{"item": 16, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 17, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "fiscal-year remark three times"}
+{"item": 18, "grade": "not_answered", "cause": "no_answer", "reader": "poor", "fault": "Consumer page not retrieved; subtracts divestitures twice (3.2 - 1.4)"}
+{"item": 19, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "inputs twice"}
+{"item": 20, "grade": "not_answered", "cause": "no_answer", "reader": "poor", "fault": "leaves the judgement to the reader"}
+{"item": 21, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "inputs twice"}
+{"item": 22, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 23, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "calculation and table for a printed figure"}
+{"item": 24, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "says no reason was found although nobody asked"}
+{"item": 25, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 26, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}
+{"item": 27, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "empty opening sentence; answer comes last"}
+{"item": 28, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "inputs twice, Notes repeat"}
+{"item": 29, "grade": "correct", "cause": "none", "reader": "acceptable", "fault": "inputs twice"}
+{"item": 30, "grade": "correct", "cause": "none", "reader": "good", "fault": ""}

@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "116199*1000/205000"}, "result": "{\"value\": 566.8243902439}"}
+{"name": "calculate", "arguments": {"expression": "30601*1000/62600"}, "result": "{\"value\": 488.8338658147}"}
+{"name": "calculate", "arguments": {"expression": "485651*1000/2200000"}, "result": "{\"value\": 220.7504545455}"}
+{"name": "compare", "arguments": {"items": [{"label": "Costco", "value": "566.8243902439"}, {"label": "Nike", "value": "488.8338658147"}, {"label": "Walmart", "value": "220.7504545455"}]}, "result": "{\"highest\": \"Costco\", \"lowest\": \"Walmart\", \"descending\": [{\"rank\": 1, \"label\": \"Costco\", \"value\": 566.8243902439}, {\"rank\": 2, \"label\": \"Nike\", \"value\": 488.8338658147}, {\"rank\": 3, \"label\": \"Walmart\", \"value\": 220.7504545455}]}"}

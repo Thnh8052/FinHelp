@@ -1,0 +1,17 @@
+{
+ "parts": [
+  {"text": "No. The excerpts do not show Pfizer spinning off any large business segment as of Q2 2023 [1][3][5].", "rules": ["17", "21", "19", "16"], "why": "The yes/no question needs a clear answer in the conclusion, and the citations come from rule 19."},
+  {"text": "Biopharma is the only reportable segment [5].", "rules": ["12", "19"], "why": "Supports the no with a printed fact from the excerpts, which I cited."},
+  {"text": "The one divestiture described is the agreement to sell the early-stage rare disease gene therapy portfolio to Alexion, for total consideration of up to $1 billion plus royalties, expected to close in Q3 2023 [1].", "rules": ["18", "19", "21"], "why": "Names the only related event in the excerpts so the user sees what was found instead, without a list of everything."},
+  {"text": "That is a portfolio of assets, not a segment.", "rules": ["17"], "why": "States the reason the divestiture does not change the answer, from the excerpt wording itself."},
+  {"text": "Answer metadata block (removed before display).", "rules": ["note"], "why": "Metadata format required by the system prompt."}
+ ],
+ "conflicts": [
+  {"a": "If nothing in the excerpts is relevant, say that the information was not found", "b": "a yes/no question gets a clear yes or no, in the conclusion", "chosen": "I gave a clear No and said the excerpts show no such spin-off, since the question was about a yes or no and the excerpts do contain related facts."}
+ ],
+ "unclear": [
+  {"words": "any large business segments", "readings": "Any business segment at all, or only one large enough to be reported separately, such as Biopharma."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether the Upjohn separation cost of about 700 million dollars, roughly 90 percent already incurred, signals a spin-off. The excerpts give no status or terms, so I left it out rather than guess."
+}

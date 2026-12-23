@@ -1,0 +1,18 @@
+{
+ "parts": [
+  {"text": "**Calculation** Capital intensity = purchases of property, plant and equipment (PP&E) ÷ net sales", "rules": ["16", "8"], "why": "The question gives no formula, so I used the standard capital-intensity ratio and stated it on one line."},
+  {"text": "Purchases of PP&E, 2022: $1,749 million [5] Net sales, 2022: $34,229 million [1] 1,749 ÷ 34,229 = 5.1%", "rules": ["19", "16"], "why": "Steps with values follow the formula, with company, period, unit and citation, and the ratio rounded to one decimal."},
+  {"text": "Second check, net PP&E relative to sales: Property, plant and equipment, net, as of December 31, 2022", "rules": ["17", "19"], "why": "A second common measure supports the yes, with its own figure and citation."},
+  {"text": "Conclusion: Yes. In 2022 3M spent $1,749 million on PP&E, which is 5.1%", "rules": ["17", "16", "2"], "why": "A yes/no question needs a clear side, the measure used and the figure it rests on, and general knowledge explains what the level means."}
+ ],
+ "conflicts": [
+  {"a": "does not repeat anything already said above, the steps or the table", "b": "take a side, say which common measure you used, and give the figure it rests on", "chosen": "I repeated the headline figures in the conclusion, because rule 17 requires the figure it rests on."}
+ ],
+ "unclear": [
+  {"words": "what a level or a change usually means", "readings": "Either judge 5.1% capex to sales as high enough to be capital-intensive on general knowledge, or say the excerpts give no benchmark and decline to judge the level."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The conclusion repeats the figures already written in the steps, to meet rule 17's requirement to give the figure the answer rests on."}
+ ],
+ "hesitations": "Whether 5.1% of sales is high enough to call 3M capital-intensive, since the excerpts contain no industry benchmark; I answered yes on general knowledge and said so in the conclusion."
+}

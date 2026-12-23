@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"text": "Calculation: Capital spending ratio = purchases of property, plant and equipment ÷ net sales", "rules": ["16", "19"], "why": "Rule 16 asks for a one-line formula labelled Calculation; rule 19 asks for the excerpt number at first use."},
+  {"text": "Purchases of PP&E, 2022: $1,749 million [5]", "rules": ["19", "4"], "why": "Each input is listed with its period, unit and excerpt number, and the printed currency and scale are kept."},
+  {"text": "Net sales, 2022: $34,229 million [1]", "rules": ["19", "4"], "why": "Each input is listed with its period, unit and excerpt number, and the printed currency and scale are kept."},
+  {"text": "1,749 ÷ 34,229 = 0.0511, which is **5.1%**", "rules": ["8", "19"], "why": "Rule 8 requires calculating the ratio from printed figures, and rule 19 requires rounding to one decimal."},
+  {"text": "No. Based on 3M's FY2022 10-K, 3M is not capital-intensive by this measure", "rules": ["17", "16"], "why": "Rule 17 requires a clear yes or no for a yes/no question, and rule 16 places the conclusion after the calculation."},
+  {"text": "A ratio of about 10% or more is usually read as capital-intensive (general knowledge, not from the excerpts)", "rules": ["2", "17"], "why": "Rule 2 allows general knowledge for what a level usually means, and rule 17 asks for the usual high or low level to be named."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "Is 3M a capital-intensive business based on FY2022 data?", "readings": "Capital spending divided by net sales (the measure I used), or net PP&E divided by net sales or total assets, which would give a different level."}
+ ],
+ "not_followed": [],
+ "hesitations": "I chose capital spending over net sales as the common measure, and the 10% level is general knowledge rather than a figure from the excerpts. A reader using net PP&E to sales (26.8%) could reach a different view of how capital-intensive 3M is."
+}

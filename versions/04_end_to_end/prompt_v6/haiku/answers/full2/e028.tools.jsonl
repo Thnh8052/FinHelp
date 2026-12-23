@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "2,725 / 14,694 * 100"}, "result": "{\"value\": 18.5449843474}"}
+{"name": "calculate", "arguments": {"expression": "2,820 / 14,544 * 100"}, "result": "{\"value\": 19.3894389439}"}
+{"name": "calculate", "arguments": {"expression": "2,732 / 12,861 * 100"}, "result": "{\"value\": 21.242516134}"}
+{"name": "calculate", "arguments": {"expression": "(2,725 / 14,694 * 100) - (2,820 / 14,544 * 100)"}, "result": "{\"value\": -0.8444545965}"}
+{"name": "compare", "arguments": {"items": [{"label": "FY2021", "value": "21.24"}, {"label": "FY2022", "value": "19.39"}, {"label": "FY2023", "value": "18.55"}]}, "result": "{\"highest\": \"FY2021\", \"lowest\": \"FY2023\", \"descending\": [{\"rank\": 1, \"label\": \"FY2021\", \"value\": 21.24}, {\"rank\": 2, \"label\": \"FY2022\", \"value\": 19.39}, {\"rank\": 3, \"label\": \"FY2023\", \"value\": 18.55}]}"}

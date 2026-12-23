@@ -1,0 +1,7 @@
+{"name": "calculate", "arguments": {"expression": "8,603 - 7,837"}, "result": "{\"value\": 766}"}
+{"name": "calculate", "arguments": {"expression": "(8,603 - 7,837) / 7,837 * 100"}, "result": "{\"value\": 9.774148271}"}
+{"name": "calculate", "arguments": {"expression": "460 / 7,837 * 100"}, "result": "{\"value\": 5.8695929565}"}
+{"name": "calculate", "arguments": {"expression": "1,476 / 8,603 * 100"}, "result": "{\"value\": 17.1568057654}"}
+{"name": "calculate", "arguments": {"expression": "1,476 - 460"}, "result": "{\"value\": 1016}"}
+{"name": "calculate", "arguments": {"expression": "17.2 - 5.9"}, "result": "{\"value\": 11.3}"}
+{"name": "compare", "arguments": {"items": [{"label": "Q3 FY2023 operating margin", "value": "5.9%"}, {"label": "Q2 FY2024 operating margin", "value": "17.2%"}]}, "result": "{\"highest\": \"Q2 FY2024 operating margin\", \"lowest\": \"Q3 FY2023 operating margin\", \"descending\": [{\"rank\": 1, \"label\": \"Q2 FY2024 operating margin\", \"value\": \"17.2%\"}, {\"rank\": 2, \"label\": \"Q3 FY2023 operating margin\", \"value\": \"5.9%\"}]}"}

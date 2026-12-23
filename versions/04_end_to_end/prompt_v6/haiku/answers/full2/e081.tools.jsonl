@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "570 - 770"}, "result": "{\"value\": -200}"}
+{"name": "calculate", "arguments": {"expression": "1292 - 736"}, "result": "{\"value\": 556}"}
+{"name": "compare", "arguments": {"items": [{"label": "H1 2023 free cash flow", "value": "-200"}, {"label": "H1 2022 free cash flow", "value": "556"}]}, "result": "{\"highest\": \"H1 2022 free cash flow\", \"lowest\": \"H1 2023 free cash flow\", \"descending\": [{\"rank\": 1, \"label\": \"H1 2022 free cash flow\", \"value\": 556}, {\"rank\": 2, \"label\": \"H1 2023 free cash flow\", \"value\": -200}]}"}
+{"name": "calculate", "arguments": {"expression": "-200 - 556"}, "result": "{\"value\": -756}"}

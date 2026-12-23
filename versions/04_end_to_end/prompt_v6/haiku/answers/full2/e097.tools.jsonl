@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(969 + 160) - (982 + 160)"}, "result": "{\"value\": -13}"}
+{"name": "calculate", "arguments": {"expression": "(969 + 160)"}, "result": "{\"value\": 1129}"}
+{"name": "calculate", "arguments": {"expression": "(982 + 160)"}, "result": "{\"value\": 1142}"}

@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"text": "Calculation: Operating cash flow ratio = Net cash provided by operating activities / Total current liabilities", "rules": ["16", "19"], "why": "Rule 16 asks for a Calculation label with the formula in one line; rule 19 asks for [n] at first appearance."},
+  {"text": "Net cash provided by operating activities, FY2017: $2,912,853 thousand [1]", "rules": ["16", "3", "4", "19"], "why": "Steps with values follow the formula; the period and printed scale are kept as printed."},
+  {"text": "Total current liabilities, December 1, 2017: $3,527,457 thousand [5]", "rules": ["16", "19"], "why": "Second input with its period and excerpt number."},
+  {"text": "$2,912,853 / $3,527,457 = 0.8258, rounded to 0.83", "rules": ["9", "19"], "why": "Rule 9 requires the question's rounding to two decimals; rule 19 rounds ratios to two decimals."},
+  {"text": "Adobe's FY2017 operating cash flow ratio is 0.83: operating cash flow covered 0.83 of its current liabilities at December 1, 2017.", "rules": ["16", "13", "14"], "why": "Conclusion answers the question in English with the key result in bold and agrees with the steps."},
+  {"text": "<answer_meta>{\"status\": \"answered\" ...}", "rules": ["note"], "why": "The metadata block required by the metadata section."}
+ ],
+ "conflicts": [],
+ "unclear": [
+  {"words": "If the application adds notes for this question, they win over the rules below", "readings": "The note 'Answer for them' could mean only Adobe FY2017 excerpts, or it could mean answer the question for Adobe without restricting sources further. I read it as restricting to Adobe FY2017 excerpts, which matches the excerpts used."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was unsure whether the conclusion sentence repeats the 0.83 result already shown in the calculation, which rule 16 forbids; I kept one short conclusion because the question asks for the ratio and the bold result belongs there."
+}

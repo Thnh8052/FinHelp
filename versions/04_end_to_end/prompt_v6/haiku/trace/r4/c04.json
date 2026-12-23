@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Calculation: Capital intensity = Purchases of property, plant and equipment (PP&E) ÷ Net sales × 100", "rules": ["16", "9"], "why": "Rule 16 asks for the formula in one line, and rule 9 says to state the formula used."},
+  {"text": "Purchases of PP&E, 2022: $1,749 million [5]", "rules": ["19", "note"], "why": "Rule 19 asks for company, period, unit and the excerpt number, and the notes say to answer for the 3M FY2022 sources."},
+  {"text": "Net sales, 2022: $34,229 million [1]", "rules": ["19"], "why": "Rule 19 asks for the unit, period and excerpt number of each figure."},
+  {"text": "Capital intensity: 1,749 ÷ 34,229 × 100 = **5.1%**", "rules": ["8", "13"], "why": "Rule 8 says to calculate from printed figures, and the calculate tool gave 5.1097."},
+  {"text": "For reference, net PP&E at 31 December 2022 was $9,178 million [3], or 26.8% of net sales.", "rules": ["17"], "why": "Rule 17 allows other facts to be added if they do not turn the verdict, so I used it as a second measure."},
+  {"text": "No, 3M is not a capital-intensive business on FY2022 data.", "rules": ["17", "16"], "why": "Rule 17 asks for a yes or no in the conclusion, and rule 16 puts the conclusion after the calculation."},
+  {"text": "Capital-intensive businesses usually spend a much higher share of sales on PP&E each year, so 5.1% reads as low.", "rules": ["2", "17"], "why": "Rule 2 allows general knowledge for what a level usually means, and rule 17 asks for the level read as high or low."},
+  {"text": "Net PP&E equal to 26.8% of sales is a moderate level, so it does not change the verdict.", "rules": ["17"], "why": "Rule 17 says the verdict follows the named measure, so I said the second figure does not change it."},
+  {"text": "status answered, short_answer, citations [1, 3, 5] (metadata block)", "rules": ["note", "14"], "why": "The metadata format is required by the prompt, and the short answer is in English because the question is."}
+ ],
+ "conflicts": [
+  {"a": "Otherwise write only the parts the question needs, in this order:", "b": "other facts may be added but do not turn the verdict", "chosen": "I added the net PP&E figure as a supporting fact, because rule 17 allows it and it does not change the verdict; it is a small risk of breaking rule 16."}
+ ],
+ "unclear": [
+  {"words": "take a side: name the common measure you used, its figure and the level usually read as high or low", "readings": "Use capex divided by net sales, or use net PP&E divided by net sales, since the prompt does not say which common measure to use."},
+  {"words": "capital-intensive", "readings": "A business that spends a high share of sales on capital spending, or a business that holds a high level of fixed assets relative to sales."}
+ ],
+ "not_followed": [],
+ "hesitations": "I was least sure whether capital spending as a share of sales (5.1%) or net PP&E as a share of sales (26.8%) is the right common measure of capital intensity, and I used the first as the main measure with the second as support."
+}

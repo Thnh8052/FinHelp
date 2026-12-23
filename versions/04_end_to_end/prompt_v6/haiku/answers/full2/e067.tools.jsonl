@@ -1,0 +1,8 @@
+{"name": "calculate", "arguments": {"expression": "(21,828 - 21,563) / 21,563"}, "result": "{\"value\": 0.0122895701}"}
+{"name": "calculate", "arguments": {"expression": "(11,894 - 11,035) / 11,035"}, "result": "{\"value\": 0.0778432261}"}
+{"name": "calculate", "arguments": {"expression": "(6,757 - 6,470) / 6,470"}, "result": "{\"value\": 0.0443585781}"}
+{"name": "calculate", "arguments": {"expression": "(40,479 - 39,068) / 39,068"}, "result": "{\"value\": 0.0361165148}"}
+{"name": "calculate", "arguments": {"expression": "21,563 / 39,068"}, "result": "{\"value\": 0.5519350875}"}
+{"name": "calculate", "arguments": {"expression": "21,828 / 40,479"}, "result": "{\"value\": 0.5392425702}"}
+{"name": "compare", "arguments": {"items": [{"label": "Americas", "value": "1.2%"}, {"label": "EMEA", "value": "7.8%"}, {"label": "Asia Pacific", "value": "4.4%"}]}, "result": "{\"highest\": \"EMEA\", \"lowest\": \"Americas\", \"descending\": [{\"rank\": 1, \"label\": \"EMEA\", \"value\": \"7.8%\"}, {\"rank\": 2, \"label\": \"Asia Pacific\", \"value\": \"4.4%\"}, {\"rank\": 3, \"label\": \"Americas\", \"value\": \"1.2%\"}]}"}
+{"name": "calculate", "arguments": {"expression": "(21,828 / 40,479 - 21,563 / 39,068) * 100"}, "result": "{\"value\": -1.2692517318}"}

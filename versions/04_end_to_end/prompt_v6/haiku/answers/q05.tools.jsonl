@@ -1,0 +1,8 @@
+{"name": "calculate", "arguments": {"expression": "(1,655 - 1,700) / 1,700"}, "result": "{\"value\": -0.0264705882}"}
+{"name": "calculate", "arguments": {"expression": "(3.00 - 2.98) / 2.98"}, "result": "{\"value\": 0.0067114094}"}
+{"name": "calculate", "arguments": {"expression": "(828 - 848) / 848"}, "result": "{\"value\": -0.0235849057}"}
+{"name": "calculate", "arguments": {"expression": "1,655 - 1,700"}, "result": "{\"value\": -45}"}
+{"name": "calculate", "arguments": {"expression": "3.00 - 2.98"}, "result": "{\"value\": 0.02}"}
+{"name": "calculate", "arguments": {"expression": "828 - 848"}, "result": "{\"value\": -20}"}
+{"name": "calculate", "arguments": {"expression": "1.50 - 1.49"}, "result": "{\"value\": 0.01}"}
+{"name": "calculate", "arguments": {"expression": "(1.50 - 1.49) / 1.49"}, "result": "{\"value\": 0.0067114094}"}

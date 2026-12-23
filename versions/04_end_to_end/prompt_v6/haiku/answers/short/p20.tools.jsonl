@@ -1,0 +1,19 @@
+{"name": "calculate", "arguments": {"expression": "7,514 / 52,862"}, "result": "{\"value\": 0.1421436949}"}
+{"name": "calculate", "arguments": {"expression": "8,060 / 42,380"}, "result": "{\"value\": 0.1901840491}"}
+{"name": "calculate", "arguments": {"expression": "52,862 - 42,380"}, "result": "{\"value\": 10482}"}
+{"name": "calculate", "arguments": {"expression": "(7,514 / 52,862) - (8,060 / 42,380)"}, "result": "{\"value\": -0.0480403542}"}
+{"name": "calculate", "arguments": {"expression": "(10,482 / 42,380) * 100"}, "result": "{\"value\": 24.7333647947}"}
+{"name": "calculate", "arguments": {"expression": "(42,967 / 52,862) * 100"}, "result": "{\"value\": 81.2814498127}"}
+{"name": "calculate", "arguments": {"expression": "(34,630 / 42,380) * 100"}, "result": "{\"value\": 81.7130722039}"}
+{"name": "calculate", "arguments": {"expression": "(41,095 / 52,862) * 100"}, "result": "{\"value\": 77.7401536075}"}
+{"name": "calculate", "arguments": {"expression": "(33,110 / 42,380) * 100"}, "result": "{\"value\": 78.1264747522}"}
+{"name": "calculate", "arguments": {"expression": "(2,182 / 52,862) * 100"}, "result": "{\"value\": 4.1277288033}"}
+{"name": "calculate", "arguments": {"expression": "(1,419 / 42,380) * 100"}, "result": "{\"value\": 3.3482774894}"}
+{"name": "calculate", "arguments": {"expression": "(9,585 / 52,862) * 100"}, "result": "{\"value\": 18.1321175892}"}
+{"name": "calculate", "arguments": {"expression": "(10,689 / 42,380) * 100"}, "result": "{\"value\": 25.2218027371}"}
+{"name": "calculate", "arguments": {"expression": "(41,095 / 33,110 - 1) * 100"}, "result": "{\"value\": 24.1165810933}"}
+{"name": "calculate", "arguments": {"expression": "2,182 + 1,419"}, "result": "{\"value\": 3601}"}
+{"name": "calculate", "arguments": {"expression": "41,095 - 33,110"}, "result": "{\"value\": 7985}"}
+{"name": "calculate", "arguments": {"expression": "14,002 - 11,007"}, "result": "{\"value\": 2995}"}
+{"name": "calculate", "arguments": {"expression": "(7,514 / 52,862) * 100"}, "result": "{\"value\": 14.2143694904}"}
+{"name": "calculate", "arguments": {"expression": "(8,060 / 42,380) * 100"}, "result": "{\"value\": 19.018404908}"}

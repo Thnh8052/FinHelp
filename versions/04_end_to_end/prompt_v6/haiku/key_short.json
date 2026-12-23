@@ -1,0 +1,282 @@
+{
+ "p01": {
+  "q": "e106",
+  "id": "financebench_id_00517",
+  "group": "off",
+  "question": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+  "gold": "Yes. Boeing has product and service categories that represent more than 20% of Boeing's revenue for FY2022. These categories are Commercial Airplanes which comprises 39% of total revenue, Defence which comprises 35% of total revenue and Services which comprises 26% of total revenue."
+ },
+ "p02": {
+  "q": "e199",
+  "id": "mdg_sup_006",
+  "group": "off",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios)."
+ },
+ "p03": {
+  "q": "e123",
+  "id": "financebench_id_01163",
+  "group": "vi",
+  "question": "Trong ba hoạt động kinh doanh, đầu tư và tài chính, hoạt động nào mang lại nhiều dòng tiền nhất (hoặc mất ít nhất) cho Nike trong năm tài chính 2023?",
+  "gold": "Among the three, cash flow from operations was the highest for Nike in FY2023."
+ },
+ "p04": {
+  "q": "e233",
+  "id": "financebench_id_00799",
+  "group": "off",
+  "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+  "gold": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)"
+ },
+ "p05": {
+  "q": "e044",
+  "id": "financebench_id_00540",
+  "group": "gap",
+  "question": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnover ratio for the FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+  "gold": "AES has converted inventory 9.5 times in FY 2022."
+ },
+ "p06": {
+  "q": "e243",
+  "id": "financebench_id_00005",
+  "group": "off",
+  "question": "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+  "gold": "Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer considers only operating current assets and current liabilities that were clearly shown in the balance sheet."
+ },
+ "p07": {
+  "q": "e249",
+  "id": "financebench_id_04171",
+  "group": "ok",
+  "question": "Basing your judgments off of the balance sheet, what is the year end FY2018 amount of accounts payable for MGM Resorts? Answer in USD millions.",
+  "gold": "$303.00"
+ },
+ "p08": {
+  "q": "e102",
+  "id": "financebench_id_04672",
+  "group": "ok",
+  "question": "Assume that you are a public equities analyst. Answer the following question by primarily using information that is shown in the balance sheet: what is the year end FY2018 net PPNE for 3M? Answer in USD billions.",
+  "gold": "$8.70"
+ },
+ "p09": {
+  "q": "e247",
+  "id": "mdg_b17_012",
+  "group": "ok",
+  "question": "Compare Coca-Cola's FY2019 net operating revenues with Keurig Dr Pepper's FY2019 net sales.",
+  "gold": "Only Coca-Cola can be answered: its FY2019 net operating revenues were $37,266M. No Keurig Dr Pepper filing is available in the selected workspace or the document set, so no comparison can be made."
+ },
+ "p10": {
+  "q": "e248",
+  "id": "mdg_b08_001",
+  "group": "ok",
+  "question": "How much did Oracle spend on share repurchases in fiscal 2020 and fiscal 2021, how many shares did it repurchase in each year, and how did the implied average price per share change?",
+  "gold": "Oracle repurchased 361.0 million shares for $19.2 billion in fiscal 2020 (≈$53.19 per share) and 329.2 million shares for $21.0 billion in fiscal 2021 (≈$63.79 per share). Spending rose 9.38% while the implied average price rose 19.94%, so fewer shares were bought."
+ },
+ "p11": {
+  "q": "e149",
+  "id": "mdg_b13_015",
+  "group": "ok",
+  "question": "Rank Salesforce's fiscal third quarter of 2023, Salesforce's fiscal second quarter of 2024 and Intel's first quarter of 2023 by year-over-year revenue growth, highest first.",
+  "gold": "1) Salesforce fiscal Q3 2023 +14.19%; 2) Salesforce fiscal Q2 2024 +11.44%; 3) Intel Q1 2023 -36.17%."
+ },
+ "p12": {
+  "q": "e059",
+  "id": "mdg_b16_002",
+  "group": "vi",
+  "question": "Ở năm tài chính 2018, mảng báo cáo nào tạo ra tỷ trọng doanh thu lớn nhất tại Amazon, AMD và Adobe, và tỷ trọng đó ở mỗi công ty là bao nhiêu? Xếp hạng ba công ty theo mức độ tập trung này.",
+  "gold": "Adobe: Digital Media $6,325.3M of $9,030.0M = 70.05%; AMD: Computing and Graphics $4,125M of $6,475M = 63.71%; Amazon: North America $141,366M of $232,887M = 60.70%. Ranked by concentration: Adobe > AMD > Amazon."
+ },
+ "p13": {
+  "q": "e196",
+  "id": "financebench_id_01964",
+  "group": "ok",
+  "question": "What was the largest liability in American Express's Balance Sheet in 2022?",
+  "gold": "Customer deposits"
+ },
+ "p14": {
+  "q": "e197",
+  "id": "mdg_b14_007",
+  "group": "ok",
+  "question": "For McDonald's August 2023 issuance of Medium-Term Notes, what were the principal amount and coupon of each series (due 2028, 2033 and 2053), and what were the total principal and the principal-weighted average coupon?",
+  "gold": "McDonald's issued $600M of 4.800% notes due 2028, $600M of 4.950% notes due 2033, and $800M of 5.450% notes due 2053. Total principal was $2,000M, with a principal-weighted average coupon of 5.105%."
+ },
+ "p15": {
+  "q": "e050",
+  "id": "financebench_id_00464",
+  "group": "ok",
+  "question": "Is Boeing's business subject to cyclicality?",
+  "gold": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry."
+ },
+ "p16": {
+  "q": "e234",
+  "id": "financebench_id_01911",
+  "group": "off",
+  "question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+  "gold": "As adjusted EBIT is negative, coverage ratio is zero"
+ },
+ "p17": {
+  "q": "e128",
+  "id": "financebench_id_00606",
+  "group": "off",
+  "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+  "gold": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022."
+ },
+ "p18": {
+  "q": "e134",
+  "id": "financebench_id_01936",
+  "group": "ok",
+  "question": "What is the nature & purpose of AMCOR's restructuring liability as oF Q2 of FY2023 close?",
+  "gold": "87% of the total restructuring liability is related Employee liabilities."
+ },
+ "p19": {
+  "q": "e019",
+  "id": "mdg_b03_005",
+  "group": "ok",
+  "question": "How did CVS Health's operating margin change between FY2015 and FY2019?",
+  "gold": "CVS Health FY2015: $9,454M / $153,290M = 6.17%; CVS Health FY2019: $11,987M / $256,776M = 4.67%. The ratio fell by 1.50 percentage points."
+ },
+ "p20": {
+  "q": "e151",
+  "id": "financebench_id_00720",
+  "group": "off",
+  "question": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+  "gold": "Performance is not measured through gross margin"
+ },
+ "p21": {
+  "q": "e114",
+  "id": "financebench_id_00605",
+  "group": "ok",
+  "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+  "gold": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022."
+ },
+ "p22": {
+  "q": "e008",
+  "id": "mdg_b07_005",
+  "group": "off",
+  "question": "How did AES's dividend-to-operating-cash-flow ratio change between FY2017 and FY2021?",
+  "gold": "AES FY2017: $317M / $2,489M = 12.74%; AES FY2021: $401M / $1,902M = 21.08%. The ratio rose by 8.34 percentage points."
+ },
+ "p23": {
+  "q": "e116",
+  "id": "mdg_sup_029",
+  "group": "off",
+  "question": "What was the cash-to-income ratio of Microsoft and Oracle in FY2021, and which company's was higher?",
+  "gold": "Cash-to-income = cash flow from operations ÷ operating income. Microsoft: $76,740M / $69,916M = 1.10; Oracle: $15,887M / $15,213M = 1.04. Microsoft's ratio was higher."
+ },
+ "p24": {
+  "q": "e143",
+  "id": "mdg_b06_001",
+  "group": "vi",
+  "question": "Doanh thu của PG&E thay đổi thế nào từ năm tài chính 2018 đến năm tài chính 2022, tính theo số tuyệt đối (triệu USD) và theo phần trăm?",
+  "gold": "PG&E's revenue went from $16,759M in FY2018 to $21,680M in FY2022: +$4,921.0M (+29.36%)."
+ },
+ "p25": {
+  "q": "e025",
+  "id": "financebench_id_06247",
+  "group": "ok",
+  "question": "What is FY2018 days payable outstanding (DPO) for Walmart? DPO is defined as: 365 * (average accounts payable between FY2017 and FY2018) / (FY2018 COGS + change in inventory between FY2017 and FY2018). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the statement of financial position and the P&L statement.",
+  "gold": "42.69"
+ },
+ "p26": {
+  "q": "e004",
+  "id": "mdg_sup_009",
+  "group": "off",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points."
+ },
+ "p27": {
+  "q": "e001",
+  "id": "mdg_b08_008",
+  "group": "ok",
+  "question": "Compare Oracle's and Microsoft's FY2021 capital expenditure intensity. Which company had the higher ratio, and what was each company's capex intensity as a percentage rounded to two decimal places?",
+  "gold": "Oracle FY2021: $2,135M / $40,479M = 5.27%; Microsoft FY2021: $20,622M / $168,088M = 12.27%. Highest: Microsoft FY2021."
+ },
+ "p28": {
+  "q": "e127",
+  "id": "financebench_id_04103",
+  "group": "gap",
+  "question": "What is the FY2019 cash conversion cycle (CCC) for General Mills? CCC is defined as: DIO + DSO - DPO. DIO is defined as: 365 * (average inventory between FY2018 and FY2019) / (FY2019 COGS). DSO is defined as: 365 * (average accounts receivable between FY2018 and FY2019) / (FY2019 Revenue). DPO is defined as: 365 * (average accounts payable between FY2018 and FY2019) / (FY2019 COGS + change in inventory between FY2018 and FY2019). Round your answer to two decimal places. Address the question by using the line items and information shown within the income statement and the balance sheet.",
+  "gold": "-3.7"
+ },
+ "p29": {
+  "q": "e173",
+  "id": "financebench_id_07966",
+  "group": "ok",
+  "question": "What is the FY2017 - FY2019 3 year average of capex as a % of revenue for Activision Blizzard? Answer in units of percents and round to one decimal place. Calculate (or extract) the answer from the statement of income and the cash flow statement.",
+  "gold": "1.9%"
+ },
+ "p30": {
+  "q": "e051",
+  "id": "fb_expert_020",
+  "group": "ok",
+  "question": "How much long-term debt did Activision Blizzard have outstanding at December 31, 2017, and how much borrowing capacity was available under its revolving credit facility at December 31, 2020?",
+  "gold": "As of December 31, 2017, Activision Blizzard had approximately $4.4 billion of long-term debt outstanding. As of December 31, 2020, it had $1.5 billion available under its revolving credit facility (the Revolver) and had not drawn on the Revolver."
+ },
+ "p31": {
+  "q": "e224",
+  "id": "fb_expert_006",
+  "group": "ok",
+  "question": "What weighted-average discount rates did Coca-Cola (year-end 2019), PepsiCo (year-end 2017, U.S. and International plans) and Amcor (fiscal year-end 2022) use to measure their defined benefit pension obligations, and how did each compare with the prior year?",
+  "gold": "Coca-Cola used 3.25% at December 31, 2019, down from 4.00% in 2018. PepsiCo used a liability discount rate of 3.7% for its U.S. pension plans (4.4% in 2016) and 3.0% for its International plans (3.1% in 2016), so both declined. Amcor used 3.8% at June 30, 2022, up from 2.1% in 2021."
+ },
+ "p32": {
+  "q": "e167",
+  "id": "financebench_id_01484",
+  "group": "ok",
+  "question": "How did JnJ's US sales growth compare to international sales growth in FY2022?",
+  "gold": "US sales increased 3.0% vs international sales decline of 0.6%."
+ },
+ "p33": {
+  "q": "e205",
+  "id": "mdg_b05_004",
+  "group": "off",
+  "question": "How much did American Water Works invest in total in 2018 and 2019, how much of that was capital investment in its Regulated Businesses, and what share of the total did Regulated Businesses capital represent each year?",
+  "gold": "American Water Works invested $2.0 billion in 2018, of which $1.5 billion was capital investment in the Regulated Businesses (75.00%), and $1.9 billion in 2019, of which $1.7 billion was Regulated Businesses capital (89.47%). Regulated capital investment rose about 13.33%."
+ },
+ "p34": {
+  "q": "e060",
+  "id": "financebench_id_00216",
+  "group": "gap",
+  "question": "Does Verizon have a reasonably healthy liquidity profile based on its quick ratio for FY 2022? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "gold": "No. The quick ratio was approximately 0.54 for Verizon. It indicated that Verizon does not have a healthy liquidity profile."
+ },
+ "p35": {
+  "q": "e066",
+  "id": "financebench_id_01490",
+  "group": "ok",
+  "question": "What is the amount of the gain accruing to JnJ as a result of the separation of its Consumer Health business segment, as of August 30, 2023?",
+  "gold": "JnJ will make a gain of approximately $20 billion from the separation of its Consumer Health business segment."
+ },
+ "p36": {
+  "q": "e229",
+  "id": "financebench_id_00735",
+  "group": "gap",
+  "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+  "gold": "No, Pepsico is not involved in material legal battles."
+ },
+ "p37": {
+  "q": "e014",
+  "id": "financebench_id_00807",
+  "group": "off",
+  "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "gold": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark"
+ },
+ "p38": {
+  "q": "e225",
+  "id": "mdg_b10_002",
+  "group": "ok",
+  "question": "How did Johnson & Johnson's net income change between FY2017 and FY2018, in absolute terms (USD millions) and in percent?",
+  "gold": "Johnson & Johnson's net income went from $1,300M in FY2017 to $15,297M in FY2018: +$13,997.0M (+1076.69%)."
+ },
+ "p39": {
+  "q": "e120",
+  "id": "financebench_id_01491",
+  "group": "vi",
+  "question": "Johnson & Johnson đã thu về bao nhiêu tiền mặt từ việc tách Kenvue (trước đây là mảng Sức khỏe Người tiêu dùng), tính đến ngày 30/8/2023?",
+  "gold": "JnJ realised $13.2 billion in cash proceeds from the separation of Kenvue."
+ },
+ "p40": {
+  "q": "e056",
+  "id": "fb_expert_002",
+  "group": "ok",
+  "question": "How did Johnson & Johnson, PepsiCo and Coca-Cola record the provisional effects of the Tax Cuts and Jobs Act? Give J&J's provisional tax cost and its charge on undistributed foreign earnings, PepsiCo's provisional net tax expense and mandatory transition tax, and Coca-Cola's provisional transition tax and the accumulated foreign earnings it is based on.",
+  "gold": "Johnson & Johnson accounted for the TCJA under SEC Staff Accounting Bulletin 118 (SAB 118) and recorded a provisional tax cost of approximately $13.0 billion in the fourth quarter of 2017, including a $10.1 billion charge on previously undistributed foreign earnings. PepsiCo recognized a provisional net tax expense of $2.5 billion in the fourth quarter of 2017, including a provisional mandatory one-time transition tax of approximately $4 billion on undistributed international earnings, partially offset by a provisional $1.5 billion benefit from remeasuring deferred taxes. Coca-Cola recorded a provisional $4.6 billion one-time deemed repatriation tax at December 31, 2017; its FY2019 10-K states the transition tax is based on accumulated post-1986 prescribed foreign earnings and profits of approximately $41 billion (estimated at $42 billion when the provisional amount was recorded)."
+ }
+}

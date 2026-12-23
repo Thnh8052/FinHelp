@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "(48,580 - 47,156) / 47,156"}, "result": "{\"value\": 0.0301976419}"}
+{"name": "calculate", "arguments": {"expression": "(46,363 - 46,619) / 46,619"}, "result": "{\"value\": -0.0054913233}"}
+{"name": "compare", "arguments": {"items": [{"label": "US reported growth", "value": "3.0%"}, {"label": "International reported growth", "value": "(0.6)%"}]}, "result": "{\"highest\": \"US reported growth\", \"lowest\": \"International reported growth\", \"descending\": [{\"rank\": 1, \"label\": \"US reported growth\", \"value\": \"3%\"}, {\"rank\": 2, \"label\": \"International reported growth\", \"value\": \"-0.6%\"}]}"}

@@ -1,0 +1,17 @@
+{
+ "parts": [
+  {"text": "3M's FY2018 capital expenditure was **$1,577 million** [2].", "rules": ["15", "19", "14"], "why": "Rule 15 says the printed answer alone, rule 19 asks for period, unit and citation, rule 14 asks for English."},
+  {"text": "This is the \"Purchases of property, plant and equipment (PP&E)\" line in the 2018 column of the Consolidated Statement of Cash Flows, where it is shown as an outflow of (1,577).", "rules": ["19", "note"], "why": "Rule 19 asks that the line and period be clear; I wrote the line name to show which printed figure was used."},
+  {"text": "answer_meta JSON block", "rules": ["none"], "why": "Metadata rule in the prompt requires it after the answer."}
+ ],
+ "conflicts": [
+  {"a": "Give just that answer, as a list or table when several items are asked for, and stop there.", "b": "Make the company, period and unit of every figure clear (saying them once is enough for a list or for an answer about one company)", "chosen": "I kept the second sentence for the line name, which goes beyond the bare answer; I judged rule 19 to need the period and line stated, but this is a real tension and I did not settle it cleanly."}
+ ],
+ "unclear": [
+  {"words": "Make the company, period and unit of every figure clear", "readings": "Either state company, period and unit in the answer sentence only, or also name the printed line item and its sign convention."}
+ ],
+ "not_followed": [
+  {"rule": "15", "why": "Rule 15 says give just the printed answer and stop there; my second sentence adds the line name and the outflow sign, which is more than just that answer."}
+ ],
+ "hesitations": "I was least sure whether the explanatory sentence about the printed line and the parenthesised outflow is allowed under rule 15, or whether the bare answer with its citation alone was what the prompt wanted."
+}

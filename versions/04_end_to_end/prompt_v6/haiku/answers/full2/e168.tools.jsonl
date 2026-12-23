@@ -1,0 +1,1 @@
+{"name": "compare", "arguments": {"items": [{"label": "Bridge loan facility", "value": "13 billion"}, {"label": "Opioid lawsuits named", "value": "1,600"}]}, "result": "{\"error\": \"cannot compare: the items are in different scales; write every value with its own scale, e.g. '322 million'\"}"}

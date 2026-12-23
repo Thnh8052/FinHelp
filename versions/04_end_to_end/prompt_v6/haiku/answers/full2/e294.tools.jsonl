@@ -1,0 +1,10 @@
+{"name": "calculate", "arguments": {"expression": "52,555 / 128,695"}, "result": "{\"value\": 0.4083686235}"}
+{"name": "calculate", "arguments": {"expression": "50,306 / 121,649"}, "result": "{\"value\": 0.41353402}"}
+{"name": "calculate", "arguments": {"expression": "53,295 / 119,951"}, "result": "{\"value\": 0.4443064251}"}
+{"name": "calculate", "arguments": {"expression": "37,676 / 128,695"}, "result": "{\"value\": 0.2927541863}"}
+{"name": "calculate", "arguments": {"expression": "48,334 / 121,649"}, "result": "{\"value\": 0.397323447}"}
+{"name": "calculate", "arguments": {"expression": "29,131 / 119,951"}, "result": "{\"value\": 0.2428575001}"}
+{"name": "calculate", "arguments": {"expression": "(0.4083686235 - 0.41353402) * 100"}, "result": "{\"value\": -0.51653965}"}
+{"name": "calculate", "arguments": {"expression": "(0.41353402 - 0.4443064251) * 100"}, "result": "{\"value\": -3.07724051}"}
+{"name": "calculate", "arguments": {"expression": "(0.2927541863 - 0.397323447) * 100"}, "result": "{\"value\": -10.45692607}"}
+{"name": "calculate", "arguments": {"expression": "(0.397323447 - 0.2428575001) * 100"}, "result": "{\"value\": 15.44659469}"}

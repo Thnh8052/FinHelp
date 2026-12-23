@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "25,867 / 66,608"}, "result": "{\"value\": 0.3883467451}"}
+{"name": "calculate", "arguments": {"expression": "23,162 / 66,608"}, "result": "{\"value\": 0.3477360077}"}
+{"name": "calculate", "arguments": {"expression": "17,611 / 66,608"}, "result": "{\"value\": 0.2643976699}"}
+{"name": "calculate", "arguments": {"expression": "55,893 / 66,608"}, "result": "{\"value\": 0.8391334374}"}
+{"name": "calculate", "arguments": {"expression": "10,715 / 66,608"}, "result": "{\"value\": 0.1608665626}"}
+{"name": "compare", "arguments": {"items": [{"label": "Commercial Airplanes", "value": "25,867"}, {"label": "Defense, Space & Security", "value": "23,162"}, {"label": "Global Services", "value": "17,611"}, {"label": "Boeing Capital", "value": "199"}, {"label": "Products", "value": "55,893"}, {"label": "Services", "value": "10,715"}]}, "result": "{\"highest\": \"Products\", \"lowest\": \"Boeing Capital\", \"descending\": [{\"rank\": 1, \"label\": \"Products\", \"value\": 55893}, {\"rank\": 2, \"label\": \"Commercial Airplanes\", \"value\": 25867}, {\"rank\": 3, \"label\": \"Defense, Space & Security\", \"value\": 23162}, {\"rank\": 4, \"label\": \"Global Services\", \"value\": 17611}, {\"rank\": 5, \"label\": \"Services\", \"value\": 10715}, {\"rank\": 6, \"label\": \"Boeing Capital\", \"value\": 199}]}"}

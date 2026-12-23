@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {"text": "Calculation: Growth rate = (Operating income FY2016 − Operating income FY2015) ÷ Operating income FY2015 × 100", "rules": ["16", "9", "13"], "why": "Rule 16 asks for a one-line formula under the Calculation label; rule 9 gives the standard growth formula."},
+  {"text": "Operating income (Excerpt [3], Consolidated Statements of Income, in thousands of USD):", "rules": ["19", "4"], "why": "Rule 19 asks for the excerpt number and unit; rule 4 asks to keep the printed scale."},
+  {"text": "FY2016 (year ended December 2, 2016): 1,493,602", "rules": ["19", "14"], "why": "Input figure with period, unit and English number format."},
+  {"text": "FY2015 (year ended November 27, 2015): 903,095", "rules": ["19", "14"], "why": "Input figure with period, unit and English number format."},
+  {"text": "Change = 1,493,602 − 903,095 = 590,507 (thousand USD)", "rules": ["13", "16"], "why": "Rule 13 defines change as later minus earlier; rule 16 asks for the steps with values."},
+  {"text": "Growth rate = 590,507 ÷ 903,095 × 100 = 65.4 %", "rules": ["13", "19"], "why": "Rule 13 divides the change by the earlier value; rule 19 asks for one-decimal rounding."},
+  {"text": "Adobe's operating income rose by 65.4 % year over year, from FY2015 to FY2016 (an increase of USD 590,507 thousand).", "rules": ["16", "14", "12"], "why": "Conclusion in bold, answering the question in English; the amount repeats a key result."},
+  {"text": "{\"status\": \"answered\", ...} answer_meta block", "rules": ["note", "language"], "why": "Metadata block required by the metadata section; written in English as the question is English."}
+ ],
+ "conflicts": [
+  {"a": "Give each key result once, in **bold**", "b": "Write only the parts the question needs", "chosen": "I kept the amount of the change in the conclusion as a second key result, although the question asks only for the percent; this is a slight overreach and I was not sure it was needed."}
+ ],
+ "unclear": [
+  {"words": "Use the figure whose name, period and scope ... fit the question", "readings": "Use the Operating income line on the income statement, or the figure given in the question; I used the income statement line since the question asks to use it."}
+ ],
+ "not_followed": [
+  {"rule": "19", "why": "The excerpt number [3] appears in parentheses as 'Excerpt [3]' in the calculation block; the rule asks for [n] where the figure first appears, which I did only once, not on each figure."}
+ ],
+ "hesitations": "I was unsure whether to state the amount of the change (590,507 thousand USD) in the conclusion, since the question asks only for the percentage; I included it as a supporting figure."
+}

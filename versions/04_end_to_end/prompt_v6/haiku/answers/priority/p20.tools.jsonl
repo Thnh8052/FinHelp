@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "21,056 / 76,450"}, "result": "{\"value\": 0.2754218443}"}
+{"name": "calculate", "arguments": {"expression": "22,201 / 81,581"}, "result": "{\"value\": 0.2721344431}"}
+{"name": "calculate", "arguments": {"expression": "9,994 / 63,525"}, "result": "{\"value\": 0.1573238882}"}
+{"name": "compare", "arguments": {"items": [{"label": "Johnson & Johnson FY2017", "value": "27.5%"}, {"label": "Johnson & Johnson FY2018", "value": "27.2%"}, {"label": "PepsiCo FY2017", "value": "15.7%"}]}, "result": "{\"highest\": \"Johnson & Johnson FY2017\", \"lowest\": \"PepsiCo FY2017\", \"descending\": [{\"rank\": 1, \"label\": \"Johnson & Johnson FY2017\", \"value\": \"27.5%\"}, {\"rank\": 2, \"label\": \"Johnson & Johnson FY2018\", \"value\": \"27.2%\"}, {\"rank\": 3, \"label\": \"PepsiCo FY2017\", \"value\": \"15.7%\"}]}"}

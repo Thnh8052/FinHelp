@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {"text": "Yes. The per-share dividend has risen slightly, and 3M has raised its dividend for 65 consecutive years.", "rules": ["17", "14"], "why": "Rule 17 asks for a clear yes/no on a stability question; rule 14 sets the question's language."},
+  {"text": "Total dividend cash fell in the first half of 2023.", "rules": ["10", "16"], "why": "I added a second measure to show the two sides of the comparison."},
+  {"text": "Calculation (1,655 − 1,700) / 1,700 × 100 = −2.6 %", "rules": ["16", "8", "9"], "why": "Rule 16 asks for a Calculation line; rule 9 asks for the formula stated and the items it names."},
+  {"text": "| Item (unit) | Six months 2023 | Six months 2022 |", "rules": ["16", "20", "19"], "why": "Rule 16 asks for a table when two periods are compared; rules 19 and 20 set the citations and table format."},
+  {"text": "The company declared a first-quarter 2023 dividend of $1.50 per share, an increase of 1 percent.", "rules": ["19", "18"], "why": "Gives the printed facts about the dividend trend with their excerpt number."},
+  {"text": "This marked the 65th consecutive year of dividend increases [4].", "rules": ["19"], "why": "Supports the stability claim with a printed fact and its citation."},
+  {"text": "The excerpts show a stable and rising per-share dividend over these two periods.", "rules": ["16", "17"], "why": "The conclusion answers the question and limits it to the excerpts."},
+  {"text": "The total dollar amount declared fell 2.6 % because of the share count and timing, but the excerpts do not state the cause.", "rules": ["12"], "why": "I wrote a cause (share count and timing) that the excerpts do not state; this breaks rule 12."},
+  {"text": "They cover only two six-month periods, so they do not show a longer trend.", "rules": ["17", "11"], "why": "States the limit of the evidence, as rule 16 asks for limits that change the meaning."}
+ ],
+ "conflicts": [
+  {"a": "Give the conclusion ... No verdict, ranking or direction comes before it.", "b": "Use the Calculation line and table first, then the conclusion.", "chosen": "I placed the verdict '**Yes.**' first, which breaks the order in rule 16; I did not notice the order rule while writing."}
+ ],
+ "unclear": [
+  {"words": "a yes/no question gets a clear yes or no", "readings": "Give the verdict at the start of the answer, or give it in the conclusion after the table as rule 16 orders."}
+ ],
+ "not_followed": [
+  {"rule": "16", "why": "The verdict '**Yes.**' and the summary sentences come before the Calculation line and table, which breaks the required order."},
+  {"rule": "12", "why": "I gave a cause, 'the share count and timing', for the change in total dividends, which the excerpts do not state."}
+ ],
+ "hesitations": "I was least sure whether the yes verdict should come first (rule 17) or after the table (rule 16 order); I put it first."
+}

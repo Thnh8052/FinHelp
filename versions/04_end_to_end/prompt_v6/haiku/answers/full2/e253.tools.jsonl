@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "(6,043 - 3,694) / 3,694 * 100"}, "result": "{\"value\": 63.5896047645}"}
+{"name": "calculate", "arguments": {"expression": "(6,201 - 6,887) / 6,887 * 100"}, "result": "{\"value\": -9.960795702}"}
+{"name": "calculate", "arguments": {"expression": "(6,805 - 5,607) / 5,607 * 100"}, "result": "{\"value\": 21.366149456}"}
+{"name": "compare", "arguments": {"items": [{"label": "Data Center", "value": "63.6%"}, {"label": "Client", "value": "-10.0%"}, {"label": "Gaming", "value": "21.4%"}]}, "result": "{\"highest\": \"Data Center\", \"lowest\": \"Client\", \"descending\": [{\"rank\": 1, \"label\": \"Data Center\", \"value\": \"63.6%\"}, {\"rank\": 2, \"label\": \"Gaming\", \"value\": \"21.4%\"}, {\"rank\": 3, \"label\": \"Client\", \"value\": \"-10%\"}]}"}

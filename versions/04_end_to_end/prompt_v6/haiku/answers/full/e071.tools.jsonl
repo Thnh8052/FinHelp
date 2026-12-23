@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "7,296 / 25,655 * 100"}, "result": "{\"value\": 28.4389007991}"}
+{"name": "calculate", "arguments": {"expression": "7,267 / 141,366 * 100"}, "result": "{\"value\": 5.1405571354}"}
+{"name": "calculate", "arguments": {"expression": "470 / 4,125 * 100"}, "result": "{\"value\": 11.3939393939}"}
+{"name": "calculate", "arguments": {"expression": "163 / 2,350 * 100"}, "result": "{\"value\": 6.9361702128}"}
+{"name": "compare", "arguments": {"items": [{"label": "AWS", "value": "28.4%"}, {"label": "North America", "value": "5.1%"}, {"label": "Computing and Graphics", "value": "11.4%"}, {"label": "Enterprise, Embedded and Semi-Custom", "value": "6.9%"}]}, "result": "{\"highest\": \"AWS\", \"lowest\": \"North America\", \"descending\": [{\"rank\": 1, \"label\": \"AWS\", \"value\": \"28.4%\"}, {\"rank\": 2, \"label\": \"Computing and Graphics\", \"value\": \"11.4%\"}, {\"rank\": 3, \"label\": \"Enterprise, Embedded and Semi-Custom\", \"value\": \"6.9%\"}, {\"rank\": 4, \"label\": \"North America\", \"value\": \"5.1%\"}]}"}

@@ -1,0 +1,6 @@
+{"name": "calculate", "arguments": {"expression": "1,725 / 8,592"}, "result": "{\"value\": 0.2007681564}"}
+{"name": "calculate", "arguments": {"expression": "11,420 / 55,355"}, "result": "{\"value\": 0.2063047602}"}
+{"name": "calculate", "arguments": {"expression": "1,947 / 8,592"}, "result": "{\"value\": 0.2266061453}"}
+{"name": "compare", "arguments": {"items": [{"label": "eBay net income", "value": "1,725"}, {"label": "Intel net income", "value": "11,420"}, {"label": "eBay net revenue", "value": "8,592"}, {"label": "Intel net revenue", "value": "55,355"}]}, "result": "{\"highest\": \"Intel net revenue\", \"lowest\": \"eBay net income\", \"descending\": [{\"rank\": 1, \"label\": \"Intel net revenue\", \"value\": 55355}, {\"rank\": 2, \"label\": \"Intel net income\", \"value\": 11420}, {\"rank\": 3, \"label\": \"eBay net revenue\", \"value\": 8592}, {\"rank\": 4, \"label\": \"eBay net income\", \"value\": 1725}]}"}
+{"name": "calculate", "arguments": {"expression": "(11,420 / 55,355 - 1,725 / 8,592) * 100"}, "result": "{\"value\": 0.553660376}"}
+{"name": "calculate", "arguments": {"expression": "(1,947 / 8,592 - 11,420 / 55,355) * 100"}, "result": "{\"value\": 2.0301385067}"}

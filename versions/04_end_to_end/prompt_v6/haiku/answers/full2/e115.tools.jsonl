@@ -1,0 +1,5 @@
+{"name": "calculate", "arguments": {"expression": "1,066 - 1,313"}, "result": "{\"value\": -247}"}
+{"name": "calculate", "arguments": {"expression": "928 - 878"}, "result": "{\"value\": 50}"}
+{"name": "calculate", "arguments": {"expression": "(1,066 - 1,313) / 1,313"}, "result": "{\"value\": -0.1881188119}"}
+{"name": "calculate", "arguments": {"expression": "(928 - 878) / 878"}, "result": "{\"value\": 0.0569476082}"}
+{"name": "compare", "arguments": {"items": [{"label": "Optical Communications Q2 2023", "value": "1,066"}, {"label": "Display Technologies Q2 2023", "value": "928"}]}, "result": "{\"highest\": \"Optical Communications Q2 2023\", \"lowest\": \"Display Technologies Q2 2023\", \"descending\": [{\"rank\": 1, \"label\": \"Optical Communications Q2 2023\", \"value\": 1066}, {\"rank\": 2, \"label\": \"Display Technologies Q2 2023\", \"value\": 928}]}"}

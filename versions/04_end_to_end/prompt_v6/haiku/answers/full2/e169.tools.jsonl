@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "3,689,336 - 3,408,622"}, "result": "{\"value\": 280714}"}
+{"name": "calculate", "arguments": {"expression": "(280,714 - 31,563) / 3,027.1"}, "result": "{\"value\": 82.3068283175}"}
+{"name": "calculate", "arguments": {"expression": "249,151 / 3,027.1"}, "result": "{\"value\": 82.3068283175}"}

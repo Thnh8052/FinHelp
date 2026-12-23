@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"expression": "7.27 - 7.20"}, "result": "{\"value\": 0.07}"}
+{"name": "calculate", "arguments": {"expression": "9 - 8"}, "result": "{\"value\": 1}"}
+{"name": "calculate", "arguments": {"expression": "8 - 6"}, "result": "{\"value\": 2}"}

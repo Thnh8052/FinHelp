@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"expression": "6,325.3 / 9,030.0"}, "result": "{\"value\": 0.7004761905}"}
+{"name": "calculate", "arguments": {"expression": "141,366 / 232,887"}, "result": "{\"value\": 0.6070154195}"}
+{"name": "calculate", "arguments": {"expression": "4,125 / 6,475"}, "result": "{\"value\": 0.6370656371}"}
+{"name": "compare", "arguments": {"items": [{"label": "Adobe (Digital Media)", "value": "70.0%"}, {"label": "Amazon (North America)", "value": "60.7%"}, {"label": "AMD (Computing and Graphics)", "value": "63.7%"}]}, "result": "{\"highest\": \"Adobe (Digital Media)\", \"lowest\": \"Amazon (North America)\", \"descending\": [{\"rank\": 1, \"label\": \"Adobe (Digital Media)\", \"value\": \"70%\"}, {\"rank\": 2, \"label\": \"AMD (Computing and Graphics)\", \"value\": \"63.7%\"}, {\"rank\": 3, \"label\": \"Amazon (North America)\", \"value\": \"60.7%\"}]}"}
