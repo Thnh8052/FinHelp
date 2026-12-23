@@ -139,6 +139,8 @@ export const vi: TranslationSchema = {
     sourceRefsOne: "{n} nguồn tham chiếu",
     sourceRefsMany: "{n} nguồn tham chiếu",
     copyAnswer: "Sao chép câu trả lời",
+    calcSteps: "Các bước tính",
+    calcStepsCopy: "Sao chép các bước",
     noFilingsSelected: "Chưa chọn báo cáo nào",
     chooseFilingsBtn: "Chọn báo cáo để phân tích",
     suggestionsLabel: "Gợi ý câu hỏi:",

@@ -743,8 +743,8 @@
 .chat-citations-container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 22px;
+  gap: 6px;
+  margin-top: 16px;
 }
 
 .chat-citations-title {
@@ -754,75 +754,66 @@
 }
 
 .chat-citations-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  min-width: 0;
 }
 
-/* One cited excerpt: number, report, page (SourceCard) */
+/* One cited report on one line: its name, then a small button per cited page (SourceCard) */
 .source-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  width: 100%;
+  gap: 6px;
   min-width: 0;
-  padding: 14px 12px;
-  border: 1px solid var(--border-medium);
-  border-radius: 10px;
-  background-color: var(--bg-card);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition);
-}
-
-.source-card:hover {
-  background-color: var(--bg-card-hover);
-  border-color: var(--accent-soft-border);
-}
-
-.source-card:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-}
-
-.source-card-index {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.source-card-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.4;
+  max-width: 100%;
 }
 
 .source-card-file {
   overflow: hidden;
-  color: var(--text-primary);
+  max-width: 100%;
+  color: var(--text-secondary);
   font-size: 13px;
-  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.source-card-text small {
+.source-card-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-medium);
+  border-radius: 6px;
+  background-color: var(--bg-card);
   color: var(--text-muted);
   font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
-.source-card-arrow {
-  flex: none;
-  margin-left: auto;
+.source-card-page b {
   color: var(--accent-text);
+}
+
+.source-card-page:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-soft-border);
+}
+
+.source-card-page:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .source-card-page {
+    min-height: 34px;
+    padding: 4px 10px;
+  }
 }
 
 /* The header of an answer card: who answers, and how many sources it stands on */
@@ -1030,7 +1021,8 @@ button.chat-scope-chip:hover {
 
 .chat-answer-btn:focus-visible,
 .chat-action-btn:focus-visible,
-.chat-chooser summary:focus-visible {
+.chat-chooser summary:focus-visible,
+.calc-steps summary:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
 }
@@ -1041,7 +1033,8 @@ button.chat-scope-chip:hover {
   font-size: 13px;
 }
 
-.chat-chooser summary {
+.chat-chooser summary,
+.calc-steps summary {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1052,11 +1045,13 @@ button.chat-scope-chip:hover {
   color: var(--text-muted);
 }
 
-.chat-chooser summary::-webkit-details-marker {
+.chat-chooser summary::-webkit-details-marker,
+.calc-steps summary::-webkit-details-marker {
   display: none;
 }
 
-.chat-chooser summary::before {
+.chat-chooser summary::before,
+.calc-steps summary::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -1066,11 +1061,13 @@ button.chat-scope-chip:hover {
   transition: transform var(--transition);
 }
 
-.chat-chooser[open] summary::before {
+.chat-chooser[open] summary::before,
+.calc-steps[open] summary::before {
   transform: rotate(45deg);
 }
 
-.chat-chooser summary:hover {
+.chat-chooser summary:hover,
+.calc-steps summary:hover {
   color: var(--text-primary);
 }
 
@@ -1245,6 +1242,26 @@ button.chat-scope-chip:hover {
 
 .markdown-paragraph:last-child {
   margin-bottom: 0;
+}
+
+/* The steps of a calculation, folded under its formula: its label and arrow are those of .chat-chooser */
+.calc-steps {
+  margin: 0 0 12px;
+}
+
+.calc-steps summary {
+  min-height: 24px;
+  font-size: 13px;
+}
+
+.calc-steps[open] .calc-steps-sources {
+  display: none;
+}
+
+.calc-steps-body {
+  margin-top: 6px;
+  padding-left: 14px;
+  border-left: 2px solid var(--border-subtle);
 }
 
 /* Highlighted Bold Figure / Metric */
@@ -1557,6 +1574,8 @@ button.chat-scope-chip:hover {
 }
 
 /* An excerpt from a page whose table may be misread: say so under the page number (the card opens the original page) */
-.source-card-text .source-card-note {
+.source-card-note {
+  flex-basis: 100%;
   color: var(--warn-text);
+  font-size: 12px;
 }

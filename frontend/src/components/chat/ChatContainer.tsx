@@ -4,7 +4,7 @@ import { AskMode, ChatMessage, ChatStage, CitationItem, MentionOption } from "..
 import { SourceCard } from "./SourceCard";
 import { AnswerActions, SourceChooser } from "./AnswerActions";
 import { mentionMatches as matchMentions, picked } from "./mentions";
-import { displayNumbers, renumber } from "../../utils/citationNumbers";
+import { byDocument, displayNumbers, renumber, shownSources } from "../../utils/citationNumbers";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { barIndex, STAGES, waitingText } from "./waiting";
 import { citedFigures } from "../notebook/locateExcerpt";
@@ -431,12 +431,9 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
           {messages.map((msg, index) => {
             const isUser = msg.role === "user";
             // Only the excerpts the answer uses, each keeping its own [n]
-            const used = (msg.citations || [])
-              .map((cite, idx) => ({ cite, index: idx + 1 }))
-              .filter(({ cite }) => cite.cited !== false);
+            const used = shownSources(msg.content, msg.citations || []);
             // Shown as 1, 2, 3 in the order the text meets them; the excerpt behind each number keeps its own (utils/citationNumbers)
             const numbering = displayNumbers(msg.content, used.map((u) => u.index));
-            const shownUsed = [...used].sort((a, b) => (numbering.get(a.index) ?? 0) - (numbering.get(b.index) ?? 0));
 
             return (
               <div
@@ -488,6 +485,8 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
                       citations={msg.citations}
                       onSelectCitation={onSelectCitation}
                       numbering={numbering}
+                      foldSteps
+                      writing={!!msg.streaming}
                     />
                   )}
                   {!isUser && waitingInMessage && index === messages.length - 1 && waitingBlock}
@@ -507,18 +506,17 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
                       ))}
                     </div>
                   )}
-                  {/* Where the answer comes from: one card per excerpt it uses, each keeping its own [n] */}
+                  {/* Where the answer comes from: one line per report, with a small button per page it uses */}
                   {!isUser && !msg.streaming && used.length > 0 && (
                     <div className="chat-citations-container">
                       <span className="chat-citations-title">{t.workspace.sourceCitationsTitle}</span>
                       <div className="chat-citations-list">
-                        {shownUsed.map(({ cite, index }) => (
+                        {byDocument(used, numbering).map(({ documentId, sources }) => (
                           <SourceCard
-                            key={cite.citation_id}
-                            citation={cite}
-                            index={numbering.get(index) ?? index}
-                            fileName={documentNames[cite.document_id]}
-                            onClick={() => onSelectCitation({ ...cite, figures: citedFigures(msg.content, index) })}
+                            key={documentId}
+                            fileName={documentNames[documentId]}
+                            sources={sources.map(({ cite, index }) => ({ cite, index, shown: numbering.get(index) ?? index }))}
+                            onOpen={(cite, index) => onSelectCitation({ ...cite, figures: citedFigures(msg.content, index) })}
                           />
                         ))}
                       </div>

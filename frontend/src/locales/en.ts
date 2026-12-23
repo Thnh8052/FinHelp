@@ -139,6 +139,8 @@ export const en: TranslationSchema = {
     sourceRefsOne: "{n} source reference",
     sourceRefsMany: "{n} source references",
     copyAnswer: "Copy answer",
+    calcSteps: "Calculation steps",
+    calcStepsCopy: "Copy steps",
     noFilingsSelected: "No reports selected",
     chooseFilingsBtn: "Choose reports to analyze",
     suggestionsLabel: "Suggestions:",

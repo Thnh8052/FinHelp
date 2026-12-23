@@ -143,6 +143,8 @@ export interface TranslationSchema {
     sourceRefsOne: string;
     sourceRefsMany: string;
     copyAnswer: string;
+    calcSteps: string;
+    calcStepsCopy: string;
     chooseFilingsBtn: string;
     suggestionsLabel: string;
     suggestion1: string;

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -8,7 +8,11 @@ import { CitationItem } from "../../types/chat";
 import { citedFigures } from "../notebook/locateExcerpt";
 import { cellTone, isLongHeader, isLongText, isNumericCell } from "./cellTone";
 import { normalizeMath } from "./mathText";
+import { repairBold } from "./boldText";
+import { splitSteps } from "./calcSteps";
 import { useLanguage } from "../../context/LanguageContext";
+import { renumber } from "../../utils/citationNumbers";
+import { CheckIcon, CopyIcon } from "../common/Icons";
 
 // A single $ stays plain text: answers are full of amounts such as "$1,234 and $5,678", which must never be read as a formula.
 const REMARK_PLUGINS = [remarkGfm, [remarkMath, { singleDollarTextMath: false }]] as React.ComponentProps<typeof ReactMarkdown>["remarkPlugins"];
@@ -23,6 +27,10 @@ interface MarkdownRendererProps {
   onSelectCitation?: (citation: CitationItem) => void;
   /** The number each [n] of the text is shown with (utils/citationNumbers); without it the text's own numbers are shown. */
   numbering?: Map<number, number>;
+  /** Fold the steps of a calculation (calcSteps.ts); the admin pages show the answer whole. */
+  foldSteps?: boolean;
+  /** The answer is still arriving. */
+  writing?: boolean;
 }
 
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
@@ -30,8 +38,11 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   citations = [],
   onSelectCitation,
   numbering,
+  foldSteps = false,
+  writing = false,
 }) => {
   const { t } = useLanguage();
+  const [stepsCopied, setStepsCopied] = useState(false);
   // Helper to render text with clickable citation badges [n]
   const renderTextWithCitations = (text: string) => {
     if (!text || typeof text !== "string") return text;
@@ -120,13 +131,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   // Preprocess: ensure Markdown tables have blank lines before and after so remark-gfm parses them reliably
   const normalizeMarkdown = (raw: string): string => {
     if (!raw) return "";
-    let normalized = normalizeMath(raw).replace(/([^\n|])\n(\|[^\n]+\|)/g, "$1\n\n$2");
+    let normalized = repairBold(normalizeMath(raw)).replace(/([^\n|])\n(\|[^\n]+\|)/g, "$1\n\n$2");
     normalized = normalized.replace(/(\|[^\n]+\|)\n([^\n|])/g, "$1\n\n$2");
     return normalized;
   };
 
-  return (
-    <div className="markdown-prose">
+  const draw = (text: string) => (
       <ReactMarkdown
         remarkPlugins={REMARK_PLUGINS}
         rehypePlugins={REHYPE_PLUGINS}
@@ -204,8 +214,35 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
           ),
         }}
       >
-        {normalizeMarkdown(content)}
+        {normalizeMarkdown(text)}
       </ReactMarkdown>
+  );
+
+  const split = foldSteps ? splitSteps(content, writing) : null;
+  if (!split) return <div className="markdown-prose">{draw(content)}</div>;
+
+  const copySteps = () => {
+    void navigator.clipboard.writeText(numbering ? renumber(split.steps, numbering) : split.steps);
+    setStepsCopied(true);
+    setTimeout(() => setStepsCopied(false), 2000);
+  };
+  return (
+    <div className="markdown-prose">
+      {draw(split.before)}
+      <details className="calc-steps">
+        <summary>
+          {t.workspace.calcSteps}
+          <span className="calc-steps-sources">{renderTextWithCitations([...new Set(split.steps.match(/\[\d+\]/g))].join(""))}</span>
+        </summary>
+        <div className="calc-steps-body">
+          {draw(split.steps)}
+          <button type="button" className="chat-action-btn" onClick={copySteps}>
+            {stepsCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+            <span>{stepsCopied ? t.common.copied : t.workspace.calcStepsCopy}</span>
+          </button>
+        </div>
+      </details>
+      {draw(split.after)}
     </div>
   );
 };
