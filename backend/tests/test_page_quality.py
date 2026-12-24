@@ -309,8 +309,7 @@ async def test_excerpts_read_by_ocr_are_announced_to_the_answer(monkeypatch):
     # owner 22/11: OCR now also reads garbled pages, pages with lost text and lost tables, not only scans
     # owner 24/11: the answer must not name the component ("OCR text" reached the user in the E2E check), in either sentence
     assert "OCR" not in note
-    assert note == ("Excerpts [2] were recognised again from the page image: a figure may be misread. When you use a figure from them, "
-                    "say that it was recognised from the page image and should be checked against the original page.")
+    assert note == "Excerpts [2] were recognised again from the page image: a figure may be misread."  # the source card asks the reader to check the page (24/12)
     clean = await orch._answer_one("Compare AMD and NVIDIA revenue in 2024", "nb", _scope(), Decision(lang="en"))
     assert clean["trace"]["ocr_excerpts"] == []
 

@@ -45,9 +45,9 @@ class SourceSelectionError(DomainException):
 
 def ocr_note(numbers: List[int]) -> str:
     """The note for excerpts whose page was read again by the OCR fallback (chunk flag "ocr", ingestion/page_quality.py: a scan, garbled text, lost text or
-    a lost table, owner 22/11): the figures may be misread."""
-    return ("Excerpts " + ", ".join(f"[{n}]" for n in numbers) + " were recognised again from the page image: a figure may be misread. When you use a figure from them, "
-            "say that it was recognised from the page image and should be checked against the original page.")
+    a lost table, owner 22/11): the figures may be misread. The answer is not asked to say so (owner 24/12: it did in 3 of 8): the source card under
+    it does, for every cited page of this kind (SourceCard.tsx, read_from_image)."""
+    return "Excerpts " + ", ".join(f"[{n}]" for n in numbers) + " were recognised again from the page image: a figure may be misread."
 
 
 def figure_note(numbers: List[int]) -> str:
