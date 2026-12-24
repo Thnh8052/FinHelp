@@ -3,10 +3,12 @@
   python run_v6.py <main folder> dry                          calls and cost, 0 calls
   python run_v6.py <main folder> live  --run 1 --max-usd 1.0  DeepSeek answers, the prompts take turns, PAID, resumable
   python run_v6.py <main folder> judge --run 1 --max-usd 0.3  gpt-6-luna: right or wrong, PAID, resumable
+  python run_v6.py <main folder> regrade --max-usd 0.1        the answers of 13/12 graded with today's judge, PAID, resumable
   python run_v6.py <main folder> read  --run 1                the answers with the gold, shuffled, without the name of their side, 0 calls
   python run_v6.py <main folder> report                       the rule applied to every finished run, 0 calls
 
-App code: this checkout's backend/. Questions, excerpts, request builder and judges: the official run of 13/12 (worktree eval-baselines).
+App code: this checkout's backend/. Questions, request builder and judges: the official run of 13/12 (worktree eval-baselines). Excerpts: the same run for
+FinanceBench, excerpts_today.json (build_excerpts.py) for the several-report questions, whose search changed on 23/12.
 """
 import argparse
 import asyncio
@@ -50,6 +52,19 @@ try:
 finally:
     os.chdir(_cwd)
 _TRACE = contextvars.ContextVar("v6_tool_trace", default=None)
+
+JUDGE_OLD = judge_mod.SYSTEM  # the wording of 13/12; the owner loosened three sentences on 24/12 (RULE.md). The file of the official run is not touched
+for _old, _new in (
+        ("Key facts are the figures and the\n  conclusion (yes/no, higher/lower, which company, the ranking order), and the items when the reference lists items.",
+         "Key facts are what the question asks for: its figures, its\n  conclusion (yes/no, higher/lower, which company, the ranking order), and the items when the reference lists items.\n"
+         "  A figure or detail that the reference adds and the question does not ask for may be missing."),
+        ("or differs only by rounding,", "or differs only by rounding (also when it is calculated from rounded inputs),"),
+        ('an answer that uses another accepted definition is still "incorrect".',
+         'an answer whose figures differ because it uses another accepted definition is still "incorrect"; when its figures match, it is "correct".')):
+    assert judge_mod.SYSTEM.count(_old) == 1, _old
+    judge_mod.SYSTEM = judge_mod.SYSTEM.replace(_old, _new)
+for _id, _r in json.loads((HERE / "excerpts_today.json").read_text(encoding="utf-8")).items():
+    e2e._v4_rows()[_id].update(chunks=_r["chunks"], docs_searched=_r["docs"])  # what today's search sends, for both prompts
 
 
 def _traced(name, arguments, source=""):
@@ -244,6 +259,35 @@ def run_judge(items, run, max_usd, workers=8):
     print(f"to judge {len(jobs)}, failed {len(failed)} | spent {spent[0]:.4f} USD of {max_usd}", failed[:5])
 
 
+def official_answers():
+    return {r["id"]: r for f in OFFICIAL.values() for r in _lines(f / "answers.jsonl")}
+
+
+def official_grades():
+    """The answers of 13/12 as today's judge grades them."""
+    return {j["id"]: j for j in _lines(RESULTS / "regrade" / "judge.jsonl") if j.get("grade")}
+
+
+def regrade_official(items, max_usd, workers=8):
+    """The stored answers of 13/12 once more, with today's judge; an answer that has its grade is not asked again."""
+    post, lock, done, ans = judge_mod.http_post(judge_mod.api_key()), Lock(), official_grades(), official_answers()
+    (RESULTS / "regrade").mkdir(parents=True, exist_ok=True)
+    spent = [sum(j["usd"] for j in done.values())]
+
+    def one(item):
+        if spent[0] >= max_usd:
+            return
+        got = judge_mod.judge_one(item["gold"], ans[item["id"]], post)
+        with lock:
+            spent[0] += got["usd"]
+            with open(RESULTS / "regrade" / "judge.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(got, ensure_ascii=False) + "\n")
+
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(one, [i for i in items if i["id"] not in done]))
+    print(f"graded {len(official_grades())} of {len(items)} | spent {spent[0]:.4f} USD of {max_usd}")
+
+
 def write_reading(items, run, page=20):
     """read/read_NN.md: every answer with its question, gold and notes under a label that does not say which side wrote it; read_key.json holds the names and is
     opened after the grades are written. The two answers of a question are in different halves; the excerpts of a question are in read/excerpts/."""
@@ -277,9 +321,9 @@ def decide(runs):
     mean = lambda arm, k: statistics.mean(r[arm][k] for r in runs)  # noqa: E731
     first = runs[0]
     total = lambda a: first[a]["fb"] + first[a]["gold"]  # noqa: E731
-    stop = total("v6") < total("v5") - 10 or first["v6"]["fb"] < 115
+    stop = total("v6") < total("v5") - 10 or first["v6"]["fb"] < 119  # 115 and 120, moved up by 4 with the looser judge of 24/12 (RULE.md)
     both = lambda a: mean(a, "fb") + mean(a, "gold")  # noqa: E731
-    checks = {"FinanceBench >= 120": mean("v6", "fb") >= 120, f"total at most {MARGIN} below v5": both("v6") >= both("v5") - MARGIN,
+    checks = {"FinanceBench >= 124": mean("v6", "fb") >= 124, f"total at most {MARGIN} below v5": both("v6") >= both("v5") - MARGIN,
               "broken answers not above v5": mean("v6", "broken") <= mean("v5", "broken")}
     return "stop" if stop else "pass" if all(checks.values()) else "unclear", checks
 
@@ -305,7 +349,7 @@ def score(items, run, official):
 
 
 def report(items):
-    official = {j["id"]: j for f in OFFICIAL.values() for j in _lines(f / "judge_luna.jsonl")}
+    official = official_grades()  # of the fixed replies: the same judge as the other answers
     runs = [s for s in (score(items, r, official) for r in (1, 2, 3)) if s]
     if not runs:
         print("no finished run")
@@ -339,14 +383,14 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("data_root")
-    ap.add_argument("mode", choices=("dry", "live", "judge", "read", "report"))
+    ap.add_argument("mode", choices=("dry", "live", "judge", "regrade", "read", "report"))
     ap.add_argument("--run", type=int, choices=(1, 2, 3), default=1)
     ap.add_argument("--set", choices=("fb", "gold"), help="live: only this question set")
     ap.add_argument("--limit", type=int, help="live: at most this many answers (a pilot; its answers count in the run)")
     ap.add_argument("--ids", help="only these questions: ends of ids, comma-separated (pilot30.txt)")
     ap.add_argument("--max-usd", type=float, default=0.0)
     args = ap.parse_args()
-    if args.mode in ("live", "judge") and args.max_usd <= 0:
+    if args.mode in ("live", "judge", "regrade") and args.max_usd <= 0:
         sys.exit("--max-usd is needed: this mode is paid")
     loaded = load_items()
     if args.ids:
@@ -355,6 +399,8 @@ if __name__ == "__main__":
         asyncio.run(run_live([i for i in loaded if args.set in (None, i["set"])], args.run, args.max_usd, limit=args.limit))
     elif args.mode == "judge":
         run_judge(loaded, args.run, args.max_usd)
+    elif args.mode == "regrade":
+        regrade_official(loaded, args.max_usd)
     elif args.mode == "read":
         write_reading(loaded, args.run)
     else:

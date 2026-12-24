@@ -49,10 +49,11 @@ def run(old, new):
 
 
 @pytest.mark.parametrize("runs,verdict", [
-    ([run((123, 177, 0), (113, 188, 0))], "stop"), ([run((123, 177, 0), (118, 171, 0))], "stop"),   # FinanceBench under 115; 11 below in total
-    ([run((123, 177, 0), (121, 174, 0))], "pass"), ([run((123, 177, 0), (121, 173, 0))], "unclear"),  # 5 below is the limit, 6 is not
-    ([run((123, 177, 0), (119, 185, 0))], "unclear"), ([run((123, 177, 0), (124, 178, 1))], "unclear"),
-    ([run((123, 177, 0), (121, 172, 0)), run((123, 177, 0), (123, 177, 0))], "pass")])
+    ([run((127, 177, 0), (118, 188, 0))], "stop"), ([run((127, 177, 0), (122, 171, 0))], "stop"),   # FinanceBench under 119; 11 below in total
+    ([run((127, 177, 0), (125, 174, 0))], "pass"), ([run((127, 177, 0), (125, 173, 0))], "unclear"),  # 5 below is the limit, 6 is not
+    ([run((127, 177, 0), (119, 185, 0))], "unclear"), ([run((127, 177, 0), (123, 185, 0))], "unclear"),  # 119 to 123: not stopped, not passed
+    ([run((127, 177, 0), (128, 178, 1))], "unclear"),
+    ([run((127, 177, 0), (125, 172, 0)), run((127, 177, 0), (127, 177, 0))], "pass")])
 def test_the_rule(runs, verdict):
     assert v.decide(runs)[0] == verdict
 
@@ -201,3 +202,33 @@ def test_the_answers_are_read_by_hand_without_the_name_of_their_side(tmp_path, m
     assert halves[0] == halves[1] == {f"q{n}" for n in range(30)}  # the two answers of a question are never read side by side
     with pytest.raises(SystemExit):
         v.write_reading(items, 1)  # grades point at these labels: never shuffled again
+
+
+def test_the_several_report_questions_get_the_excerpts_of_todays_search():
+    today = json.loads((v.HERE / "excerpts_today.json").read_text(encoding="utf-8"))
+    rows = {r["financebench_id"]: r for r in v.e2e.load_gold_v2()}
+    assert len(today) == 194 and v.settings.MULTIDOC_QUESTION_LANE_ALL is False
+    for i in ("mdg_b02_008", "mdg_b15_012", "mdg_b18_012"):  # an excerpt less, a report less searched, no evidence to score
+        req = v.requests("gold", rows[i], [])["v6"]
+        assert [c["chunk_id"] for c in req["chunks"]] == today[i]["chunks"], i
+    assert v.e2e._v4_rows()["mdg_b15_012"]["docs_searched"] == today["mdg_b15_012"]["docs"]
+
+
+def test_the_judge_reads_the_three_loosened_sentences():
+    said = v.judge_mod.messages({"question": "q", "answer": "a"}, {"answer_shown": "x"})[0]["content"]
+    for new in ("Key facts are what the question asks for: its figures, its", "the question does not ask for may be missing.", "(also when it is calculated from rounded inputs)",
+                'an answer whose figures differ because it uses another accepted definition is still "incorrect"; when its figures match, it is "correct".'):
+        assert new in said
+    assert len(said) - len(v.JUDGE_OLD) < 330 and "within 2 %" in said  # nothing else changed
+
+
+def test_the_old_answers_are_graded_again_once(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(v, "RESULTS", tmp_path)
+    monkeypatch.setattr(v.judge_mod, "api_key", lambda: "k")
+    monkeypatch.setattr(v.judge_mod, "judge_one", lambda gold, rec, post: calls.append(rec["id"]) or {"id": rec["id"], "grade": "correct", "usd": 0.01})
+    items = [{"id": "a", "set": "fb", "gold": {}}, {"id": "b", "set": "gold", "gold": {}}]
+    monkeypatch.setattr(v, "official_answers", lambda: {i: {"id": i, "answer_shown": "x"} for i in "ab"})
+    v.regrade_official(items, 1.0)
+    v.regrade_official(items, 1.0)
+    assert sorted(calls) == ["a", "b"] and set(v.official_grades()) >= {"a", "b"}

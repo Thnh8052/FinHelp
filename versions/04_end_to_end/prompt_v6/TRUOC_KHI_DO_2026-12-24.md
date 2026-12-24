@@ -89,8 +89,8 @@ Hai vấn đề:
 
 | Kết quả sau lượt 1 | Làm gì |
 |---|---|
-| Tổng của bản mới thấp hơn bản cũ quá 10 câu, **hoặc** FinanceBench dưới 115 | **Dừng**, không dùng bản mới |
-| Đủ cả bốn: FinanceBench từ 120; tổng không thấp hơn bản cũ quá 5 câu; số câu hỏng không nhiều hơn; đọc tay không thấy kiểu sai số liệu mới nào ở từ 3 câu | **Đạt lượt 1**: "không kém bản cũ" |
+| Tổng của bản mới thấp hơn bản cũ quá 10 câu, **hoặc** FinanceBench dưới 119 (nới prompt chấm tối 24/12, trước là 115) | **Dừng**, không dùng bản mới |
+| Đủ cả bốn: FinanceBench từ 124 (trước là 120); tổng không thấp hơn bản cũ quá 5 câu; số câu hỏng không nhiều hơn; đọc tay không thấy kiểu sai số liệu mới nào ở từ 3 câu | **Đạt lượt 1**: "không kém bản cũ" |
 | Trường hợp còn lại | **Chưa rõ**: báo số, bạn quyết có chạy lượt 2 không |
 
 Ý nghĩa của mức "5 câu" (tính bằng mô phỏng từ độ dao động đã đo, mục 5):
