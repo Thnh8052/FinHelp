@@ -42,6 +42,7 @@ def hard():
         text = (HERE / "haiku" / "items" / "c2base" / f"{n}.txt").read_text(encoding="utf-8")
         system, user = text.split("\n\n===== USER =====\n", 1)
         system = system.removeprefix("===== SYSTEM =====\n")
+        system = v.generator.SYSTEM_V6 + system.split("</metadata>", 1)[1]  # the files keep the prompt of 23/12; a new run uses the one in the code
         assert system.count(v.generator.TOOL_LINES_V6) == 1 and x["question"] in user, n
         out.append({"id": f"{n}:{x['id']}", "set": "hard", "question": x["question"], "gold": x["gold"], "gone": x["gone"],
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "closing": system.replace(v.generator.TOOL_LINES_V6, "")})

@@ -22,12 +22,11 @@ def item(n=0):
     return {"id": f"q{n}", "set": "fb", "question": "What was revenue?", "gold": {}, "seen": True, "req": req}
 
 
-def test_the_unlisted_note_is_the_one_in_production():
-    code = (v.CODE / "app/modules/chat/orchestrator.py").read_text(encoding="utf-8")
-    text = v.unlisted_note("{them}")
-    for part in ("No report of {them} is among the selected sources. Use what the excerpts say about {them}. If the question needs figures from ",
-                 "{them}'s own report, say that they are missing for that reason."):
-        assert part in text and part in code
+def test_the_notes_about_a_missing_company_are_the_ones_of_production():
+    old = [v.OLD_NOTE + "Keurig, Dr, Pepper ...", "The selected reports do not show FY2015: say those figures are not in the selected sources, answer the rest, never use another year's figure instead."]
+    notes = v.todays_notes(old, "Compare Keurig Dr Pepper and Nike in FY2015", ["Keurig", "Dr", "Pepper"])
+    assert notes == v.input_policy.with_unlisted(old[1:], ["Keurig Dr Pepper"]) and len(notes) == 1
+    assert v.todays_notes(["other"], "q", ["Amazon"]) == ["other"]  # the official run gave no such note: none is added
 
 
 def test_the_two_prompts_get_the_same_question_and_excerpts():
@@ -50,9 +49,10 @@ def run(old, new):
 
 
 @pytest.mark.parametrize("runs,verdict", [
-    ([run((123, 177, 0), (113, 178, 0))], "stop"), ([run((123, 177, 0), (118, 171, 0))], "stop"), ([run((123, 177, 0), (121, 170, 0))], "next run"),
-    ([run((123, 177, 0), (124, 177, 0))] * 3, "pass"), ([run((123, 177, 0), (122, 180, 0))] * 3, "fail"),
-    ([run((123, 177, 0), (124, 176, 0))] * 3, "fail"), ([run((123, 177, 0), (124, 178, 1))] * 3, "fail"), ([run((118, 177, 0), (119, 178, 0))] * 3, "fail")])
+    ([run((123, 177, 0), (113, 188, 0))], "stop"), ([run((123, 177, 0), (118, 171, 0))], "stop"),   # FinanceBench under 115; 11 below in total
+    ([run((123, 177, 0), (121, 174, 0))], "pass"), ([run((123, 177, 0), (121, 173, 0))], "unclear"),  # 5 below is the limit, 6 is not
+    ([run((123, 177, 0), (119, 185, 0))], "unclear"), ([run((123, 177, 0), (124, 178, 1))], "unclear"),
+    ([run((123, 177, 0), (121, 172, 0)), run((123, 177, 0), (123, 177, 0))], "pass")])
 def test_the_rule(runs, verdict):
     assert v.decide(runs)[0] == verdict
 
@@ -163,3 +163,41 @@ def test_each_prompt_is_asked_with_its_own_calculator(tmp_path, monkeypatch):
     assert len(seen) == 90 and all(new == form for new, form in seen)
     assert all(len(r["tool_trace"]) == 1 and r["tool_trace"][0]["result"] == {"value": 2} for arm in v.ARMS for r in v.load(1, arm).values())
     assert v.todo(items, 1) == [] and v.settings.GENERATION_PROMPT == "v5"
+
+
+def test_a_run_is_reported_without_a_grounding_judge(tmp_path, monkeypatch):
+    monkeypatch.setattr(v, "RESULTS", tmp_path)
+
+    async def answer(msgs, **kw):
+        return "Revenue was **10** [1]." + META
+
+    monkeypatch.setattr(v.calculator, "answer", answer)
+    monkeypatch.setattr(v.judge_mod, "api_key", lambda: "k")
+    monkeypatch.setattr(v.judge_mod, "http_post", lambda key: None)
+    monkeypatch.setattr(v.judge_mod, "judge_one", lambda gold, rec, post: {"id": rec["id"], "grade": "correct", "usd": 0.1})
+    items = [item(n) for n in range(3)]
+    asyncio.run(v.run_live(items, 1, 9.0))
+    v.run_judge(items, 1, 9.0)
+    got = v.score(items, 1, {})
+    assert got["v6"]["fb"] == 3 and not list(tmp_path.rglob("grounding.jsonl")) and "grounded" not in got["v6"]
+
+
+def test_the_answers_are_read_by_hand_without_the_name_of_their_side(tmp_path, monkeypatch):
+    monkeypatch.setattr(v, "RESULTS", tmp_path)
+
+    async def answer(msgs, **kw):
+        return "Revenue was **10** [1]." + META
+
+    monkeypatch.setattr(v.calculator, "answer", answer)
+    items = [{**item(n), "gold": {"answer": "10"}} for n in range(30)]
+    asyncio.run(v.run_live(items, 1, 9.0))
+    v.write_reading(items, 1)
+    pages = sorted((tmp_path / "run1" / "read").glob("read_*.md"))
+    text = "".join(p.read_text(encoding="utf-8") for p in pages)
+    key = json.loads((tmp_path / "run1" / "read_key.json").read_text(encoding="utf-8"))
+    assert len(pages) == 3 and len(key) == 60 and "v5" not in text and "v6" not in text
+    assert sorted(key.values()) == sorted([f"q{n}", arm] for n in range(30) for arm in v.ARMS)
+    halves = [{key[label][0] for label in list(key)[a:a + 30]} for a in (0, 30)]
+    assert halves[0] == halves[1] == {f"q{n}" for n in range(30)}  # the two answers of a question are never read side by side
+    with pytest.raises(SystemExit):
+        v.write_reading(items, 1)  # grades point at these labels: never shuffled again

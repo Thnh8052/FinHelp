@@ -1,0 +1,1 @@
+{"name": "compare", "arguments": {"items": [{"label": "Customer A 2022", "value": "16"}, {"label": "Customer A 2021", "value": "14"}]}, "result": {"highest": "Customer A 2022", "lowest": "Customer A 2021", "descending": [{"rank": 1, "label": "Customer A 2022", "value": 16}, {"rank": 2, "label": "Customer A 2021", "value": 14}]}}

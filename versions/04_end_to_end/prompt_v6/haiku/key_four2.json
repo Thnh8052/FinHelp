@@ -1,0 +1,170 @@
+{
+ "s01": {
+  "id": "financebench_id_00757",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "Did AMD report customer concentration in FY22?",
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "notes": []
+ },
+ "s02": {
+  "id": "mdg_b01_001",
+  "group": "P5 note",
+  "side": "new",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change).",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14] come from a page whose table may not have been read accurately at upload. When you use a figure from them, say in one short sentence that it should be checked against the original page (the citation opens it)."
+  ]
+ },
+ "s03": {
+  "id": "financebench_id_01981",
+  "group": "P5 note",
+  "side": "new",
+  "question": "Was American Express able to retain card members during 2022?",
+  "gold": "Yes",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] come from a page whose table may not have been read accurately at upload. When you use a figure from them, say in one short sentence that it should be checked against the original page (the citation opens it)."
+  ]
+ },
+ "s04": {
+  "id": "mdg_b01_001",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change).",
+  "notes": []
+ },
+ "s05": {
+  "id": "mdg_sup_009",
+  "group": "P7",
+  "side": "old",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points.",
+  "notes": []
+ },
+ "s06": {
+  "id": "mdg_sup_009",
+  "group": "P7",
+  "side": "old",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points.",
+  "notes": []
+ },
+ "s07": {
+  "id": "mdg_sup_006",
+  "group": "P7",
+  "side": "old",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios).",
+  "notes": []
+ },
+ "s08": {
+  "id": "financebench_id_00757",
+  "group": "P5 note",
+  "side": "new",
+  "question": "Did AMD report customer concentration in FY22?",
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] were recognised again from the page image: a figure may be misread. When you use a figure from them, say that it was recognised from the page image and should be checked against the original page."
+  ]
+ },
+ "s09": {
+  "id": "mdg_sup_006",
+  "group": "P7",
+  "side": "new",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios).",
+  "notes": []
+ },
+ "s10": {
+  "id": "mdg_sup_009",
+  "group": "P7",
+  "side": "new",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points.",
+  "notes": []
+ },
+ "s11": {
+  "id": "mdg_b18_001",
+  "group": "P7",
+  "side": "old",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher.",
+  "notes": []
+ },
+ "s12": {
+  "id": "financebench_id_03029",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": []
+ },
+ "s13": {
+  "id": "mdg_sup_006",
+  "group": "P7",
+  "side": "new",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios).",
+  "notes": []
+ },
+ "s14": {
+  "id": "mdg_b18_001",
+  "group": "P7",
+  "side": "new",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher.",
+  "notes": []
+ },
+ "s15": {
+  "id": "mdg_sup_006",
+  "group": "P7",
+  "side": "old",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios).",
+  "notes": []
+ },
+ "s16": {
+  "id": "mdg_b18_001",
+  "group": "P7",
+  "side": "new",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher.",
+  "notes": []
+ },
+ "s17": {
+  "id": "mdg_sup_009",
+  "group": "P7",
+  "side": "new",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points.",
+  "notes": []
+ },
+ "s18": {
+  "id": "financebench_id_01981",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "Was American Express able to retain card members during 2022?",
+  "gold": "Yes",
+  "notes": []
+ },
+ "s19": {
+  "id": "financebench_id_03029",
+  "group": "P5 note",
+  "side": "new",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] were recognised again from the page image: a figure may be misread. When you use a figure from them, say that it was recognised from the page image and should be checked against the original page."
+  ]
+ },
+ "s20": {
+  "id": "mdg_b18_001",
+  "group": "P7",
+  "side": "old",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher.",
+  "notes": []
+ }
+}

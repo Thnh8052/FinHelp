@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "capex_FY2018_USDm", "value": "1,577"}], "expression": "capex_FY2018_USDm"}, "result": {"value": 1577}}

@@ -671,3 +671,6 @@ Không đạt theo luật viết trước: câu lặp giảm 45 %, cần 50 %, v
 
 ## 41. Đổi lời dặn của máy tính C2 khi thiếu số (DeepSeek, 9 câu x 3 lượt x 2 bên, 24/12)
 Đạt vừa đúng ngưỡng: bài lặp 12 xuống 6 trên 27, bài tốt 25 = 25. Chi tiết và một lỗi mới ở 04103: `RULE_LOI_DAN.md`.
+
+## 42. Bốn chỗ P1, P5, P6, P7 trong prompt v6 (Haiku, 52 + 20 bài, 24/12)
+Chỉ P7 đạt: thêm một câu vào quy tắc 9 để các bên so sánh dùng cùng loại số dư (khác cách 5 trên 9 xuống 0 trên 9). P1, P5, P6 giữ chữ cũ. Chi tiết: `RULE_BON_CHO.md`.

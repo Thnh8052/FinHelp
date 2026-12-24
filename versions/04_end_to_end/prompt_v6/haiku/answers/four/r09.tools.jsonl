@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "corning_op_inc_q2_2023_USDm", "value": "279"}], "expression": "corning_op_inc_q2_2023_USDm"}, "result": {"value": 279}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "mcd_op_inc_q2_2023_USDm", "value": "3,104.1"}], "expression": "mcd_op_inc_q2_2023_USDm"}, "result": {"value": 3104.1}}

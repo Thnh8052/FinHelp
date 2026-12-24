@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "cost_of_products_sold_FY2019_USDm", "value": "16,830"}, {"name": "inventories_FY2019_USDm", "value": "2,721"}, {"name": "inventories_FY2018_USDm", "value": "2,667"}], "expression": "cost_of_products_sold_FY2019_USDm / ((inventories_FY2019_USDm + inventories_FY2018_USDm) / 2)"}, "result": {"value": 6.2472160356}}

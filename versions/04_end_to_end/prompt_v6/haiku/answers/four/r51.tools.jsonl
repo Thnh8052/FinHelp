@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "total_revenue_Microsoft_FY2021_USDm", "value": "168,088"}], "expression": "total_revenue_Microsoft_FY2021_USDm"}, "result": {"value": 168088}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "total_revenue_Oracle_FY2021_USDm", "value": "40,479"}], "expression": "total_revenue_Oracle_FY2021_USDm"}, "result": {"value": 40479}}

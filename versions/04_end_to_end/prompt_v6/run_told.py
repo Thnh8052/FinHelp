@@ -1,6 +1,7 @@
 """What the C2 calculator says when a figure is missing: old and new wording, 9 questions, 3 runs a side, DeepSeek (RULE_LOI_DAN.md, written before the run).
   python run_told.py <main folder> live --max-usd 0.25     PAID, resumable
   python run_told.py <main folder> blind <from> <to>       the answers mixed, sides hidden, 0 calls
+  python run_told.py <main folder> again <id ending> <times>   PAID: one question with the backend as it is now, always asks again
 The new wording has been in the backend since 24/12, so `live` now refuses to start: the old side is gone."""
 import asyncio
 import json
@@ -70,6 +71,24 @@ if __name__ == "__main__":
                 print(f"\n################ {r['id']}\nQ: {r['question'][:330]}")
                 last = r["id"]
             print(f"=== {n}\n" + re.sub("\n+", "\n", re.sub(r"<answer_meta>.*", "", r.get("answer_shown") or r["answer_raw"], flags=re.S)).strip())
+    elif sys.argv[2] == "again":
+        row = next(r for r in c.items(c.v.load_items()) if r["id"].endswith(sys.argv[3]))
+        c.v.settings.GENERATION_PROMPT, c.v.settings.CALC_FORM = "v6", True  # after items(): building the questions sets the prompt back to v5
+
+        async def again():
+            recs = []
+            for _ in range(int(sys.argv[4])):  # one after another: answers asked at the same moment come out nearly the same
+                recs.append(await c.ask(row, c.ON))
+                assert all("inputs" in t["arguments"] for t in recs[-1]["tool_trace"] if "expression" in t["arguments"]), "the old calculator was used"
+            return recs
+
+        for r in asyncio.run(again()):
+            with open(OUT.parent / "again.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            print(f"=== {r['id']} calls {r['calls']} usd {r['cost_usd']:.4f} error {r['error']}")
+            for t in r["tool_trace"]:
+                print("  tool:", t["arguments"][:700], "->", json.dumps(t["result"], ensure_ascii=False)[:200])
+            print(re.sub("\n+", "\n", r["answer_raw"] or ""))
     else:
         rows = [r for r in c.items(c.v.load_items()) if r["id"].split(":")[-1] in IDS]
         assert len(rows) == 9

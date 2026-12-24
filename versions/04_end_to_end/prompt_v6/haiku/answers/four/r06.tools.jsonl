@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "net_income_FY2023_USDm", "value": "3,972"}], "expression": "net_income_FY2023_USDm"}, "result": {"value": 3972}}

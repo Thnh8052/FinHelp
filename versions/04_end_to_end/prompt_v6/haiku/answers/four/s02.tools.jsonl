@@ -1,0 +1,4 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "fee_FY2019_USD", "value": "60"}, {"name": "fee_FY2015_USD", "value": "55"}], "expression": "(fee_FY2019_USD - fee_FY2015_USD) / fee_FY2015_USD * 100"}, "result": {"value": 9.0909090909}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "fee_FY2019_USD", "value": "60"}, {"name": "fee_FY2015_USD", "value": "55"}], "expression": "fee_FY2019_USD - fee_FY2015_USD"}, "result": {"value": 5}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "renewal_FY2019_US_CA", "value": "91%"}, {"name": "renewal_FY2015_US_CA", "value": "91%"}], "expression": "(renewal_FY2019_US_CA - renewal_FY2015_US_CA) * 100"}, "result": {"value": 0}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "renewal_FY2019_WW", "value": "88%"}, {"name": "renewal_FY2015_WW", "value": "88%"}], "expression": "(renewal_FY2019_WW - renewal_FY2015_WW) * 100"}, "result": {"value": 0}}

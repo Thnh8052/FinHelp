@@ -1,8 +1,9 @@
-"""Prompt v6 against v5 on the 350 questions (RULE.md, written before the run). One change: the prompt.
+"""Prompt v6 against v5 on the 350 questions (RULE.md, written before the run). v6 comes with its calculator form (C2).
 
   python run_v6.py <main folder> dry                          calls and cost, 0 calls
   python run_v6.py <main folder> live  --run 1 --max-usd 1.0  DeepSeek answers, the prompts take turns, PAID, resumable
-  python run_v6.py <main folder> judge --run 1 --max-usd 0.9  gpt-6-luna: right or wrong, and grounding, PAID, resumable
+  python run_v6.py <main folder> judge --run 1 --max-usd 0.3  gpt-6-luna: right or wrong, PAID, resumable
+  python run_v6.py <main folder> read  --run 1                the answers with the gold, shuffled, without the name of their side, 0 calls
   python run_v6.py <main folder> report                       the rule applied to every finished run, 0 calls
 
 App code: this checkout's backend/. Questions, excerpts, request builder and judges: the official run of 13/12 (worktree eval-baselines).
@@ -11,9 +12,9 @@ import argparse
 import asyncio
 import contextvars
 import hashlib
-import importlib.util
 import json
 import os
+import random
 import re
 import statistics
 import sys
@@ -26,11 +27,13 @@ HERE = Path(__file__).resolve().parent
 CODE = HERE.parents[2] / "backend"
 DATA = Path(os.environ.get("FINHELP_DATA") or (sys.argv[1] if len(sys.argv) > 1 else ".")).resolve()  # the folder holding backend/.env and the data
 VERSIONS = DATA / ".claude" / "worktrees" / "eval-baselines" / "versions"
-E2E, FAITH = VERSIONS / "04_end_to_end", DATA / "versions" / "06_external" / "faithfulness" / "run.py"
+E2E = VERSIONS / "04_end_to_end"
 OFFICIAL = {"fb": E2E / "results" / "single_tag", "gold": E2E / "results" / "multi_tag"}
 UNLISTED = HERE.parent / "fix_trials" / "results" / "unlisted_trial2.jsonl"  # the unlisted-company check with its wording of 23/12
 OLD_SEEN = ("experiments/vt15_answer_quality", "versions/05_latency/vt14_concise_answer")
+GOLD_SHOWN = ("answer", "justification", "behavior", "answer_spec")  # what the hand reading shows of a gold record
 ARMS, RESULTS = ("v5", "v6"), HERE / "results"
+MARGIN = 5  # RULE.md, 24/12: two equal prompts differ by up to 10-15 of 344 answers from one run to the next
 BLOCK = 20  # questions one prompt answers before the other: prompt and calculator are one setting for the whole process, and v6 has its own calculator (C2)
 
 sys.path[:0] = [str(CODE), str(E2E), str(VERSIONS)]
@@ -40,6 +43,7 @@ try:
     from app.core.config import settings  # noqa: E402
     from app.modules.generation import calculator, generator, llm_client  # noqa: E402
     from app.modules.generation.answer_check import policy, review  # noqa: E402
+    from app.modules.query_router import input_policy, planner  # noqa: E402
     _dispatch, _form = calculator.dispatch_tool, calculator.run_form  # before e2e: importing it swaps in a two-argument tracer of its own
     import e2e  # noqa: E402
     import judge as judge_mod  # noqa: E402
@@ -56,8 +60,8 @@ def _traced(name, arguments, source=""):
     return result
 
 
-def _traced_form(arguments):
-    reply, filled = _form(arguments)
+def _traced_form(arguments, source=""):
+    reply, filled = _form(arguments, source)
     if _TRACE.get() is not None:
         _TRACE.get().append({"name": "calculate", "arguments": arguments, "result": reply, "filled": filled})
     return reply, filled
@@ -70,10 +74,11 @@ assert all(Path(m.__file__).is_relative_to(CODE) for n, m in list(sys.modules.it
 OLD_NOTE = "The question also asks about "
 
 
-def unlisted_note(them):
-    """orchestrator.retrieve_for_question's note since 23/12 (the official runner keeps a copy of the one before; a test compares this text with the code)."""
-    return (f"No report of {them} is among the selected sources. Use what the excerpts say about {them}. If the question needs figures from "
-            f"{them}'s own report, say that they are missing for that reason.")
+def todays_notes(notes, question, unlisted):
+    """The official run's notes with production's note of today about a company no selected report belongs to (that runner keeps a copy of the old one)."""
+    if not any(n.startswith(OLD_NOTE) for n in notes):
+        return notes
+    return input_policy.with_unlisted([n for n in notes if not n.startswith(OLD_NOTE)], planner.whole_names(question, unlisted))
 
 
 def _lines(path):
@@ -89,7 +94,7 @@ def requests(set_name, row, unlisted):
         try:
             req = e2e.build_request(e2e.MULTI, row, unlisted) if set_name == "gold" else e2e.build_request("production_single_doc_nothink", row)
             if any(n.startswith(OLD_NOTE) for n in req["notes"]) and req["chunks"]:
-                notes = [unlisted_note(", ".join(unlisted)) if n.startswith(OLD_NOTE) else n for n in req["notes"]]
+                notes = todays_notes(req["notes"], row["question"], unlisted)
                 many = len({c["document_id"] for c in req["chunks"]}) > 1
                 req = {**req, "notes": notes, "messages": generator.build_messages(generator.build_context(req["chunks"]), row["question"], many, notes)}
         finally:
@@ -127,7 +132,7 @@ def finish(raw, req):
     cleaned = policy.clean(raw, req["chunks"])
     found = review.run_checks(cleaned, req["chunks"], [], req["lang"])
     blocked = review.has_hard(found)
-    text, meta = generator.split_answer(policy.blocked(req["lang"], True) if blocked else cleaned)
+    text, meta = generator.split_answer(policy.blocked(req["lang"], True) if blocked else policy.wording(cleaned, req["chunks"]))
     return {"answer_shown": text, "status": (meta or {}).get("status"), "short_answer": (meta or {}).get("short_answer"), "meta_valid": bool((meta or {}).get("valid")),
             "outcome": "blocked" if blocked else "accepted", "findings": [{"check": f.check, "text": f.text, "note": f.note} for f in found], "words": len(text.split())}
 
@@ -161,7 +166,7 @@ async def ask(item, arm):
 
 def load(run, arm, name="answers.jsonl"):
     """The last finished record of each question."""
-    ok = {"answers.jsonl": lambda r: r.get("answer_raw") is not None, "judge.jsonl": lambda r: r.get("grade"), "grounding.jsonl": lambda r: r.get("label")}[name]
+    ok = {"answers.jsonl": lambda r: r.get("answer_raw") is not None, "judge.jsonl": lambda r: r.get("grade")}[name]
     return {r["id"]: r for r in _lines(RESULTS / f"run{run}" / arm / name) if ok(r)}
 
 
@@ -213,49 +218,57 @@ async def run_live(items, run, max_usd, concurrency=8, limit=None):
 
 
 # ------------------------------------------------------------------ grades
-def grounding_judge():
-    spec = importlib.util.spec_from_file_location("faithfulness_run", FAITH)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def run_judge(items, run, max_usd, workers=8):
-    faith, key = grounding_judge(), judge_mod.api_key()
-    post, lock, spent, failed = judge_mod.http_post(key), Lock(), [0.0], []
-
-    def right(item, arm, rec):
-        got = judge_mod.judge_one(item["gold"], rec, post)
-        return {**got, "cost_usd": got["usd"]}
-
-    def grounded(item, arm, rec):
-        chunks = item["req"][arm]["chunks"]
-        return faith.call_judge({"key": item["id"], "config": item["set"], "id": item["id"], "question": item["question"], "answer_shown": rec["answer_shown"],
-                                 "excerpts_text": generator.build_context(chunks), "n_excerpts": len(chunks), "grade": None, "cause": None, "code_findings": None}, key)
+    post, lock, spent, failed = judge_mod.http_post(judge_mod.api_key()), Lock(), [0.0], []
 
     def one(job):
-        name, fn, item, arm, rec = job
+        item, arm, rec = job
         if spent[0] >= max_usd:
             return
         try:
-            got = {**fn(item, arm, rec), "arm": arm, "answer_key": hashlib.sha256(rec["answer_shown"].encode()).hexdigest()}
-        except RuntimeError as exc:  # the grounding judge gave up on this answer: a later call of this command tries it again
+            got = {**judge_mod.judge_one(item["gold"], rec, post), "arm": arm, "answer_key": hashlib.sha256(rec["answer_shown"].encode()).hexdigest()}
+        except RuntimeError as exc:  # the judge gave up on this answer: a later call of this command tries it again
             failed.append(f"{item['id']} {arm}: {str(exc)[:80]}")
             return
         with lock:
-            spent[0] += got["cost_usd"]
-            with open(RESULTS / f"run{run}" / arm / name, "a", encoding="utf-8") as f:
+            spent[0] += got["usd"]
+            with open(RESULTS / f"run{run}" / arm / "judge.jsonl", "a", encoding="utf-8") as f:
                 f.write(json.dumps(got, ensure_ascii=False) + "\n")
 
     jobs = []
-    for name, fn in (("judge.jsonl", right), ("grounding.jsonl", grounded)):
-        for arm in ARMS:
-            ans, done = load(run, arm), load(run, arm, name)
-            jobs += [(name, fn, i, arm, r) for i in items for r in [ans.get(i["id"])]
-                     if r and done.get(i["id"], {}).get("answer_key") != hashlib.sha256(r["answer_shown"].encode()).hexdigest()]
+    for arm in ARMS:
+        ans, done = load(run, arm), load(run, arm, "judge.jsonl")
+        jobs += [(i, arm, r) for i in items for r in [ans.get(i["id"])] if r and done.get(i["id"], {}).get("answer_key") != hashlib.sha256(r["answer_shown"].encode()).hexdigest()]
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(one, jobs))
     print(f"to judge {len(jobs)}, failed {len(failed)} | spent {spent[0]:.4f} USD of {max_usd}", failed[:5])
+
+
+def write_reading(items, run, page=20):
+    """read/read_NN.md: every answer with its question, gold and notes under a label that does not say which side wrote it; read_key.json holds the names and is
+    opened after the grades are written. The two answers of a question are in different halves; the excerpts of a question are in read/excerpts/."""
+    folder, key_file = RESULTS / f"run{run}" / "read", RESULTS / f"run{run}" / "read_key.json"
+    if key_file.exists():
+        sys.exit(f"{key_file} exists: its labels may already carry grades")
+    ans, rnd = {a: load(run, a) for a in ARMS}, random.Random(run)
+    pairs = [(i, ARMS if rnd.random() < .5 else ARMS[::-1]) for i in items if all(i["id"] in ans[a] for a in ARMS)]
+    order = []
+    for half in (0, 1):
+        rnd.shuffle(pairs)
+        order += [(i, arms[half]) for i, arms in pairs]
+    (folder / "excerpts").mkdir(parents=True, exist_ok=True)
+    key = {f"A{n:03d}": [i["id"], a] for n, (i, a) in enumerate(order, 1)}
+    texts = []
+    for label, (i, a) in zip(key, order):
+        gold = {k: x for k, x in i["gold"].items() if k in GOLD_SHOWN and x}
+        texts.append(f"# {label} | {i['id']}\n\n**Question:** {i['question']}\n\n**Gold:** {json.dumps(gold, ensure_ascii=False)}\n\n**Notes:** {i['req'][a]['notes']}\n\n---\n\n"
+                     f"{ans[a][i['id']]['answer_shown']}\n")
+    for n in range(0, len(texts), page):
+        (folder / f"read_{n // page + 1:02d}.md").write_text("\n\n==========\n\n".join(texts[n:n + page]), encoding="utf-8")
+    for i, _ in pairs:
+        (folder / "excerpts" / f"{i['id']}.txt").write_text(generator.build_context(i["req"]["v6"]["chunks"]), encoding="utf-8")
+    key_file.write_text(json.dumps(key), encoding="utf-8")
+    print(f"{len(texts)} answers in {folder}")
 
 
 # ------------------------------------------------------------------ the rule (RULE.md)
@@ -265,25 +278,25 @@ def decide(runs):
     first = runs[0]
     total = lambda a: first[a]["fb"] + first[a]["gold"]  # noqa: E731
     stop = total("v6") < total("v5") - 10 or first["v6"]["fb"] < 115
-    checks = {"FinanceBench >= 120": mean("v6", "fb") >= 120, "FinanceBench not below v5": mean("v6", "fb") >= mean("v5", "fb"),
-              "multi-report set not below v5": mean("v6", "gold") >= mean("v5", "gold"), "broken answers not above v5": mean("v6", "broken") <= mean("v5", "broken")}
-    return "stop" if stop else "next run" if len(runs) < 3 else "pass" if all(checks.values()) else "fail", checks
+    both = lambda a: mean(a, "fb") + mean(a, "gold")  # noqa: E731
+    checks = {"FinanceBench >= 120": mean("v6", "fb") >= 120, f"total at most {MARGIN} below v5": both("v6") >= both("v5") - MARGIN,
+              "broken answers not above v5": mean("v6", "broken") <= mean("v5", "broken")}
+    return "stop" if stop else "pass" if all(checks.values()) else "unclear", checks
 
 
 def score(items, run, official):
     """{arm: numbers} of a run, or None while an answer or a grade is missing. A fixed reply counts with its official grade on both sides."""
     out = {}
     for arm in ARMS:
-        ans, right, ground = load(run, arm), load(run, arm, "judge.jsonl"), load(run, arm, "grounding.jsonl")
+        ans, right = load(run, arm), load(run, arm, "judge.jsonl")
         live = [i for i in items if not fixed(i)]
-        if any(i["id"] not in d for i in live for d in (ans, right, ground)):
+        if any(i["id"] not in d for i in live for d in (ans, right)):
             return None
         good = {i["id"]: (official if fixed(i) else right)[i["id"]]["grade"] == "correct" for i in items}
         rec, secs = [ans[i["id"]] for i in live], sorted(ans[i["id"]]["seconds"] for i in live)
         out[arm] = {"fb": sum(good[i["id"]] for i in items if i["set"] == "fb"), "gold": sum(good[i["id"]] for i in items if i["set"] == "gold"),
                     "broken": sum(bool(r.get("empty")) or not r["answer_shown"].strip() or r["outcome"] == "blocked" or calculator.TOOL_MARKUP in r["answer_raw"] for r in rec),
-                    "grounded": sum(ground[r["id"]]["label"] == "grounded" for r in rec), "ungrounded": sum(ground[r["id"]]["label"] == "ungrounded" for r in rec),
-                    "contradiction": sum(ground[r["id"]]["has_contradiction"] for r in rec), "bad metadata": sum(not r["meta_valid"] for r in rec),
+                    "bad metadata": sum(not r["meta_valid"] for r in rec),
                     "words median": statistics.median(r["words"] for r in rec), "over 250 words": sum(r["words"] > 250 for r in rec),
                     "Notes section": sum(bool(re.search(r"^\W*(Notes?|Lưu ý|Ghi chú)\b", r["answer_shown"], re.M | re.I)) for r in rec),
                     "wrong written steps": sum(any(f["check"] == "arithmetic" for f in r["findings"]) for r in rec),
@@ -315,19 +328,18 @@ def dry(items):
     tok = {a: statistics.mean(e2e._prompt_tokens(sent(i, a)[0]) for i in live) for a in ARMS}
     answers, rounds = sum(done[i["id"]]["cost_usd"] for i in live), sum(done[i["id"]].get("attempts") or 0 for i in live)
     judge = sum(j.get("usd", 0) for f in OFFICIAL.values() for j in _lines(f / "judge_luna.jsonl"))
-    faith = sum(r["cost_usd"] for r in _lines(FAITH.parent / "faithfulness_luna.jsonl"))
     print(f"questions {len(items)}, fixed replies {[i['id'] for i in items if fixed(i)]} | asked {len(live)} | v5 request the same as on 13/12: {same}")
     print(f"same excerpts in both arms: {all(i['req']['v5']['chunks'] == i['req']['v6']['chunks'] and i['req']['v5']['notes'] == i['req']['v6']['notes'] for i in items)}")
     print(f"input tokens a round, mean: { {a: round(t) for a, t in tok.items()} } | opened in earlier trials: {sum(i['seen'] for i in items)}")
-    print(f"one run, both prompts: {2 * len(live)} answers (about {2 * rounds} DeepSeek calls) {2 * answers:.2f} USD, {2 * len(live)} right/wrong grades {2 * judge:.2f} USD, "
-          f"{2 * len(live)} grounding grades {2 * faith:.2f} USD | total about {2 * (answers + judge + faith):.2f} USD | left to answer in run 1: {len(todo(items, 1))}")
+    print(f"one run, both prompts: {2 * len(live)} answers (about {2 * rounds} DeepSeek calls) {2 * answers:.2f} USD, {2 * len(live)} right/wrong grades {2 * judge:.2f} USD "
+          f"| total about {2 * (answers + judge):.2f} USD | left to answer in run 1: {len(todo(items, 1))}")
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("data_root")
-    ap.add_argument("mode", choices=("dry", "live", "judge", "report"))
+    ap.add_argument("mode", choices=("dry", "live", "judge", "read", "report"))
     ap.add_argument("--run", type=int, choices=(1, 2, 3), default=1)
     ap.add_argument("--set", choices=("fb", "gold"), help="live: only this question set")
     ap.add_argument("--limit", type=int, help="live: at most this many answers (a pilot; its answers count in the run)")
@@ -343,5 +355,7 @@ if __name__ == "__main__":
         asyncio.run(run_live([i for i in loaded if args.set in (None, i["set"])], args.run, args.max_usd, limit=args.limit))
     elif args.mode == "judge":
         run_judge(loaded, args.run, args.max_usd)
+    elif args.mode == "read":
+        write_reading(loaded, args.run)
     else:
         {"dry": dry, "report": report}[args.mode](loaded)

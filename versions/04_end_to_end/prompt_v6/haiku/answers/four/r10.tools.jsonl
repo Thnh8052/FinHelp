@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "cards_2022", "value": "76.7"}, {"name": "cards_2021", "value": "71.4"}], "expression": "(cards_2022 - cards_2021) / cards_2021 * 100"}, "result": {"value": 7.4229691877}}

@@ -25,3 +25,12 @@ Câu chưa từng dùng ở VT-14 đến VT-16 chỉ được đếm trong tổn
 - **Chấm:** đúng/sai bằng `gpt-6-luna` cho cả 688 câu; sau đó đọc tay với đáp án và đoạn trích mọi câu bộ chấm cho sai, và mọi câu hai bên lệch nhau. Báo cả điểm máy và điểm sau khi đọc tay; ngưỡng đạt ở trên tính theo điểm máy. Chấm bám nguồn: chưa chạy, hỏi chủ dự án nếu cần.
 - **20 câu kín:** hết kín từ khi Haiku chạy đủ 350 câu, nên mục "Câu chưa ai xem" không còn áp dụng. Cả 350 câu đã được dùng khi sửa prompt, nên điểm của bản mới có thể hơi cao so với câu hỏi mới hoàn toàn.
 - **Từng lượt một:** dừng và báo sau mỗi lượt.
+
+## Sửa ngày 24/12, TRƯỚC khi có câu trả lời nào của phép đo này (chủ dự án duyệt Đ1, Đ2, Đ4)
+Phần này thay cho "Lượt", "Sau lượt 1" và "Đạt" ở trên.
+- **Chấm:** đúng/sai bằng `gpt-6-luna`. KHÔNG chấm bám nguồn. Mọi câu trả lời được đọc tay với đáp án và đoạn trích (đúng sai, thông tin thừa, lặp, cách trình bày) rồi báo lại chủ dự án.
+- **Che tên khi đọc:** lệnh `read` xáo các bài và thay tên bản cũ/bản mới bằng nhãn A001, A002…; tệp khóa `read_key.json` chỉ mở sau khi đã ghi xong điểm. Hai bài của cùng một câu nằm ở hai nửa khác nhau. Người đọc vẫn có thể đoán bên nào qua cách viết, nên đây là giảm thiên vị, không phải loại hẳn.
+- **Dừng, không dùng bản mới:** tổng thấp hơn bản cũ quá 10 câu, hoặc FinanceBench dưới 115.
+- **Đạt sau một lượt:** FinanceBench từ 120; tổng không thấp hơn bản cũ quá 5 câu; số câu hỏng không nhiều hơn bản cũ; và đọc tay không thấy kiểu sai số liệu mới nào ở từ 3 câu trở lên.
+- **Còn lại là chưa rõ:** báo số, chủ dự án quyết có chạy lượt 2 không. Có nhiều lượt thì lấy trung bình.
+- **Vì sao là 5:** hỏi lại y nguyên 60 câu, 8–17 % đổi điểm; với 344 câu, hai lượt của cùng một bản lệch nhau tới 10–15 câu do may rủi. Mức 5 cho hai bản ngang nhau qua khoảng 8 trên 10 lần, và chặn bản kém 10 câu khoảng 7–8 trên 10 lần.

@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "net_income_Adobe_FY2018_USDthousands", "value": "2,590,774"}], "expression": "net_income_Adobe_FY2018_USDthousands / 1000"}, "result": {"value": 2590.774}}

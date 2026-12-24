@@ -1,0 +1,474 @@
+{
+ "r01": {
+  "id": "mdg_sup_007",
+  "group": "P1",
+  "side": "new",
+  "question": "What was Activision Blizzard's total asset turnover in FY2017 and FY2020, and how did it change?",
+  "gold": "Using average total assets (CFA #14): FY2017 = $7,017M / (($18,668M + $17,452M)/2) = 0.39x; FY2020 = $8,086M / (($23,109M + $19,845M)/2) = 0.38x; a change of -0.01x.",
+  "notes": []
+ },
+ "r02": {
+  "id": "mdg_sup_001",
+  "group": "P1",
+  "side": "old",
+  "question": "What was Costco's inventory turnover in FY2015 and FY2019, and how did it change?",
+  "gold": "Using merchandise costs ÷ average merchandise inventories (CFA #7): FY2015 = $101,065M / (($8,908M + $8,456M)/2) = 11.64x; FY2019 = $132,886M / (($11,395M + $11,040M)/2) = 11.85x; a change of +0.21x.",
+  "notes": []
+ },
+ "r03": {
+  "id": "mdg_b01_001",
+  "group": "P5 note",
+  "side": "old",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change).",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14] come from a page whose table may not have been read accurately at upload. When you use a figure from them, say in one short sentence that it should be checked against the original page (the citation opens it)."
+  ]
+ },
+ "r04": {
+  "id": "mdg_b10_015",
+  "group": "P1",
+  "side": "old",
+  "question": "Using reported worldwide headcount, compare revenue per employee for Johnson & Johnson in FY2017 and FY2018 and for PepsiCo in FY2017 (in USD thousands). Which was highest?",
+  "gold": "J&J FY2017: $76,450M / ~134,000 employees = $570.5K; J&J FY2018: $81,581M / ~135,100 = $603.9K; PepsiCo FY2017: $63,525M / ~263,000 = $241.5K. J&J in FY2018 was highest; PepsiCo's revenue per employee was less than half of J&J's.",
+  "notes": [
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "r05": {
+  "id": "mdg_b08_011",
+  "group": "P6 ask",
+  "side": "new",
+  "question": "What was the revenue for fiscal 2021, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: Oracle $40,479M, Microsoft $168,088M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company and several sources are selected (Microsoft Corporation | 10-K | FY2021 (ended 2021-06-30); Oracle Corporation | 10-K | FY2021 (ended 2021-05-31)). Answer separately for each source, labelling each answer with its company and fiscal period, then end by asking the user which source or period they meant."
+  ]
+ },
+ "r06": {
+  "id": "mdg_b20_009",
+  "group": "P6 chosen",
+  "side": "new",
+  "question": "How much net income did the express shipping and logistics company in the selected filings earn in fiscal 2023, in USD millions?",
+  "gold": "The only matching company is FedEx; its FY2023 (fiscal year ended May 31, 2023) net income was $3,972M.",
+  "notes": [
+   "The user named no company; the search chose FedEx Corporation 10-K FY2023. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r07": {
+  "id": "mdg_b08_011",
+  "group": "P6 chosen",
+  "side": "old",
+  "question": "What was the revenue for fiscal 2021, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: Oracle $40,479M, Microsoft $168,088M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Microsoft Corporation 10-K FY2021; Oracle Corporation 10-K FY2021. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r08": {
+  "id": "mdg_sup_004",
+  "group": "control",
+  "side": "new",
+  "question": "What were Intel's and eBay's receivables turnover ratios in FY2015, and what was the difference between them?",
+  "gold": "Using average net receivables (CFA #5): Intel = $55,355M / (($4,787M + $4,427M)/2) = 12.02x; eBay = $8,592M / (($619M + $600M)/2) = 14.10x. eBay's turnover was higher by 2.08x.",
+  "notes": []
+ },
+ "r09": {
+  "id": "mdg_b14_009",
+  "group": "P6 chosen",
+  "side": "old",
+  "question": "What was the operating income for the quarter ended June 30, 2023, in USD millions?",
+  "gold": "The question does not name a company, and two selected filings cover the quarter ended June 30, 2023: McDonald's reported operating income of $3,104.1M and Corning $279M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Corning Incorporated 10-Q FY2023 Q2; McDonald's Corporation earnings release FY2023 Q2. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r10": {
+  "id": "financebench_id_01981",
+  "group": "P5 note",
+  "side": "old",
+  "question": "Was American Express able to retain card members during 2022?",
+  "gold": "Yes",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] come from a page whose table may not have been read accurately at upload. When you use a figure from them, say in one short sentence that it should be checked against the original page (the citation opens it)."
+  ]
+ },
+ "r11": {
+  "id": "mdg_sup_006",
+  "group": "P7",
+  "side": "old",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios).",
+  "notes": []
+ },
+ "r12": {
+  "id": "mdg_b13_001",
+  "group": "control",
+  "side": "new",
+  "question": "Rank Apple (fiscal Q3 2023), Netflix (Q2 2023), PayPal (Q2 2023) and Salesforce (fiscal Q2 2024) by year-over-year revenue growth in their latest reported quarter, highest first.",
+  "gold": "1) Salesforce +11.44%; 2) PayPal +7.07%; 3) Netflix +2.72%; 4) Apple -1.40%.",
+  "notes": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Apple Inc.: FY2023; Netflix, Inc.: FY2023; PayPal Holdings, Inc.: FY2023; Salesforce, Inc.: FY2024)."
+  ]
+ },
+ "r13": {
+  "id": "mdg_b20_009",
+  "group": "P6 chosen",
+  "side": "old",
+  "question": "How much net income did the express shipping and logistics company in the selected filings earn in fiscal 2023, in USD millions?",
+  "gold": "The only matching company is FedEx; its FY2023 (fiscal year ended May 31, 2023) net income was $3,972M.",
+  "notes": [
+   "The user named no company; the search chose FedEx Corporation 10-K FY2023. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r14": {
+  "id": "financebench_id_00757",
+  "group": "P5 note",
+  "side": "new",
+  "question": "Did AMD report customer concentration in FY22?",
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] were recognised again from the page image: a figure may be misread. When you use a figure from them, say that it was recognised from the page image and should be checked against the original page."
+  ]
+ },
+ "r15": {
+  "id": "mdg_b01_001",
+  "group": "P5 plain",
+  "side": "old",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change).",
+  "notes": []
+ },
+ "r16": {
+  "id": "mdg_b04_017",
+  "group": "P1",
+  "side": "new",
+  "question": "Compare the operating cash flow margin of Lockheed Martin in FY2015, Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "gold": "Lockheed Martin FY2015: $5,101M / $46,132M = 11.06%; Lockheed Martin FY2019: $7,311M / $59,812M = 12.22%; Boeing FY2016: $10,499M / $94,571M = 11.10%. Highest: Lockheed Martin FY2019.",
+  "notes": []
+ },
+ "r17": {
+  "id": "financebench_id_10499",
+  "group": "control",
+  "side": "old",
+  "question": "What is Kraft Heinz's FY2019 inventory turnover ratio? Inventory turnover ratio is defined as: (FY2019 COGS) / (average inventory between FY2018 and FY2019). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the balance sheet and the P&L statement.",
+  "gold": "6.25",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report."
+  ]
+ },
+ "r18": {
+  "id": "mdg_b08_011",
+  "group": "P6 chosen",
+  "side": "new",
+  "question": "What was the revenue for fiscal 2021, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: Oracle $40,479M, Microsoft $168,088M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Microsoft Corporation 10-K FY2021; Oracle Corporation 10-K FY2021. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r19": {
+  "id": "mdg_b16_010",
+  "group": "P6 ask",
+  "side": "new",
+  "question": "What was the net income for fiscal 2018, in USD millions?",
+  "gold": "The question does not name a company, and three selected filings cover fiscal 2018: Amazon reported net income of $10,073M, AMD $337M and Adobe $2,590.8M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company and several sources are selected (Adobe Inc. | 10-K | FY2018 (ended 2018-11-30); Amazon.com, Inc. | 10-K | FY2018 (ended 2018-12-31); ADVANCED MICRO DEVICES, INC. | 10-K | FY2018 (ended 2018-12-29)). Answer separately for each source, labelling each answer with its company and fiscal period, then end by asking the user which source or period they meant."
+  ]
+ },
+ "r20": {
+  "id": "financebench_id_10499",
+  "group": "control",
+  "side": "new",
+  "question": "What is Kraft Heinz's FY2019 inventory turnover ratio? Inventory turnover ratio is defined as: (FY2019 COGS) / (average inventory between FY2018 and FY2019). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the balance sheet and the P&L statement.",
+  "gold": "6.25",
+  "notes": [
+   "Some requested years are not the report's own fiscal year: take them from the comparative columns of the later report."
+  ]
+ },
+ "r21": {
+  "id": "mdg_b04_017",
+  "group": "P1",
+  "side": "old",
+  "question": "Compare the operating cash flow margin of Lockheed Martin in FY2015, Lockheed Martin in FY2019 and Boeing in FY2016. Which was highest?",
+  "gold": "Lockheed Martin FY2015: $5,101M / $46,132M = 11.06%; Lockheed Martin FY2019: $7,311M / $59,812M = 12.22%; Boeing FY2016: $10,499M / $94,571M = 11.10%. Highest: Lockheed Martin FY2019.",
+  "notes": []
+ },
+ "r22": {
+  "id": "mdg_b16_010",
+  "group": "P6 ask",
+  "side": "old",
+  "question": "What was the net income for fiscal 2018, in USD millions?",
+  "gold": "The question does not name a company, and three selected filings cover fiscal 2018: Amazon reported net income of $10,073M, AMD $337M and Adobe $2,590.8M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company and several sources are selected (Adobe Inc. | 10-K | FY2018 (ended 2018-11-30); Amazon.com, Inc. | 10-K | FY2018 (ended 2018-12-31); ADVANCED MICRO DEVICES, INC. | 10-K | FY2018 (ended 2018-12-29)). Answer separately for each source, labelling each answer with its company and fiscal period, then end by asking the user which source or period they meant."
+  ]
+ },
+ "r23": {
+  "id": "financebench_id_00711",
+  "group": "P1",
+  "side": "new",
+  "question": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+  "gold": "JnJ sold its inventory 2.7 times in FY2022.",
+  "notes": []
+ },
+ "r24": {
+  "id": "mdg_b02_012",
+  "group": "P6 chosen",
+  "side": "new",
+  "question": "What was the revenue for fiscal 2015, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: eBay $8,592M, Intel $55,355M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose eBay Inc. 10-K FY2015; Intel Corporation 10-K FY2015. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r25": {
+  "id": "financebench_id_03029",
+  "group": "P5 plain",
+  "side": "old",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": []
+ },
+ "r26": {
+  "id": "mdg_b13_001",
+  "group": "control",
+  "side": "old",
+  "question": "Rank Apple (fiscal Q3 2023), Netflix (Q2 2023), PayPal (Q2 2023) and Salesforce (fiscal Q2 2024) by year-over-year revenue growth in their latest reported quarter, highest first.",
+  "gold": "1) Salesforce +11.44%; 2) PayPal +7.07%; 3) Netflix +2.72%; 4) Apple -1.40%.",
+  "notes": [
+   "The question says latest/last year: for each company it asks about, use that company's own most recent period (Apple Inc.: FY2023; Netflix, Inc.: FY2023; PayPal Holdings, Inc.: FY2023; Salesforce, Inc.: FY2024)."
+  ]
+ },
+ "r27": {
+  "id": "mdg_b18_001",
+  "group": "P7",
+  "side": "old",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher.",
+  "notes": []
+ },
+ "r28": {
+  "id": "financebench_id_00757",
+  "group": "P5 note",
+  "side": "old",
+  "question": "Did AMD report customer concentration in FY22?",
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] were recognised again from the page image: a figure may be misread. When you use a figure from them, say that it was recognised from the page image and should be checked against the original page."
+  ]
+ },
+ "r29": {
+  "id": "mdg_b01_001",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change).",
+  "notes": []
+ },
+ "r30": {
+  "id": "mdg_sup_001",
+  "group": "P1",
+  "side": "new",
+  "question": "What was Costco's inventory turnover in FY2015 and FY2019, and how did it change?",
+  "gold": "Using merchandise costs ÷ average merchandise inventories (CFA #7): FY2015 = $101,065M / (($8,908M + $8,456M)/2) = 11.64x; FY2019 = $132,886M / (($11,395M + $11,040M)/2) = 11.85x; a change of +0.21x.",
+  "notes": []
+ },
+ "r31": {
+  "id": "mdg_b14_009",
+  "group": "P6 chosen",
+  "side": "new",
+  "question": "What was the operating income for the quarter ended June 30, 2023, in USD millions?",
+  "gold": "The question does not name a company, and two selected filings cover the quarter ended June 30, 2023: McDonald's reported operating income of $3,104.1M and Corning $279M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose Corning Incorporated 10-Q FY2023 Q2; McDonald's Corporation earnings release FY2023 Q2. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r32": {
+  "id": "mdg_sup_007",
+  "group": "P1",
+  "side": "old",
+  "question": "What was Activision Blizzard's total asset turnover in FY2017 and FY2020, and how did it change?",
+  "gold": "Using average total assets (CFA #14): FY2017 = $7,017M / (($18,668M + $17,452M)/2) = 0.39x; FY2020 = $8,086M / (($23,109M + $19,845M)/2) = 0.38x; a change of -0.01x.",
+  "notes": []
+ },
+ "r33": {
+  "id": "mdg_b18_001",
+  "group": "P7",
+  "side": "new",
+  "question": "What was the FY2021 return on equity of JPMorgan Chase and of Microsoft, and which was higher?",
+  "gold": "Using average stockholders' equity (CFA #21): JPMorgan Chase = $48,334M / (($294,127M + $279,354M)/2) = 16.86%; Microsoft (fiscal year ended June 30, 2021) = $61,271M / (($141,988M + $118,304M)/2) = 47.08%. Microsoft's ROE was higher.",
+  "notes": []
+ },
+ "r34": {
+  "id": "mdg_b01_005",
+  "group": "P1",
+  "side": "old",
+  "question": "For FY2015, which company had a higher operating margin: Costco or Walmart? Calculate the operating margin for each company as a percentage rounded to two decimal places.",
+  "gold": "Walmart had a higher operating margin in FY2015. Costco's operating margin was 3.12% ($3,624 million operating income / $116,199 million total revenue) while Walmart's operating margin was 5.59% ($27,147 million operating income / $485,651 million total revenues).",
+  "notes": []
+ },
+ "r35": {
+  "id": "mdg_sup_006",
+  "group": "P7",
+  "side": "new",
+  "question": "What was the fixed asset turnover of PepsiCo and Johnson & Johnson in FY2017, and what was the difference between the two ratios?",
+  "gold": "PepsiCo: $63,525M / average net PP&E of $16,915.5M (($17,240M + $16,591M)/2) = 3.76x. Johnson & Johnson: $76,450M / average net PP&E of $16,458.5M (($17,005M + $15,912M)/2) = 4.65x. J&J's fixed asset turnover was higher by 0.89x (computed from unrounded ratios).",
+  "notes": []
+ },
+ "r36": {
+  "id": "financebench_id_03029",
+  "group": "P5 note",
+  "side": "new",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] were recognised again from the page image: a figure may be misread. When you use a figure from them, say that it was recognised from the page image and should be checked against the original page."
+  ]
+ },
+ "r37": {
+  "id": "mdg_b01_001",
+  "group": "P5 note",
+  "side": "new",
+  "question": "How did Costco's annual membership fee for U.S. and Canadian members and its member renewal rates (U.S. and Canada, and worldwide) change between fiscal 2015 and fiscal 2019?",
+  "gold": "Costco's annual U.S./Canada membership fee rose from $55 in FY2015 to $60 in FY2019 (+9.09%). Renewal rates were unchanged: about 91% in the U.S. and Canada and about 88% worldwide in both years (0 percentage-point change).",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14] come from a page whose table may not have been read accurately at upload. When you use a figure from them, say in one short sentence that it should be checked against the original page (the citation opens it)."
+  ]
+ },
+ "r38": {
+  "id": "mdg_sup_009",
+  "group": "P7",
+  "side": "new",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points.",
+  "notes": []
+ },
+ "r39": {
+  "id": "mdg_sup_009",
+  "group": "P7",
+  "side": "old",
+  "question": "What was Oracle's return on assets in FY2020 and FY2021, and how did it change in percentage points?",
+  "gold": "Using average total assets (CFA #20): FY2020 ROA = $10,135M / $112,073.5M (($115,438M + $108,709M)/2) = 9.04%; FY2021 ROA = $13,746M / $123,272.5M (($131,107M + $115,438M)/2) = 11.15%; an increase of 2.11 percentage points.",
+  "notes": []
+ },
+ "r40": {
+  "id": "financebench_id_03029",
+  "group": "P5 note",
+  "side": "old",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] were recognised again from the page image: a figure may be misread. When you use a figure from them, say that it was recognised from the page image and should be checked against the original page."
+  ]
+ },
+ "r41": {
+  "id": "mdg_b02_012",
+  "group": "P6 chosen",
+  "side": "old",
+  "question": "What was the revenue for fiscal 2015, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: eBay $8,592M, Intel $55,355M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company; the search chose eBay Inc. 10-K FY2015; Intel Corporation 10-K FY2015. Answer for them only. The line above your answer already tells the user which reports were used and lets them pick others: do not ask which company or period they meant, and do not mention the other selected reports."
+  ]
+ },
+ "r42": {
+  "id": "financebench_id_03029",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+  "gold": "$1577.00",
+  "notes": []
+ },
+ "r43": {
+  "id": "financebench_id_01981",
+  "group": "P5 note",
+  "side": "new",
+  "question": "Was American Express able to retain card members during 2022?",
+  "gold": "Yes",
+  "notes": [
+   "Excerpts [1], [2], [3], [4], [5], [6] come from a page whose table may not have been read accurately at upload. When you use a figure from them, say in one short sentence that it should be checked against the original page (the citation opens it)."
+  ]
+ },
+ "r44": {
+  "id": "financebench_id_00711",
+  "group": "P1",
+  "side": "old",
+  "question": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+  "gold": "JnJ sold its inventory 2.7 times in FY2022.",
+  "notes": []
+ },
+ "r45": {
+  "id": "mdg_sup_004",
+  "group": "control",
+  "side": "old",
+  "question": "What were Intel's and eBay's receivables turnover ratios in FY2015, and what was the difference between them?",
+  "gold": "Using average net receivables (CFA #5): Intel = $55,355M / (($4,787M + $4,427M)/2) = 12.02x; eBay = $8,592M / (($619M + $600M)/2) = 14.10x. eBay's turnover was higher by 2.08x.",
+  "notes": []
+ },
+ "r46": {
+  "id": "financebench_id_01981",
+  "group": "P5 plain",
+  "side": "old",
+  "question": "Was American Express able to retain card members during 2022?",
+  "gold": "Yes",
+  "notes": []
+ },
+ "r47": {
+  "id": "financebench_id_00757",
+  "group": "P5 plain",
+  "side": "old",
+  "question": "Did AMD report customer concentration in FY22?",
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "notes": []
+ },
+ "r48": {
+  "id": "financebench_id_01981",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "Was American Express able to retain card members during 2022?",
+  "gold": "Yes",
+  "notes": []
+ },
+ "r49": {
+  "id": "financebench_id_00757",
+  "group": "P5 plain",
+  "side": "new",
+  "question": "Did AMD report customer concentration in FY22?",
+  "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+  "notes": []
+ },
+ "r50": {
+  "id": "mdg_b10_015",
+  "group": "P1",
+  "side": "new",
+  "question": "Using reported worldwide headcount, compare revenue per employee for Johnson & Johnson in FY2017 and FY2018 and for PepsiCo in FY2017 (in USD thousands). Which was highest?",
+  "gold": "J&J FY2017: $76,450M / ~134,000 employees = $570.5K; J&J FY2018: $81,581M / ~135,100 = $603.9K; PepsiCo FY2017: $63,525M / ~263,000 = $241.5K. J&J in FY2018 was highest; PepsiCo's revenue per employee was less than half of J&J's.",
+  "notes": [
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2017: 25,354 in [1] (Johnson & Johnson 10-K FY2017) and 25,439 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Cost of products sold\" in 2016: 21,685 in [1] (Johnson & Johnson 10-K FY2017) and 21,789 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's).",
+   "Excerpts [1] and [2] print different figures for \"Gross profit\" in 2017: 51,096 in [1] (Johnson & Johnson 10-K FY2017) and 51,011 in [2] (Johnson & Johnson 10-K FY2018); the later report has probably restated it. If your answer uses this figure, tell the user both figures with their reports and say which one you used (the later report's)."
+  ]
+ },
+ "r51": {
+  "id": "mdg_b08_011",
+  "group": "P6 ask",
+  "side": "old",
+  "question": "What was the revenue for fiscal 2021, in USD millions?",
+  "gold": "The question does not name a company, and 2 selected filings match: Oracle $40,479M, Microsoft $168,088M. The user should confirm which company is meant.",
+  "notes": [
+   "The user named no company and several sources are selected (Microsoft Corporation | 10-K | FY2021 (ended 2021-06-30); Oracle Corporation | 10-K | FY2021 (ended 2021-05-31)). Answer separately for each source, labelling each answer with its company and fiscal period, then end by asking the user which source or period they meant."
+  ]
+ },
+ "r52": {
+  "id": "mdg_b01_005",
+  "group": "P1",
+  "side": "new",
+  "question": "For FY2015, which company had a higher operating margin: Costco or Walmart? Calculate the operating margin for each company as a percentage rounded to two decimal places.",
+  "gold": "Walmart had a higher operating margin in FY2015. Costco's operating margin was 3.12% ($3,624 million operating income / $116,199 million total revenue) while Walmart's operating margin was 5.59% ($27,147 million operating income / $485,651 million total revenues).",
+  "notes": []
+ }
+}
