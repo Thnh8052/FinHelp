@@ -1,0 +1,1345 @@
+{
+"code": {
+"mdg_b01_001": [
+"costco_2015_10k",
+"costco_2019_10k"
+],
+"mdg_b01_002": [
+"costco_2015_10k",
+"costco_2019_10k"
+],
+"mdg_b01_005": [
+"costco_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b01_006": [
+"costco_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b01_007": [
+"costco_2015_10k",
+"costco_2019_10k",
+"walmart_2015_10k"
+],
+"fb_expert_001": [
+"cocacola_2019_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b01_013": [
+"costco_2015_10k",
+"costco_2019_10k",
+"walmart_2015_10k"
+],
+"mdg_b01_014": [
+"costco_2015_10k",
+"costco_2019_10k",
+"walmart_2015_10k"
+],
+"mdg_b02_002": [
+"ebay_2015_10k",
+"ebay_2019_10k"
+],
+"mdg_b02_004": [
+"ebay_2015_10k",
+"ebay_2019_10k"
+],
+"mdg_b02_005": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"mdg_b02_006": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b02_007": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b02_008": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b02_009": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"fb_expert_002": [
+"cocacola_2019_10k",
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b02_016": [
+"ebay_2015_10k",
+"ebay_2019_10k"
+],
+"mdg_b02_017": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"mdg_b02_018": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"mdg_b03_002": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_003": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_004": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_005": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_010": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_011": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_016": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b04_001": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_002": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_003": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_004": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_005": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_006": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_007": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_008": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_009": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"fb_expert_003": [
+"aes_2021_10k",
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b04_015": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_016": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_017": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_sup_020": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_sup_013": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b05_003": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b05_004": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b05_006": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"fb_expert_004": [
+"activisionblizzard_2017_10k",
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b05_014": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b06_001": [
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b06_004": [
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_sup_004": [
+"ebay_2015_10k",
+"intel_2015_10k",
+"intel_2023q1_earnings"
+],
+"fb_expert_005": [
+"amazon_2018_10k",
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"fb_expert_006": [
+"amcor_2022_10k",
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b06_011": [
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b21_001": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b07_005": [
+"aes_2017_10k",
+"aes_2021_10k"
+],
+"mdg_b07_006": [
+"aes_2017_10k",
+"aes_2021_10k"
+],
+"fb_expert_007": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b07_012": [
+"aes_2017_10k",
+"aes_2021_10k"
+],
+"mdg_b08_001": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_002": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_003": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_004": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_005": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_006": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_007": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_008": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"fb_expert_008": [
+"generalmills_2021_10k",
+"generalmills_2023_10k",
+"pepsico_2017_10k"
+],
+"fb_expert_009": [
+"amd_2018_10k",
+"intel_2015_10k"
+],
+"mdg_b08_016": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_017": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b09_001": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_002": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_003": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_004": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"fb_expert_010": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_sup_026": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_013": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b10_001": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_002": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_003": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_004": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_005": [
+"johnson_johnson_2017_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_006": [
+"johnson_johnson_2017_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_007": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_008": [
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"fb_expert_011": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"fb_expert_012": [
+"americanwaterworks_2019_10k",
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b10_015": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_016": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b11_001": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_002": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_003": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_004": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_005": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_006": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"fb_expert_013": [
+"amazon_2018_10k",
+"microsoft_2021_10k"
+],
+"mdg_sup_007": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"fb_expert_014": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"fb_expert_015": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b12_007": [
+"ultabeauty_2023q2_earnings"
+],
+"mdg_b12_008": [
+"footlocker_2022_10q",
+"ultabeauty_2023q2_earnings"
+],
+"mdg_b12_009": [
+"bestbuy_2023_8k_dated_2023_04_12"
+],
+"mdg_b13_008": [
+"netflix_2023q2_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_012": [
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_013": [
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_014": [
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_015": [
+"intel_2023q1_earnings",
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"fb_expert_016": [
+"costco_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b14_001": [
+"corning_2016_10k",
+"corning_2023q2_10q"
+],
+"mdg_b14_002": [
+"corning_2016_10k",
+"corning_2023q2_10q"
+],
+"mdg_b14_003": [
+"corning_2023q2_10q"
+],
+"mdg_b14_004": [
+"corning_2023q2_10q"
+],
+"mdg_b14_005": [
+"corning_2023q2_10q"
+],
+"mdg_b14_007": [
+"mcdonalds_2023q2_earnings",
+"mcdonalds_8k_dated_2023_08_14"
+],
+"mdg_b14_008": [
+"corning_2023q2_10q",
+"mcdonalds_2023q2_earnings",
+"mcdonalds_8k_dated_2023_08_14"
+],
+"mdg_b15_002": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b15_003": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b15_004": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_sup_001": [
+"costco_2015_10k",
+"costco_2019_10k"
+],
+"mdg_sup_006": [
+"johnson_johnson_2017_10k",
+"pepsico_2017_10k"
+],
+"mdg_sup_023": [
+"costco_2015_10k",
+"nike_2015_10k"
+],
+"mdg_b15_012": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b15_013": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b16_002": [
+"adobe_2018_10k",
+"amazon_2018_10k",
+"amd_2018_10k"
+],
+"mdg_b16_003": [
+"amazon_2018_10k",
+"amd_2018_10k"
+],
+"mdg_sup_009": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b16_007": [
+"amd_2018_10k"
+],
+"fb_expert_017": [
+"adobe_2018_10k",
+"oracle_2021_10k"
+],
+"mdg_b16_009": [
+"adobe_2018_10k",
+"amazon_2018_10k",
+"amd_2018_10k"
+],
+"mdg_b17_001": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_002": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_003": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"fb_expert_018": [
+"salesforce_2024q2_earnings",
+"ultabeauty_2023q2_earnings"
+],
+"mdg_b17_005": [
+"cocacola_2019_10k"
+],
+"mdg_b17_007": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_008": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_009": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_sup_021": [
+"ebay_2015_10k",
+"intel_2015_10k",
+"intel_2023q1_earnings"
+],
+"mdg_b18_001": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b18_002": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b18_003": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b21_002": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_sup_017": [
+"boeing_2016_10k",
+"corning_2016_10k"
+],
+"mdg_b18_006": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_sup_029": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b18_009": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b19_001": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_002": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_003": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_004": [
+"mgmresorts_2016_10k"
+],
+"mdg_b19_005": [
+"boeing_2016_10k"
+],
+"mdg_b19_006": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_007": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"fb_expert_019": [
+"cocacola_2019_10k",
+"nike_2015_10k"
+],
+"mdg_b21_003": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_b20_001": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_b20_002": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_b20_003": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_sup_011": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b20_005": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"fb_expert_020": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b20_007": [
+"block_2022_8k_dated_2022_01_28"
+]
+},
+"need": {
+"mdg_b01_001": [
+"costco_2015_10k",
+"costco_2019_10k"
+],
+"mdg_b01_002": [
+"costco_2015_10k",
+"costco_2019_10k"
+],
+"mdg_b01_005": [
+"costco_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b01_006": [
+"costco_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b01_007": [
+"costco_2015_10k",
+"costco_2019_10k",
+"walmart_2015_10k"
+],
+"fb_expert_001": [
+"cocacola_2019_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b01_013": [
+"costco_2015_10k",
+"costco_2019_10k",
+"walmart_2015_10k"
+],
+"mdg_b01_014": [
+"costco_2015_10k",
+"costco_2019_10k",
+"walmart_2015_10k"
+],
+"mdg_b02_002": [
+"ebay_2015_10k",
+"ebay_2019_10k"
+],
+"mdg_b02_004": [
+"ebay_2015_10k",
+"ebay_2019_10k"
+],
+"mdg_b02_005": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"mdg_b02_006": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b02_007": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b02_008": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b02_009": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"fb_expert_002": [
+"cocacola_2019_10k",
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b02_016": [
+"ebay_2015_10k",
+"ebay_2019_10k"
+],
+"mdg_b02_017": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"mdg_b02_018": [
+"ebay_2015_10k",
+"ebay_2019_10k",
+"intel_2015_10k"
+],
+"mdg_b03_002": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_003": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_004": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_005": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_010": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_011": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b03_016": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b04_001": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_002": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_003": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_004": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_005": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_006": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_007": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_008": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_009": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"fb_expert_003": [
+"aes_2021_10k",
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b04_015": [
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_016": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b04_017": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_sup_020": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_sup_013": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b05_003": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b05_004": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b05_006": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"fb_expert_004": [
+"activisionblizzard_2017_10k",
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b05_014": [
+"americanwaterworks_2018_10k",
+"americanwaterworks_2019_10k"
+],
+"mdg_b06_001": [
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b06_004": [
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_sup_004": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"fb_expert_005": [
+"amazon_2018_10k",
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"fb_expert_006": [
+"amcor_2022_10k",
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b06_011": [
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b21_001": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b07_005": [
+"aes_2017_10k",
+"aes_2021_10k"
+],
+"mdg_b07_006": [
+"aes_2017_10k",
+"aes_2021_10k"
+],
+"fb_expert_007": [
+"boeing_2016_10k",
+"lockheedmartin_2015_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b07_012": [
+"aes_2017_10k",
+"aes_2021_10k"
+],
+"mdg_b08_001": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_002": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_003": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_004": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_005": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_006": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_007": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_008": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"fb_expert_008": [
+"generalmills_2021_10k",
+"generalmills_2023_10k",
+"pepsico_2017_10k"
+],
+"fb_expert_009": [
+"amd_2018_10k",
+"intel_2015_10k"
+],
+"mdg_b08_016": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b08_017": [
+"microsoft_2021_10k",
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b09_001": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_002": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_003": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_004": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"fb_expert_010": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_sup_026": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b09_013": [
+"generalmills_2021_10k",
+"generalmills_2023_10k"
+],
+"mdg_b10_001": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_002": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_003": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_004": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"mdg_b10_005": [
+"johnson_johnson_2017_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_006": [
+"johnson_johnson_2017_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_007": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_008": [
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"fb_expert_011": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"fb_expert_012": [
+"americanwaterworks_2019_10k",
+"pg_e_2018_10k",
+"pg_e_2022_10k"
+],
+"mdg_b10_015": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b10_016": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k",
+"pepsico_2017_10k"
+],
+"mdg_b11_001": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_002": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_003": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_004": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_005": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b11_006": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"fb_expert_013": [
+"amazon_2018_10k",
+"microsoft_2021_10k"
+],
+"mdg_sup_007": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"fb_expert_014": [
+"johnson_johnson_2017_10k",
+"johnson_johnson_2018_10k"
+],
+"fb_expert_015": [
+"boeing_2016_10k",
+"lockheedmartin_2019_10k"
+],
+"mdg_b12_007": [
+"ultabeauty_2023q2_earnings"
+],
+"mdg_b12_008": [
+"footlocker_2022_10q",
+"ultabeauty_2023q2_earnings"
+],
+"mdg_b12_009": [
+"bestbuy_2023_8k_dated_2023_04_12"
+],
+"mdg_b13_008": [
+"netflix_2023q2_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_012": [
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_013": [
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_014": [
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"mdg_b13_015": [
+"intel_2023q1_earnings",
+"salesforce_2023q3_10q",
+"salesforce_2024q2_earnings"
+],
+"fb_expert_016": [
+"costco_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b14_001": [
+"corning_2016_10k",
+"corning_2023q2_10q"
+],
+"mdg_b14_002": [
+"corning_2016_10k",
+"corning_2023q2_10q"
+],
+"mdg_b14_003": [
+"corning_2023q2_10q"
+],
+"mdg_b14_004": [
+"corning_2023q2_10q"
+],
+"mdg_b14_005": [
+"corning_2023q2_10q"
+],
+"mdg_b14_007": [
+"mcdonalds_8k_dated_2023_08_14"
+],
+"mdg_b14_008": [
+"corning_2023q2_10q",
+"mcdonalds_2023q2_earnings"
+],
+"mdg_b15_002": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b15_003": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b15_004": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_sup_001": [
+"costco_2015_10k",
+"costco_2019_10k"
+],
+"mdg_sup_006": [
+"johnson_johnson_2017_10k",
+"pepsico_2017_10k"
+],
+"mdg_sup_023": [
+"costco_2015_10k",
+"nike_2015_10k"
+],
+"mdg_b15_012": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b15_013": [
+"costco_2015_10k",
+"nike_2015_10k",
+"walmart_2015_10k"
+],
+"mdg_b16_002": [
+"adobe_2018_10k",
+"amazon_2018_10k",
+"amd_2018_10k"
+],
+"mdg_b16_003": [
+"amazon_2018_10k",
+"amd_2018_10k"
+],
+"mdg_sup_009": [
+"oracle_2020_10k",
+"oracle_2021_10k"
+],
+"mdg_b16_007": [
+"amd_2018_10k"
+],
+"fb_expert_017": [
+"adobe_2018_10k",
+"oracle_2021_10k"
+],
+"mdg_b16_009": [
+"adobe_2018_10k",
+"amazon_2018_10k",
+"amd_2018_10k"
+],
+"mdg_b17_001": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_002": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_003": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"fb_expert_018": [
+"salesforce_2024q2_earnings",
+"ultabeauty_2023q2_earnings"
+],
+"mdg_b17_005": [
+"cocacola_2019_10k"
+],
+"mdg_b17_007": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_008": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_b17_009": [
+"cocacola_2019_10k",
+"pepsico_2017_10k"
+],
+"mdg_sup_021": [
+"ebay_2015_10k",
+"intel_2015_10k"
+],
+"mdg_b18_001": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b18_002": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b18_003": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b21_002": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_sup_017": [
+"boeing_2016_10k",
+"corning_2016_10k"
+],
+"mdg_b18_006": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_sup_029": [
+"microsoft_2021_10k",
+"oracle_2021_10k"
+],
+"mdg_b18_009": [
+"jpmorgan_2021_10k",
+"microsoft_2021_10k"
+],
+"mdg_b19_001": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_002": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_003": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_004": [
+"mgmresorts_2016_10k"
+],
+"mdg_b19_005": [
+"boeing_2016_10k"
+],
+"mdg_b19_006": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"mdg_b19_007": [
+"boeing_2016_10k",
+"mgmresorts_2016_10k"
+],
+"fb_expert_019": [
+"cocacola_2019_10k",
+"nike_2015_10k"
+],
+"mdg_b21_003": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_b20_001": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_b20_002": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_b20_003": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"mdg_sup_011": [
+"cvshealth_2015_10k",
+"cvshealth_2019_10k"
+],
+"mdg_b20_005": [
+"amcor_2022_10k",
+"fedex_2023_annualreport"
+],
+"fb_expert_020": [
+"activisionblizzard_2017_10k",
+"activisionblizzard_2020_10k"
+],
+"mdg_b20_007": [
+"block_2022_8k_dated_2022_01_28"
+]
+}
+}

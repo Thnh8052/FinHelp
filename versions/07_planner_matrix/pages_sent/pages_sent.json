@@ -1,0 +1,40 @@
+{
+ "fb_base6": {
+  "chunks": 6,
+  "tokens": 1637,
+  "distinct_pages": 5.41,
+  "min": 2,
+  "max": 6
+ },
+ "fb_base_same_tokens": {
+  "chunks": 16.89,
+  "tokens": 4538,
+  "distinct_pages": 13.84,
+  "min": 4,
+  "max": 17
+ },
+ "fb_base_all_same_tokens": {
+  "chunks": 16.89,
+  "tokens": 4707,
+  "distinct_pages": 12.58,
+  "min": 4,
+  "max": 17
+ },
+ "fb_final": {
+  "chunks": 5.99,
+  "tokens": 4530,
+  "distinct_pages": 5.8,
+  "min": 4,
+  "max": 6
+ },
+ "chunks_on_more_than_one_page": {
+  "base": [
+   0,
+   47607
+  ],
+  "final": [
+   0,
+   16201
+  ]
+ }
+}

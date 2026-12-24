@@ -1,0 +1,28 @@
+== store of 134, MultiDoc, 125 questions, reports needed 2.15
+  shared_Q   | reports sent 5.58 | needed present 96/125 = 76.80 % | complete 48/125 = 38.40 % | excerpts 11.4 tokens 8639 pairs 53
+  shared_QS  | reports sent 12.38 | needed present 86/125 = 68.80 % | complete 42/125 = 33.60 % | excerpts 17.5 tokens 12510 pairs 119
+  code       chosen 2.46 exact 113/125 = 90.40 % missing 0 | reports sent 2.46 | needed present 125/125 = 100.00 % | complete 109/125 = 87.20 % | excerpts 15.6 tokens 11512 pairs 181
+  gold       chosen 2.15 exact 125/125 = 100.00 % missing 0 | reports sent 2.15 | needed present 125/125 = 100.00 % | complete 112/125 = 89.60 % | excerpts 15.5 tokens 11402 pairs 154
+  shared_QS -> shared_Q: 33.60 -> 38.40  +4.80 [0.00; 9.60]  +8/-2  p 0.1094
+  shared_Q -> code: 38.40 -> 87.20  +48.80 [39.20; 58.40]  +64/-3  p 6.801e-16
+  shared_QS -> code: 33.60 -> 87.20  +53.60 [44.00; 62.40]  +69/-2  p 2.166e-18
+  code -> gold: 87.20 -> 89.60  +2.40 [0.00; 5.60]  +3/-0  p 0.25
+  code -> gold on the 12 questions code does not choose exactly: 75.00 -> 100.00  +25.00 [0.00; 50.00]  +3/-0  p 0.25
+    lost by code: fb_expert_002 ['cocacola_2019_10k', 'johnson_johnson_2017_10k', 'johnson_johnson_2018_10k', 'pepsico_2017_10k'] 16 chosen ['cocacola_2017_10k', 'cocacola_2019_10k', 'cocacola_2021_10k', 'cocacola_2022_10k', 'johnson_johnson_2017_10k'] | How did Johnson & Johnson, PepsiCo and Coca-Cola record the provisional effects of the Tax Cuts and Jobs Act? Give J&J's
+    lost by code: mdg_b15_003 ['costco_2015_10k', 'nike_2015_10k', 'walmart_2015_10k'] 10 chosen ['costco_2015_10k', 'nike_2015_10k', 'nike_2018_10k', 'nike_2019_10k', 'nike_2021_10k'] | Does each of Nike, Walmart and Costco have positive working capital in FY2015? State the working capital for each compan
+    lost by code: mdg_b19_003 ['boeing_2016_10k', 'mgmresorts_2016_10k'] 7 chosen ['boeing_2016_10k', 'mgmresorts_2016_10k', 'mgmresorts_2018_10k', 'mgmresorts_2020_10k', 'mgmresorts_2022_10k'] | How did net revenues of MGM Resorts' MGM China segment and revenues of Boeing's Defense, Space & Security segment change
+== store of 134, FinanceBench, 135 questions, reports needed 1.00
+  shared_Q   | reports sent 3.62 | needed present 123/135 = 91.11 % | complete 61/135 = 45.19 % | excerpts 7.4 tokens 5623 pairs 26
+  shared_QS  | reports sent 13.74 | needed present 124/135 = 91.85 % | complete 67/135 = 49.63 % | excerpts 17.8 tokens 12505 pairs 88
+  code       chosen 2.94 exact 83/135 = 61.48 % missing 1 | reports sent 1.95 | needed present 133/135 = 98.52 % | complete 122/135 = 90.37 % | excerpts 13.4 tokens 9742 pairs 312
+  gold       chosen 1.00 exact 135/135 = 100.00 % missing 0 | reports sent 1.00 | needed present 135/135 = 100.00 % | complete 127/135 = 94.07 % | excerpts 10.8 tokens 8022 pairs 99
+  shared_QS -> shared_Q: 49.63 -> 45.19  -4.44 [-10.37; 1.48]  +5/-11  p 0.2101
+  shared_Q -> code: 45.19 -> 90.37  +45.19 [36.30; 54.07]  +65/-4  p 3.115e-15
+  shared_QS -> code: 49.63 -> 90.37  +40.74 [31.83; 49.63]  +59/-4  p 1.382e-13
+  code -> gold: 90.37 -> 94.07  +3.70 [0.74; 7.41]  +5/-0  p 0.0625
+  code -> gold on the 52 questions code does not choose exactly: 84.62 -> 94.23  +9.62 [1.92; 17.31]  +5/-0  p 0.0625
+    lost by code: financebench_id_01858 ['3m_2023q2_10q'] 3 chosen ['3m_2018_10k', '3m_2022_10k', '3m_2023q2_10q'] | Does 3M maintain a stable trend of dividend distribution?
+    lost by code: financebench_id_00723 ['americanexpress_2022_10k'] 28 chosen ['3m_2022_10k', 'adobe_2022_10k', 'aes_2022_10k', 'amcor_2022_10k', 'amcor_2022_8k_dated_2022_07_01'] | Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a compan
+    lost by code: financebench_id_00822 ['footlocker_2022_8k_dated_2022_05_20'] 134 chosen ['3m_2018_10k', '3m_2022_10k', '3m_2023q2_10q', 'activisionblizzard_2017_10k', 'activisionblizzard_2019_10k'] | Were there any board member nominees who had substantially more votes against joining than the other nominees?
+    lost by code: financebench_id_00651 ['johnson_johnson_2022q4_earnings'] 2 chosen ['johnson_johnson_2023_8k_dated_2023_08_30', 'johnson_johnson_2023q2_earnings'] | Is growth in JnJ's adjusted EPS expected to accelerate in FY2023?
+    lost by code: financebench_id_00206 ['jpmorgan_2022_10k'] 5 chosen ['jpmorgan_2021_10k', 'jpmorgan_2021q1_10q', 'jpmorgan_2022_10k', 'jpmorgan_2022q2_10q', 'jpmorgan_2023q2_10q'] | Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are n

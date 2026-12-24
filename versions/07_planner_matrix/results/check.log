@@ -1,0 +1,13 @@
+chk_v0a_oldstore                32/187 17.11 %  dev 22/129 test 10/58  chunks  6.00  tokens   4622  evidence 13.6 %  pairs   0.0  15 s
+   shared, vector only: 187/187 questions chunk for chunk OK
+chk_v0b_oldstore                62/187 33.16 %  dev 39/129 test 23/58  chunks  6.00  tokens   4741  evidence 22.8 %  pairs  20.0  18 s
+   shared + reranker: 187/187 questions chunk for chunk OK
+chk_final                      169/187 90.37 %  dev 120/129 test 49/58  chunks 15.01  tokens  11096  evidence 18.0 %  pairs 136.2  13 s
+   final configuration: 187/187 questions chunk for chunk OK
+   production path run today: 187/187 questions chunk for chunk OK
+chk_x_budget                   143/187 76.47 %  dev 104/129 test 39/58  chunks 10.20  tokens   7540  evidence 23.8 %  pairs 136.2  8 s
+   final, 8,192 tokens: 187/187 questions chunk for chunk OK
+chk_x_rerank                   138/187 73.80 %  dev 98/129 test 40/58  chunks 17.39  tokens  12546  evidence 13.5 %  pairs   0.0  8 s
+   final without reranker: 187/187 questions chunk for chunk OK
+   GPU today against stored scores: 96 pairs, mean 0.00094, max 0.00546
+ALL CHECKS PASS

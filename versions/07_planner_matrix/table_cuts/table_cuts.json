@@ -1,0 +1,35 @@
+{
+ "by_method": {
+  "fixed": {
+   "tables": 7558,
+   "cut": 2604,
+   "headless_tables": 2604,
+   "rows": 82464,
+   "headless_rows": 28990,
+   "cut_pct": 34.45,
+   "headless_table_pct": 34.45,
+   "headless_row_pct": 35.15
+  },
+  "sliding": {
+   "tables": 7558,
+   "cut": 1898,
+   "headless_tables": 1898,
+   "rows": 82464,
+   "headless_rows": 20750,
+   "cut_pct": 25.11,
+   "headless_table_pct": 25.11,
+   "headless_row_pct": 25.16
+  },
+  "structure": {
+   "tables": 7558,
+   "cut": 491,
+   "headless_tables": 0,
+   "rows": 82464,
+   "headless_rows": 0,
+   "cut_pct": 6.5,
+   "headless_table_pct": 0.0,
+   "headless_row_pct": 0.0
+  }
+ },
+ "tables_over_1024_tokens": 482
+}
