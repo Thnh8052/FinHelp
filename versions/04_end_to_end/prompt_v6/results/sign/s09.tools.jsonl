@@ -1,0 +1,4 @@
+{"arguments": "{\"inputs\": [{\"name\": \"cfo_H1_2023_USDm\", \"value\": \"570\"}, {\"name\": \"capex_H1_2023_USDm\", \"value\": \"770\"}], \"expression\": \"cfo_H1_2023_USDm - capex_H1_2023_USDm\"}", "result": {"value": -200}}
+{"arguments": "{\"inputs\": [{\"name\": \"cfo_H1_2022_USDm\", \"value\": \"1292\"}, {\"name\": \"capex_H1_2022_USDm\", \"value\": \"736\"}], \"expression\": \"cfo_H1_2022_USDm - capex_H1_2022_USDm\"}", "result": {"value": 556}}
+{"arguments": "{\"inputs\": [{\"name\": \"fcf_H1_2023_USDm\", \"value\": \"-200\"}, {\"name\": \"fcf_H1_2022_USDm\", \"value\": \"556\"}], \"expression\": \"fcf_H1_2023_USDm - fcf_H1_2022_USDm\"}", "result": {"value": -756}}
+{"arguments": "{\"inputs\": [{\"name\": \"fcf_H1_2023_USDm\", \"value\": \"-200\"}, {\"name\": \"fcf_H1_2022_USDm\", \"value\": \"556\"}], \"expression\": \"(fcf_H1_2023_USDm - fcf_H1_2022_USDm) / fcf_H1_2022_USDm * 100\"}", "result": {"value": -135.9712230216}}

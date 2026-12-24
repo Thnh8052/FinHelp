@@ -1,0 +1,147 @@
+{
+ "s01": {
+  "id": "financebench_id_00591",
+  "group": "change",
+  "side": "old",
+  "right": "155.5 / 142.7",
+  "replies": [
+   {
+    "value": 174.0958788898
+   },
+   {
+    "value": 157.1547075902
+   }
+  ]
+ },
+ "s02": {
+  "id": "financebench_id_00591",
+  "group": "change",
+  "side": "new",
+  "right": "155.5 / 142.7",
+  "replies": [
+   {
+    "value": 174.0958788898,
+    "check": "Check the sign: capex_FY2022_USDm is printed as (442). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   },
+   {
+    "value": 157.1547075902,
+    "check": "Check the sign: capex_FY2021_USDm is printed as (348). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   }
+  ]
+ },
+ "s03": {
+  "id": "financebench_id_04854",
+  "group": "change",
+  "side": "old",
+  "right": "3,215.4",
+  "replies": [
+   {
+    "value": 4137
+   }
+  ]
+ },
+ "s04": {
+  "id": "financebench_id_01865",
+  "group": "keep",
+  "side": "old",
+  "right": "-0.6%",
+  "replies": [
+   {
+    "value": -0.6472257764
+   }
+  ]
+ },
+ "s05": {
+  "id": "mdg_b14_005",
+  "group": "change",
+  "side": "new",
+  "right": "-200 / 556",
+  "replies": [
+   {
+    "value": -688,
+    "check": "Check the sign: capex_H1_2023_USDm is printed as (770), capex_H1_2022_USDm is printed as (736). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   }
+  ]
+ },
+ "s06": {
+  "id": "financebench_id_01865",
+  "group": "keep",
+  "side": "new",
+  "right": "-0.6%",
+  "replies": [
+   {
+    "value": -0.6472257764,
+    "check": "Check the sign: HC_divestitures_pct is printed as (1.4). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   }
+  ]
+ },
+ "s07": {
+  "id": "financebench_id_03620",
+  "group": "change",
+  "side": "new",
+  "right": "9,068",
+  "replies": [
+   {
+    "value": 19482,
+    "check": "Check the sign: capital_spending_FY2022_USDm is printed as (5,207). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   }
+  ]
+ },
+ "s08": {
+  "id": "financebench_id_03620",
+  "group": "change",
+  "side": "old",
+  "right": "9,068",
+  "replies": [
+   {
+    "value": 19482
+   }
+  ]
+ },
+ "s09": {
+  "id": "mdg_b14_005",
+  "group": "change",
+  "side": "old",
+  "right": "-200 / 556",
+  "replies": [
+   {
+    "value": -688
+   }
+  ]
+ },
+ "s10": {
+  "id": "financebench_id_00917",
+  "group": "keep",
+  "side": "old",
+  "right": "1,320",
+  "replies": [
+   {
+    "value": 1320
+   }
+  ]
+ },
+ "s11": {
+  "id": "financebench_id_04854",
+  "group": "change",
+  "side": "new",
+  "right": "3,215.4",
+  "replies": [
+   {
+    "value": 4137,
+    "check": "Check the sign: capex_FY2020_USDm is printed as (460.8). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   }
+  ]
+ },
+ "s12": {
+  "id": "financebench_id_00917",
+  "group": "keep",
+  "side": "new",
+  "right": "1,320",
+  "replies": [
+   {
+    "value": 1320,
+    "check": "Check the sign: income_tax_provision_FY2022_USDm is printed as (122). Subtracting a negative figure adds it to the result. To take a cost or cash outflow away, call again with + in front of it. If adding it is what you meant, such as a tax benefit, keep this value. Do not mention this check in the answer."
+   }
+  ]
+ }
+}

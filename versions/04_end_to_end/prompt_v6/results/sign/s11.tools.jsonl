@@ -1,0 +1,1 @@
+{"arguments": "{\"inputs\": [{\"name\": \"ocf\", \"value\": \"3676.2\"}, {\"name\": \"capex\", \"value\": \"460.8\"}], \"expression\": \"ocf - capex\"}", "result": {"value": 3215.4}}

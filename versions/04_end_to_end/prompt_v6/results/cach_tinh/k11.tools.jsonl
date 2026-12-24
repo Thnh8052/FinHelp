@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "sga_pct_FY2022_fiscal_year_printed", "value": "23.5%"}, {"name": "sga_pct_FY2021_fiscal_year_printed", "value": "23.9%"}], "expression": "sga_pct_FY2022_fiscal_year_printed - sga_pct_FY2021_fiscal_year_printed"}, "result": {"value": -0.004}}

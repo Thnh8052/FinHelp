@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "total_net_sales_FY2017_USDm", "value": "177,866"}, {"name": "total_net_sales_FY2016_USDm", "value": "135,987"}], "expression": "(total_net_sales_FY2017_USDm - total_net_sales_FY2016_USDm) / total_net_sales_FY2016_USDm * 100"}, "result": {"value": 30.7963261194}}

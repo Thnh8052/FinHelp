@@ -1,0 +1,122 @@
+{
+ "k01": {
+  "id": "mdg_b14_003",
+  "vi": false,
+  "question": "In the three months ended June 30, 2023, how did net sales of Corning's Optical Communications and Display Technologies segments change versus the same quarter of 2022, and which of the two was the larger segment?",
+  "gold": "Optical Communications net sales fell from $1,313M to $1,066M (-18.81%), while Display Technologies rose from $878M to $928M (+5.69%). Optical Communications remained the larger segment ($1,066M vs $928M)."
+ },
+ "k02": {
+  "id": "mdg_b20_001",
+  "vi": true,
+  "question": "So sánh biên lợi nhuận hoạt động của FedEx năm tài chính 2023 với của Amcor năm tài chính 2022. Công ty nào có lãi hơn ở cấp hoạt động, và hơn bao nhiêu điểm phần trăm?",
+  "gold": "FedEx's operating margin was 5.45% in FY2023 ($4,912M / $90,155M), while Amcor's was 8.52% in FY2022 ($1,239M / $14,544M). Amcor had the higher operating margin by 3.07 percentage points"
+ },
+ "k03": {
+  "id": "financebench_id_00222",
+  "vi": false,
+  "question": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+  "gold": "Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accounts receivable, net+receivables from related parties)/ (current liabilities)."
+ },
+ "k04": {
+  "id": "financebench_id_03856",
+  "vi": true,
+  "question": "Tỷ số dòng tiền hoạt động năm tài chính 2017 của Adobe là bao nhiêu? Tỷ số này được định nghĩa là: dòng tiền từ hoạt động kinh doanh / tổng nợ ngắn hạn. Làm tròn đến hai chữ số thập phân. Hãy dùng số liệu chủ yếu trong báo cáo lưu chuyển tiền tệ và bảng cân đối kế toán.",
+  "gold": "0.83"
+ },
+ "k05": {
+  "id": "mdg_b17_005",
+  "vi": false,
+  "question": "Does Coca-Cola have an improving operating margin profile as of FY2019? Give the operating margin for FY2017, FY2018 and FY2019.",
+  "gold": "Yes. Operating margin rose from 21.42% in FY2017 to 26.68% in FY2018 and 27.06% in FY2019 (operating income $7,755M, $9,152M, $10,086M on net operating revenues $36,212M, $34,300M, $37,266M)."
+ },
+ "k06": {
+  "id": "mdg_b02_010",
+  "vi": true,
+  "question": "Trong tất cả báo cáo năm tài chính 2015 đã chọn, hãy xếp hạng các công ty theo biên lợi nhuận hoạt động, từ cao xuống thấp.",
+  "gold": "1) eBay 25.57%; 2) Intel 25.29%. The workspace holds only these 2 FY2015 filings."
+ },
+ "k07": {
+  "id": "mdg_b03_011",
+  "vi": true,
+  "question": "Chi phí lãi vay tính theo phần trăm doanh thu của CVS Health thay đổi thế nào từ năm tài chính 2015 đến năm tài chính 2019?",
+  "gold": "Using gross interest expense in both years: FY2015 $859M / $153,290M = 0.56%; FY2019 $3,035M / $256,776M = 1.18%. The ratio rose by 0.62 percentage points."
+ },
+ "k08": {
+  "id": "financebench_id_02024",
+  "vi": false,
+  "question": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+  "gold": "The estimated pension benefits were $1097 million, and the estimated health care and life insurance benefits were $862 million."
+ },
+ "k09": {
+  "id": "mdg_b01_005",
+  "vi": false,
+  "question": "For FY2015, which company had a higher operating margin: Costco or Walmart? Calculate the operating margin for each company as a percentage rounded to two decimal places.",
+  "gold": "Walmart had a higher operating margin in FY2015. Costco's operating margin was 3.12% ($3,624 million operating income / $116,199 million total revenue) while Walmart's operating margin was 5.59% ($27,147 million operating income / $485,651 million total revenues)."
+ },
+ "k10": {
+  "id": "financebench_id_00563",
+  "vi": false,
+  "question": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+  "gold": "Data Center"
+ },
+ "k11": {
+  "id": "financebench_id_00601",
+  "vi": false,
+  "question": "What drove the reduction in SG&A expense as a percent of net sales in FY2023?",
+  "gold": "Lower marketing expenses and leverage of incentive compensation due to higher sales. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022."
+ },
+ "k12": {
+  "id": "mdg_b12_007",
+  "vi": false,
+  "question": "By what percentage did Ulta Beauty's merchandise inventories at July 29, 2023 increase from the previous fiscal year-end (January 28, 2023) and from a year earlier (July 30, 2022)?",
+  "gold": "Inventories were $1,815.5M: +13.23% versus $1,603.5M at January 28, 2023 and +8.97% versus $1,666.1M at July 30, 2022."
+ },
+ "k13": {
+  "id": "mdg_b20_001",
+  "vi": false,
+  "question": "Compare the operating margin of FedEx for FY2023 with that of Amcor for FY2022. Which company was more profitable at the operating level, and by how many percentage points?",
+  "gold": "FedEx's operating margin was 5.45% in FY2023 ($4,912M / $90,155M), while Amcor's was 8.52% in FY2022 ($1,239M / $14,544M). Amcor had the higher operating margin by 3.07 percentage points"
+ },
+ "k14": {
+  "id": "mdg_b11_004",
+  "vi": false,
+  "question": "How did Activision Blizzard's headcount and its net revenues per employee change between year-end 2017 and year-end 2020?",
+  "gold": "Headcount went from about 9,800 at year-end 2017 to about 9,500 at year-end 2020 (-3.06%), while total net revenues rose from $7,017M to $8,086M. Net revenues per employee increased from about $716.0K to about $851.2K (+18.87%)."
+ },
+ "k15": {
+  "id": "mdg_b04_016",
+  "vi": true,
+  "question": "So sánh mức độ thâm dụng vốn (chi tiêu vốn trên doanh thu) của Lockheed Martin năm 2015, Lockheed Martin năm 2019 và Boeing năm 2016. Mức nào cao nhất?",
+  "gold": "Lockheed Martin FY2015: $939M / $46,132M = 2.04%; Lockheed Martin FY2019: $1,484M / $59,812M = 2.48%; Boeing FY2016: $2,613M / $94,571M = 2.76%. Highest: Boeing FY2016."
+ },
+ "k16": {
+  "id": "mdg_b01_007",
+  "vi": false,
+  "question": "How did Costco's capital expenditures change from FY2015 to FY2019, and how large were Costco's FY2015 capital expenditures relative to Walmart's in the same fiscal year?",
+  "gold": "Costco's capital expenditures (additions to property and equipment) rose from $2,393M in FY2015 to $2,998M in FY2019 (+25.28%). In FY2015, Costco's capex was 19.66% of Walmart's ($2,393M vs $12,174M of payments for property and equipment)."
+ },
+ "k17": {
+  "id": "mdg_b19_011",
+  "vi": false,
+  "question": "Compare MGM Resorts' and Caesars Entertainment's FY2016 net revenues.",
+  "gold": "Only MGM Resorts can be answered: its FY2016 net revenues were $9,455.1M. No Caesars Entertainment filing is in the selected workspace (or in the available sources), so Caesars' figure cannot be provided and no comparison can be made."
+ },
+ "k18": {
+  "id": "financebench_id_08135",
+  "vi": false,
+  "question": "What is Amazon's year-over-year change in revenue from FY2016 to FY2017 (in units of percents and round to one decimal place)? Calculate what was asked by utilizing the line items clearly shown in the statement of income.",
+  "gold": "30.8%"
+ },
+ "k19": {
+  "id": "financebench_id_01858",
+  "vi": false,
+  "question": "Does 3M maintain a stable trend of dividend distribution?",
+  "gold": "Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years"
+ },
+ "k20": {
+  "id": "financebench_id_07507",
+  "vi": false,
+  "question": "What is Adobe's year-over-year change in unadjusted operating income from FY2015 to FY2016 (in units of percents and round to one decimal place)? Give a solution to the question by using the income statement.",
+  "gold": "65.4%"
+ }
+}

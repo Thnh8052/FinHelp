@@ -1,0 +1,3 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "capex_FY2019_USDm", "value": "2,998"}, {"name": "capex_FY2015_USDm", "value": "2,393"}], "expression": "capex_FY2019_USDm - capex_FY2015_USDm"}, "result": {"value": 605}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "capex_FY2019_USDm", "value": "2,998"}, {"name": "capex_FY2015_USDm", "value": "2,393"}], "expression": "(capex_FY2019_USDm - capex_FY2015_USDm) / capex_FY2015_USDm * 100"}, "result": {"value": 25.2820727121}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "costco_capex_FY2015_USDm", "value": "2,393"}, {"name": "walmart_capex_FY2015_USDm", "value": "12,174"}], "expression": "costco_capex_FY2015_USDm / walmart_capex_FY2015_USDm * 100"}, "result": {"value": 19.6566453097}}

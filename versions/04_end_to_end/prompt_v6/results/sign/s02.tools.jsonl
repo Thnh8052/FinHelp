@@ -1,0 +1,2 @@
+{"arguments": "{\"inputs\": [{\"name\": \"ocf\", \"value\": \"7,838\"}, {\"name\": \"capex\", \"value\": \"(442)\"}, {\"name\": \"ni\", \"value\": \"4,756\"}], \"expression\": \"(ocf + capex) / ni * 100\"}", "result": {"value": 155.5088309504}}
+{"arguments": "{\"inputs\": [{\"name\": \"ocf\", \"value\": \"7,230\"}, {\"name\": \"capex\", \"value\": \"(348)\"}, {\"name\": \"ni\", \"value\": \"4,822\"}], \"expression\": \"(ocf + capex) / ni * 100\"}", "result": {"value": 142.7208627126}}

@@ -1,0 +1,2 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "operating_margin_FY2019_pct", "value": "27.1%"}, {"name": "operating_margin_FY2018_pct", "value": "26.7%"}], "expression": "operating_margin_FY2019_pct - operating_margin_FY2018_pct"}, "result": {"value": 0.004}}
+{"name": "calculate", "arguments": {"inputs": [{"name": "operating_margin_FY2018_pct", "value": "26.7%"}, {"name": "operating_margin_FY2017_pct", "value": "21.4%"}], "expression": "operating_margin_FY2018_pct - operating_margin_FY2017_pct"}, "result": {"value": 0.053}}

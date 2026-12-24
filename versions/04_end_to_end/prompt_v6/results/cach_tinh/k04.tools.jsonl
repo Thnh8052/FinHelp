@@ -1,0 +1,1 @@
+{"name": "calculate", "arguments": {"inputs": [{"name": "dong_tien_hoat_dong_kinh_doanh_FY2017_USDthousand", "value": "2,912,853"}, {"name": "tong_no_ngan_han_FY2017_USDthousand", "value": "3,527,457"}], "expression": "dong_tien_hoat_dong_kinh_doanh_FY2017_USDthousand / tong_no_ngan_han_FY2017_USDthousand"}, "result": {"value": 0.8257657003}}

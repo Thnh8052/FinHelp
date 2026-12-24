@@ -1,0 +1,50 @@
+# Presentation, 40 random questions (seed 2412; 17 FinanceBench, 23 others), both answers, sides shuffled as X / Y. Written BEFORE reading.
+# Each answer passes (1) or fails (0) five points:
+# 1 the answer is easy to find: first sentence, or one clear conclusion
+# 2 no repetition: the same figures are not written out three times or more (list + table + prose)
+# 3 nothing unasked: no extra years, rows, companies or calculations that the reader did not ask for and does not need
+# 4 table and units: table useful and compact, units right, no empty or padded columns; no table needed = 1; a missing table for many figures = 0
+# 5 no surplus sentence: no notes that state the obvious, no unfinished thinking, no false remark
+# Grades: question, v5, v6 + C2 (one digit per point 1..5). Reader could often tell the side from the layout, so this was not a true blind reading.
+Q01 mdg_b14_009 11110 11111
+Q02 mdg_b11_005 10010 10111
+Q03 financebench_id_07661 11110 10110
+Q04 financebench_id_00605 10010 10111
+Q05 fb_expert_013 10011 11011
+Q06 mdg_b18_007 10000 11101
+Q07 financebench_id_00215 10010 11111
+Q08 financebench_id_00283 10111 11111
+Q09 mdg_b02_006 10110 11111
+Q10 mdg_b03_002 10010 10110
+Q11 mdg_sup_009 10110 11111
+Q12 financebench_id_02416 10010 11011
+Q13 mdg_b10_001 10010 11111
+Q14 financebench_id_01911 10110 10110
+Q15 financebench_id_01328 10010 10011
+Q16 mdg_sup_004 10100 11111
+Q17 financebench_id_03882 10010 10010
+Q18 mdg_b15_003 10110 11111
+Q19 financebench_id_01490 11011 11010
+Q20 mdg_b01_009 11110 11111
+Q21 financebench_id_00995 10011 11011
+Q22 mdg_b05_006 10010 11111
+Q23 financebench_id_04209 10010 11111
+Q24 mdg_b11_001 00010 11111
+Q25 financebench_id_00799 10110 11010
+Q26 mdg_b06_001 10010 11111
+Q27 fb_expert_015 10100 10111
+Q28 mdg_b17_012 10000 10000
+Q29 mdg_sup_021 10010 11111
+Q30 financebench_id_03718 10110 10111
+Q31 mdg_b03_016 10010 10000
+Q32 financebench_id_06741 10110 11111
+Q33 mdg_b02_008 11110 11111
+Q34 mdg_b14_003 10100 11111
+Q35 financebench_id_01009 11010 11010
+Q36 mdg_b08_003 00100 11110
+Q37 mdg_b13_015 10110 11101
+Q38 mdg_sup_007 10110 11111
+Q39 financebench_id_04254 10000 11111
+Q40 financebench_id_00222 10010 11011
+# Totals (points passed of 40), v5 / v6 + C2: 1 easy to find 38/40; 2 no repetition 6/29; 3 nothing unasked 18/29; 4 table and units 33/36; 5 no surplus sentence 4/30; all five 0/19. v6 better 32, same 5, worse 3.
+# Of 9 ranking questions in the whole run, 2 v6 tables are not in rank order (mdg_b13_015, mdg_b18_007); the ranking sentence is right in both.
