@@ -90,6 +90,11 @@ def test_the_conclusion_has_no_label_and_the_tool_is_never_named():
     assert "Never mention the tool in the answer" in g.TOOL_LINES_V6
 
 
+def test_the_model_is_told_to_check_the_signs_before_it_calculates():
+    """24/12: "- capital spending" with the printed "(5,207)" added it; 0 of 3 right without the sentence, 3 of 3 with it (versions/04_end_to_end/prompt_v6/RULE_NHAC_DAU.md)."""
+    assert "keep the sign it returns. Before calling it, check the signs: a figure printed in brackets is negative. Never mention" in g.TOOL_LINES_V6
+
+
 def test_a_verdict_follows_from_a_measure_and_its_usual_level():
     # section 7a: "take a side" without saying against what gave both verdicts on the same figure
     for text in ("a clear yes or no, in the conclusion.", "its figure and the level usually read as high or low, and let the verdict follow from that comparison.", "If the question names the measure, judge by that one"):

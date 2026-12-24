@@ -34,3 +34,13 @@
 
 ## Lỗi của máy tính C2
 Số trong ngoặc được hiểu là số âm. Nếu biểu thức lại trừ số đó thì thành cộng. Có 8 trong 638 lần tính trừ một số âm; 7 lần đúng ý (ví dụ 127 − (373) = 500), 1 lần sai (03620). Chưa sửa.
+
+## Cộng dồn sau khi thêm câu nhắc dấu (chủ đề tài đồng ý 24/12)
+Câu nhắc "Before calling it, check the signs: a figure printed in brackets is negative." vào mã sau lượt chạy này. Trong lượt chạy chỉ có một câu sai dấu (03620, PepsiCo); chạy lại 3 lượt với câu nhắc đều ra 9,068, đúng đáp án (`RULE_NHAC_DAU.md`, `results/sign/deepseek.jsonl`).
+
+| | Gốc (đo trọn 350) | Cộng dồn |
+|---|---:|---:|
+| Chấm máy, trên 350 | 314 | 315 |
+| Đọc tay, trên 344: đúng | 310 | 311 |
+
+315 và 311 **không phải** kết quả của một lượt chạy trọn vẹn: chỉ câu sai được chạy lại nên điểm chỉ có thể tăng; ba bài chạy lại đối chiếu bằng số với đáp án, chưa qua máy chấm. 349 câu còn lại chưa đo với câu nhắc, trừ 5 câu đối chứng (15/15 đúng số ở cả hai bên). Khi báo cáo, luôn ghi kèm số gốc.

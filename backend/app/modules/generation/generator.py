@@ -503,7 +503,7 @@ partial = a needed figure or period is missing; not_found = nothing relevant; cl
 TOOL_LINES_V6 = """
 
 <tools>
-- Use `calculate` for every figure you compute, even one subtraction, with the amounts as printed, and keep the sign it returns. Never mention the tool in the answer; if the answer needs no calculation, leave out what it returned too.
+- Use `calculate` for every figure you compute, even one subtraction, with the amounts as printed, and keep the sign it returns. Before calling it, check the signs: a figure printed in brackets is negative. Never mention the tool in the answer; if the answer needs no calculation, leave out what it returned too.
 - Use `compare` to rank three or more values, to find the highest or lowest printed figure, or to order dates.
 </tools>"""
 
