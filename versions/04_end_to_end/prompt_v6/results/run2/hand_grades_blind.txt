@@ -1,0 +1,99 @@
+# hand grades, blinded. Only answers that are NOT plainly right are listed: D = right direction/valid other definition, figure differs from gold; W = wrong; N = says it cannot find; plus issue tags
+# p01 A001-A048 read: all others R
+A004 W gold itself doubtful (Upjohn)
+A017 N COGS not in docs
+A027 N only Health Care; asks user to send tables
+A034 D cash-flow figures 16.2% (gold from rounded bn)
+A040 D total current assets 2278 vs 831
+# p02 A049-A094 read
+A058 D quick ratio cash+receivables .53/.57
+A064 W FY2021 apps/infra split said missing (check excerpts)
+A071 W says first net profit FY2017 (33) although table shows (33): sign misread
+A075 N PP&E not in docs, balance sheet absent
+A083 D dividends declared not paid
+# p03 A095-A142 read
+A101 W SG&A as substitute, says decreased
+A129 N PepsiCo legal: cannot be determined
+A133 D op income / interest 3.15 3.06
+A136 D 70 vs 77.78 (report supports 70; gold doubtful)
+A142 N inventories not in docs
+# p04 A143-A195 read
+A150 W Boeing customers: percentages only, never says commercial airlines; surplus table
+A177 D 3M "only moderately capital-intensive" (gold: No)
+A194 D signs as printed in the report, gold opposite signs; BUT wrongly calls 14.7% an "expense rate"
+# p05 A196-A224 read (file line 1-442; next: line 443 of p05.txt)
+A202 W MAU changes computed backwards (2017-2020): says Activision fell, Blizzard/King grew
+A223 W only Lockheed, Boeing not mentioned (gold: clarify or answer all)
+A224 R tag: 317/2504 written as 0.1274 (is 0.1266), final figures ok
+# How to go on: compact pages p05..p15.txt; codes R/D/W/N; do NOT open read_key.json or judge.jsonl before all 688 are read
+# p05 fully read (A196-A237): rest R. Next p06
+# p06 A238-A282 fully read. Next p07
+A238 D JPM liquidation 82.31 book value; gold 66.56 tangible (mentioned only in a note)
+A242 D 2.7 vs 2.8 (gold = average of rounded margins; answer's math is right)
+A249 D cash-to-income uses net income 1.25/1.16 vs 1.10/1.04
+A269 W Boeing 7,001M / Q4-only share count = $1,869.77 per share; full-year count not found
+A256 R direction right, other definition; A276 R positive yes (gold figure doubtful); A243/A245/A259 R but surplus
+# p07 A283-A326 fully read. Next p08
+A283 D CVS not capital-intensive (gold Yes, doubtful; same criterion as 3M A177)
+A286 W MGM coverage computed on EBITDA 8.27x
+A290 D concludes regulated segment 3,094; total 3,610 also given
+A303 W average = total capex / total revenue 8.4%, not mean of 3 years (7.9)
+A308 D net loss (505) incl. minority: -1.42%; gold -0.02
+A313 N Verizon balance sheet not in docs
+A318 D cash only 1.25/0.16; gold 1.93/1.47
+A326 D says No but own figure 3.9% > 3.6%, and operational -1.9% uses wrong base
+# p08 A327-A371 fully read. Next p09
+A256 D (changed from R: figures from other definition = D, always)
+A276 D (changed from R: same rule)
+A329 D AMEX margin down + caveat that metric is of limited use (gold: not a measure)
+A334 D 3.26/2.94 year-end total equity vs 3.57/2.98; ALSO thinking aloud in the notes ("$31,090.1 million? No - that column is FY2022")
+A347 W Verizon quick ratio on substitute denominator 2.91
+A354 D 70 vs 77.78
+A355 W 14,275 - 5,207 printed as 19,482 (sign of parenthesised figure)
+A370 D 2,278 vs 831
+# At the end: check that both answers to the same question got the same treatment
+# p09 A372-A412 fully read. Next p10
+A384 R but muddled note ("11,395-type comparatives")
+A392 N Activision PP&E not in docs; gives 52.54 proxy and says it is not valid
+A396 D -0.01 (net loss 505) vs -0.02 (546)
+A400 N PepsiCo legal: not in documents
+A402 W Pfizer Upjohn: says no spin-off (gold doubtful) same as A004
+A407 D operating income 2.42x (gold: negative adjusted EBIT, doubtful)
+A408 D AMEX pretax margin down
+A409 D net income basis 1.25/1.16
+A410 D 1.28/1.36 vs 1.08/1.21
+# p10 A413-A467 fully read. Next p11
+A434 D op income basis 3.15/3.06
+A449 W Netflix EBITDA adds DVD content amortization but not streaming: 6.6% vs 5.4%
+A457 W PepsiCo advertising 0.4% / 0.6% instead of 3.8% / 6.5% (ratio read as percent)
+A462 R small slip: "third consecutive year" with 3 years of data
+# p11 A468-A512 fully read. Next p12
+A468 W Boeing FCF FY2014: 8,858 - 2,236 written as 6,245 (is 6,622); growth 26.3% wrong
+A477 R leads with Commercial Banking, then states Corporate lowest
+A484 D 3.26/2.94 equity multiplier
+A487 W only Lockheed, Boeing not mentioned
+A490 D 3M "only moderately"; says total assets not in docs
+A495 D 0.85 "adequate but not strong" (gold No)
+A499 N 3M segments: only Health Care in docs
+A505 D dividends declared 57.7/58.3 (paid ratios given in a note)
+A508 D 16.2% from exact cash flow; gold 11.76% from rounded bn (doubtful) same as A034
+# p12 A513-A553 fully read. Next p13
+A533 D CVS "No, light" (gold Yes, doubtful) same as A283
+A540 D 0.57/0.53, but gives 0.69/0.67 as the alternative
+A546 W Boeing $1,906.28 per share: full-year dollars over Q4-only shares (same as A269); also "different currencies (USD, USD)"
+# p13 A554-A600 fully read. Next p14
+A554 W AWK: 2019 share uses consolidated capex 1,654 instead of 1.7bn: 87.1% (gold 89.5); useless step 104.3%
+A555 D Oracle FY2021 split derived from printed 41%: 6.8% vs 6.3%, 3.4 vs 3.7
+A559 R false note about Costco labels
+A588 D JnJ: "marginally yes on reported, slightly lower on operational" (gold No)
+A593 N General Mills CCC: COGS said missing
+A599 R false note (926 = Dec 2017 balance)
+# p14 A601-A649 fully read. Next p15
+A637 R but invents a decomposition: "6.6 points of drag" for amortization that is 15.0% of revenue (wrong derived number in the conclusion)
+A645 R PayPal 12,416 (gold 1.6bn doubtful)
+A620/A642/A649 R but unasked calculations
+# p15 A650-A688 fully read. READING COMPLETE, key not opened before this line
+A661 N AES inventory not in documents
+A665 W Boeing customers: "non-U.S. customers", never says airlines (same as A150)
+A666 D JPM 92.73 / 82.31 per share (gold 66.56 = tangible book value)
+A672 N Ulta wages: gives SG&A decreased, gold wages increased; reason (wage deleverage) is quoted
