@@ -87,7 +87,7 @@ def build_spotcheck_records() -> List[Dict[str, Any]]:
     v3_map = _load_map(SINGLE / "v3_chandra_final/results/per_question_R3f.jsonl")
     bl1_map = _load_map(SINGLE / "v0_paper_baselines/results/per_question_BL1_fb_lc1024.jsonl")
     v4_map = _load_map(MULTI / "v4_winrank10_chandra/results/per_question.jsonl")
-    v0a_map = _load_map(MULTI / "v0_shared_no_planner/results/per_question_v0a_dense.jsonl")
+    v0a_map = _load_map(MULTI / "v0_shared_no_planner/old/results/per_question_v0a_dense.jsonl")
 
     subq_path = SNAPSHOTS_DIR / "fb150_subqueries.json"
     subq_items = json.loads(subq_path.read_text(encoding="utf-8"))["items"] if subq_path.exists() else {}

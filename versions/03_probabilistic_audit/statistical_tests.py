@@ -111,10 +111,10 @@ def run_single_doc_tests() -> List[Dict[str, Any]]:
 def run_multi_doc_tests() -> List[Dict[str, Any]]:
     pairs: List[Tuple[str, str, Path, Path]] = [
         ("v0a → v0b (Shared Dense vs Shared Dense+Qwen3)", "Reranker without planner",
-         MULTI / "v0_shared_no_planner/results/per_question_v0a_dense.jsonl",
-         MULTI / "v0_shared_no_planner/results/per_question_v0b_dense_qwen.jsonl"),
+         MULTI / "v0_shared_no_planner/old/results/per_question_v0a_dense.jsonl",
+         MULTI / "v0_shared_no_planner/old/results/per_question_v0b_dense_qwen.jsonl"),
         ("v0b → v1 (No Planner vs Planner Baseline rr6)", "GỘP 3 yếu tố: tách theo bậc p1–p3 ở mục 2.3",
-         MULTI / "v0_shared_no_planner/results/per_question_v0b_dense_qwen.jsonl",
+         MULTI / "v0_shared_no_planner/old/results/per_question_v0b_dense_qwen.jsonl",
          MULTI / "v1_planner_baseline/results/per_question.jsonl"),
         ("v1 → v2 (Planner rr6 vs Q13af + R5 + Hybrid + rel50)", "GỘP 8 yếu tố: tách theo bậc s0–s6 ở mục 2.3",
          MULTI / "v1_planner_baseline/results/per_question.jsonl",
@@ -126,7 +126,7 @@ def run_multi_doc_tests() -> List[Dict[str, Any]]:
          MULTI / "v3_tk49_prod/results/per_question.jsonl",
          MULTI / "v4_winrank10_chandra/results/per_question.jsonl"),
         ("TOTAL: v0a → v4", "End-to-end Multi-Doc vs naive dense",
-         MULTI / "v0_shared_no_planner/results/per_question_v0a_dense.jsonl",
+         MULTI / "v0_shared_no_planner/old/results/per_question_v0a_dense.jsonl",
          MULTI / "v4_winrank10_chandra/results/per_question.jsonl"),
         ("TOTAL: v1 → v4", "End-to-end Multi-Doc vs Planner v1",
          MULTI / "v1_planner_baseline/results/per_question.jsonl",

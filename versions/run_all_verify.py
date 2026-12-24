@@ -24,7 +24,7 @@ RUNNERS: List[Tuple[str, Path, Path]] = [
     ("01_single_doc/v1_docling_sliding", HERE / "01_single_doc/v1_docling_sliding/run.py", HERE / "01_single_doc/v1_docling_sliding/results/metrics.json"),
     ("01_single_doc/v2_st1024_rerank_subq", HERE / "01_single_doc/v2_st1024_rerank_subq/run.py", HERE / "01_single_doc/v2_st1024_rerank_subq/results/metrics.json"),
     ("01_single_doc/v3_chandra_final", HERE / "01_single_doc/v3_chandra_final/run.py", HERE / "01_single_doc/v3_chandra_final/results/metrics.json"),
-    ("02_multi_doc/v0_shared_no_planner", HERE / "02_multi_doc/v0_shared_no_planner/run.py", HERE / "02_multi_doc/v0_shared_no_planner/results/metrics.json"),
+    # 02_multi_doc/v0_shared_no_planner: old chunk store, results moved to its old/ (18/12/2026); the current numbers are 07_planner_matrix
     ("02_multi_doc/v1_planner_baseline", HERE / "02_multi_doc/v1_planner_baseline/run.py", HERE / "02_multi_doc/v1_planner_baseline/results/metrics.json"),
     ("02_multi_doc/v2_planner_q13af_rel50", HERE / "02_multi_doc/v2_planner_q13af_rel50/run.py", HERE / "02_multi_doc/v2_planner_q13af_rel50/results/metrics.json"),
     ("02_multi_doc/v3_tk49_prod", HERE / "02_multi_doc/v3_tk49_prod/run.py", HERE / "02_multi_doc/v3_tk49_prod/results/metrics.json"),

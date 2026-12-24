@@ -157,8 +157,8 @@ def update_paper_comparison() -> None:
 
 # ------------------------------------------------------------------------------------------------ multi-doc
 MILESTONES = [
-    ("v0_shared_no_planner", "v0a_dense", "v0a", "Kho chung, chỉ dense, không planner (6 đoạn)"),
-    ("v0_shared_no_planner", "v0b_dense_qwen", "v0b", "Kho chung, dense + Qwen3, không planner"),
+    ("v0_shared_no_planner/old", "v0a_dense", "v0a", "Kho chung, chỉ dense, không planner (6 đoạn)"),
+    ("v0_shared_no_planner/old", "v0b_dense_qwen", "v0b", "Kho chung, dense + Qwen3, không planner"),
     ("v1_planner_baseline", None, "v1", "Planner + tìm kiếm đời đầu (dense, trộn RRF 8, cứng 6 đoạn)"),
     ("v2_planner_q13af_rel50", None, "v2", "Q13af: BM25, Qwen 15, làn câu hỏi, R5, ngân sách 10+ đoạn / 8k, rel 0,5"),
     ("v3_tk49_prod", None, "v3", "TK-49: rel 0,2, 13k token cl100k, làn câu hỏi từng báo cáo, cửa sổ rerank"),

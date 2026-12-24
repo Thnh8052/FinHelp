@@ -141,7 +141,7 @@ for label, f, store in CFG:
 print("=" * 20, "D. Gold v2 page completeness recomputed independently")
 g2q = {q["financebench_id"]: q for q in g2}
 for label, f, store in [
-    ("v0a dense", V / "02_multi_doc/v0_shared_no_planner/results/per_question_v0a_dense.jsonl", "st1024 heldout_50"),
+    ("v0a dense", V / "02_multi_doc/v0_shared_no_planner/old/results/per_question_v0a_dense.jsonl", "st1024 heldout_50"),
     ("v3", V / "02_multi_doc/v3_tk49_prod/results/per_question.jsonl", "st1024 heldout_50"),
     ("v4", V / "02_multi_doc/v4_winrank10_chandra/results/per_question.jsonl", "st1024_chandra heldout_50"),
 ]:

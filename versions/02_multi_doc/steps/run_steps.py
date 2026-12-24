@@ -99,7 +99,7 @@ STEPS: List[Dict[str, Any]] = [
     _b("x_rerank", "u2", "Bỏ reranker (thứ tự bước tìm đầu)", {**V4, "MULTIDOC_RERANK_TOP_N": 0}, chunks=CH, group="loo"),
 ]
 # Leave-one-out of the Chandra store is u1 against u2 (no extra run).
-MILESTONE_DIRS = {"v0b": ("v0_shared_no_planner", "per_question_v0b_dense_qwen.jsonl")}
+MILESTONE_DIRS = {"v0b": ("v0_shared_no_planner/old", "per_question_v0b_dense_qwen.jsonl")}
 
 
 def _milestone_rows(name: str) -> List[Dict[str, Any]]:
