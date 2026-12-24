@@ -1,4 +1,4 @@
-"""Prompt v5 (19/11, docs/VERSION_4/PROMPT_V5_DRAFT_2026-11-19.md): measured against v4 (equal accuracy, tidier tables), the default since 19/11; v4 stays selectable."""
+"""Prompt v5 (19/11, docs/VERSION_4/PROMPT_V5_DRAFT_2026-11-19.md): measured against v4 (equal accuracy, tidier tables), the default from 19/11 to 24/12 (v6 since, test_prompt_v6.py); v4 and v5 stay selectable."""
 from app.core.config import settings
 from app.modules.generation import generator as g
 
@@ -8,8 +8,8 @@ def _system(monkeypatch, prompt, question, notes=None):
     return g.build_messages("--- Excerpt [1] (Document: X, Page: 1) ---\nRevenue 10", question, False, notes)
 
 
-def test_v5_is_the_default():  # owner 19/11 after the measurement (PROMPT_V5_DRAFT section 5); conftest runs the tests with v2
-    assert type(settings).model_fields["GENERATION_PROMPT"].default == "v5"
+def test_v5_stays_selectable(monkeypatch):  # the way back from v6
+    assert _system(monkeypatch, "v5", "What was revenue?")[0]["content"].startswith(g.SYSTEM_V5)
 
 
 def test_v5_is_built_like_v4_with_its_own_texts(monkeypatch):

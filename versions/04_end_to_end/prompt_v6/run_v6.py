@@ -83,6 +83,7 @@ def _traced_form(arguments, source=""):
 
 
 calculator.dispatch_tool, calculator.run_form = _traced, _traced_form
+settings.GENERATION_PROMPT = "v5"  # the app's default is v6 since 24/12; each arm sets its own prompt and puts v5 back
 assert (settings.GENERATION_PROMPT, settings.ANSWER_MODE, settings.OUTPUT_POLICY_ENABLED) == ("v5", "tool", True)
 assert all(Path(m.__file__).is_relative_to(CODE) for n, m in list(sys.modules.items()) if n.startswith("app.") and getattr(m, "__file__", None)), "not this checkout's backend"
 

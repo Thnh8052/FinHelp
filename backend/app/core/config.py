@@ -266,10 +266,11 @@ class Settings(BaseSettings):
     # Generation: prompt "v2" is the measured one (121/150). "v1" is the stricter, refusal-prone prompt (118/150).
     # "v4_1" is v4 with three self-contradictions fixed (citation in table cells, two decimals for ratios, no space-grouped example cell);
     # it stays off until measured on questions it was not designed with.
-    # "v5" (the default since 19/11, owner): v4.1's three fixes, rules for interim periods, amounts dated after the period end, report names and
+    # "v5" (the default from 19/11 to 24/12): v4.1's three fixes, rules for interim periods, amounts dated after the period end, report names and
     # statuses; measured equal to v4 on 64 questions with tidier tables (docs/VERSION_4/PROMPT_V5_DRAFT_2026-11-19.md section 5). v4 stays selectable.
-    # "v6" (23/12, owner): the shorter prompt, off until it is measured against v5.
-    GENERATION_PROMPT: str = "v5"
+    # "v6" (the default since 24/12, owner): the shorter prompt, with the calculator form below. 350 questions against v5 on the same excerpts: 314 right
+    # against 306, half the words (versions/04_end_to_end/prompt_v6/KET_QUA_LUOT_2_2026-12-24.md). Set "v5" to go back.
+    GENERATION_PROMPT: str = "v6"
     # How the answer is written (VT-12, 08/12): "tool" (the default since 08/12, owner) = thinking off, SYSTEM_V5_NT and the `calculate` tool
     # (generation/calculator.py); "think" = the model thinks first. Checked on 370 questions: 329 right against 332 with thinking (Gold v2 180/181,
     # FinanceBench 130/132 graded blind, Vietnamese 19/19), answer-call p95 6.3-7.0 s against 13.4-20.0 s, cheaper on every set. Set "think" to go

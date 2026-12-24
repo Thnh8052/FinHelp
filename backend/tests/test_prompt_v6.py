@@ -1,5 +1,5 @@
 """Prompt v6 (owner approved 23/12/2026, docs/VERSION_4/PROMPT_V6_1_2026-12-23.md): 21 numbered rules, the calculator lines in a block of their own.
-Selectable with GENERATION_PROMPT="v6"; v5 stays the default until v6 is measured against it. No model here: only the messages and a made-up client."""
+The default since 24/12 (owner), after 350 questions against v5: 314 right against 306. No model here: only the messages and a made-up client."""
 import re
 
 import pytest
@@ -18,8 +18,8 @@ def v6(monkeypatch):
     monkeypatch.setattr(settings, "GENERATION_PROMPT", "v6")
 
 
-def test_v5_stays_the_default():
-    assert type(settings).model_fields["GENERATION_PROMPT"].default == "v5"
+def test_v6_is_the_default():  # owner 24/12 (versions/04_end_to_end/prompt_v6/KET_QUA_LUOT_2_2026-12-24.md); conftest runs the other tests with v2
+    assert type(settings).model_fields["GENERATION_PROMPT"].default == "v6"
 
 
 def test_the_order_is_rules_notes_language_tools():
