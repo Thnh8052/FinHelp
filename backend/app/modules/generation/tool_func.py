@@ -36,7 +36,7 @@ COMPARE_TOOL = {"type": "function", "function": {
 TOOLS = [TOOL, COMPARE_TOOL]
 
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_NUM = r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"  # "11,2" (a decimal comma) is refused, never read as 112
+_NUM = r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"  # after _in_english
 _PLAIN_NUM = re.compile(rf"^(?P<neg>[-−])?\s*[$€£¥]?\s*{_NUM}\s*(?P<pct>%)?$")
 _PAREN_NUM = re.compile(rf"^\(\s*[$€£¥]?\s*{_NUM}\s*(?P<pct>%)?\s*\)$")
 
@@ -54,7 +54,28 @@ def _fmt_num(x: float) -> Any:
     return int(v) if v.is_integer() else v
 
 
-def _parse_compare_value(raw: Any) -> Optional[Tuple[str, Any, Any]]:
+_MONEY = re.compile(r"(?<![A-Za-z])(?:US|CA|C|AU|A|HK|NZ|S)?\$|[€£¥₫]|(?<!\w)(?:USD|EUR|GBP|JPY|CNY|RMB|VND|VNĐ|CAD|AUD|CHF|KRW|INR|HKD|SGD|NZD|SEK|đồng)(?!\w)")
+_EN_NUM = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
+_VI_NUM = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+")
+_VI_ONLY = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:\.\d{3}){2,}|\d+,\d{1,2})(?![\d.,]?\d)")
+_EN_ONLY = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3}){2,}|\d+\.\d{1,2})(?![\d.,]?\d)")
+
+
+def _in_english(text: str, source: str) -> str:
+    """The figure without its currency, its marks as Python reads them: 1.234.567,8 -> 1234567.8. "1.234" is one thousand in a Vietnamese report and a
+    decimal in an English one: the excerpts that print it tell which; printed nowhere, it is the model's own, in the English format."""
+    text = _MONEY.sub("", text).strip()
+    m = re.search(r"\d(?:[\d.,]*\d)?", text)
+    if not m or not _VI_NUM.fullmatch(m[0]):
+        return text
+    if _EN_NUM.fullmatch(m[0]) and not m[0].startswith("0,"):
+        pages = [p for p in source.split("--- Excerpt [") if re.search(rf"(?<![\d.,]){re.escape(m[0])}(?![\d.,]?\d)", p)]
+        if m[0].startswith("0.") or sum(len(_VI_ONLY.findall(p)) for p in pages) <= sum(len(_EN_ONLY.findall(p)) for p in pages):
+            return text
+    return text[:m.start()] + m[0].replace(".", "").replace(",", ".") + text[m.end():]
+
+
+def _parse_compare_value(raw: Any, source: str = "") -> Optional[Tuple[str, Any, Any]]:
     """Return (kind: 'num'|'pct'|'date', sort_key, display_value), or None if invalid or an arithmetic expression."""
     if isinstance(raw, bool) or raw is None:
         return None
@@ -62,7 +83,7 @@ def _parse_compare_value(raw: Any) -> Optional[Tuple[str, Any, Any]]:
         return ("num", float(raw), _fmt_num(float(raw)))
     if not isinstance(raw, str):
         return None
-    s = raw.strip()
+    s = _in_english(raw, source)
     if s.startswith("(") and s.endswith(")%"):  # "(6.4)%" as reports print it = "(6.4%)"
         s = s[:-2] + "%)"
     if _ISO_DATE.fullmatch(s):
@@ -118,7 +139,7 @@ def run_compare(arguments: str, source: str = "") -> Dict[str, Any]:
         with_scale = _VALUE_SCALE.match(value.strip()) if isinstance(value, str) else None
         if with_scale:
             value, scale, written = with_scale[1] + (with_scale[3] or ""), _SCALE_WORDS[with_scale[2].lower()], True
-        got = _parse_compare_value(value)
+        got = _parse_compare_value(value, source)
         if not label or got is None or (scale and got[0] != "num"):
             return {"error": CANNOT_COMPARE}
         kind, key, disp = got

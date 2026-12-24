@@ -122,7 +122,7 @@ def test_compare_tells_the_model_to_write_the_scale():
 def test_compare_asks_for_the_scale_instead_of_guessing():
     assert _compare(("A", "5 million"), ("B", "7")) == {"error": tool_func.CANNOT_COMPARE_SCALE}
     assert _compare(("A (USD billions)", "11.2"), ("B (USD millions)", "322"), ("C", "40")) == {"error": tool_func.CANNOT_COMPARE_SCALE}
-    assert _compare(("A", "11,2 tỷ"), ("B", "3 tỷ")) == {"error": tool_func.CANNOT_COMPARE}  # a decimal comma must not become 112
+    assert _compare(("A", "11,2 tỷ"), ("B", "3 tỷ"))["descending"][0] == {"rank": 1, "label": "A", "value": "11.2 billion"}  # a decimal comma: never 112 (read since 24/12)
 
 
 def test_compare_leaves_figures_of_one_scale_as_they_were():

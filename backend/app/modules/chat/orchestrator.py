@@ -19,7 +19,7 @@ from app.modules.documents.document_repo import DocumentRepository
 from app.modules.documents.document import DocumentRecord
 from app.modules.documents.catalog_edit import needs_confirmation
 from app.modules.generation.llm_client import REQUEST_CALLS, REQUEST_USAGE, LLMTruncatedError, LLMUnavailableError
-from app.modules.query_router.input_policy import (COMPARE_CUE, MSG, PER_SOURCE_PREFIX, PRIOR_YEAR_NOTE, TERMINAL, Decision, SourceInfo, decide, detect_language,
+from app.modules.query_router.input_policy import (COMPARE_CUE, MSG, PER_SOURCE_PREFIX, PRIOR_YEAR_NOTE, TERMINAL, Decision, SourceInfo, decide, detect_language, with_unlisted,
                                                    instruction_like, mentioned_sources, rewrite_followup)
 from app.modules.query_router.focus import METRICS, Focus, build_focus, focus_view
 from app.modules.query_router import guard
@@ -226,9 +226,7 @@ class RAGWorkflowOrchestrator:
         if unlisted:
             infos = [source_info(d) for d in scope]
             if mentions or mentioned_sources(query, infos) or COMPARE_CUE.search(query):  # part of the question is about the selected sources (or tagged): answer that part
-                them = ", ".join(unlisted)
-                notes.append(f"No report of {them} is among the selected sources. Use what the excerpts say about {them}. If the question needs figures from "
-                             f"{them}'s own report, say that they are missing for that reason.")
+                notes = with_unlisted(notes, unlisted)
             else:
                 search.cancel()
                 refusal = terminal("out_of_scope", unlisted_message(unlisted, scope, decision.lang), {"unlisted_companies": unlisted})
@@ -723,7 +721,7 @@ class RAGWorkflowOrchestrator:
             shown, outcome = policy.blocked(lang, settings.GENERATION_PROMPT in STRUCTURED_PROMPTS), "blocked"
             logger.warning(f"Answer blocked: {[f.check for f in found if f.severity == review.HARD]}")
         else:
-            shown, outcome = answer, "accepted"
+            shown, outcome = policy.wording(answer, chunks), "accepted"
         return shown, {"findings": found, "outcome": outcome, "trace": {"first": review.trace(found), "outcome": outcome}, "seconds_first": seconds}
 
     async def _answer(self, query: str, chunks: List[Dict[str, Any]], notes: Optional[List[str]] = None, max_tokens: int = 1200) -> str:

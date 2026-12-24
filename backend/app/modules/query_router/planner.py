@@ -224,6 +224,17 @@ Output JSON only: {{"unlisted": ["term as written in the question", ...]}}"""
 _guard_cache: Dict[str, List[str]] = {}
 
 
+def whole_names(question: str, names: Sequence[str]) -> List[str]:
+    """The names in the question's order, words written side by side joined again: Keurig, Dr, Pepper -> Keurig Dr Pepper."""
+    low, spans = question.lower(), []
+    for start, end in sorted({(low.find(n.lower()), low.find(n.lower()) + len(n)) for n in names}):
+        if spans and re.fullmatch(r"\s+(?:&\s+)?", question[spans[-1][1]:start]):
+            spans[-1][1] = end
+        else:
+            spans.append([start, end])
+    return [question[a:b] for a, b in spans]
+
+
 async def unlisted_companies(question: str, catalog: Sequence[CatalogEntry]) -> List[str]:
     """Companies named in the question that are not among the selected filings ([] = nothing to refuse). Fails open: when the
     language model stays silent after retries (an empty reply happens now and then) the question goes ahead as before."""
@@ -248,7 +259,7 @@ async def unlisted_companies(question: str, catalog: Sequence[CatalogEntry]) -> 
         except (ValueError, AttributeError):
             continue
         asked = question.lower()
-        result = [n.strip() for n in names if isinstance(n, str) and n.strip() and n.strip().lower() in asked] if isinstance(names, list) else []
+        result = whole_names(question, [n.strip() for n in names if isinstance(n, str) and n.strip() and n.strip().lower() in asked]) if isinstance(names, list) else []
         if len(_guard_cache) >= _CACHE_MAX:
             _guard_cache.pop(next(iter(_guard_cache)))
         _guard_cache[key] = result

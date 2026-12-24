@@ -364,6 +364,19 @@ PARTIAL_PERIOD_NOTE = ("The selected reports do not show {wanted}: say those fig
                        "year's figure instead.")
 
 
+def with_unlisted(notes: List[str], unlisted: Sequence[str]) -> List[str]:
+    """The notes with what to do about companies no selected report belongs to. A year no report shows is often that company's year ("Amazon in FY2018"):
+    the two become one note, since two made the answer explain one gap twice (24/12, 3 gold v2 questions)."""
+    them, head = ", ".join(unlisted), PARTIAL_PERIOD_NOTE.split("{wanted}")[0]
+    years = [n[len(head):].split(":")[0] for n in notes if n.startswith(head)]
+    if not years:
+        return notes + [f"No report of {them} is among the selected sources. Use what the excerpts say about {them}. Say once which figures are missing "
+                        f"because {them}'s own report is not there."]
+    return [n for n in notes if not n.startswith(head)] + [
+        f"No report of {them} is among the selected sources, and the selected reports do not show {years[0]}. Use what the excerpts say about {them}. Say once "
+        "which figures are missing because of this, answer the rest, and never use another year's figure instead."]
+
+
 def _msg(key: str, lang: str) -> str:
     return MSG[key][lang]
 

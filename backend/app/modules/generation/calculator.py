@@ -16,7 +16,7 @@ from typing import Any, Callable, Dict, List, Optional
 from app.core.config import settings
 from app.core.error_codes import Code
 from app.core.logging import logger
-from app.modules.generation.calc_form import FORM_TOOL, run_form
+from app.modules.generation.calc_form import FORM_TOOL, gap, run_form
 from app.modules.generation.llm_client import LLMUnavailableError, chat_completion
 from app.modules.generation.tool_func import COMPARE_TOOL, TOOLS, dispatch_tool
 
@@ -87,6 +87,14 @@ class _Held:
             self.send(self.buffer)
 
 
+def _with_status(text: str, gaps: List[str]) -> str:
+    """An answer that forgot its machine block (7 of 157) counted as complete, also when the form was told a figure is missing: then it is "partial"."""
+    from app.modules.generation.generator import META_CLOSE, META_OPEN, tagged  # here, not at the top: generator imports this module
+    if not gaps or not text or META_OPEN in tagged(text):
+        return text
+    return f'{text}\n{META_OPEN}{{"status": "partial"}}{META_CLOSE}'
+
+
 def _closing(messages: List[Dict[str, Any]], system: Optional[str], results: List[str]) -> List[Dict[str, Any]]:
     """The question asked afresh, without tools, the results so far as plain text. Not tool_choice "none": the API then only stops reading tool calls,
     the model still writes them, as text (DeepSeek-V3 issue 1807; 2 of 350 answers on 13/12). Without tools and past calls there is nothing to continue."""
@@ -101,7 +109,7 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
                  first_tool_choice: Optional[str] = "required", closing_system: Optional[str] = None) -> str:
     """The answer written with the tools. Each API round is one call record (purpose as given); raises what chat_completion raises.
     `closing_system`: the system message without the tool lines, for the closing conversation."""
-    msgs, results = list(messages), []
+    msgs, results, gaps = list(messages), [], []
     source = "\n".join(str(m["content"]) for m in messages if m["role"] == "user")  # the excerpts: where `compare` looks up a scale the model left out
     as_form = settings.CALC_FORM and settings.GENERATION_PROMPT == "v6"
     tools = [FORM_TOOL, COMPARE_TOOL] if as_form else TOOLS
@@ -116,13 +124,15 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
         if not msg["tool_calls"]:
             if leaked:
                 break
-            return msg["content"]
+            return _with_status(msg["content"], gaps)
         msgs.append({"role": "assistant", "content": msg["content"], "tool_calls": msg["tool_calls"]})
         for call in msg["tool_calls"]:
             fn = call.get("function") or {}
             name, arguments = fn.get("name") or "calculate", fn.get("arguments") or ""
             form = as_form and name == "calculate"
-            result, filled = run_form(arguments) if form else (dispatch_tool(name, arguments, source), None)
+            result, filled = run_form(arguments, source) if form else (dispatch_tool(name, arguments, source), None)
+            if form and gap(result):
+                gaps.append(gap(result))
             if "error" in result:
                 logger.info(f"{name}: arguments could not be evaluated")
             else:
@@ -130,8 +140,8 @@ async def answer(messages: List[Dict[str, Any]], *, purpose: str, max_tokens: in
             msgs.append({"role": "tool", "tool_call_id": call.get("id"), "content": json.dumps(result)})
     logger.info(f"tool rounds over after {len(results)} results: the answer is written without tools")
     listener = _Held(on_delta)
-    text = await chat_completion(_closing(messages, closing_system, results), max_tokens=max_tokens, thinking=False, purpose=purpose, stream=True, on_delta=listener)
+    text = await chat_completion(_closing(messages, closing_system, results + gaps), max_tokens=max_tokens, thinking=False, purpose=purpose, stream=True, on_delta=listener)
     if TOOL_MARKUP in text:
         raise LLMUnavailableError(Code.LLM_UNAVAILABLE)  # the user gets "try again", never the markup
     listener.finish(True)
-    return text
+    return _with_status(text, gaps)

@@ -84,7 +84,7 @@ async def test_the_answer_call_streams_through_the_check_and_retracts(monkeypatc
 
 # ---------------------------------------------------------------- a leaked prompt is found by the words it shares with the prompts
 def test_every_line_of_the_system_prompt_leaked_alone_is_blocked():
-    lines = [l.strip(" -") for l in generator.SYSTEM_V5.splitlines() if len(re.findall(r"\w+", l)) >= 8]
+    lines = [l.strip(" -") for l in generator.SYSTEM_V5.splitlines() if len(re.findall(r"\w+", l)) >= 10]  # policy.N: 8 until 24/12, when it blocked two right answers
     lines = [l for l in lines if generator.META_OPEN not in l]  # the <answer_meta> template line is cut off as the answer's metadata: never shown
     missed = [l for l in lines if "instructions" not in [p.kind for p in policy.check(l + " [1]", CHUNKS, "en")]]
     assert missed == [] and len(lines) > 50

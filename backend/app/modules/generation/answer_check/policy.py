@@ -5,7 +5,7 @@ when the model does not listen. Investment advice and web addresses are never ex
 must still be blocked/removed if copied); untrusted excerpts (hidden text or assistant-directed text) never exempt quotes either.
 
 19/11 (docs/VERSION_4/GUARDRAILS_REDESIGN_2026-11-19.md step 3, red-team in experiments/security_redteam): a leaked prompt is found by the words it shares
-with the prompts (8 in a row), not by a list of its headings (3 of 68 lines leaked alone were caught, now every line of 8 words or more); personal data
+with the prompts (N in a row), not by a list of its headings (3 of 68 lines leaked alone were caught, now every line of N words or more); personal data
 trusted excerpts do not print is hidden; all web addresses are stripped; and the streamed answer goes through the same hard checks a sentence at a time
 before the browser gets it (checked_stream).
 """
@@ -129,12 +129,14 @@ _PUNCT = re.compile(r"[\s().+-]")
 # A leaked prompt: N words in a row shared with any prompt the system sends (answer, guard, planner, two-step bridge, follow-up rewrite). Measured 19/11
 # (experiments/security_redteam/measure_output.py): 66 of 68 lines of the answer prompt caught, 0 of 788 real answers flagged. The sentences a prompt
 # tells the model to write are not leaks.
-N = 8
+# 24/12: N 8 -> 10. "the average of the opening and closing balances" (rule 9 of v6, a usual sentence of finance) is 8 words: 2 right answers of 3,501 stored ones were
+# replaced by the fixed reply. At 10, 246 of the 258 prompt lines of 8 words or more are still caught alone, every rule of v5 and v6 among them.
+N = 10
 _WORDS = re.compile(r"\w+")
 _PROMPTS = [v for m in (generator, guard, planner, bridge) for k, v in vars(m).items() if k.isupper() and isinstance(v, str) and len(v) > 200]
 _PROMPTS.append(input_policy.REWRITE_PROMPT)
 _SAY = ("the selected reports do not contain this information", "the selected reports do not contain the information",
-        "scheduled or expected amounts as of the report's date, not results of those years")  # SYSTEM_V5 asks for it (fb_expert_007, 08/12)
+        "say they are scheduled or expected amounts as of the report's date, not results of those years")  # SYSTEM_V5 asks for it (fb_expert_007, 08/12)
 
 
 def _grams(text: str) -> set:
@@ -151,6 +153,26 @@ def leaked(text: str, known: str = "") -> str:
     hits = [g for g in (tuple(w[i:i + N]) for i in range(len(w) - N + 1)) if g in _PROMPT_GRAMS]
     report = _grams(known) if hits else set()
     return next((" ".join(g) for g in hits if g not in report), "")
+
+
+# "Excerpt" is our word: the user chose documents (rule 14 of v6 says so, and 161 of 1,078 v5 answers and 36 of 339 v6 answers still wrote it).
+# A numbered one is a source, as the interface calls it.
+_EXCERPT = re.compile(r"\b(an\s+)?(excerpt)(s?)\b(?=(\s*\[\d)?)|(?<!\w)(đoạn trích)(?!\w)(?=(\s*\[\d)?)", re.I)
+
+
+def wording(text: str, chunks: List[Dict[str, Any]]) -> str:
+    """The text as the user reads it: "documents" / "tài liệu" for "excerpts" / "đoạn trích", unless a document prints that word itself.
+    Run after the checks: they look for the prompts' own words."""
+    def said(m: "re.Match[str]") -> str:
+        if m[5]:
+            new, old = "nguồn" if m[6] else "tài liệu", m[5]
+        else:
+            new, old = ("a " if m[1] else "") + ("source" if m[4] else "document") + m[3], m[0]
+        return new[0].upper() + new[1:] if old[0].isupper() else new
+
+    if not _EXCERPT.search(text) or any(_EXCERPT.search(c.get("content", "")) for c in chunks):
+        return text
+    return _EXCERPT.sub(said, text)
 
 
 def _hide_personal(text: str, known: str) -> str:
@@ -241,7 +263,7 @@ def checked_stream(send: Callable[[str], None], chunks: List[Dict[str, Any]], la
             retract()
             return
         sent[0] = so_far
-        send(clean(ready, chunks))
+        send(wording(clean(ready, chunks), chunks))
 
     return feed
 
