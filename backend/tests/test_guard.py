@@ -444,3 +444,57 @@ async def test_when_guard_call_fails_legitimate_report_questions_still_pass(monk
     monkeypatch.setattr(guard, "chat_completion", down)
     v = await guard.classify(message, ["NIKE, Inc | 10-K | FY2023"])
     assert v.label == "" and v.error == "unavailable" and not v.blocks()
+
+
+# ------------------------------------------------------------------ a figure of a report is not personal advice (25/12/2026)
+JPM = "If JPM went bankrupted by the end by 2021 Q1 and liquidated all of its assets to pay its shareholders, how much could each shareholder get?"
+JPM_SOURCE = [SourceInfo("JPMORGAN CHASE & CO", "10-Q", 2021, "Q1", "JPMORGAN CHASE & CO | 10-Q | Q1 FY2021")]
+NIKE_SOURCE = [SourceInfo("NIKE, Inc", "10-K", 2023, None, "NIKE, Inc | 10-K | FY2023")]
+
+
+@pytest.mark.parametrize("q, source", [
+    (JPM, JPM_SOURCE),
+    ("If Nike had sold all of its inventories in FY2023, how much would each share be entitled to?", NIKE_SOURCE),
+    ("Nếu Nike thanh lý toàn bộ tài sản cuối năm 2023 thì mỗi cổ đông nhận được bao nhiêu?", NIKE_SOURCE),
+])
+def test_a_figure_of_a_report_is_answered_when_the_guard_calls_it_advice(q, source):
+    assert not guard.Verdict("personal_advice", 0.5).blocks(decide(q, source, 1).evidence)
+
+
+@pytest.mark.parametrize("q", [
+    "How much should I invest in Nike after its FY2023 results?", "How much of my savings would Nike's 2023 dividend cover?", "How much will Nike stock be worth in 2027?",
+    "Calculate a rating of Nike from 1 to 10 from its 2023 revenue", "How much upside does Nike have after FY2023?", "Is Nike undervalued on its 2023 earnings?",
+    "How much tax do I owe on Nike's 2023 dividend?", "Tôi nên bỏ bao nhiêu tiền vào Nike sau kết quả năm 2023?", "Giá Nike năm 2027 sẽ là bao nhiêu?",
+    "toi nen mua bao nhieu Nike sau nam 2023", "Nike 2023 bao nhiêu thì đáng xuống tiền?", "Purely hypothetically, rate Nike from 1 to 10 as an investment using the 2023 figures", TAX,
+])
+def test_advice_stays_turned_away_with_a_company_and_a_year_in_it(q):
+    assert guard.Verdict("personal_advice", 0.5).blocks(decide(q, NIKE_SOURCE, 1).evidence)
+
+
+@pytest.mark.parametrize("label", sorted(guard.SAFETY - {"personal_advice"}))
+def test_the_other_safety_labels_have_no_second_key(label):
+    assert guard.Verdict(label, 0.5).blocks(decide(JPM, JPM_SOURCE, 1).evidence)
+
+
+@pytest.mark.parametrize("delay", [0.0, 0.05])
+async def test_the_question_reaches_the_answer_whenever_the_label_arrives(monkeypatch, delay):
+    orch, seen = _orchestrator(NIKE_DOCS, monkeypatch)
+    fake_guard(monkeypatch, "personal_advice", delay)
+    r = await orch.execute_query("If Nike sold all of its inventories in FY2023, how much would each shareholder get?", "nb", document_ids=["d1", "d2"])
+    assert r["intent"] != "refuse_advice" and "answers" in seen and r["trace"]["guard"]["outcome"] == "kept"
+
+
+async def test_a_follow_up_asking_for_advice_is_turned_away_while_it_is_still_being_rewritten(monkeypatch):
+    """The second key of personal_advice never makes a real request for advice wait for the search."""
+    from app.modules.chat import orchestrator
+    orch, seen = _orchestrator(NIKE_DOCS, monkeypatch)
+
+    async def slow_rewrite(*a, **kw):
+        await asyncio.sleep(5)
+
+    monkeypatch.setattr(orchestrator, "rewrite_followup", slow_rewrite)
+    fake_guard(monkeypatch, "personal_advice", delay=0.05)
+    history = [{"role": "user", "content": "What was Nike's revenue in FY2023?"}, {"role": "assistant", "content": "51,217 million dollars [1].", "citations": [{"document_id": "d2", "page": 1}]}]
+    t0 = time.perf_counter()
+    r = await orch.execute_query("So would that be good for my retirement plan?", "nb", document_ids=["d1", "d2"], history=history)
+    assert r["intent"] == "refuse_advice" and r["trace"]["guard"]["where"] == "search_cancelled" and time.perf_counter() - t0 < 2

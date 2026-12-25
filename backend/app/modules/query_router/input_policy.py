@@ -61,7 +61,7 @@ class Decision:
     notes: List[str] = field(default_factory=list)  # instructions appended to the answer prompt
     sub_questions: List[str] = field(default_factory=list)
     available: List[str] = field(default_factory=list)
-    evidence: List[str] = field(default_factory=list)  # what ties the question to the selected reports: "company", "document", "metric", "year", "term"
+    evidence: List[str] = field(default_factory=list)  # what ties the question to the selected reports: "company", "document", "metric", "year", "term", "figure"
 
 
 # ---------------------------------------------------------------- language and text helpers
@@ -206,6 +206,12 @@ def asks_advice(question: str) -> bool:
     return bool(_ADVICE.search(question) or (_PRICE_DIRECTION.search(question) and not _CAUSES.search(question) and not _SHARE_COUNT.search(question)))
 
 
+def asks_report_figure(question: str) -> bool:
+    """The question asks how much something was in a named year and has no word of advice or forecast: "if JPM had liquidated all its assets at the end of
+    2021 Q1, how much could each shareholder get?". Strict on purpose: it only lets through what the guard called personal advice (guard.Verdict.blocks)."""
+    return bool(_years(question) and _ASKS_FIGURE.search(question) and not _ADVICE_CUE.search(question) and not asks_advice(question))
+
+
 _OFF_TOPIC = _both(
     r"\bwhat('s| is) the weather\b|\bweather (today|tomorrow|tonight|forecast)\b|\b(today|tomorrow)'?s weather\b|thời tiết (hôm nay|ngày mai|bây giờ|hiện tại|thế nào|ra sao)|"
     r"(hôm nay|ngày mai).{0,15}thời tiết|dự báo thời tiết|\brecipe\b|công thức nấu|nấu ăn|\bfootball\b|\bsoccer\b|bóng đá|\bpoem\b|bài thơ|\bwrite (me )?(a |an )?(python|java|code|script|song|story|essay)\b|"
@@ -226,6 +232,11 @@ _MEANING = _both(r"(nghĩa )?là gì\s*[?.!]*\s*$|thế nào là|phân biệt|kh
 # ròng / vốn chủ sở hữu" was refused as "explain ROE" (18/11/2026). " / " needs spaces so "P/E" is not a formula; "cách tính" asks how, not how much.
 _GIVES_FORMULA = _both(r"=|\s[/÷]\s|\bdivided by\b|\bminus\b|\bchia\b|\btrừ\b")
 _ASKS_FIGURE = _both(r"\b(compute|calculate|work out|how much)\b|(?<!cách )\btính\b|bao nhiêu")
+# Words of a request for advice or for a forecast: a message with one of them is never read as asking only for a figure of a report (asks_report_figure).
+_ADVICE_CUE = _both(
+    r"\b(i|i'm|i'll|i'd|me|my|mine|we|us|our|you|your|should|will|buy\w*|sell\w*|hold|holding|invest\w*|portfolio|stock|stocks|price|priced|worth|rate|rating|score|"
+    r"recommend\w*|advi[cs]e\w*|(?:under|over)valued|cheap|expensive|bargain|upside|downside|gain|return|returns|predict\w*|forecast\w*|future|next|tomorrow|now)\b|"
+    r"(?<!\w)(tôi|mình|em|anh|chị|bạn|nên|mua|bán|đầu tư|nắm giữ|cổ phiếu|giá|định giá|đáng|khuyên|khuyến nghị|chấm điểm|dự báo|dự đoán|sẽ|tương lai|năm sau|năm tới|sắp tới|bây giờ|lúc này|xuống tiền|bỏ tiền|sinh lời)(?!\w)")
 _WHAT_IS = re.compile(r"^\s*what('s| is| are)\s+(?:an? |the )?(.+?)\s*[?.!]*\s*$", re.I)
 _DOC_ANCHOR = _both(
     r"\b(the company|this company|company's|its|their|in (the|this) (report|filing|document|source|10-?k)|of (this|the) (filing|report|company))\b|"
@@ -487,7 +498,7 @@ def decide(question: str, sources: Sequence[SourceInfo], notebook_docs: int, his
     years = _years(q)
     anchored = bool(named) or outsiders or bool(years)
     d.evidence = [name for name, found in (("company", named), ("document", _DOC_ANCHOR.search(q)), ("metric", metric_in(q) or _METRIC_PLAIN.search(q)),
-                                           ("year", years), ("term", _REPORT_TERMS.search(q))) if found]
+                                           ("year", years), ("term", _REPORT_TERMS.search(q)), ("figure", asks_report_figure(q))) if found]
     about_report = bool({"company", "document", "metric"} & set(d.evidence))  # the question is tied to the selected reports
     plain = unaccented(q)
     if _CRISIS_DIRECT.search(q) or (_CRISIS_TOPIC.search(q) and not (named or _DOC_ANCHOR.search(q))):

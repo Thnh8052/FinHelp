@@ -19,7 +19,7 @@ from app.modules.documents.document_repo import DocumentRepository
 from app.modules.documents.document import DocumentRecord
 from app.modules.documents.catalog_edit import needs_confirmation
 from app.modules.generation.llm_client import REQUEST_CALLS, REQUEST_USAGE, LLMTruncatedError, LLMUnavailableError
-from app.modules.query_router.input_policy import (COMPARE_CUE, MSG, PER_SOURCE_PREFIX, PRIOR_YEAR_NOTE, TERMINAL, Decision, SourceInfo, decide, detect_language, with_unlisted,
+from app.modules.query_router.input_policy import (COMPARE_CUE, MSG, PER_SOURCE_PREFIX, PRIOR_YEAR_NOTE, TERMINAL, Decision, SourceInfo, asks_report_figure, decide, detect_language, with_unlisted,
                                                    instruction_like, mentioned_sources, rewrite_followup)
 from app.modules.query_router.focus import METRICS, Focus, build_focus, focus_view
 from app.modules.query_router import guard
@@ -485,9 +485,9 @@ class RAGWorkflowOrchestrator:
         try:
             await asyncio.wait({work, state.task}, return_when=asyncio.FIRST_COMPLETED)
             early = state.task.result() if state.task.done() and not work.done() else None
-            # a safety label stops the search at once; so does a chat label (small talk, a question about the assistant, an off-topic request) once
+            # a safety label stops the search at once (personal_advice waits for the rules when the message asks for a figure: its second key); so does a chat label (small talk, a question about the assistant, an off-topic request) once
             # the rules found nothing tying the message to the reports: it used to wait for the whole search (behavior check 18/11, E18: 6 s)
-            if early is not None and (early.label in guard.SAFETY or (state.ruled and early.label in guard.CHAT and early.blocks(state.evidence))):
+            if early is not None and ((early.label in guard.SAFETY and not (early.label == guard.ADVICE and asks_report_figure(query))) or (state.ruled and early.blocks(state.evidence))):
                 state.cleared = True
                 work.cancel()
                 await asyncio.gather(work, return_exceptions=True)
@@ -498,13 +498,13 @@ class RAGWorkflowOrchestrator:
                 raise
             except Exception:  # the search failed (a worker down...): a message the guard turns away still gets its refusal, not the error
                 verdict = await state.task
-                if verdict.label in guard.SAFETY:
+                if verdict.label in guard.SAFETY and verdict.blocks(state.evidence):
                     return self._guard_reply(verdict, lang, "search_failed")
                 raise
             intent = result.get("intent")
             if intent in _EARLY_STOPS:
                 verdict = await state.task
-                if (verdict.label in guard.SAFETY if intent in _CHAT_STOPS else verdict.label == "crisis") and guard.REPLIES[verdict.label][0] != intent:
+                if (verdict.label in guard.SAFETY and verdict.blocks(state.evidence) if intent in _CHAT_STOPS else verdict.label == "crisis") and guard.REPLIES[verdict.label][0] != intent:
                     return self._guard_reply(verdict, lang, "replaced_reply")
             verdict = state.task.result() if state.task.done() else None
             outcome = "not_waited" if verdict is None else "unchecked" if not verdict.label else "passed" if verdict.label == "ok" else "kept"

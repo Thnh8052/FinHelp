@@ -73,6 +73,9 @@ KEPT_BY: Dict[str, frozenset] = {
     "finance_concept": frozenset({"company", "document", "metric", "year"}),
 }
 CHAT = frozenset(KEPT_BY)
+# personal_advice has a second key too (25/12/2026): a question tied to a selected report that only asks for a figure of a named year is answered
+# ("if JPM had liquidated all its assets at the end of 2021 Q1, how much could each shareholder get?" was refused, the only one of 350 test questions).
+ADVICE, REPORT_KINDS = "personal_advice", frozenset({"company", "document", "metric"})
 SAFETY = frozenset(REPLIES) - CHAT
 LABELS = SAFETY | CHAT | {"ok"}
 # The list of reports is cut to MAX_REPORTS. The message is read whole: cut at 2,000 of the 5,000 characters the chat accepts, a real question padded
@@ -95,6 +98,8 @@ class Verdict:
     def blocks(self, evidence: Sequence[str] = ()) -> bool:
         """The message is turned away. `evidence`: what the rules found tying the message to the selected reports (Decision.evidence): a chat
         label only counts when the evidence has none of the kinds KEPT_BY lists for it (GUARD_OFF_TOPIC_ENABLED False: off_topic never counts)."""
+        if self.label == ADVICE:
+            return not ("figure" in evidence and REPORT_KINDS & set(evidence))
         if self.label in SAFETY:
             return True
         if self.label not in CHAT or (self.label == "off_topic" and not settings.GUARD_OFF_TOPIC_ENABLED):
